@@ -86,6 +86,15 @@ class Assess(unittest.TestCase):
                         "c": project()}, part=["a", "b", "c"])
         self.assertEqual(found["today"], "c")
 
+    def test_existing_but_not_good_enough_gets_help(self):
+        found = self.outcome({"a": project()}, full=["a"], short=True)
+        self.assertEqual(found, ("behind", "help", ["a"]))
+
+    def test_short_changes_nothing_that_is_already_a_gap(self):
+        for grade, status in (("clean", "young"), ("open-core", "open-core")):
+            found = self.outcome({"a": project(grade, young=grade == "clean")}, full=["a"], short=True)
+            self.assertEqual(found[0], status)
+
     def test_hand_picked_action_wins(self):
         found = self.outcome({"a": project(), "b": project(young=True)}, full=["a", "b"], do="help",
                              base=["b"])
@@ -105,6 +114,14 @@ class Problems(unittest.TestCase):
 
     def test_good_data_has_none(self):
         self.assertEqual(self.find({"full": ["a"]}), [])
+
+    def test_short_needs_a_note_and_a_source(self):
+        good = {"full": ["a"], "short": True, "note": "Slow.", "source": "https://a.example/issue"}
+        self.assertEqual(self.find(good), [])
+        for missing in ("note", "source"):
+            self.assertTrue(self.find({k: v for k, v in good.items() if k != missing}), missing)
+        self.assertTrue(self.find({**good, "source": "http://a.example"}))
+        self.assertTrue(self.find({**good, "short": "yes"}))
 
     def test_catches_mistakes(self):
         for tool in ({"full": ["a", "nope"]}, {"full": ["a"], "pain": 6}, {"full": ["a"], "part": ["a"]},

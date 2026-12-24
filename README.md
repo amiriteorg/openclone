@@ -10,9 +10,9 @@ openclone is two things: a catalogue of what already exists, and the skills and 
 
 ## Find an alternative
 
-[docs/catalogue.md](docs/catalogue.md) covers more than 300 paid tools and 700 open projects, sorted by category, with the licence and state of each project. It lists only software so far.
+[docs/catalogue.md](docs/catalogue.md) covers almost 500 paid tools and more than 1,000 open projects, sorted by category, with the licence and state of each project. It lists only software so far.
 
-A tool only counts as covered when a project is open source all the way through and people still work on it. Otherwise it's listed as missing. [How that's decided](docs/method.md).
+A tool only counts as covered when a project is open source all the way through and people still work on it. Where one exists and isn't good enough yet, the catalogue says what it lacks. Otherwise the tool is listed as missing. [How that's decided](docs/method.md).
 
 ## What openclone will work on
 
@@ -21,7 +21,7 @@ A tool only counts as covered when a project is open source all the way through 
 First up:
 
 1. **Cleaning up AI-generated 3D models:** help [Meshwright](https://github.com/GeekatplayStudio/Meshwright) run on the Mac, and add smoothing.
-2. **Expenses, like Expensify:** build it, starting from [TaxHacker](https://github.com/vas3k/TaxHacker).
+2. **Expenses, like Expensify:** build it, starting from [ExpenseStuff](https://github.com/JoshuaStorm1017/expensestuff) for teams and approval, and [TaxHacker](https://github.com/vas3k/TaxHacker) for reading receipts.
 
 ## How it builds
 

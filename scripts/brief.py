@@ -59,6 +59,10 @@ def problems(key, spec, tool):
     return found
 
 
+def named(projects):
+    return ", ".join(f"{p['name']} ({p['licence']}, {p['url']})" for p in projects)
+
+
 def software(spec, tool, projects):
     helping = tool["action"] == "help"
     base = projects[tool["base"][0]] if tool["base"] else None
@@ -71,9 +75,13 @@ def software(spec, tool, projects):
                 f"This folder is {base['name']} ({base['url']}), under {base['licence']}. Change it in "
                 "place. Read its guide for contributors first. Keep its licence, copyright notices, tests and "
                 "style.", ""]
+    if len(tool["base"]) > 1:
+        rest = named(projects[p] for p in tool["base"][1:])
+        out += [f"Take what {base['name']} lacks from {rest} first, before you write it yourself. Keep "
+                "the licence and copyright notices of anything you copy.", ""]
     if others:
         out += ["Other open projects do parts of this. Copy code only where the licence allows it: "
-                + ", ".join(f"{p['name']} ({p['licence']}, {p['url']})" for p in others) + ".", ""]
+                + named(others) + ".", ""]
     out += ["## What it has to do", ""]
     for number, job in enumerate(spec["jobs"], 1):
         known = f" {base['name']} {IN_BASE[job['base']]}." if base else ""

@@ -8,8 +8,9 @@ from html import escape
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 OUTPUT = SITE / "public" / "index.html"
 # The site shows one kind of "missing". The catalogue page keeps the reasons apart.
-STATES = {"exists": "Exists", "new": "New", "people": "Needs people", "missing": "Missing"}
-STATE_OF = {"exists": "exists", "young": "new", "at-risk": "people",
+STATES = {"exists": "Exists", "behind": "Falls short", "new": "New", "people": "Needs people",
+          "missing": "Missing"}
+STATE_OF = {"exists": "exists", "behind": "behind", "young": "new", "at-risk": "people",
             "open-core": "missing", "partial": "missing", "none": "missing"}
 PLAN = {"build": "Build it", "fork": "Fork", "maintain": "Maintain", "help": "Help"}
 
@@ -30,7 +31,7 @@ def ring(state, title=None):
 def plan(tool, projects):
     if tool["action"] == "use":
         return ""
-    base = ", ".join(link(projects[p]) for p in tool["base"])
+    base = " and ".join(link(projects[p]) for p in tool["base"])
     if tool["action"] == "build":
         return PLAN["build"] + (f", starting from {base}" if base else "")
     return f"{PLAN[tool['action']]} {base}"
@@ -51,7 +52,8 @@ def row(tool, projects, tag):
     if plan(tool, projects):
         text.append("Our plan: " + plan(tool, projects))
     lines = "".join(f"<p>{line}</p>" for line in text)
-    note = f'<p class="note">{escape(tool["note"])}</p>' if tool["note"] else ""
+    proof = f' <a href="{escape(tool["source"])}">Source</a>' if tool["source"] else ""
+    note = f'<p class="note">{escape(tool["note"])}{proof}</p>' if tool["note"] else ""
     return (f'<li data-state="{state}">{ring(state)}<h3>{escape(tool["name"])}</h3>'
             f'<span class="state">{STATES[state]}</span><div>{lines}{note}</div></li>')
 

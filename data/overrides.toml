@@ -280,3 +280,83 @@ source = "https://github.com/mattermost-community/focalboard/blob/main/LICENSE.t
 licence = "GPL-3.0"
 why = "GPL-3.0 except the bitwarden_license folder, which is under Bitwarden's own licence."
 source = "https://github.com/bitwarden/clients/blob/main/LICENSE.txt"
+
+[avarex]
+grade = "restricted"
+licence = "All rights reserved"
+why = "The licence file reserves all rights and asks you to write for commercial use. The readme calls it open source."
+source = "https://github.com/apps4av/avarex/blob/master/LICENSE"
+
+[cables]
+grade = "clean"
+licence = "MIT"
+why = "The repository has no licence file. package.json says MIT."
+source = "https://github.com/cables-gl/cables/blob/master/package.json"
+
+[child-screen-time]
+grade = "clean"
+licence = "MIT"
+why = "The licence file is missing. The readme says MIT."
+source = "https://github.com/childscreentime/cst/blob/main/README.md"
+
+[fusionpbx]
+grade = "clean"
+licence = "MPL-1.1"
+why = "There is no licence file. Each source file carries the Mozilla Public License 1.1."
+source = "https://github.com/fusionpbx/fusionpbx/blob/master/index.php"
+
+[goautodial]
+grade = "clean"
+licence = "AGPL"
+why = "There is no licence file. The readme says AGPL."
+source = "https://github.com/goautodial/v4.0/blob/master/README.md"
+
+[pimcore]
+grade = "restricted"
+licence = "Pimcore Open Core License"
+why = "Its own licence replaced the GPL in 2025 and isn't an open source one."
+source = "https://github.com/pimcore/pimcore/blob/12.x/LICENSE.md"
+
+[proxmox-mail]
+grade = "clean"
+licence = "AGPL-3.0"
+created = "2010-01-01"
+why = "AGPL in debian/copyright. GitHub only has a mirror from 2026; the copyright notice starts in 2010."
+source = "https://github.com/proxmox/pmg-api/blob/master/debian/copyright"
+
+[radiance]
+grade = "clean"
+licence = "Radiance Software License 2.0"
+why = "The licence is on the master branch. Its terms follow the BSD licence."
+source = "https://github.com/LBNL-ETA/Radiance/blob/master/License.txt"
+
+[resourcespace]
+grade = "clean"
+licence = "BSD"
+created = "2006-01-01"
+why = "Its own code is under a BSD-style licence. It moved to GitHub in 2026 and started in 2006."
+source = "https://github.com/resourcespace/resourcespace/blob/master/documentation/licenses/resourcespace.txt"
+
+[salabim]
+grade = "clean"
+licence = "MIT"
+why = "There is no licence file. The readme says MIT."
+source = "https://github.com/salabim/salabim/blob/master/readme.md"
+
+[storyboarder]
+grade = "restricted"
+licence = "Wonder Unit terms"
+why = "Its owners call it MIT with exceptions: nobody may charge for it, and schools may not pass it on."
+source = "https://wonderunit.com/thoughts-on-free-and-open-source/"
+
+[surfsense]
+grade = "clean"
+licence = "Apache-2.0"
+why = "The folder named proprietary was relicensed from the Business Source License to Apache-2.0 in November 2026."
+source = "https://github.com/MODSetter/SurfSense/blob/main/backend/plugins/proprietary/LICENSE"
+
+[webstudio]
+grade = "open-core"
+licence = "AGPL-3.0"
+why = "The builder is AGPL. The animation engine in packages/sdk-components-animation is under a closed licence."
+source = "https://github.com/webstudio-is/webstudio/blob/main/packages/sdk-components-animation/LICENSE"
