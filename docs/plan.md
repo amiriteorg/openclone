@@ -42,6 +42,13 @@ Start with 2/1 feasible, high-pain candidates to build momentum, then move up th
 | Zapier | n8n appliance + recipe marketplace | Medium | Self-host n8n + curated template packs |
 | Obsidian | Logseq / own markdown core | Low | Plugin compatibility layer |
 
+Licence check, 24 December 2026. At least four of these upstreams are not open source throughout, which matters because everything openclone ships has to be:
+
+- **n8n** is under the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), which limits use to internal business, non-commercial or personal purposes. That is not an open source licence. The Zapier row needs a different upstream or an explicit exception before work starts. Candidates: Activepieces (MIT outside its `ee` directories) and Node-RED (Apache-2.0).
+- **AppFlowy**'s app is AGPL-3.0, but its open source server is [archived](https://github.com/AppFlowy-IO/AppFlowy-Cloud). Self-hosting now runs on a closed-source server with a one-seat free tier, so it can't be the base of a team appliance.
+- **AFFiNE**'s server is [MPL-2.0 only where it ships in the Community Edition](https://github.com/toeverything/AFFiNE/blob/canary/packages/backend/server/LICENSE); the rest needs a paid subscription.
+- **Metabase** is [AGPL outside its `enterprise` directory](https://github.com/metabase/metabase/blob/master/LICENSE.txt). An appliance must use the open source build, not `metabase-enterprise`.
+
 Later waves: CAD (FreeCAD hardening), video editing (Blender/shotcut), math/MATLAB (SageMath/Jupyter), vector illustration (Inkscape).
 
 ## 3. Build vs Find: the decision framework
@@ -80,11 +87,13 @@ Only when no OSS project covers the core workflows, or the existing one is aband
 
 Every Wave 1 entry in the table above is a Track A (Find) or hybrid decision except where noted. Track B is expected to stay under 20% of total effort in year one.
 
+### Architecture
+
 openclone is not a monorepo of clones. It is three layers:
 
 1. Clone projects — independent repos, one per tool category, each wrapping or hardening an upstream OSS project.
 2. openclone Core — shared infrastructure: single sign-on (OIDC), shared component library, telemetry (opt-in), docs framework, update channel, backup/migration tooling.
-3. openclone Hub — a distribution site: one-command installs (Docker Compose / Nix / install.sh), category pages, migration guides from each paid tool, and quality benchmarks.
+3. openclone Hub — a distribution site at openclone.sh: one-command installs (Docker Compose / Nix / install.sh), category pages, migration guides from each paid tool, and quality benchmarks.
 
 ```mermaid
 flowchart TD
@@ -103,7 +112,7 @@ Standard per-clone stack: Docker Compose first, Kubernetes Helm chart second, al
 
 - Never use trademarked names/logos of paid tools in product names or marketing. Positioning text may say "an open alternative to X" (nominative fair use), names cannot.
 - Clean-room where relevant: contributors who worked on the paid tool's codebase cannot contribute to its clone in the same domain.
-- No reverse engineering of protected protocols where laws prohibit it; build on documented formats and interoperability carve-outs (EU DMCA-style exceptions, EU Resilience/interoperability rules).
+- No reverse engineering of protected protocols where laws prohibit it; build on documented formats and interoperability carve-outs (Article 6 of the EU Software Directive, 2009/24/EC; section 1201(f) of the US DMCA).
 - AGPL for anything a SaaS vendor could otherwise re-enclose; MIT/Apache for libraries.
 
 ## 5. Roadmap
