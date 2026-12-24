@@ -2,13 +2,13 @@
 
 # Paid tools and their open alternatives
 
-499 paid tools, checked against 1022 open projects.
+499 paid tools, checked against 1023 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
-| Exists | 314 | An open project does the job and is at least a year old |
+| Exists | 313 | An open project does the job and is at least a year old |
 | Exists, falls short | 13 | An open project covers the job, but something people pay for is missing or worse |
-| New, unproven | 86 | An open project does the job or aims to, but is new or unfinished |
+| New, unproven | 87 | An open project does the job or aims to, but is new or unfinished |
 | Exists, short of people | 6 | An open project does the job, but almost nobody works on it |
 | Missing: paid parts only | 7 | The best project keeps some features for paying customers |
 | Missing: partly covered | 67 | Open projects do some of the job |
@@ -289,7 +289,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Simply Piano and Yousician** | New, unproven | [Orfeo](https://github.com/Squarebow/Orfeo) (new) | GPL-3.0 | [MuseScore Studio](https://github.com/musescore/MuseScore) |  |
 | **Loopback and SoundSource** | Exists | [Background Music](https://github.com/kyleneideck/BackgroundMusic) | GPL-2.0 | [BlackHole](https://github.com/ExistentialAudio/BlackHole), [FineTune](https://github.com/ronitsingh10/FineTune) (new) |  |
 | **Voicemod** | Exists | [VCClient](https://github.com/w-okada/voice-changer) | MIT | [AVoc](https://github.com/develOseven/avoc) (quiet) |  |
-| **Krisp** | New, unproven | [NoNoise Mac](https://github.com/ivalsaraj/NoNoise-Mac) (new) | MIT | [Getsu](https://github.com/skttr87/getsu) (new), [Noise suppression for voice](https://github.com/werman/noise-suppression-for-voice), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (quiet), [Lull](https://github.com/psanders/lull) (quiet, new), [NoiseTorch](https://github.com/noisetorch/NoiseTorch) (stopped) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. |
+| **Krisp** | New, unproven | [NoNoise Mac](https://github.com/ivalsaraj/NoNoise-Mac) (new) | MIT | [Getsu](https://github.com/skttr87/getsu) (paid parts, new), [Noise suppression for voice](https://github.com/werman/noise-suppression-for-voice), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (quiet), [Lull](https://github.com/psanders/lull) (quiet, new), [NoiseTorch](https://github.com/noisetorch/NoiseTorch) (stopped) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. Getsu installs VB-CABLE, a free driver that is closed source. |
 
 ## Developer tools
 
@@ -571,7 +571,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Start11** | Exists | [Open-Shell](https://github.com/Open-Shell/Open-Shell-Menu) | MIT |  |  |
 | **Freedom and Cold Turkey** | Exists | [SelfControl](https://github.com/SelfControlApp/selfcontrol) | GPL-3.0 |  |  |
 | **RescueTime** | Exists | [ActivityWatch](https://github.com/ActivityWatch/activitywatch) | MPL-2.0 |  |  |
-| **Paragon NTFS** | Exists | [NTFSTool](https://github.com/ntfstool/ntfstool) | MIT |  |  |
+| **Paragon NTFS** | New, unproven | [NTFSTool](https://github.com/ntfstool/ntfstool) (paid parts) | MIT | [ntfs-macos](https://github.com/kurok/ntfs-macos) (new) | NTFSTool is free, but the part that writes to the disk comes without its source code. ntfs-macos is open but still a preview, and its page says not to use it on drives that matter. |
 | **Revo Uninstaller** | Exists | [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Apache-2.0 |  | It works well, and its page says it is looking for maintainers. ([source](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller)) |
 | **Synergy** | Exists | [Deskflow](https://github.com/deskflow/deskflow) | GPL-2.0 |  |  |
 | **Total Commander and Directory Opus** | Exists | [Double Commander](https://github.com/doublecmd/doublecmd) | GPL-2.0 | [muCommander](https://github.com/mucommander/mucommander) |  |

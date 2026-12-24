@@ -983,6 +983,7 @@ mail-archiver = ["Mail-Archiver", "s1t5/mail-archiver"]
 
 # Desktop and hobbies
 ntfstool = ["NTFSTool", "ntfstool/ntfstool"]
+ntfs-macos = ["ntfs-macos", "kurok/ntfs-macos"]
 bcuninstaller = ["Bulk Crap Uninstaller", "BCUninstaller/Bulk-Crap-Uninstaller"]
 deskflow = ["Deskflow", "deskflow/deskflow"]
 doublecmd = ["Double Commander", "doublecmd/doublecmd"]

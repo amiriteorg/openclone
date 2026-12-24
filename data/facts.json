@@ -16902,6 +16902,32 @@
   "tree_truncated": false,
   "url": "https://github.com/novuhq/novu"
  },
+ "ntfs-macos": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 593,
+  "created": "2026-11-13",
+  "description": "Native NTFS read/write support for macOS 27+ (NTFS-3G on macFUSE FSKit)",
+  "fetched": "2026-12-24",
+  "homepage": null,
+  "host_licence": "GPL-2.0",
+  "language": "C",
+  "last_commit": "2026-12-23",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-2.0",
+    "path": "COPYING"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": null,
+  "repo": "kurok/ntfs-macos",
+  "stars": 0,
+  "tree_truncated": false,
+  "url": "https://github.com/kurok/ntfs-macos"
+ },
  "ntfstool": {
   "archived": false,
   "branch": null,

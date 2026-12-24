@@ -360,3 +360,15 @@ grade = "open-core"
 licence = "AGPL-3.0"
 why = "The builder is AGPL. The animation engine in packages/sdk-components-animation is under a closed licence."
 source = "https://github.com/webstudio-is/webstudio/blob/main/packages/sdk-components-animation/LICENSE"
+
+[getsu]
+grade = "open-core"
+licence = "MIT"
+why = "The app is MIT. The repository also holds VB-CABLE, the closed source audio driver that the app needs."
+source = "https://github.com/skttr87/getsu/blob/main/drivers/vbcable/readme.txt"
+
+[ntfstool]
+grade = "open-core"
+licence = "MIT"
+why = "The app is MIT. The engine that reads and writes the disk is only there as a compiled library, without its source code."
+source = "https://github.com/ntfstool/ntfstool/tree/master/Vendor/NTFSToolNTFS.xcframework/macos-arm64_x86_64"

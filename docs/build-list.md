@@ -175,8 +175,9 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Unity** | 8 | 4 | 4 | [Godot](https://github.com/godotengine/godot) | Games for PlayStation, Xbox and Switch go through another company until Godot's own route opens in 2027. ([source](https://godotengine.org/consoles/)) |
 | **Semrush and Ahrefs** | 8 | 4 | 4 | [OpenSEO](https://github.com/every-app/open-seo) (new) | The app is open. The search data behind it is still bought from a provider. |
 | **Keyboard Maestro and BetterTouchTool** | 8 | 2 | 2 | [AutoHotkey](https://github.com/AutoHotkey/AutoHotkey) | Both need you to write a script. Building a macro by clicking is missing. ([source](https://www.hammerspoon.org/)) |
-| **Krisp** | 8 | 2 | 2 | [NoNoise Mac](https://github.com/ivalsaraj/NoNoise-Mac) (new) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. |
+| **Krisp** | 8 | 2 | 2 | [NoNoise Mac](https://github.com/ivalsaraj/NoNoise-Mac) (new) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. Getsu installs VB-CABLE, a free driver that is closed source. |
 | **iMazing** | 8 | 2 | 2 | [Phosphor](https://github.com/momenbasel/Phosphor) (new) | Phosphor is for the Mac and is less than a year old. |
+| **Paragon NTFS** | 8 | 2 | 2 | [ntfs-macos](https://github.com/kurok/ntfs-macos) (new) | NTFSTool is free, but the part that writes to the disk comes without its source code. ntfs-macos is open but still a preview, and its page says not to use it on drives that matter. |
 | **Photo Mechanic and Aftershoot** | 8 | 2 | 2 | [Facet](https://github.com/ncoevoet/facet) (new) |  |
 | **Duolingo Max** | 6 | 3 | 4 | [FreeLingo](https://github.com/artcc/freelingo) (new) | FreeLingo writes its lessons with AI. Nobody has checked how well they teach. |
 | **ZBrush** | 6 | 3 | 4 | [OxyBrush](https://github.com/crisprintsstuff/OxyBrush) (new) | Very dense models and automatic retopology are behind. |
