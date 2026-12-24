@@ -1,4 +1,7 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<picture>
+<source srcset="brand/logo-light.svg" media="(prefers-color-scheme: dark)">
+<img src="brand/logo.svg" width="360" alt="">
+</picture>
 
 # openclone
 
@@ -45,6 +48,7 @@ Everything is free, with no paid edition.
 
 - [How the catalogue works](docs/method.md): what is measured, what is a judgement and how to change it
 - [Project plan](docs/plan.md): architecture, roadmap, funding and risks
+- [Brand kit](brand/README.md): logo, colours, type and the tool shapes
 
 To suggest a tool, point out a project we've missed or correct a mistake, [open an issue](https://github.com/amiriteorg/openclone/issues).
 

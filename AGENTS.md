@@ -22,6 +22,8 @@
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` and `public/`. `public/index.html` is generated, the other
   files are written by hand. Its headers allow no inline scripts or styles.
+- `brand/` is the brand kit. `brand/README.md` has the rules. The site draws its tool shapes from
+  `brand/tools`, and its logos are copies of the ones in `brand/`.
 - `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/engines.md` and
   `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
