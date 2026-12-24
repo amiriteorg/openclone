@@ -6,8 +6,12 @@ Each list runs from the most worth doing to the least. The score is pain x (6 - 
 
 ## Start here
 
-1. **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** (help). Asked for, and nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It has no smoothing step and no Mac version. On our Mac it all ran except rebuilding in quads, which needs one library compiled.
-2. **Expensify** (build). A clear job, and a fair test of building with AI. ExpenseStuff has teams, reports and approval. It was written in a day in July 2026 and left. TaxHacker reads receipts. Both are under the MIT licence. Reading receipts, card imports and mileage have to be added, and it needs someone to look after it.
+1. **SolidWorks and Fusion** (help). SolidCraft already does parts, assemblies and drawings, on the desktop and in the browser. Its users ask most for opening Fusion and SolidWorks files, and neither works yet.
+2. **Adobe Substance 3D Painter** (help). TextureCraft paints, bakes and exports, and calls itself alpha. It can't open Painter's own projects yet. Until it is ready, ArmorPaint is the finished one.
+3. **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** (help). Nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It has no smoothing step and no Mac version. On our Mac it all ran except rebuilding in quads, which needs one library compiled.
+4. **Adobe Photoshop** (help). PhotoCraft calls itself alpha. First on its own list of gaps: PSD files that Photoshop always accepts, then speed.
+5. **Adobe Illustrator** (help). VectorCraft calls itself alpha. Drawing and type work. Some of Illustrator's own files open with the wrong layer structure.
+6. **Adobe Premiere Pro** (help). FilmCraft calls itself alpha. It can't open Premiere's own projects, and has had little testing with footage from real cameras.
 
 ## Build
 
@@ -123,12 +127,13 @@ Someone is already building it in the open, or has built it and it falls short. 
 | Paid tool | Score | Pain | Effort | Start from | Note |
 | --- | --- | --- | --- | --- | --- |
 | **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** | 21 | 4 | 2 | [Meshwright Studio](https://github.com/GeekatplayStudio/Meshwright) (new) | Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step. |
+| **Adobe Illustrator** | 20 | 5 | 3 | [VectorCraft](https://github.com/storytold/vectorcraft) (new) | Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine. ([source](https://inkscape.org/learn/faq/)) |
 | **Adobe Substance 3D Painter** | 17 | 4 | 3 | [TextureCraft](https://github.com/storytold/texturecraft) (new) | ArmorPaint is the finished one. TextureCraft works most like Painter and is a few months old. |
 | **Otter and Fireflies** | 16 | 4 | 2 | [Meetily](https://github.com/Zackriya-Solutions/meetily) | Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid. ([source](https://github.com/Zackriya-Solutions/meetily/issues/226)) |
 | **Logitech Options+** | 16 | 4 | 2 | [Mouser](https://github.com/TomBadash/Mouser) (new) | Mouser remaps the MX mice and is less than a year old. Solaar covers more devices and is for Linux. |
 | **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF edits the text in a PDF but has no Mac version. PdfCraft has one and calls itself alpha. |
 | **Canva Pro** | 15 | 5 | 3 | [Canvix](https://github.com/mir-ashiq/canvix) (new) | Three young projects do this. None has the template library people pay Canva for. |
-| **Adobe Illustrator** | 15 | 5 | 3 | [Inkscape](https://gitlab.com/inkscape/inkscape) | Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine. ([source](https://inkscape.org/learn/faq/)) |
+| **Adobe Premiere Pro** | 15 | 5 | 4 | [FilmCraft](https://github.com/storytold/filmcraft) (new) | Colour deeper than 8 bits, and playback on the graphics card throughout, are still on Kdenlive's plan. ([source](https://kdenlive.org/roadmap/)) |
 | **CapCut Pro** | 12 | 4 | 3 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) | OpenReel does captions and recording. OpenCut is being rewritten. Phone apps are missing. |
 | **Square and Lightspeed** | 12 | 4 | 3 | [Open Source POS](https://github.com/opensourcepos/opensourcepos) | Open Source Point of Sale isn't connected to card machines. You type in that a card was used. ([source](https://github.com/opensourcepos/opensourcepos/issues/4456)) |
 | **JFrog Artifactory** | 12 | 4 | 3 | [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) (new) |  |
@@ -147,8 +152,9 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Incogni and DeleteMe** | 12 | 3 | 2 | [auto-identity-remove](https://github.com/stephenlthorn/auto-identity-remove) (new) | It asks data brokers in the United States to remove you. It is less than a year old. |
 | **RevenueCat** | 12 | 3 | 2 | [openpurr](https://github.com/openpurr/openpurr) (new) | Both are months old. RevenueDot keeps some features paid. |
 | **Miro** | 10 | 5 | 4 | [HyCanvas](https://github.com/hyscaler/HyCanvas) (new) | HyCanvas has sticky notes, a timer and voting, and is a few months old. |
+| **Adobe Photoshop** | 10 | 5 | 5 | [PhotoCraft](https://github.com/storytold/photocraft) (new) | GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting. ([source](https://developer.gimp.org/core/roadmap/)) |
 | **AutoCAD** | 10 | 5 | 4 | [Open CAD Studio](https://github.com/HakanSeven12/OpenCADStudio) (new) | Open CAD Studio reads and writes DWG. It is less than a year old. |
-| **Adobe Premiere Pro** | 10 | 5 | 4 | [Kdenlive](https://github.com/KDE/kdenlive) | Colour deeper than 8 bits, and playback on the graphics card throughout, are still on Kdenlive's plan. ([source](https://kdenlive.org/roadmap/)) |
+| **SolidWorks and Fusion** | 10 | 5 | 5 | [SolidCraft](https://github.com/tangency-labs/solidcraft) (new) | FreeCAD covers the ground. Rounding an edge can fail or crash it, because of the geometry engine underneath. ([source](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Fillet.md)) |
 | **CleanMyMac** | 10 | 2 | 1 | [PureMac](https://github.com/momenbasel/PureMac) (new) |  |
 | **Duet Display and Luna Display** | 10 | 2 | 1 | [OpenDisplay](https://github.com/peetzweg/opendisplay) (new) |  |
 | **ElevenLabs** | 9 | 3 | 3 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) (new) |  |
@@ -201,8 +207,6 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **StudioBinder and Movie Magic** | 6 | 2 | 3 | [Open Shot Designer](https://github.com/koosoli/OpenShotDesigner) (new) |  |
 | **SnapGene** | 6 | 2 | 3 | [pStash](https://github.com/jameshyojaelee/pStash) (new) | Two plasmid editors from this year aim at all of it. |
 | **Cabinet Vision** | 6 | 2 | 3 | [dowel-craft](https://github.com/shoman4eg/dowelcraft) (new) |  |
-| **Adobe Photoshop** | 5 | 5 | 5 | [GIMP](https://github.com/GNOME/gimp) | GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting. ([source](https://developer.gimp.org/core/roadmap/)) |
-| **SolidWorks and Fusion** | 5 | 5 | 5 | [FreeCAD](https://github.com/FreeCAD/FreeCAD) | FreeCAD covers the ground. Rounding an edge can fail or crash it, because of the geometry engine underneath. ([source](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Fillet.md)) |
 | **Bartender** | 5 | 1 | 1 | [Thaw](https://github.com/thaw-app/Thaw) (new) |  |
 | **Revit** | 4 | 4 | 5 | [BIMCraft](https://github.com/IPedrax/BIMCraft) (new) |  |
 | **Adobe After Effects** | 4 | 4 | 5 | [EffectCraft](https://github.com/storytold/effectcraft) (new) |  |
