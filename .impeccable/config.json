@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/template.html"
+        ],
+        "createdAt": "2026-12-24T07:33:48.954Z",
+        "reason": "Agent decision, not user confirmed: sizes live in site/public/styles.css, where h1 is 2.9-9.5rem, section h2 2-3.25rem and body 1.0625rem"
+      }
+    ]
+  }
+}

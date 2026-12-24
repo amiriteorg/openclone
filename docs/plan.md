@@ -1,5 +1,11 @@
 # openclone — Project Plan
 
+> **Update, 24 December 2026.** openclone is now the skills and systems for creating open alternatives with AI, not mainly a packager. Three parts of this plan are out of date and haven't been rewritten:
+>
+> - **Wave 1 and the roadmap.** [build-list.md](build-list.md) replaces them. Most Wave 1 tools already have an open alternative.
+> - **The decision tree.** [method.md](method.md) replaces it. A project with paid parts no longer counts as an alternative.
+> - **Finding as the default.** The catalogue does the finding. The work is building, forking, maintaining and helping.
+
 ## 1. Vision
 
 openclone is an umbrella initiative that produces open source, free, high-quality alternatives to widely used paid software tools. Goal: for every category with a dominant paid product, openclone ships a self-hostable, community-driven alternative that reaches at least "good enough for daily professional use" quality, with zero license cost and full data ownership.
