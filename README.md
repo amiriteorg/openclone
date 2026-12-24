@@ -1,6 +1,6 @@
 <picture>
-<source srcset="brand/logo-light.svg" media="(prefers-color-scheme: dark)">
-<img src="brand/logo.svg" width="360" alt="">
+<source srcset="brand/logo.svg" media="(prefers-color-scheme: dark)">
+<img src="brand/logo-dark.svg" width="320" alt="">
 </picture>
 
 # openclone
@@ -9,7 +9,7 @@ A free, open source alternative to every paid tool people rely on, both software
 
 openclone is two things: a catalogue of what already exists, and the skills and systems for building what's missing with AI.
 
-**Status:** December 2026. The catalogue is ready to read, and the first two builds have a spec. No alternative has been released.
+**Status:** December 2026. The catalogue is ready to read, and the first build has a spec. No alternative has been released.
 
 ## Find an alternative
 
@@ -21,10 +21,16 @@ A tool only counts as covered when a project is open source all the way through 
 
 [docs/build-list.md](docs/build-list.md) ranks every gap as something to build, fork, maintain or help finish. Where someone is already building an open version, openclone helps them instead of starting a rival.
 
-First up:
+First up, six projects to help:
 
-1. **Cleaning up AI-generated 3D models:** help [Meshwright](https://github.com/GeekatplayStudio/Meshwright) run on the Mac, and add smoothing.
-2. **Expenses, like Expensify:** build it, starting from [ExpenseStuff](https://github.com/JoshuaStorm1017/expensestuff) for teams and approval, and [TaxHacker](https://github.com/vas3k/TaxHacker) for reading receipts.
+1. **SolidWorks and Fusion:** [SolidCraft](https://github.com/tangency-labs/solidcraft)
+2. **Substance 3D Painter:** [TextureCraft](https://github.com/storytold/texturecraft)
+3. **Cleaning up AI-generated 3D models:** [Meshwright](https://github.com/GeekatplayStudio/Meshwright)
+4. **Photoshop:** [PhotoCraft](https://github.com/storytold/photocraft)
+5. **Illustrator:** [VectorCraft](https://github.com/storytold/vectorcraft)
+6. **Premiere Pro:** [FilmCraft](https://github.com/storytold/filmcraft)
+
+[What each one still lacks](docs/build-list.md#start-here)
 
 ## How it builds
 
@@ -48,7 +54,7 @@ Everything is free, with no paid edition.
 
 - [How the catalogue works](docs/method.md): what is measured, what is a judgement and how to change it
 - [Project plan](docs/plan.md): architecture, roadmap, funding and risks
-- [Brand kit](brand/README.md): logo, colours, type and the tool shapes
+- [Brand kit](brand/README.md): logo, colours, type and the drawings
 
 To suggest a tool, point out a project we've missed or correct a mistake, [open an issue](https://github.com/amiriteorg/openclone/issues).
 

@@ -34,10 +34,20 @@ class Page(unittest.TestCase):
         total, *parts = [int(n) for n in re.findall(r"<span>(\d+)</span>", filters)]
         self.assertEqual((total, sum(parts)), (len(self.rows), len(self.rows)))
 
-    def test_the_board_leads_to_every_tool_once(self):
-        board = re.search(r'<div class="board".*?<p>', self.html, re.DOTALL).group()
-        self.assertEqual(sorted(re.findall(r'<a href="#([^"]+)"', board)),
-                         sorted(t["id"] for t in self.rows))
+    def test_a_drawing_is_solid_as_far_as_its_category_is_covered(self):
+        groups = re.findall(r'<details.*?<span class="count">(\d+) of (\d+)</span>.*?data-edge="(\d+)".*?'
+                            r'<svg width="(\d+)"(.*?)</details>', self.html, re.DOTALL)
+        self.assertEqual(sum(int(size) for _, size, *_ in groups), len(self.rows))
+        for covered, size, edge, solid, rows in groups:
+            self.assertEqual(rows.count('data-state="covered"'), int(covered))
+            self.assertEqual(int(edge), round(20 + 160 * int(covered) / int(size)))
+            self.assertEqual(edge, solid)
+
+    def test_every_status_has_a_state_and_the_middle_one_says_why(self):
+        self.assertEqual(set(webpage.STATE_OF), set(catalogue.STATUS))
+        self.assertEqual({s for s, state in webpage.STATE_OF.items() if state == "almost"}, set(webpage.WHY))
+        self.assertEqual(webpage.said({"status": "young"}), "Almost covered: new or unfinished")
+        self.assertEqual(webpage.said({"status": "partial"}), "Missing")
 
     def test_every_id_is_used_once_and_every_shape_is_drawn(self):
         ids = re.findall(r'\sid="([^"]+)"', self.html)
@@ -45,7 +55,7 @@ class Page(unittest.TestCase):
         self.assertLessEqual(set(re.findall(r'<use href="#([^"]+)"', self.html)), set(ids))
 
     def test_the_site_uses_the_logos_from_the_brand_kit(self):
-        for name in ("icon.svg", "logo.svg", "logo-light.svg"):
+        for name in ("icon.svg", "logo.svg", "social.png"):
             self.assertEqual((webpage.SITE / "public" / name).read_bytes(),
                              (webpage.ROOT / "brand" / name).read_bytes(), name)
 
