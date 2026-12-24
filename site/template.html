@@ -7,38 +7,45 @@
 <title>openclone: open alternatives to paid software</title>
 <meta name="description" content="$tools paid tools, and the open source project to try instead of each. Where nothing open exists, openclone plans to build it with AI.">
 <link rel="canonical" href="https://openclone.sh/">
+<meta property="og:title" content="openclone: open alternatives to paid software">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
 </head>
 <body>
 <svg class="shapes" aria-hidden="true">
-<symbol id="open" viewBox="0 0 20 20"><path d="M15.3 5.2A7.2 7.2 0 1 0 15.3 14.8"/></symbol>
-<symbol id="missing" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/></symbol>
+$shapes
 </svg>
 <header>
-<nav><a class="name" href="/">openclone</a><a href="https://github.com/amiriteorg/openclone">GitHub</a></nav>
+<nav><a href="/"><picture><source srcset="/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="/logo.svg" alt="openclone" width="207" height="30"></picture></a><a href="https://github.com/amiriteorg/openclone">GitHub</a></nav>
+<div class="offer">
 <h1>An open alternative to the software you pay for</h1>
 <p>We checked $tools paid tools. $exists already have an open source alternative. openclone will be the skills and systems for building the missing ones with AI.</p>
 <form role="search" hidden>
 <label for="search">Which tool do you pay for?</label>
 <input id="search" type="search" placeholder="Photoshop" autocomplete="off" spellcheck="false">
 </form>
-</header>
-<main>
-<section class="list" aria-label="Paid tools and their open alternatives">
 <div class="filters" role="group" aria-label="Show" hidden>
 <button type="button" data-state="" aria-pressed="true">All <span>$tools</span></button>
 $filters
 </div>
-<p class="key">One ring for each paid tool. An open ring has an alternative, and a thin one falls short, is new or needs people. A closed ring is missing.</p>
+</div>
+<div class="board" aria-hidden="true">
+<div>$board</div>
+<p>One shape for each paid tool. Red is a gap.</p>
+</div>
+</header>
+<main>
+<section class="list" aria-label="Paid tools and their open alternatives">
 <p class="found" role="status"></p>
 $groups
 <p class="nothing" hidden><span></span> <a href="https://github.com/amiriteorg/openclone/issues/new">Suggest it on GitHub</a></p>
 </section>
-<div class="about">
-<section>
+<section class="first">
 <h2>What we'll work on first</h2>
 <p>Nothing has been released yet. If someone is already building an open version, we help them instead of starting another.</p>
 <ol>
@@ -49,13 +56,14 @@ $after
 </dl>
 <p><a href="https://github.com/amiriteorg/openclone/blob/main/docs/build-list.md">Read the full build list</a></p>
 </section>
-<section>
+<section class="method">
 <h2>How a tool gets on the list</h2>
+<div>
 <p>An alternative counts when every part of it, the server included, is under an open source licence, and people still work on it. If the useful parts cost money, the tool is listed as missing.</p>
 <p>Licences, dates and activity were read from $projects projects' own repositories, last on $checked. Whether a project does the whole job is our judgement from reading about it. We haven't installed and tested them.</p>
 <p><a href="https://github.com/amiriteorg/openclone/blob/main/docs/method.md">Read the method</a> or <a href="https://github.com/amiriteorg/openclone/issues">report a mistake</a></p>
-</section>
 </div>
+</section>
 </main>
 <footer>
 <p>openclone is free under the <a href="https://github.com/amiriteorg/openclone/blob/main/LICENSE">AGPL-3.0</a>. This page sets no cookies and loads nothing from other sites.</p>

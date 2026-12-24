@@ -28,10 +28,26 @@ class Page(unittest.TestCase):
             webpage.link({"id": "x", "name": "x", "url": "javascript:alert(1)"})
 
     def test_every_tool_is_listed_once_and_the_filters_add_up(self):
-        self.assertEqual(self.html.count("<li data-state="), len(self.rows))
+        listed = re.findall(r'<li id="([^"]+)" data-state=', self.html)
+        self.assertEqual(sorted(listed), sorted(t["id"] for t in self.rows))
         filters = re.search(r'<div class="filters".*?</div>', self.html, re.DOTALL).group()
         total, *parts = [int(n) for n in re.findall(r"<span>(\d+)</span>", filters)]
         self.assertEqual((total, sum(parts)), (len(self.rows), len(self.rows)))
+
+    def test_the_board_leads_to_every_tool_once(self):
+        board = re.search(r'<div class="board".*?<p>', self.html, re.DOTALL).group()
+        self.assertEqual(sorted(re.findall(r'<a href="#([^"]+)"', board)),
+                         sorted(t["id"] for t in self.rows))
+
+    def test_every_id_is_used_once_and_every_shape_is_drawn(self):
+        ids = re.findall(r'\sid="([^"]+)"', self.html)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertLessEqual(set(re.findall(r'<use href="#([^"]+)"', self.html)), set(ids))
+
+    def test_the_site_uses_the_logos_from_the_brand_kit(self):
+        for name in ("icon.svg", "logo.svg", "logo-light.svg"):
+            self.assertEqual((webpage.SITE / "public" / name).read_bytes(),
+                             (webpage.ROOT / "brand" / name).read_bytes(), name)
 
     def test_nothing_inline_that_the_security_policy_would_block(self):
         self.assertNotRegex(self.html, r"<style|<script(?! src=)|\sstyle=|\son[a-z]+=")
