@@ -3,9 +3,11 @@
 ## Product
 
 - Owner: amiriteorg. Reviewers: TBD.
-- Mission: a free, open, good alternative to every paid tool. openclone is the catalogue that says
-  what exists and what is missing, plus the skills and systems for building the missing ones with AI.
-- Engines: Craft Anything for software, Bonkbuild for physical things. Never build a third. See
+- Mission: a free, open, good alternative to every paid tool, software and hardware. openclone is the
+  catalogue that says what exists and what is missing, plus the skills and systems for building the
+  missing ones with AI.
+- Focus: software first. The catalogue lists no hardware yet.
+- Engines: Craft Anything for software, Bonkbuild for hardware. Never build a third. See
   `docs/engines.md`.
 - What to build, fork, maintain or help: `docs/build-list.md`. Never start a tool that isn't on it.
 - Non-goals: a second version of something already being built in the open. See `docs/method.md`.
@@ -48,7 +50,7 @@
 - Judgements (`full`, `coming`, `part`, `pain`, `effort`, `note`) stay labelled as judgements.
 - Search GitHub, the web and a directory before calling a tool missing. Memory has been wrong often.
 - Builds are clean room. Never use Craft Anything's deep mode on a paid product.
-- An engine saying "Ready" is not evidence. The five points in `README.md` decide.
+- An engine saying "Ready" is not evidence. "When a release counts" in `README.md` decides.
 - Read a project's own page before adding it. Skip repositories that only hold installers for
   paid software.
 - No dependencies outside the Python standard library without a measured need.

@@ -5,7 +5,9 @@ openclone doesn't have an engine of its own. It builds on two that exist:
 | What is built | Engine | What it does |
 | --- | --- | --- |
 | Software | [Craft Anything](https://github.com/storytold/craft-anything), by the ArtCraft team. MIT or Apache-2.0 | Runs a coding agent on a project, checks the result and refines it |
-| Physical things | [Bonkbuild](https://github.com/amiriteorg/bonkbuild), by us, at [bonklabs.org](https://bonklabs.org). MIT | Picks real parts, and works out the wiring, case, firmware, drawings and shopping list |
+| Hardware | [Bonkbuild](https://github.com/amiriteorg/bonkbuild), by us, at [bonklabs.org](https://bonklabs.org). MIT | Picks real parts, and works out the wiring, case, firmware, drawings and shopping list |
+
+Both are in scope, and software comes first.
 
 openclone adds what they don't have: the [catalogue](catalogue.md), which says what is worth building
 and what to start from; a spec of what the alternative has to do; and the rules for calling it finished.
@@ -48,7 +50,7 @@ its history and licence stay.
 - **Try it on real material.** The engine tests with examples it made up, and those miss things. Use the
   files a real person would open, and look at the result in the program itself.
 - **A design is not a device.** Nothing Bonkbuild designed has been built yet, by its own account. A
-  physical thing counts once somebody has built it, done Bonkbuild's bench tests and signed its quality
+  hardware alternative counts once somebody has built it, done Bonkbuild's bench tests and signed its quality
   record.
 - **Approve commands yourself.** `--unattended` still let the agent run commands in our test, so use it
   only on a computer or in a container you can afford to lose.

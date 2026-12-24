@@ -2,7 +2,7 @@
 
 # openclone
 
-A free, open source alternative to every paid tool people rely on.
+A free, open source alternative to every paid tool people rely on, both software and hardware. Software comes first.
 
 openclone is two things: a catalogue of what already exists, and the skills and systems for building what's missing with AI.
 
@@ -10,7 +10,7 @@ openclone is two things: a catalogue of what already exists, and the skills and 
 
 ## Find an alternative
 
-[docs/catalogue.md](docs/catalogue.md) covers more than 300 paid tools and 700 open projects, sorted by category, with the licence and state of each project.
+[docs/catalogue.md](docs/catalogue.md) covers more than 300 paid tools and 700 open projects, sorted by category, with the licence and state of each project. It lists only software so far.
 
 A tool only counts as covered when a project is open source all the way through and people still work on it. Otherwise it's listed as missing. [How that's decided](docs/method.md).
 
@@ -25,17 +25,19 @@ First up:
 
 ## How it builds
 
-openclone builds software with [Craft Anything](https://github.com/storytold/craft-anything) and physical things with [Bonkbuild](https://bonklabs.org). What it adds is the catalogue, a spec of what each alternative has to do, and the rules below. [How to start a build](docs/engines.md).
+openclone builds software with [Craft Anything](https://github.com/storytold/craft-anything) and hardware with [Bonkbuild](https://bonklabs.org). What it adds is the catalogue, a spec of what each alternative has to do, and the rules below. [How to start a build](docs/engines.md).
 
 ## When a release counts
 
-Each alternative has to meet all five before it is called released:
+Software has to meet all five before it is called released:
 
 1. It installs with one command on a clean Linux, macOS or Windows machine.
 2. It imports your data from the paid tool.
 3. It covers the paid tool's ten main workflows, checked by five outside testers.
 4. It passes a security audit, or automated dependency and container scans.
 5. It has a getting started guide, a migration guide and an honest list of what you lose by switching.
+
+Hardware counts once somebody has built it, done Bonkbuild's bench tests and signed its quality record.
 
 Everything is free, with no paid edition.
 
