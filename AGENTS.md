@@ -19,13 +19,15 @@
   `facts.json` is written by `scripts/fetch.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions.
+- `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
+  machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` and `public/`. `public/index.html` is generated, the other
   files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site draws its tool shapes from
   `brand/tools`, and its logos are copies of the ones in `brand/`.
-- `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/engines.md` and
-  `docs/plan.md` are written by hand.
+- `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/safety.md`,
+  `docs/engines.md` and `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
 - CI: `.github/workflows/alchemi.yml` reviews the code in each pull request into `main`. The tests
   and the catalogue check run on your machine only, so run them before you push.
@@ -41,6 +43,7 @@
 - Targeted test: `python3 -m unittest tests/test_catalogue.py`
 - Rebuild the pages: `python3 scripts/catalogue.py build`
 - Refresh the facts (a few minutes): `python3 scripts/fetch.py`
+- Check new projects before listing them: `python3 scripts/vet/vet.py root@machine --since origin/main`
 - Security: `./.agents/bin/eng security`
 
 ## Rules a change must not break
@@ -53,6 +56,8 @@
 - Search GitHub, the web and a directory before calling a tool missing. Memory has been wrong often.
 - Builds are clean room. Never use Craft Anything's deep mode on a paid product.
 - An engine saying "Ready" is not evidence. "When a release counts" in `README.md` decides.
+- Don't download or run a new project's code outside those virtual machines. Reading single files on
+  GitHub is fine. Never publish a security problem or a leaked key that the check finds.
 - Read a project's own page before adding it. Skip repositories that only hold installers for
   paid software.
 - No dependencies outside the Python standard library without a measured need.
