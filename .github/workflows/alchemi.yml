@@ -1,0 +1,61 @@
+name: Alchemi review
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alchemi-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Alchemi stops with an error in a repository that holds no code it can read.
+  # openclone starts with documents, so skip the review until code arrives.
+  code:
+    name: Look for code to review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      found: ${{ steps.look.outputs.found }}
+    steps:
+      - name: Fetch both revisions without retaining credentials
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: List the files of both revisions
+        id: look
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git ls-tree -r --name-only HEAD > "$RUNNER_TEMP/files"
+          git ls-tree -r --name-only "$BASE" >> "$RUNNER_TEMP/files"
+          if grep -qE '\.([cm]?[jt]s|[jt]sx|py|rs)"?$' "$RUNNER_TEMP/files"; then
+            echo found=true >> "$GITHUB_OUTPUT"
+          else
+            echo found=false >> "$GITHUB_OUTPUT"
+            echo 'Alchemi reviewed nothing. This repository holds no code it can read yet.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  review:
+    name: Review proposed changes
+    needs: code
+    if: ${{ !cancelled() && needs.code.outputs.found != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Fetch both revisions without retaining credentials
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Compare the pull request with its merge base
+        uses: amiriteorg/alchemi/packages/alchemi-action@55ed91d795df735322ec3c8f3674ac50437ae073
+        with:
+          publish: 'false'
+          paused: ${{ vars.ALCHEMI_PAUSED || 'false' }}
