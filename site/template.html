@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- index.html is written by scripts/catalogue.py. Edit site/template.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openclone: open alternatives to paid software</title>
+<meta name="description" content="$tools paid tools, and the open source project to try instead of each. Where nothing open exists, openclone plans to build it with AI.">
+<link rel="canonical" href="https://openclone.sh/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="shapes" aria-hidden="true">
+<symbol id="open" viewBox="0 0 20 20"><path d="M15.3 5.2A7.2 7.2 0 1 0 15.3 14.8"/></symbol>
+<symbol id="missing" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/></symbol>
+</svg>
+<header>
+<nav><a class="name" href="/">openclone</a><a href="https://github.com/amiriteorg/openclone">GitHub</a></nav>
+<h1>An open alternative to the software you pay for</h1>
+<p>We checked $tools paid tools. $exists already have an open source alternative. openclone will be the skills and systems for building the missing ones with AI.</p>
+<form role="search" hidden>
+<label for="search">Which tool do you pay for?</label>
+<input id="search" type="search" placeholder="Photoshop" autocomplete="off" spellcheck="false">
+</form>
+</header>
+<main>
+<section class="list" aria-label="Paid tools and their open alternatives">
+<div class="filters" role="group" aria-label="Show" hidden>
+<button type="button" data-state="" aria-pressed="true">All <span>$tools</span></button>
+$filters
+</div>
+<p class="key">One ring for each paid tool. An open ring has an alternative, and a thin one is new or needs people. A closed ring is missing.</p>
+<p class="found" role="status"></p>
+$groups
+<p class="nothing" hidden><span></span> <a href="https://github.com/amiriteorg/openclone/issues/new">Suggest it on GitHub</a></p>
+</section>
+<div class="about">
+<section>
+<h2>What we'll work on first</h2>
+<p>Nothing has been released yet. If someone is already building an open version, we help them instead of starting another.</p>
+<ol>
+$first
+</ol>
+<dl>
+$after
+</dl>
+<p><a href="https://github.com/amiriteorg/openclone/blob/main/docs/build-list.md">Read the full build list</a></p>
+</section>
+<section>
+<h2>How a tool gets on the list</h2>
+<p>An alternative counts when every part of it, the server included, is under an open source licence, and people still work on it. If the useful parts cost money, the tool is listed as missing.</p>
+<p>Licences, dates and activity were read from $projects projects' own repositories, last on $checked. Whether a project does the whole job is our judgement from reading about it. We haven't installed and tested them.</p>
+<p><a href="https://github.com/amiriteorg/openclone/blob/main/docs/method.md">Read the method</a> or <a href="https://github.com/amiriteorg/openclone/issues">report a mistake</a></p>
+</section>
+</div>
+</main>
+<footer>
+<p>openclone is free under the <a href="https://github.com/amiriteorg/openclone/blob/main/LICENSE">AGPL-3.0</a>. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

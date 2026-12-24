@@ -1,0 +1,282 @@
+# Corrections to what the licence check worked out, each with the page that proves it.
+#
+# grade    clean, open-core or restricted (see docs/method.md)
+# licence  the licence name to show
+# archived set this when a project moved and its old repository was archived
+# created  when the project really started, if it moved to a new repository since
+
+[appflowy]
+grade = "open-core"
+why = "The app is open. The server people self-host is now closed source, with a one-seat free tier."
+source = "https://github.com/AppFlowy-IO/AppFlowy-Cloud"
+
+[bentopdf]
+grade = "clean"
+why = "All of it is AGPL. A commercial licence is sold as an alternative, not for extra code."
+source = "https://github.com/alam00000/bentopdf/blob/main/COMMERCIAL-LICENSE.md"
+
+[budibase]
+grade = "open-core"
+licence = "GPL-3.0"
+why = "GPL-3.0 except paid features in packages/pro, which are under the Business Source License."
+source = "https://github.com/Budibase/budibase/blob/master/LICENSE"
+
+[cachet]
+grade = "restricted"
+licence = "Cachet License"
+why = "Its own licence forbids distributing the software as a standalone product."
+source = "https://github.com/cachethq/cachet/blob/3.x/LICENSE.md"
+
+[cap]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "AGPL with MIT parts. Nothing is held back."
+source = "https://github.com/CapSoftware/Cap/blob/main/LICENSE"
+
+[cgal]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL and LGPL. A commercial licence is sold as an alternative, not for extra code."
+source = "https://github.com/CGAL/cgal/blob/main/LICENSE.md"
+
+[element]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "AGPL or GPL. A commercial licence is sold as an alternative, not for extra code."
+source = "https://github.com/element-hq/element-web/blob/develop/LICENSE-COMMERCIAL"
+
+[gdevelop]
+grade = "clean"
+licence = "MIT"
+why = "The licence file states MIT for every folder; the check can't read that wording."
+source = "https://github.com/4ian/GDevelop/blob/master/LICENSE.md"
+
+[grafana]
+grade = "clean"
+why = "The repository is all AGPL. The enterprise licence file in it belongs to a separate paid build."
+source = "https://github.com/grafana/grafana/blob/main/LICENSE"
+
+[intellij]
+grade = "clean"
+licence = "Apache-2.0"
+why = "The source is Apache-2.0. Extra terms cover only the builds JetBrains publishes."
+source = "https://github.com/JetBrains/intellij-community/blob/master/LICENSE.txt"
+
+[meilisearch]
+grade = "open-core"
+licence = "MIT"
+why = "MIT except Enterprise Edition parts under the Business Source License."
+source = "https://github.com/meilisearch/meilisearch/blob/main/LICENSE"
+
+[netdata]
+grade = "open-core"
+why = "The agent is GPL. Its dashboard is closed source, though free to use."
+source = "https://github.com/netdata/netdata/blob/master/README.md"
+
+[pocketbase]
+archived = false
+why = "Moved to its author's own server; only the GitHub copy is archived."
+source = "https://ganigeorgiev.com/pocketbase/pocketbase"
+
+[proxmox]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "The licence is in debian/copyright."
+source = "https://github.com/proxmox/pve-manager/blob/master/debian/copyright"
+
+[scilab]
+grade = "clean"
+licence = "GPL-2.0"
+why = "The licence is in a subfolder."
+source = "https://gitlab.com/scilab/scilab/-/blob/main/scilab/COPYING"
+
+[sevenzip]
+grade = "clean"
+licence = "LGPL-2.1"
+why = "LGPL. The code that opens RAR files may not be used to write a RAR compressor."
+source = "https://github.com/ip7z/7zip/blob/main/DOC/License.txt"
+
+[stalwart]
+grade = "open-core"
+licence = "AGPL-3.0"
+why = "AGPL except files marked with the Stalwart Enterprise License."
+source = "https://github.com/stalwartlabs/stalwart/blob/main/README.md#license"
+
+[tacticalrmm]
+grade = "restricted"
+licence = "Tactical RMM License"
+why = "Its own licence, plus paid parts in api/tacticalrmm/ee."
+source = "https://github.com/amidaware/tacticalrmm/blob/develop/LICENSE.md"
+
+[thunderbird]
+grade = "clean"
+licence = "MPL-2.0"
+why = "Each file carries the MPL notice; there is no licence file at the top."
+source = "https://github.com/thunderbird/thunderbird-desktop/blob/main/mail/moz.build"
+
+[tooljet]
+grade = "open-core"
+why = "AGPL, with paid parts in private frontend/ee and server/ee submodules."
+source = "https://github.com/ToolJet/ToolJet/blob/develop/.gitmodules"
+
+[tuxguitar]
+grade = "clean"
+licence = "LGPL-2.1"
+why = "The licence is stated in the README."
+source = "https://github.com/helge17/tuxguitar/blob/master/README.md"
+
+[zrythm]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "AGPL with extra terms about the name and logo only."
+source = "https://github.com/zrythm/zrythm/blob/master/LICENSES/LicenseRef-ZrythmLicense.txt"
+
+[concat]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "All of it is AGPL. A commercial licence is sold as an alternative, not for extra code."
+source = "https://github.com/jub0t/Concat/blob/main/LICENSE"
+
+[openscreen]
+created = "2025-10-10"
+why = "The project moved here, with its founder's approval, when the first repository was archived."
+source = "https://github.com/siddharthvaddem/openscreen"
+
+[osmand]
+grade = "open-core"
+licence = "GPL-3.0"
+why = "The code is GPL. Some of the artwork is under a no-derivatives licence or is proprietary."
+source = "https://github.com/osmandapp/OsmAnd/blob/master/LICENSE"
+
+[slicer]
+grade = "clean"
+licence = "3D Slicer License"
+why = "Its own BSD-style licence, written by the hospital that maintains it."
+source = "https://github.com/Slicer/Slicer/blob/main/License.txt"
+
+[lumi]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "The package file names the licence. There is no licence file."
+source = "https://github.com/Lumieducation/Lumi/blob/master/package.json"
+
+[floe]
+grade = "clean"
+licence = "GPL-3.0"
+why = "The code is GPL. Its licence folder also lists fonts, libraries and the logo."
+source = "https://github.com/floe-audio/Floe"
+
+[lyrion]
+grade = "clean"
+licence = "GPL-2.0"
+why = "The server's own code is GPL-2.0. The licence file goes on to list bundled parts."
+source = "https://github.com/LMS-Community/slimserver/blob/public/9.2/License.txt"
+
+[ennuicastr]
+grade = "clean"
+licence = "ISC"
+why = "Each file carries the ISC licence. The licence file only says so."
+source = "https://github.com/ennuicastr/ennuicastr/blob/master/LICENSE.md"
+
+[receipt-wrangler]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "The server and desktop folders each hold the AGPL. There is no licence at the top."
+source = "https://github.com/Receipt-Wrangler/receipt-wrangler/tree/main/api"
+
+# Names only. The check graded these correctly but named a licence that covers a smaller part.
+
+[okular]
+licence = "GPL-2.0-or-later"
+why = "The LICENSES folder holds every licence used. The program's own files say GPL-2.0-or-later."
+source = "https://github.com/KDE/okular/blob/master/part/part.cpp"
+
+[labplot]
+licence = "GPL-2.0-or-later"
+why = "The LICENSES folder holds every licence used. The program's own files say GPL-2.0-or-later."
+source = "https://github.com/KDE/labplot/blob/master/src/frontend/MainWin.cpp"
+
+[digikam]
+licence = "GPL-2.0-or-later"
+why = "The COPYING file points to the GPL-2.0-or-later text."
+source = "https://invent.kde.org/graphics/digikam/-/blob/master/COPYING"
+
+[inkscape]
+licence = "GPL-2.0-or-later"
+why = "Most of the source is GPL-2.0-or-later. Some bundled libraries are LGPL or MPL."
+source = "https://gitlab.com/inkscape/inkscape/-/blob/master/COPYING"
+
+[scribus]
+licence = "GPL-2.0-or-later"
+why = "The program is GPL-2.0-or-later. Parts of the code are LGPL, BSD or MIT."
+source = "https://github.com/scribusproject/scribus/blob/master/COPYING"
+
+[openscad]
+licence = "GPL-2.0"
+why = "GPL version 2, with permission to link the CGAL library."
+source = "https://github.com/openscad/openscad/blob/master/COPYING"
+
+[sagemath]
+licence = "GPL-3.0"
+why = "The whole distribution is GPL version 3. Sage's own code is GPL-2.0-or-later."
+source = "https://github.com/sagemath/sage/blob/develop/COPYING.txt"
+
+[makehuman]
+licence = "AGPL-3.0"
+why = "The source is AGPL-3.0. The bundled models and textures are CC0."
+source = "https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md"
+
+[zed]
+licence = "GPL-3.0-or-later"
+why = "The README says mainly GPL-3.0-or-later, with some Apache-2.0 components."
+source = "https://github.com/zed-industries/zed/blob/main/README.md"
+
+[seafile]
+licence = "AGPL-3.0"
+why = "The server is AGPL-3.0. Its python folder is Apache-2.0."
+source = "https://github.com/haiwen/seafile-server/blob/master/LICENSE.txt"
+
+[bareos]
+licence = "AGPL-3.0"
+why = "AGPL-3.0, with exceptions kept from Bacula."
+source = "https://github.com/bareos/bareos/blob/master/LICENSE.txt"
+
+[wazuh]
+licence = "GPL-2.0 and AGPL-3.0"
+why = "The engine is AGPL-3.0-or-later. The licence file covers other parts under GPL-2.0."
+source = "https://github.com/wazuh/wazuh/blob/main/LICENSE"
+
+[orange]
+licence = "GPL-3.0"
+why = "The licence file is a short note that names GPL-3.0 or later."
+source = "https://github.com/biolab/orange3/blob/master/LICENSE"
+
+[openmediavault]
+licence = "GPL-3.0"
+why = "GPL version 3 unless a file says otherwise."
+source = "https://github.com/openmediavault/openmediavault/blob/master/COPYING"
+
+[postgresql]
+licence = "PostgreSQL"
+why = "The PostgreSQL licence, which is worded much like ISC."
+source = "https://github.com/postgres/postgres/blob/master/COPYRIGHT"
+
+[windmill]
+licence = "AGPL-3.0"
+why = "AGPL-3.0 with Apache-2.0 clients. Parts marked enterprise are under a paid licence."
+source = "https://github.com/windmill-labs/windmill/blob/main/LICENSE"
+
+[mattermost]
+licence = "AGPL-3.0"
+why = "The source is AGPL-3.0, with Apache-2.0 for admin tools and the web app."
+source = "https://github.com/mattermost/mattermost/blob/master/LICENSE.txt"
+
+[focalboard]
+licence = "AGPL-3.0"
+why = "The source is AGPL-3.0, with Apache-2.0 for admin tools and configuration files."
+source = "https://github.com/mattermost-community/focalboard/blob/main/LICENSE.txt"
+
+[bitwarden]
+licence = "GPL-3.0"
+why = "GPL-3.0 except the bitwarden_license folder, which is under Bitwarden's own licence."
+source = "https://github.com/bitwarden/clients/blob/main/LICENSE.txt"

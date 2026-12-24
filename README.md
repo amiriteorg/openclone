@@ -2,31 +2,30 @@
 
 # openclone
 
-Free, open source, self-hosted alternatives to the paid software people use every day.
+A free, open source alternative to every paid tool people rely on.
 
-For most paid tools a good open project already exists. What's missing is an easy install, a way to bring your data across, and someone keeping it updated. openclone finds that project, packages it, writes the importer and sends improvements back upstream. It builds something new only when nothing suitable exists.
+openclone is two things: a catalogue of what already exists, and the skills and systems for building what's missing with AI.
 
-**Status:** planning, December 2026. There is nothing to install yet. This repository holds the plan, and work is scheduled to start in January 2027. The website will be at openclone.sh.
+**Status:** December 2026. The catalogue is ready to read. The building tools don't exist yet, and no alternative has been released.
 
-## What comes first
+## Find an alternative
 
-These are the first-wave candidates, not commitments. At most three will be in progress at once.
+[docs/catalogue.md](docs/catalogue.md) covers more than 300 paid tools and 700 open projects, sorted by category, with the licence and state of each project.
 
-| An open alternative to | Starting from |
-|---|---|
-| Adobe Photoshop (light use) | GIMP, Krita |
-| Microsoft Office | Collabora, ONLYOFFICE |
-| Notion | AFFiNE Community Edition or AppFlowy, [licences under review](docs/plan.md#wave-1-candidates-12-months) |
-| Figma (light use) | Penpot |
-| GitHub (private repositories) | Gitea, Forgejo |
-| Tableau, Power BI | Metabase, Superset |
-| Jira | OpenProject, plus a Jira importer |
-| Zapier | Undecided: [n8n's licence isn't open source](docs/plan.md#wave-1-candidates-12-months) |
-| Obsidian | Logseq, or our own Markdown core |
+A tool only counts as covered when a project is open source all the way through and people still work on it. Otherwise it's listed as missing. [How that's decided](docs/method.md).
+
+## What openclone will work on
+
+[docs/build-list.md](docs/build-list.md) ranks every gap as something to build, fork, maintain or help finish. Where someone is already building an open version, openclone helps them instead of starting a rival.
+
+First up:
+
+1. **Cleaning up AI-generated 3D models:** help [Meshwright](https://github.com/GeekatplayStudio/Meshwright) run on the Mac, and add smoothing.
+2. **Expenses, like Expensify:** build it, starting from [TaxHacker](https://github.com/vas3k/TaxHacker).
 
 ## When a release counts
 
-Each project has to meet all five before it is called released:
+Each alternative has to meet all five before it is called released:
 
 1. It installs with one command on a clean Linux, macOS or Windows machine.
 2. It imports your data from the paid tool.
@@ -38,9 +37,10 @@ Everything is free, with no paid edition.
 
 ## Read more
 
-- [Project plan](docs/plan.md): scope, how we choose between adopting and building, architecture, roadmap, funding and risks
+- [How the catalogue works](docs/method.md): what is measured, what is a judgement and how to change it
+- [Project plan](docs/plan.md): architecture, roadmap, funding and risks
 
-To suggest a tool, point out a project we've missed or offer to maintain one, [open an issue](https://github.com/amiriteorg/openclone/issues).
+To suggest a tool, point out a project we've missed or correct a mistake, [open an issue](https://github.com/amiriteorg/openclone/issues).
 
 ## Licence
 
