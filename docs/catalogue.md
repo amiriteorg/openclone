@@ -2,11 +2,11 @@
 
 # Paid tools and their open alternatives
 
-497 paid tools, checked against 1015 open projects.
+499 paid tools, checked against 1022 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
-| Exists | 312 | An open project does the job and is at least a year old |
+| Exists | 314 | An open project does the job and is at least a year old |
 | Exists, falls short | 13 | An open project covers the job, but something people pay for is missing or worse |
 | New, unproven | 86 | An open project does the job or aims to, but is new or unfinished |
 | Exists, short of people | 6 | An open project does the job, but almost nobody works on it |
@@ -319,6 +319,8 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **CodeRabbit** | Exists | [PR-Agent](https://github.com/The-PR-Agent/pr-agent) | MIT |  | The tool is open. The model you connect may not be. |
 | **LoadRunner** | Exists | [k6](https://github.com/grafana/k6) | AGPL-3.0 | [Locust](https://github.com/locustio/locust), [Apache JMeter](https://github.com/apache/jmeter) |  |
 | **Percy and Applitools** | Exists | [Visual Regression Tracker](https://github.com/Visual-Regression-Tracker/Visual-Regression-Tracker) | Apache-2.0 |  |  |
+| **axe DevTools Pro** | Exists | [Accessibility Insights](https://github.com/microsoft/accessibility-insights-web) | MIT | [IBM Equal Access Checker](https://github.com/IBMa/equal-access), [axe-core](https://github.com/dequelabs/axe-core), [Pa11y](https://github.com/pa11y/pa11y) | Accessibility Insights has the guided manual tests that axe charges for. |
+| **Siteimprove and axe Monitor** | Exists | [Equalify](https://github.com/EqualifyEverything/equalify) | AGPL-3.0 | [Pa11y Dashboard](https://github.com/pa11y/pa11y-dashboard), [Oobee](https://github.com/GovTechSG/oobee) | This is about accessibility. Equalify needs an Amazon Web Services account. Siteimprove also checks links, spelling and search ranking. |
 | **Crowdin and Lokalise** | Exists | [Weblate](https://github.com/WeblateOrg/weblate) | GPL-3.0 | [Pontoon](https://github.com/mozilla/pontoon), [Tolgee](https://github.com/tolgee/tolgee-platform) (paid parts) |  |
 | **MadCap Flare and RoboHelp** | Missing: partly covered | [Docusaurus](https://github.com/meta/docusaurus) | MIT | [DITA Open Toolkit](https://github.com/dita-ot/dita-ot) | Publishing one text in many forms works. The editor a technical writer needs is missing. |
 

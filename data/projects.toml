@@ -1065,3 +1065,12 @@ penguin-pass = ["Penguin Pass", "shotah/penguin_pass"]
 tempo = ["Tempo", "trevordavies095/tempo"]
 basketball-video-analyzer = ["Basketball Video Analyzer", "kauredo/basketball-video-analyzer"]
 blueside = ["Blueside", "l984-451/blueside"]
+
+# Accessibility testing
+accessibility-insights = ["Accessibility Insights", "microsoft/accessibility-insights-web"]
+equal-access = ["IBM Equal Access Checker", "IBMa/equal-access"]
+axe-core = ["axe-core", "dequelabs/axe-core"]
+pa11y = ["Pa11y", "pa11y/pa11y"]
+pa11y-dashboard = ["Pa11y Dashboard", "pa11y/pa11y-dashboard"]
+equalify = ["Equalify", "EqualifyEverything/equalify"]
+oobee = ["Oobee", "GovTechSG/oobee"]

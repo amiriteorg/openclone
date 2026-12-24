@@ -305,6 +305,8 @@ perforce = { name = "Perforce Helix Core", pain = 3, effort = 4, coming = ["lore
 coderabbit = { name = "CodeRabbit", pain = 3, effort = 2, full = ["pr-agent"], note = "The tool is open. The model you connect may not be." }
 loadrunner = { name = "LoadRunner", pain = 2, effort = 1, full = ["k6", "jmeter", "locust"] }
 percy = { name = "Percy and Applitools", pain = 2, effort = 2, full = ["visual-regression-tracker"] }
+axe-devtools = { name = "axe DevTools Pro", pain = 2, effort = 1, full = ["accessibility-insights", "equal-access"], part = ["axe-core", "pa11y"], note = "Accessibility Insights has the guided manual tests that axe charges for." }
+siteimprove = { name = "Siteimprove and axe Monitor", pain = 3, effort = 2, full = ["equalify"], part = ["pa11y-dashboard", "oobee"], note = "This is about accessibility. Equalify needs an Amazon Web Services account. Siteimprove also checks links, spelling and search ranking." }
 crowdin = { name = "Crowdin and Lokalise", pain = 3, effort = 1, full = ["weblate", "pontoon"], part = ["tolgee"] }
 madcap = { name = "MadCap Flare and RoboHelp", pain = 2, effort = 4, part = ["dita-ot", "docusaurus"], note = "Publishing one text in many forms works. The editor a technical writer needs is missing." }
 
