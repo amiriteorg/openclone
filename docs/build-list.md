@@ -6,8 +6,8 @@ Each list runs from the most worth doing to the least. The score is pain x (6 - 
 
 ## Start here
 
-1. **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** (help). Asked for, and nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It needs a Mac version and a smoothing step, and PyMeshLab, which it already uses, can smooth.
-2. **Expensify** (build). A small, clear job with nothing in the way. TaxHacker reads receipts under the MIT licence. Approval and paying people back is ordinary software, so it is a fair test of building with AI.
+1. **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** (help). Asked for, and nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It has no smoothing step and no Mac version. On our Mac it all ran except rebuilding in quads, which needs one library compiled.
+2. **Expensify** (build). A clear job, and a fair test of building with AI. TaxHacker reads receipts under the MIT licence, but it is made for one person. Teams, reports, approval and paying people back all have to be added.
 
 ## Build
 
@@ -15,8 +15,8 @@ Nothing open does the whole job. Start from the project named, if there is one.
 
 | Paid tool | Score | Pain | Effort | Start from | Note |
 | --- | --- | --- | --- | --- | --- |
-| **Expensify** | 12 | 3 | 2 | [TaxHacker](https://github.com/vas3k/TaxHacker) | Reading a receipt is solved. Getting it approved and paid back is not. |
 | **QuickBooks and Xero** | 10 | 5 | 4 |  | The bookkeeping exists. Bank feeds and each country's tax filing do not. |
+| **Expensify** | 9 | 3 | 3 | [TaxHacker](https://github.com/vas3k/TaxHacker) | Reading a receipt is solved. Teams, approval and paying people back are not. |
 | **Lumion, Enscape and Twinmotion** | 9 | 3 | 3 |  | Blender renders buildings well. One-click scenes from a building model are missing. |
 | **Mindbody and Fresha** | 9 | 3 | 3 |  | Booking exists. Memberships, payments and staff schedules do not. |
 | **Strava** | 9 | 3 | 3 |  | Endurain and FitTrackee keep and share your activities. You record them with another app. |
@@ -84,7 +84,7 @@ Someone is already building it in the open. Test it, fix what fails, and send th
 
 | Paid tool | Score | Pain | Effort | Start from | Note |
 | --- | --- | --- | --- | --- | --- |
-| **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** | 21 | 4 | 2 | [Meshwright Studio](https://github.com/GeekatplayStudio/Meshwright) (new) | Meshwright repairs, rebuilds, unwraps and re-textures in one app. It runs on Windows only and has no smoothing step. |
+| **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** | 21 | 4 | 2 | [Meshwright Studio](https://github.com/GeekatplayStudio/Meshwright) (new) | Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step. |
 | **Adobe Substance 3D Painter** | 17 | 4 | 3 | [TextureCraft](https://github.com/storytold/texturecraft) (new) | ArmorPaint is the finished one. TextureCraft works most like Painter and is a few months old. |
 | **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF edits the text in a PDF but has no Mac version. PdfCraft has one and calls itself alpha. |
 | **Canva Pro** | 15 | 5 | 3 | [Canvix](https://github.com/mir-ashiq/canvix) (new) | Three young projects do this. None has the template library people pay Canva for. |
