@@ -1,6 +1,6 @@
 # openclone — Project Plan
 
-> **Update, 24 December 2026.** openclone is now the skills and systems for creating open alternatives with AI, not mainly a packager. Three parts of this plan are out of date and haven't been rewritten:
+> **Update, 24 December 2026.** openclone is now the skills and systems for creating open alternatives with AI, not mainly a packager. It builds software with Craft Anything and physical things with Bonkbuild: see [engines.md](engines.md). Three parts of this plan are out of date and haven't been rewritten:
 >
 > - **Wave 1 and the roadmap.** [build-list.md](build-list.md) replaces them. Most Wave 1 tools already have an open alternative.
 > - **The decision tree.** [method.md](method.md) replaces it. A project with paid parts no longer counts as an alternative.

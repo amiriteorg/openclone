@@ -1,0 +1,16 @@
+# What Meshwright still lacks. docs/engines.md explains the fields.
+# Read from Netfabb's public help pages and Meshwright 2.31.0's guide and source on 24 December 2026.
+engine = "craft-anything"
+goal = """
+A desktop app that takes a 3D model made by AI and makes it clean: closed, smooth, light and textured,
+ready to print or to use in a game."""
+
+[[jobs]]
+does = "Smooth a bumpy surface with one button and a strength you choose, in the window and through the MCP server. The model doesn't shrink, sharp edges and open borders can be kept, textures and painted colours stay where they were, the result says how far the surface moved, and Undo takes it back."
+base = "no"
+source = "https://help.autodesk.com/cloudhelp/2022/ENU/NETF/files/GUID-20C1BA47-8719-4DFB-80A0-0FE388012176.htm"
+
+[[jobs]]
+does = "Install and run on a Mac with Apple silicon, with every tool working, rebuilding in quads included."
+base = "part"
+source = "https://github.com/GeekatplayStudio/Meshwright/blob/main/docs/INSTALL.md"

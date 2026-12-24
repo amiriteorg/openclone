@@ -5,6 +5,8 @@
 - Owner: amiriteorg. Reviewers: TBD.
 - Mission: a free, open, good alternative to every paid tool. openclone is the catalogue that says
   what exists and what is missing, plus the skills and systems for building the missing ones with AI.
+- Engines: Craft Anything for software, Bonkbuild for physical things. Never build a third. See
+  `docs/engines.md`.
 - What to build, fork, maintain or help: `docs/build-list.md`. Never start a tool that isn't on it.
 - Non-goals: a second version of something already being built in the open. See `docs/method.md`.
 - Licence: AGPL-3.0. Privacy policy and supported platforms: TBD, nothing is released yet.
@@ -14,11 +16,12 @@
 - `data/` holds the catalogue. People edit `projects.toml`, `tools.toml` and `overrides.toml`.
   `facts.json` is written by `scripts/fetch.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
-  pages, `webpage.py` writes the site.
+  pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions.
+- `builds/` has one spec for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` and `public/`. `public/index.html` is generated, the other
   files are written by hand. Its headers allow no inline scripts or styles.
-- `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md` and `docs/plan.md` are
-  written by hand.
+- `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/engines.md` and
+  `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
 - CI: `.github/workflows/alchemi.yml` reviews the code in each pull request into `main`. The tests
   and the catalogue check run on your machine only, so run them before you push.
@@ -44,6 +47,8 @@
   correction goes in `data/overrides.toml` with a reason and a source link.
 - Judgements (`full`, `coming`, `part`, `pain`, `effort`, `note`) stay labelled as judgements.
 - Search GitHub, the web and a directory before calling a tool missing. Memory has been wrong often.
+- Builds are clean room. Never use Craft Anything's deep mode on a paid product.
+- An engine saying "Ready" is not evidence. The five points in `README.md` decide.
 - Read a project's own page before adding it. Skip repositories that only hold installers for
   paid software.
 - No dependencies outside the Python standard library without a measured need.
