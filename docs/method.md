@@ -33,14 +33,26 @@ Commits show that someone is working. They don't show that the software is good.
 ## How a tool gets its status
 
 1. **Exists:** a clean, active project does the job, and is at least a year old.
-2. **New, unproven:** a clean, active project does the job or aims to, but is new or unfinished.
-3. **Exists, short of people:** a clean project does the job, but is quiet or stopped.
-4. **Missing, paid parts only:** only a project with paid parts does the job.
-5. **Missing, partly covered:** open projects do some of the job.
-6. **Missing:** nothing found.
+2. **Exists, falls short:** the same, but it lacks something most people pay the other tool for.
+3. **New, unproven:** a clean, active project does the job or aims to, but is new or unfinished.
+4. **Exists, short of people:** a clean project does the job, but is quiet or stopped.
+5. **Missing, paid parts only:** only a project with paid parts does the job.
+6. **Missing, partly covered:** open projects do some of the job.
+7. **Missing:** nothing found.
 
 The status sets the action: use, help, maintain, fork, build. A tool in `data/tools.toml` can set
 `do` when the rule picks wrongly.
+
+## When an open tool falls short
+
+"Exists" alone doesn't mean good. A tool is marked `short = true` when the open project lacks a main
+part of the job, or does it clearly worse. The `note` says what, and `source` links to a page that
+proves it: the project's own roadmap, documentation, issue list or website. An opinion isn't enough.
+
+"Exists" without that mark means nobody has shown a problem yet. It doesn't mean somebody checked.
+
+Software that comes free with something you bought counts as a paid tool too, such as the apps for
+printers, mice and watches. You paid for the device, and the app is what makes it work.
 
 ## What is measured and what is a judgement
 
@@ -55,8 +67,26 @@ projects side by side.
 ## Before calling something missing
 
 Memory and one search aren't enough: many of these projects are months old. Every tool that looked
-missing in December 2026 was searched for on GitHub and in the OpenAlternative directory, and about
-half also on the web. That still misses projects. If you know one, add it.
+missing in December 2026 was searched for on GitHub, and most also in the OpenAlternative directory or on
+the web.
+
+Search GitHub by recent activity as well as by stars. The one search that found the most was for projects
+that call themselves an alternative and were worked on this year:
+
+```sh
+gh search repos "Mindbody alternative" --updated ">2026-03-01" --sort updated
+```
+
+It found an open project for 24 tools that had looked missing. Of the 61 projects it added, 53 were
+started in 2026 and 51 have fewer than 50 stars. Nobody has tested them, so they count as "New, unproven".
+
+Two things are still left out:
+
+- `fetch.py` reads GitHub, GitLab and Codeberg. Projects that live on SourceForge or their own site aren't
+  listed, such as OmegaT and Sweet Home 3D. The paid tools they replace aren't listed as missing either.
+- Projects nobody described in English.
+
+If you know one we missed, add it.
 
 GitHub also has many repositories named after paid software that hold installers, not source code.
 Those are left out.

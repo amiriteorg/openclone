@@ -75,6 +75,11 @@ class Text(unittest.TestCase):
         self.assertNotIn("PolyForm", text)
         self.assertNotIn("offer to its owners", text)
 
+    def test_a_second_project_to_start_from_is_named_too(self):
+        text = brief.software(spec(), tool(base=["b", "c"]), PROJECTS)
+        self.assertIn("This folder is B", text)
+        self.assertIn("Take what B lacks from C (GPL-3.0, https://example.org/c) first", text)
+
     def test_helping_a_project_is_one_small_change_to_it(self):
         text = brief.software(spec(jobs=1), tool(action="help"), PROJECTS)
         self.assertIn("# Improve B, for: Paid X", text)

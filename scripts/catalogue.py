@@ -25,6 +25,7 @@ HEALTH = ["active", "quiet", "dormant"]
 FITS = ["full", "coming", "part"]
 STATUS = {
     "exists": "Exists",
+    "behind": "Exists, falls short",
     "young": "New, unproven",
     "at-risk": "Exists, short of people",
     "open-core": "Missing: paid parts only",
@@ -33,6 +34,7 @@ STATUS = {
 }
 MEANING = {
     "exists": "An open project does the job and is at least a year old",
+    "behind": "An open project covers the job, but something people pay for is missing or worse",
     "young": "An open project does the job or aims to, but is new or unfinished",
     "at-risk": "An open project does the job, but almost nobody works on it",
     "open-core": "The best project keeps some features for paying customers",
@@ -47,8 +49,9 @@ PLANS = {
              "the rest."),
     "maintain": ("Maintain", "The software is good and open, and its owners have stopped or slowed "
                  "down."),
-    "help": ("Help", "Someone is already building it in the open. Test it, fix what fails, and send "
-             "the fixes back. A second version would split the work."),
+    "help": ("Help", "Someone is already building it in the open, or has built it and it falls "
+             "short. Test it, fix what fails, and send the fixes back. A second version would "
+             "split the work."),
 }
 GENERATED = "<!-- Written by scripts/catalogue.py from data/. Edit the data, not this page. -->\n"
 ACTIVE_COMMITS = 12
@@ -146,7 +149,9 @@ def assess(key, tool, category, projects):
     paid = [p for p in full if p["grade"] == "open-core" and p["health"] != "dormant"]
     lively = [p for p in clean + coming if p["grade"] == "clean" and p["health"] == "active"]
     if any(p["health"] == "active" and not p["young"] for p in clean):
-        status, action, base = "exists", "use", clean[:1]
+        behind = tool.get("short")
+        status, action = ("behind", "help") if behind else ("exists", "use")
+        base = clean[:1]
     elif lively:
         status, action, base = "young", "help", lively[:1]
     elif clean:
@@ -167,6 +172,7 @@ def assess(key, tool, category, projects):
         "action": action, "base": [p["id"] for p in base], "matches": matches,
         "today": open_now[0] if open_now else None, "pain": tool["pain"],
         "effort": tool["effort"], "asked": tool.get("asked", False), "note": tool.get("note"),
+        "source": tool.get("source"),
         "first": tool.get("first"), "why": tool.get("why"),
         "score": 0 if action == "use" else score(tool),
         "stars": max((projects[p]["stars"] for p, _ in matches), default=0),
@@ -215,8 +221,14 @@ def problems(projects, tools, overrides, facts):
                 found.append(f"{key}: {tool['do']} needs a base")
             if bool(tool.get("first")) != bool(tool.get("why")):
                 found.append(f"{key}: first and why go together")
-            unknown = set(tool) - {"name", "pain", "effort", *FITS, "note", "asked", "do", "base",
-                                   "first", "why"}
+            if tool.get("short", True) is not True:
+                found.append(f"{key}: short is true or left out")
+            if "short" in tool and not (tool.get("note") and tool.get("source")):
+                found.append(f"{key}: short needs a note and a source")
+            if not tool.get("source", "https://").startswith("https://"):
+                found.append(f"{key}: source must be an https address")
+            unknown = set(tool) - {"name", "pain", "effort", *FITS, "note", "source", "short",
+                                   "asked", "do", "base", "first", "why"}
             if unknown:
                 found.append(f"{key}: unknown field {', '.join(sorted(unknown))}")
     used = {p for g in tools.values() for t in g["tools"].values()
@@ -247,7 +259,7 @@ CREATE TABLE tool (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL REFERENCES category(id),
   status TEXT NOT NULL, action TEXT NOT NULL, today TEXT REFERENCES project(id),
   pain INTEGER NOT NULL, effort INTEGER NOT NULL, asked INTEGER NOT NULL, score INTEGER NOT NULL,
-  place INTEGER, first INTEGER, note TEXT, why TEXT);
+  place INTEGER, first INTEGER, note TEXT, why TEXT, source TEXT);
 CREATE TABLE alternative (
   tool TEXT NOT NULL REFERENCES tool(id), project TEXT NOT NULL REFERENCES project(id),
   fit TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (tool, project));
@@ -269,10 +281,10 @@ def write_database(path, projects, categories, rows):
                         "grade", "health", "stars", "last_commit", "commits_year", "created",
                         "young", "archived", "people", "why", "source", "fetched")] for p in projects.values()])
     for t in rows:
-        db.execute(f"INSERT INTO tool VALUES ({', '.join('?' * 14)})", [
+        db.execute(f"INSERT INTO tool VALUES ({', '.join('?' * 15)})", [
             t["id"], t["name"], t["category"], t["status"], t["action"], t["today"], t["pain"],
             t["effort"], t["asked"], t["score"], places.get(t["id"]), t["first"], t["note"],
-            t["why"]])
+            t["why"], t["source"]])
         db.executemany("INSERT INTO alternative VALUES (?, ?, ?, ?)", [
             (t["id"], p, fit, place) for place, (p, fit) in enumerate(t["matches"], 1)])
         db.executemany("INSERT INTO start_from VALUES (?, ?)", [(t["id"], p) for p in t["base"]])
@@ -293,6 +305,11 @@ def tag(project):
     if project["young"]:
         found.append("new")
     return f" ({', '.join(found)})" if found else ""
+
+
+def remark(tool):
+    source = f" ([source]({tool['source']}))" if tool["source"] else ""
+    return tool["note"] and tool["note"] + source
 
 
 def table(headings, rows):
@@ -320,7 +337,7 @@ def catalogue_page(projects, categories, rows):
                       if p != tool["today"]]
             body.append((f"**{tool['name']}**", STATUS[tool["status"]],
                          today and link(today) + tag(today), today and today["licence"],
-                         ", ".join(others), tool["note"]))
+                         ", ".join(others), remark(tool)))
         out += [f"## {title}", "",
                 table(["Paid tool", "Status", "Try first", "Licence", "Others", "Note"], body), ""]
     return "\n".join(out)
@@ -338,7 +355,7 @@ def build_page(projects, rows):
         for tool in (t for t in sort_queue(rows) if t["action"] == action):
             start = [projects[p] for p in tool["base"]]
             body.append((f"**{tool['name']}**", tool["score"], tool["pain"], tool["effort"],
-                         ", ".join(link(p) + tag(p) for p in start), tool["note"]))
+                         ", ".join(link(p) + tag(p) for p in start), remark(tool)))
         out += [f"## {title}", "", text, "",
                 table(["Paid tool", "Score", "Pain", "Effort", "Start from", "Note"], body), ""]
     out += ["## Open projects short of people", "",
