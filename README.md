@@ -6,7 +6,7 @@ A free, open source alternative to every paid tool people rely on.
 
 openclone is two things: a catalogue of what already exists, and the skills and systems for building what's missing with AI.
 
-**Status:** December 2026. The catalogue is ready to read. The building tools don't exist yet, and no alternative has been released.
+**Status:** December 2026. The catalogue is ready to read, and the first two builds have a spec. No alternative has been released.
 
 ## Find an alternative
 
@@ -22,6 +22,10 @@ First up:
 
 1. **Cleaning up AI-generated 3D models:** help [Meshwright](https://github.com/GeekatplayStudio/Meshwright) run on the Mac, and add smoothing.
 2. **Expenses, like Expensify:** build it, starting from [TaxHacker](https://github.com/vas3k/TaxHacker).
+
+## How it builds
+
+openclone builds software with [Craft Anything](https://github.com/storytold/craft-anything) and physical things with [Bonkbuild](https://bonklabs.org). What it adds is the catalogue, a spec of what each alternative has to do, and the rules below. [How to start a build](docs/engines.md).
 
 ## When a release counts
 

@@ -1,0 +1,56 @@
+# What an open alternative to Expensify has to do. docs/engines.md explains the fields.
+# Read from Expensify's public help pages and TaxHacker's README and source on 24 December 2026.
+engine = "craft-anything"
+goal = """
+A self-hosted web app where a small company's people photograph receipts, hand in expense reports, get
+them approved and get their money back. It works on a phone and on a desktop."""
+
+[[jobs]]
+does = "Add an expense by photographing a receipt or typing it in, and check what was read."
+base = "yes"
+source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Create-an-Expense"
+
+[[jobs]]
+does = "Invite people to a company and give each a role: member, approver or administrator."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/workspaces/Invite-Members-to-a-Workspace"
+
+[[jobs]]
+does = "Collect expenses in a report, hand it in, and take it back to change it."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Create-and-Submit-Reports"
+
+[[jobs]]
+does = "Set who approves whose reports, with a second approver above an amount."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/workspaces/Add-Approvals"
+
+[[jobs]]
+does = "Approve a report, send it back, or hold one expense in it."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Approve-Expenses"
+
+[[jobs]]
+does = "Mark an approved report as paid outside the app, and show each person what they are still owed."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/wallet-and-payments/Reimbursement-Payment-Methods"
+
+[[jobs]]
+does = "Import company card transactions from a spreadsheet and match them to receipts."
+base = "part"
+source = "https://help.expensify.com/articles/new-expensify/connect-credit-cards/connect-company-cards/Import-Company-Card-Transactions-From-a-Spreadsheet"
+
+[[jobs]]
+does = "Claim a distance driven, at a rate the company sets."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Distance-Expenses"
+
+[[jobs]]
+does = "Set rules, such as a receipt above an amount or a spending limit, and flag expenses that break one or look like duplicates."
+base = "no"
+source = "https://help.expensify.com/articles/new-expensify/workspaces/Workspace-Rules"
+
+[[jobs]]
+does = "Give expenses categories and tax rates, and export reports as CSV and PDF for the accountant."
+base = "part"
+source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/How-to-Export-Reports"
