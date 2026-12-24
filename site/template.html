@@ -6,57 +6,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openclone: open alternatives to paid software</title>
 <meta name="description" content="$tools paid tools, and the open source project to try instead of each. Where nothing open exists, openclone plans to build it with AI.">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="https://openclone.sh/">
 <meta property="og:title" content="openclone: open alternatives to paid software">
 <meta property="og:image" content="https://openclone.sh/social.png">
 <meta property="og:url" content="https://openclone.sh/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
 </head>
 <body>
-<svg class="shapes" aria-hidden="true">
+<svg class="shapes" aria-hidden="true"><defs>
 $shapes
-</svg>
+</defs></svg>
 <header>
-<nav><a href="/"><picture><source srcset="/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="/logo.svg" alt="openclone" width="207" height="30"></picture></a><a href="https://github.com/amiriteorg/openclone">GitHub</a></nav>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="#plan">Our plan</a><a href="#method">Method</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
 <div class="offer">
-<h1>An open alternative to the software you pay for</h1>
-<p>We checked $tools paid tools. $exists already have an open source alternative. openclone will be the skills and systems for building the missing ones with AI.</p>
+<div>
+<h1>Open alternatives to paid software</h1>
+<p>We checked $tools paid tools, and $covered already have one. openclone will be the skills and systems for building the missing ones with AI.</p>
+</div>
 <form role="search" hidden>
 <label for="search">Which tool do you pay for?</label>
 <input id="search" type="search" placeholder="Photoshop" autocomplete="off" spellcheck="false">
 </form>
-<div class="filters" role="group" aria-label="Show" hidden>
-<button type="button" data-state="" aria-pressed="true">All <span>$tools</span></button>
-$filters
-</div>
-</div>
-<div class="board" aria-hidden="true">
-<div>$board</div>
-<p>One shape for each paid tool. Red is a gap.</p>
 </div>
 </header>
 <main>
-<section class="list" aria-label="Paid tools and their open alternatives">
-<p class="found" role="status"></p>
-$groups
-<p class="nothing" hidden><span></span> <a href="https://github.com/amiriteorg/openclone/issues/new">Suggest it on GitHub</a></p>
+<div class="chart" hidden>
+<div class="filters" role="group" aria-label="Show">
+<button type="button" data-state="" data-about="" aria-pressed="true">All <span>$tools</span></button>
+$filters
+<p>Each dot is one paid tool</p>
+</div>
+<canvas aria-hidden="true"></canvas>
+</div>
+<section class="pick" aria-label="The tool you picked">
+$pick
 </section>
-<section class="first">
+<section class="list" aria-label="Paid tools and their open alternatives">
+<p class="found" role="status">The solid part of each drawing is the share of its tools that are covered.</p>
+<div class="groups">
+$groups
+<a class="suggest" href="https://github.com/amiriteorg/openclone/issues/new"><h2>Is a tool missing here?</h2><span>Suggest it on GitHub</span></a>
+</div>
+</section>
+<section class="plan" id="plan">
+<div class="intro">
 <h2>What we'll work on first</h2>
-<p>Nothing has been released yet. If someone is already building an open version, we help them instead of starting another.</p>
+<p>Nothing has been released yet. If someone is already building an open version, we help them instead of starting another. <a href="https://github.com/amiriteorg/openclone/blob/main/docs/build-list.md">Read the full build list</a></p>
+</div>
 <ol>
 $first
 </ol>
 <dl>
 $after
 </dl>
-<p><a href="https://github.com/amiriteorg/openclone/blob/main/docs/build-list.md">Read the full build list</a></p>
 </section>
-<section class="method">
+<section class="method" id="method">
 <h2>How a tool gets on the list</h2>
 <div>
 <p>An alternative counts when every part of it, the server included, is under an open source licence, and people still work on it. If the useful parts cost money, the tool is listed as missing.</p>
