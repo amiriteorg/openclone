@@ -56,6 +56,40 @@
   "tree_truncated": false,
   "url": "https://github.com/amir1376/ab-download-manager"
  },
+ "accessibility-insights": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 60,
+  "created": "2018-12-07",
+  "description": "Accessibility Insights for Web",
+  "fetched": "2026-12-24",
+  "homepage": "https://accessibilityinsights.io",
+  "host_licence": "MIT",
+  "language": "TypeScript",
+  "last_commit": "2026-12-10",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   },
+   {
+    "kind": "unknown",
+    "name": null,
+    "path": "copyright-header.txt"
+   }
+  ],
+  "paid_licences": [],
+  "people": 76,
+  "release": {
+   "date": "2026-09-08",
+   "tag": "web@2.49.0"
+  },
+  "repo": "microsoft/accessibility-insights-web",
+  "stars": 964,
+  "tree_truncated": false,
+  "url": "https://github.com/microsoft/accessibility-insights-web"
+ },
  "ace-step": {
   "archived": false,
   "commits_year": 1377,
@@ -1578,6 +1612,40 @@
   "stars": 27,
   "tree_truncated": false,
   "url": "https://github.com/develOseven/avoc"
+ },
+ "axe-core": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 300,
+  "created": "2015-06-10",
+  "description": "Accessibility engine for automated Web UI testing",
+  "fetched": "2026-12-24",
+  "homepage": "https://www.deque.com/axe/",
+  "host_licence": "MPL-2.0",
+  "language": "HTML",
+  "last_commit": "2026-12-17",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MPL-2.0",
+    "path": "LICENSE"
+   },
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE-3RD-PARTY.txt"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": {
+   "date": "2026-11-16",
+   "tag": "v4.14.1"
+  },
+  "repo": "dequelabs/axe-core",
+  "stars": 8073,
+  "tree_truncated": false,
+  "url": "https://github.com/dequelabs/axe-core"
  },
  "background-music": {
   "archived": false,
@@ -6607,6 +6675,64 @@
   "stars": 31311,
   "tree_truncated": false,
   "url": "https://github.com/ente/ente"
+ },
+ "equal-access": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 372,
+  "created": "2020-03-13",
+  "description": " IBM Equal Access Accessibility Checker contains tools to automate accessibility checking from a browser or in a continuous development/build environment  ",
+  "fetched": "2026-12-24",
+  "homepage": "https://www.ibm.com/able/toolkit/tools#develop",
+  "host_licence": "Apache-2.0",
+  "language": "JavaScript",
+  "last_commit": "2026-12-11",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "Apache-2.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 38,
+  "release": {
+   "date": "2026-12-11",
+   "tag": "4.0.36"
+  },
+  "repo": "IBMa/equal-access",
+  "stars": 790,
+  "tree_truncated": false,
+  "url": "https://github.com/IBMa/equal-access"
+ },
+ "equalify": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 280,
+  "created": "2022-03-11",
+  "description": "An open-source web accessibility scanning and monitoring platform",
+  "fetched": "2026-12-24",
+  "homepage": "https://equalify.uic.edu/",
+  "host_licence": "AGPL-3.0",
+  "language": "TypeScript",
+  "last_commit": "2026-12-14",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 14,
+  "release": {
+   "date": "2026-12-14",
+   "tag": "v2.4.0"
+  },
+  "repo": "EqualifyEverything/equalify",
+  "stars": 146,
+  "tree_truncated": false,
+  "url": "https://github.com/EqualifyEverything/equalify"
  },
  "erpnext": {
   "archived": false,
@@ -16776,6 +16902,32 @@
   "tree_truncated": false,
   "url": "https://github.com/novuhq/novu"
  },
+ "ntfs-macos": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 593,
+  "created": "2026-11-13",
+  "description": "Native NTFS read/write support for macOS 27+ (NTFS-3G on macFUSE FSKit)",
+  "fetched": "2026-12-24",
+  "homepage": null,
+  "host_licence": "GPL-2.0",
+  "language": "C",
+  "last_commit": "2026-12-23",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-2.0",
+    "path": "COPYING"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": null,
+  "repo": "kurok/ntfs-macos",
+  "stars": 0,
+  "tree_truncated": false,
+  "url": "https://github.com/kurok/ntfs-macos"
+ },
  "ntfstool": {
   "archived": false,
   "branch": null,
@@ -17189,6 +17341,45 @@
   "stars": 33910,
   "tree_truncated": false,
   "url": "https://github.com/onyx-dot-app/onyx"
+ },
+ "oobee": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 356,
+  "created": "2020-06-25",
+  "description": "Oobee (formerly known as Purple A11y) is a customisable, automated web accessibility testing tool that allows software development teams to find and fix accessibility problems to improve persons with disabilities (PWDs) access to digital services.",
+  "fetched": "2026-12-24",
+  "homepage": null,
+  "host_licence": "MIT",
+  "language": "EJS",
+  "last_commit": "2026-12-24",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   },
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE-3RD-PARTY-REPORT.txt"
+   },
+   {
+    "kind": "open",
+    "name": "Apache-2.0",
+    "path": "LICENSE-3RD-PARTY.txt"
+   }
+  ],
+  "paid_licences": [],
+  "people": 33,
+  "release": {
+   "date": "2026-11-25",
+   "tag": "0.11.27"
+  },
+  "repo": "GovTechSG/oobee",
+  "stars": 175,
+  "tree_truncated": false,
+  "url": "https://github.com/GovTechSG/oobee"
  },
  "open-archiver": {
   "archived": false,
@@ -20300,6 +20491,64 @@
   "stars": 67,
   "tree_truncated": false,
   "url": "https://github.com/crisprintsstuff/OxyBrush"
+ },
+ "pa11y": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 36,
+  "created": "2013-03-05",
+  "description": "Pa11y is your automated accessibility testing pal",
+  "fetched": "2026-12-24",
+  "homepage": "https://pa11y.org",
+  "host_licence": "LGPL-3.0",
+  "language": "JavaScript",
+  "last_commit": "2026-11-01",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "LGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 53,
+  "release": {
+   "date": "2026-08-28",
+   "tag": "10.0.0"
+  },
+  "repo": "pa11y/pa11y",
+  "stars": 4617,
+  "tree_truncated": false,
+  "url": "https://github.com/pa11y/pa11y"
+ },
+ "pa11y-dashboard": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 14,
+  "created": "2013-09-12",
+  "description": "Pa11y Dashboard is a web interface which helps you monitor the accessibility of your websites",
+  "fetched": "2026-12-24",
+  "homepage": "https://pa11y.org",
+  "host_licence": "GPL-3.0",
+  "language": "JavaScript",
+  "last_commit": "2026-11-03",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 24,
+  "release": {
+   "date": "2026-11-03",
+   "tag": "5.2.1"
+  },
+  "repo": "pa11y/pa11y-dashboard",
+  "stars": 1099,
+  "tree_truncated": false,
+  "url": "https://github.com/pa11y/pa11y-dashboard"
  },
  "palace": {
   "archived": false,

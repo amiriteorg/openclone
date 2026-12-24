@@ -276,7 +276,7 @@ superior-drummer = { name = "Superior Drummer", pain = 1, effort = 3, part = ["d
 simply-piano = { name = "Simply Piano and Yousician", pain = 3, effort = 3, coming = ["orfeo"], part = ["musescore"] }
 loopback = { name = "Loopback and SoundSource", pain = 2, effort = 1, full = ["background-music"], part = ["finetune", "blackhole"] }
 voicemod = { name = "Voicemod", pain = 1, effort = 2, full = ["vcclient"], part = ["avoc"] }
-krisp = { name = "Krisp", pain = 2, effort = 2, full = ["nonoise-mac", "getsu"], part = ["lull", "noise-suppression", "deepfilternet", "noisetorch"], note = "NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old." }
+krisp = { name = "Krisp", pain = 2, effort = 2, full = ["nonoise-mac", "getsu"], part = ["lull", "noise-suppression", "deepfilternet", "noisetorch"], note = "NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. Getsu installs VB-CABLE, a free driver that is closed source." }
 
 [development]
 title = "Developer tools"
@@ -305,6 +305,8 @@ perforce = { name = "Perforce Helix Core", pain = 3, effort = 4, coming = ["lore
 coderabbit = { name = "CodeRabbit", pain = 3, effort = 2, full = ["pr-agent"], note = "The tool is open. The model you connect may not be." }
 loadrunner = { name = "LoadRunner", pain = 2, effort = 1, full = ["k6", "jmeter", "locust"] }
 percy = { name = "Percy and Applitools", pain = 2, effort = 2, full = ["visual-regression-tracker"] }
+axe-devtools = { name = "axe DevTools Pro", pain = 2, effort = 1, full = ["accessibility-insights", "equal-access"], part = ["axe-core", "pa11y"], note = "Accessibility Insights has the guided manual tests that axe charges for." }
+siteimprove = { name = "Siteimprove and axe Monitor", pain = 3, effort = 2, full = ["equalify"], part = ["pa11y-dashboard", "oobee"], note = "This is about accessibility. Equalify needs an Amazon Web Services account. Siteimprove also checks links, spelling and search ranking." }
 crowdin = { name = "Crowdin and Lokalise", pain = 3, effort = 1, full = ["weblate", "pontoon"], part = ["tolgee"] }
 madcap = { name = "MadCap Flare and RoboHelp", pain = 2, effort = 4, part = ["dita-ot", "docusaurus"], note = "Publishing one text in many forms works. The editor a technical writer needs is missing." }
 
@@ -546,7 +548,7 @@ wallpaper-engine = { name = "Wallpaper Engine", pain = 1, effort = 1, full = ["l
 start11 = { name = "Start11", pain = 1, effort = 1, full = ["open-shell"] }
 freedom = { name = "Freedom and Cold Turkey", pain = 1, effort = 1, full = ["selfcontrol"] }
 rescuetime = { name = "RescueTime", pain = 1, effort = 1, full = ["activitywatch"] }
-paragon-ntfs = { name = "Paragon NTFS", pain = 2, effort = 1, full = ["ntfstool"] }
+paragon-ntfs = { name = "Paragon NTFS", pain = 2, effort = 2, full = ["ntfstool"], coming = ["ntfs-macos"], note = "NTFSTool is free, but the part that writes to the disk comes without its source code. ntfs-macos is open but still a preview, and its page says not to use it on drives that matter." }
 revo = { name = "Revo Uninstaller", pain = 1, effort = 1, full = ["bcuninstaller"], do = "maintain", base = ["bcuninstaller"], note = "It works well, and its page says it is looking for maintainers.", source = "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller" }
 synergy = { name = "Synergy", pain = 2, effort = 1, full = ["deskflow"] }
 total-commander = { name = "Total Commander and Directory Opus", pain = 1, effort = 1, full = ["doublecmd", "mucommander"] }
