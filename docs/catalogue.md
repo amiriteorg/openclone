@@ -290,7 +290,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Guitar Pro** | Exists | [TuxGuitar](https://github.com/helge17/tuxguitar) | LGPL-2.1 | [MuseScore Studio](https://github.com/musescore/MuseScore) |  |
 | **QLab** | New, unproven | [Inkue](https://github.com/FonograF/Inkue) (new) | GPL-3.0 | [Linux Show Player](https://github.com/FrancescoCeruti/linux-show-player), [LivePlay](https://github.com/tdoukinitsas/liveplay), [Deckboy](https://github.com/Utopian-Academy/Deckboy) (new) |  |
 | **ProPresenter** | Exists | [FreeShow](https://github.com/ChurchApps/FreeShow) | GPL-3.0 | [OpenLP](https://gitlab.com/openlp/openlp) |  |
-| **ElevenLabs** | New, unproven | [VoiceStudio](https://github.com/debpalash/VoiceStudio) (new) | AGPL-3.0 | [Piper](https://github.com/OHF-Voice/piper1-gpl), [Chatterbox](https://github.com/resemble-ai/chatterbox) (quiet) |  |
+| **ElevenLabs** | New, unproven | [VoiceStudio](https://github.com/debpalash/VoiceStudio) (new) | AGPL-3.0 | [Chatterbox](https://github.com/resemble-ai/chatterbox), [Piper](https://github.com/OHF-Voice/piper1-gpl) |  |
 | **Suno and Udio** | Exists | [ACE-Step](https://github.com/ACE-Music/ACE-Step-1.5) | MIT |  |  |
 | **Melodyne and Auto-Tune** | New, unproven | [PitchNet](https://github.com/SessionLoops/PitchNet) (new) | AGPL-3.0 | [OpenTune](https://github.com/YuFeng926/OpenTune) (new) | PitchNet moves single notes, chords included. It is less than a year old. |
 | **FabFilter and Waves** | Exists | [LSP Plugins](https://github.com/lsp-plugins/lsp-plugins) | LGPL-3.0 | [Airwindows](https://github.com/airwindows/airwindows) |  |

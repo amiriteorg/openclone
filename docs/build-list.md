@@ -395,9 +395,8 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | Project | Last commit | Commits in a year | Archived | Stars | Useful for |
 | --- | --- | --- | --- | --- | --- |
 | [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 2025-11-20 | 0 |  | 49,682 | ABBYY FineReader |
-| [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,913 | Synology and QNAP storage |
+| [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,914 | Synology and QNAP storage |
 | [Ice](https://github.com/jordanbaird/Ice) | 2025-09-20 | 0 |  | 30,279 | Bartender |
-| [Chatterbox](https://github.com/resemble-ai/chatterbox) | 2026-11-04 | 10 |  | 29,193 | ElevenLabs |
 | [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,259 | Topaz Video |
 | [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) | 2026-11-22 | 11 |  | 16,606 | Keyboard Maestro and BetterTouchTool |
 | [APITable](https://github.com/apitable/apitable) | 2026-09-06 | 6 |  | 15,694 | Notion, Coda, Airtable, monday.com |
@@ -415,9 +414,9 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [shapez](https://github.com/tobspr-games/shapez.io) | 2026-09-05 | 5 |  | 7,031 | Factorio and Satisfactory |
 | [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,365 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Piper](https://github.com/libratbag/piper) | 2026-12-07 | 11 |  | 6,115 | Logitech Options+, Razer Synapse and Corsair iCUE |
-| [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,001 | Vuforia and Wikitude |
+| [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,002 | Vuforia and Wikitude |
 | [WireViz](https://github.com/wireviz/WireViz) | 2026-10-25 | 6 |  | 5,386 | Capital and RapidHarness |
-| [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | 2026-11-06 | 1 |  | 5,280 | iZotope RX, Krisp |
+| [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | 2026-11-06 | 1 |  | 5,284 | iZotope RX, Krisp |
 | [LogicAnalyzer](https://github.com/gusmanb/logicanalyzer) | 2026-08-23 | 3 |  | 5,136 | Saleae Logic |
 | [Frappe Books](https://github.com/frappe/books) | 2026-10-02 | 118 | yes | 5,018 | QuickBooks and Xero |
 | [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) | 2026-01-31 | 3 |  | 4,940 | Figure, Optimus and Unitree G1 |
@@ -427,7 +426,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Voron 2](https://github.com/VoronDesign/Voron-2) | 2026-10-22 | 1 |  | 4,655 | Bambu Lab and Prusa 3D printers |
 | [Ueli](https://github.com/oliverschwendener/ueli) | 2026-12-03 | 119 | yes | 4,616 | Raycast Pro and Alfred |
 | [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) | 2026-10-13 | 4 |  | 4,500 | Manhattan and Blue Yonder |
-| [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,402 | AlphaFold 3 |
+| [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,401 | AlphaFold 3 |
 | [Open Location Code](https://github.com/google/open-location-code) | 2026-12-07 | 1 |  | 4,380 | what3words |
 | [ODrive](https://github.com/odriverobotics/ODrive) | 2026-01-20 | 1 |  | 3,897 | maxon and Elmo motor drives |
 | [Black Magic Probe](https://github.com/blackmagic-debug/blackmagic) | 2026-03-07 | 26 | yes | 3,718 | SEGGER J-Link and TRACE32 |
@@ -444,7 +443,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | 2026-03-10 | 3 |  | 2,400 | Figure, Optimus and Unitree G1 |
 | [ALOHA](https://github.com/tonyzhaozh/aloha) | 2024-04-19 | 0 |  | 2,386 | Franka and Kinova arms |
 | [Vital](https://github.com/mtytel/vital) | 2022-04-20 | 0 |  | 2,275 | Serum |
-| [Cytopia](https://github.com/CytopiaTeam/Cytopia) | 2026-08-30 | 8 |  | 2,191 | Cities: Skylines |
+| [Cytopia](https://github.com/CytopiaTeam/Cytopia) | 2026-08-30 | 8 |  | 2,192 | Cities: Skylines |
 | [Chai-1](https://github.com/chaidiscovery/chai-lab) | 2026-11-19 | 6 |  | 2,033 | AlphaFold 3 |
 | [audapolis](https://github.com/bugbakery/audapolis) | 2026-06-24 | 2 |  | 1,915 | Descript |
 | [North Star](https://github.com/leapmotion/ProjectNorthStar) | 2020-05-20 | 0 |  | 1,856 | Meta Quest and Steam Frame |
@@ -488,7 +487,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Slay the Web](https://github.com/oskarrough/slaytheweb) | 2026-12-20 | 11 |  | 325 | Slay the Spire |
 | [Sovol SV08](https://github.com/Sovol3d/SV08) | 2024-11-11 | 0 |  | 317 | Bambu Lab and Prusa 3D printers |
 | [DocDokuPLM](https://github.com/docdoku/docdoku-plm) | 2021-05-10 | 0 |  | 297 | SolidWorks PDM and Windchill |
-| [CutScript](https://github.com/DataAnts-AI/CutScript) | 2026-03-06 | 11 |  | 283 | Descript |
+| [CutScript](https://github.com/DataAnts-AI/CutScript) | 2026-03-06 | 11 |  | 282 | Descript |
 | [Open Space Program](https://github.com/TheOpenSpaceProgram/osp-magnum) | 2025-11-27 | 0 |  | 272 | Kerbal Space Program |
 | [Poseidon](https://github.com/pachterlab/poseidon) | 2023-07-25 | 0 |  | 261 | Harvard Apparatus syringe pumps |
 | [AXIOM camera](https://github.com/apertus-open-source-cinema/axiom-firmware) | 2026-03-16 | 2 |  | 214 | RED and Blackmagic cameras |
