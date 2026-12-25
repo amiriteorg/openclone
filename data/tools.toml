@@ -740,7 +740,7 @@ iracing = { name = "iRacing and Assetto Corsa", pain = 3, effort = 4, part = ["v
 simhub = { name = "SimHub", pain = 1, effort = 2, coming = ["raceiq"] }
 euro-truck-simulator = { name = "Euro Truck Simulator 2", pain = 3, effort = 4, part = ["rigs-of-rods"], note = "Rigs of Rods has trucks. Long roads, cities and jobs are missing." }
 farming-simulator = { name = "Farming Simulator", pain = 3, effort = 4, coming = ["openacre"], note = "OpenAcre is a very early game about living off a farm." }
-kerbal = { name = "Kerbal Space Program", pain = 2, effort = 4, part = ["orbiter", "open-space-program"], note = "Orbiter flies real spacecraft. Building your own is what Open Space Program wanted, and it has stopped." }
+kerbal = { name = "Kerbal Space Program", pain = 2, effort = 4, coming = ["starwright"], part = ["orbiter", "open-space-program"], note = "Starwright does most of it in a browser, and started in November 2026. We are planning a desktop game, Kaputnik, at github.com/amiriteorg/kaputnik." }
 gspro = { name = "GSPro and E6 Connect", pain = 2, effort = 3, coming = ["opentee"] }
 interactive-physics = { name = "Algodoo and Interactive Physics", pain = 2, effort = 2, full = ["step"] }
 labster = { name = "Labster and Gizmos", pain = 3, effort = 4, part = ["afrilab"], note = "AfriLab has 29 experiments and is new. PhET's lessons are free to use, but their current code is no longer public.", source = "https://github.com/phetsims/phet-info" }

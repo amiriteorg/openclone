@@ -2,16 +2,16 @@
 
 # Paid tools and their open alternatives
 
-872 paid tools, checked against 1741 open projects.
+872 paid tools, checked against 1742 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
 | Exists | 527 | An open project does the job and is at least a year old |
 | Exists, falls short | 14 | An open project covers the job, but something people pay for is missing or worse |
-| New, unproven | 110 | An open project does the job or aims to, but is new or unfinished |
+| New, unproven | 111 | An open project does the job or aims to, but is new or unfinished |
 | Exists, short of people | 17 | An open project does the job, but almost nobody works on it |
 | Missing: paid parts only | 7 | The best project keeps some features for paying customers |
-| Missing: partly covered | 187 | Open projects do some of the job |
+| Missing: partly covered | 186 | Open projects do some of the job |
 | Missing | 10 | Nothing open found |
 
 [method.md](method.md) explains how this is worked out and what nobody has tested.
@@ -767,7 +767,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **SimHub** | New, unproven | [RaceIQ](https://github.com/SpeedHQ/RaceIQ) (new) | AGPL-3.0 | Mac, Windows, Linux |  |  |
 | **Euro Truck Simulator 2** | Missing: partly covered | [Rigs of Rods](https://github.com/RigsOfRods/rigs-of-rods) | GPL-3.0 | Windows, Linux |  | Rigs of Rods has trucks. Long roads, cities and jobs are missing. |
 | **Farming Simulator** | New, unproven | [OpenAcre](https://github.com/OpenAcre-Project/OpenAcre) (new) | GPL-3.0 | Windows, Linux |  | OpenAcre is a very early game about living off a farm. |
-| **Kerbal Space Program** | Missing: partly covered | [Orbiter](https://github.com/orbitersim/orbiter) | MIT | Windows | [Open Space Program](https://github.com/TheOpenSpaceProgram/osp-magnum) (stopped) | Orbiter flies real spacecraft. Building your own is what Open Space Program wanted, and it has stopped. |
+| **Kerbal Space Program** | New, unproven | [Starwright](https://github.com/jsmith0475/Starwright) (new) | MIT | Web browser | [Orbiter](https://github.com/orbitersim/orbiter), [Open Space Program](https://github.com/TheOpenSpaceProgram/osp-magnum) (stopped) | Starwright does most of it in a browser, and started in November 2026. We are planning a desktop game, Kaputnik, at github.com/amiriteorg/kaputnik. |
 | **GSPro and E6 Connect** | New, unproven | [OpenTee](https://github.com/naymid/opentee) (new) | MIT | Windows |  |  |
 | **Algodoo and Interactive Physics** | Exists | [Step](https://github.com/KDE/step) | BSD | Windows, Linux |  |  |
 | **Labster and Gizmos** | Missing: partly covered | [AfriLab](https://github.com/ghwmelite-dotcom/AfriLab) (new) | MIT | Web browser |  | AfriLab has 29 experiments and is new. PhET's lessons are free to use, but their current code is no longer public. ([source](https://github.com/phetsims/phet-info)) |
