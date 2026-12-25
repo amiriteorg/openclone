@@ -9,7 +9,7 @@ week. Two routines keep up with that:
 | Does | Measures, and publishes what is certain | Reads, judges, and proposes changes |
 | Changes the site | By itself | Only after a person merges its pull request |
 
-Software and hardware go through the same routines. The catalogue doesn't list any hardware yet.
+Software and hardware go through the same routines.
 
 ## Every day
 

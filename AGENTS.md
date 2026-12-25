@@ -6,7 +6,7 @@
 - Mission: a free, open, good alternative to every paid tool, software and hardware. openclone is the
   catalogue that says what exists and what is missing, plus the skills and systems for building the
   missing ones with AI.
-- Focus: software first. The catalogue lists no hardware yet.
+- Focus: software first. The catalogue lists both, and what openclone builds first is all software.
 - Engines: Craft Anything for software, Bonkbuild for hardware. Never build a third. See
   `docs/engines.md`.
 - What to build, fork, maintain or help: `docs/build-list.md`. Never start a tool that isn't on it.
@@ -52,7 +52,7 @@
 
 ## Rules a change must not break
 
-- "Open" means every part of a repository is under an open source licence. `docs/method.md` has the
+- "Open" means every part of a repository is under an open source licence, or CC BY or BY-SA. `docs/method.md` has the
   definition. Loosening it is a product decision, not a fix.
 - Measured facts come from `fetch.py`. Never type a licence, star count or date by hand. A
   correction goes in `data/overrides.toml` with a reason and a source link.

@@ -13,7 +13,7 @@ openclone is two things: a catalogue of what already exists, and the skills and 
 
 ## Find an alternative
 
-[docs/catalogue.md](docs/catalogue.md) covers almost 500 paid tools and more than 1,000 open projects, sorted by category, with the licence and state of each project. It lists only software so far.
+[docs/catalogue.md](docs/catalogue.md) covers more than 850 paid tools and 1,700 open projects, with the licence and state of each project. It goes from office software, games and operating systems to robots, smart homes, lab gear and headsets.
 
 A tool only counts as covered when a project is open source all the way through and people still work on it. Where one exists and isn't good enough yet, the catalogue says what it lacks. Otherwise the tool is listed as missing. [How that's decided](docs/method.md).
 

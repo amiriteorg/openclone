@@ -15,9 +15,23 @@ Selling a second, commercial licence for the same code still counts as clean. Li
 use, hosting or competing do not. Model weights and content have their own licences, which this
 doesn't check.
 
+Circuit boards, machine parts, maps and pictures often come under Creative Commons instead of a software
+licence. BY, BY-SA and CC0 count as open, because anyone may use, change and sell the work. The
+[Open Definition](https://opendefinition.org/licenses/) lists them too. Versions with NC (no selling) or ND (no
+changes) don't count.
+
 `scripts/fetch.py` reads the licence files in each repository and `scripts/licences.py` classifies
 the text. Where that is wrong or not enough, `data/overrides.toml` holds the correction with its
 reason and source.
+
+## Games and hardware
+
+- **Games:** a project does the whole job when you can play it on its own, with its own pictures and levels. If it
+  needs the files of the paid game, it does part of the job.
+- **Hardware:** a project does the whole job when its design is open and you can build it or buy it. Software that
+  frees a device you own from its maker counts too, and the note says that you need the device.
+
+A game's pictures and music can have another licence than its code. The check reads the code's.
 
 ## What counts as looked after
 
@@ -83,8 +97,9 @@ started in 2026 and 51 have fewer than 50 stars. Nobody has tested them, so they
 
 Two things are still left out:
 
-- `fetch.py` reads GitHub, GitLab and Codeberg. Projects that live on SourceForge or their own site aren't
-  listed, such as OmegaT and Sweet Home 3D. The paid tools they replace aren't listed as missing either.
+- `fetch.py` reads GitHub, GitLab, Codeberg and other Gitea sites. Projects that live on SourceForge
+  or their own site aren't listed, such as OmegaT and Sweet Home 3D. The paid tools they replace
+  aren't listed as missing either.
 - Projects nobody described in English.
 
 If you know one we missed, add it.

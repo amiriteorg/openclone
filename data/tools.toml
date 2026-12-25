@@ -39,6 +39,10 @@ docuware = { name = "DocuWare and M-Files", pain = 3, effort = 1, full = ["paper
 resume-io = { name = "Resume.io and Zety", pain = 2, effort = 1, full = ["reactive-resume"] }
 mindmanager = { name = "MindManager and XMind", pain = 2, effort = 1, full = ["freeplane"] }
 final-draft = { name = "Final Draft", pain = 2, effort = 1, full = ["starc", "beat"], part = ["trelby"], note = "Beat is for the Mac only. Story Architect runs on Windows and Linux too." }
+trados = { name = "Trados and memoQ", pain = 3, effort = 2, full = ["matecat"] }
+qualtrics = { name = "Qualtrics", pain = 4, effort = 2, full = ["limesurvey"], part = ["formbricks"] }
+commcare = { name = "SurveyCTO and CommCare", pain = 2, effort = 1, full = ["odk-collect", "kobotoolbox"] }
+hotdocs = { name = "HotDocs and Contract Express", pain = 2, effort = 1, full = ["docassemble"] }
 
 [notes]
 title = "Notes, wikis and writing"
@@ -71,6 +75,7 @@ intercom = { name = "Intercom", pain = 4, effort = 3, full = ["chatwoot", "opend
 zendesk = { name = "Zendesk", pain = 5, effort = 2, full = ["zammad", "freescout", "frappe-helpdesk"], part = ["chatwoot", "libredesk"] }
 loom = { name = "Loom", pain = 4, effort = 2, full = ["cap"], part = ["obs", "screenity"] }
 wetransfer = { name = "WeTransfer Pro", pain = 2, effort = 1, full = ["send"] }
+teamspeak = { name = "TeamSpeak", pain = 2, effort = 1, full = ["mumble"] }
 
 [marketing]
 title = "Marketing, websites and publishing"
@@ -103,6 +108,8 @@ bynder = { name = "Bynder and Brandfolder", pain = 3, effort = 2, full = ["resou
 yodeck = { name = "Yodeck and ScreenCloud", pain = 2, effort = 1, full = ["xibo", "anthias"] }
 brandwatch = { name = "Brandwatch and Mention", pain = 3, effort = 4, part = ["openmagpie"], note = "OpenMagpie collects posts from a command line. Charts, alerts and a screen to work in are missing." }
 appsflyer = { name = "AppsFlyer and Branch", pain = 3, effort = 4, part = ["linkforty"], note = "Links into an app are covered. Counting which advert led to an install is not." }
+google-ad-manager = { name = "Google Ad Manager 360", pain = 3, effort = 1, full = ["revive-adserver"] }
+patreon = { name = "Patreon and Ko-fi", pain = 4, effort = 3, part = ["liberapay", "open-collective", "ghost"], note = "Liberapay takes regular gifts. Members' posts and downloads tied to payments are missing." }
 
 [projects]
 title = "Projects, tasks and time"
@@ -123,7 +130,7 @@ miro = { name = "Miro", pain = 5, effort = 4, coming = ["hycanvas"], part = ["ex
 [design]
 title = "Images and design"
 [design.tools]
-photoshop = { name = "Adobe Photoshop", pain = 5, effort = 5, asked = true, full = ["gimp", "krita"], coming = ["photocraft"], part = ["graphite"], do = "help", base = ["photocraft"], first = 4, why = "PhotoCraft calls itself alpha. First on its own list of gaps: PSD files that Photoshop always accepts, then speed.", short = true, note = "GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting.", source = "https://developer.gimp.org/core/roadmap/" }
+photoshop = { name = "Adobe Photoshop", pain = 5, effort = 5, asked = true, full = ["gimp", "krita"], coming = ["photocraft"], part = ["graphite", "compositor"], do = "help", base = ["photocraft"], first = 4, why = "PhotoCraft calls itself alpha. First on its own list of gaps: PSD files that Photoshop always accepts, then speed.", short = true, note = "GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting.", source = "https://developer.gimp.org/core/roadmap/" }
 lightroom = { name = "Adobe Lightroom", pain = 5, effort = 3, full = ["darktable", "rawtherapee"], coming = ["lightcraft"], part = ["rapidraw", "digikam"] }
 illustrator = { name = "Adobe Illustrator", pain = 5, effort = 3, asked = true, full = ["inkscape"], coming = ["vectorcraft"], part = ["graphite"], do = "help", base = ["vectorcraft"], first = 5, why = "VectorCraft calls itself alpha. Drawing and type work. Some of Illustrator's own files open with the wrong layer structure.", short = true, note = "Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine.", source = "https://inkscape.org/learn/faq/" }
 indesign = { name = "Adobe InDesign", pain = 4, effort = 4, full = ["scribus"], coming = ["designcraft"] }
@@ -141,13 +148,14 @@ photo-mechanic = { name = "Photo Mechanic and Aftershoot", pain = 2, effort = 2,
 helicon = { name = "Helicon Focus", pain = 1, effort = 1, full = ["shinestacker", "focus-stack"] }
 clip-studio = { name = "Clip Studio Paint", pain = 2, effort = 2, full = ["krita"] }
 electric-quilt = { name = "Electric Quilt", pain = 1, effort = 2, note = "Drawing quilt blocks, trying fabrics and printing the cutting plan." }
+pantone = { name = "Pantone Connect", pain = 3, effort = 4, note = "The HLC Colour Atlas gives open values for colours in print and on screen. An app for it, and printers who agree on it, are missing.", source = "https://www.freiefarbe.de/en/thema-farbe/hlc-colour-atlas/" }
 
 [threed]
-title = "3D, texturing and games"
+title = "3D and game making"
 [threed.tools]
 substance-painter = { name = "Adobe Substance 3D Painter", pain = 4, effort = 3, asked = true, full = ["armorpaint", "texturecraft"], coming = ["subcraft"], part = ["ucupaint", "material-maker", "blender"], do = "help", base = ["texturecraft"], first = 2, why = "TextureCraft paints, bakes and exports, and calls itself alpha. It can't open Painter's own projects yet. Until it is ready, ArmorPaint is the finished one.", note = "ArmorPaint is the finished one. TextureCraft works most like Painter and is a few months old." }
 substance-designer = { name = "Adobe Substance 3D Designer", pain = 3, effort = 2, full = ["material-maker"], coming = ["materialcraft"], part = ["blender"] }
-ai-mesh-cleanup = { name = "Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)", pain = 4, effort = 2, asked = true, coming = ["meshwright"], part = ["meshright", "curiomesh", "mesh-repair-mcp", "sculta", "meshlab", "pymeshlab", "pymeshfix", "blender", "autoremesher", "qremeshify", "quadriflow", "instant-meshes", "manifold", "xatlas", "meshoptimizer", "trimesh", "cgal", "meshlib"], do = "help", base = ["meshwright"], first = 3, why = "Nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It has no smoothing step and no Mac version. On our Mac it all ran except rebuilding in quads, which needs one library compiled.", note = "Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step." }
+ai-mesh-cleanup = { name = "Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)", pain = 4, effort = 2, asked = true, coming = ["meshwright"], part = ["meshright", "curiomesh", "mesh-repair-mcp", "sculta", "meshlab", "pymeshlab", "pymeshfix", "blender", "autoremesher", "qremeshify", "quadriflow", "instant-meshes", "manifold", "xatlas", "meshoptimizer", "trimesh", "cgal", "meshlib"], do = "help", base = ["meshwright"], first = 3, why = "Nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It is made for Windows and has no smoothing step. In our copy it runs on a Mac and on Linux too, and it smooths and bakes normal maps. Next we offer that to its owner.", note = "Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step." }
 maya = { name = "Maya, 3ds Max and Cinema 4D", pain = 5, effort = 4, full = ["blender"] }
 zbrush = { name = "ZBrush", pain = 3, effort = 4, coming = ["oxybrush"], part = ["blender"], note = "Very dense models and automatic retopology are behind." }
 houdini = { name = "Houdini", pain = 2, effort = 5, part = ["blender"], note = "Blender's node system covers a small part of it." }
@@ -169,8 +177,7 @@ live2d = { name = "Live2D Cubism", pain = 2, effort = 3, coming = ["umamo", "iki
 rive = { name = "Rive", pain = 2, effort = 4, coming = ["lumetrope"], part = ["lottie-tools"], note = "Lumetrope makes Lottie animations that react to the user. It is months old." }
 fmod = { name = "FMOD and Wwise", pain = 3, effort = 4, part = ["amplitude-audio"], note = "The sound engine exists. The app where a sound designer builds the mix does not." }
 playfab = { name = "PlayFab", pain = 2, effort = 2, full = ["nakama"] }
-roll20 = { name = "Roll20 and D&D Beyond", pain = 2, effort = 2, full = ["maptool", "planarally"], part = ["atlas-vtt"], note = "The table is covered. The official rule books are sold separately." }
-inkarnate = { name = "Inkarnate and Dungeondraft", pain = 1, effort = 2, part = ["fantasy-map-generator"], note = "It makes whole worlds by itself. Drawing your own town or dungeon with good artwork is missing." }
+unreal = { name = "Unreal Engine", pain = 3, effort = 4, part = ["godot", "o3de", "bevy", "stride"], note = "Godot covers most games. Unreal's lighting and its tools for huge worlds are missing." }
 
 [cad]
 title = "CAD, engineering and making"
@@ -180,7 +187,6 @@ solidworks = { name = "SolidWorks and Fusion", pain = 5, effort = 5, asked = tru
 revit = { name = "Revit", pain = 4, effort = 5, coming = ["bimcraft", "constructcraft"], part = ["bonsai", "freecad", "pascal"] }
 sketchup = { name = "SketchUp Pro", pain = 3, effort = 3, full = ["ingetrazo"], coming = ["sketchcraft"], part = ["pascal", "blender", "freecad"], note = "IngeTrazo opens SketchUp files. It is a few months old." }
 rhino = { name = "Rhino", pain = 2, effort = 5, coming = ["serpentine3d"], part = ["freecad", "blender"] }
-altium = { name = "Altium Designer", pain = 3, effort = 3, full = ["kicad"], coming = ["pcbcraft"] }
 simplify3d = { name = "Simplify3D", pain = 1, effort = 1, full = ["prusaslicer", "orcaslicer"] }
 mastercam = { name = "Mastercam", pain = 2, effort = 5, part = ["freecad", "grid-apps"], note = "Simple milling works in FreeCAD. Five-axis work and proven machine output are missing." }
 lightburn = { name = "LightBurn", pain = 2, effort = 2, full = ["meerk40t"], part = ["rayforge"] }
@@ -188,16 +194,16 @@ wilcom = { name = "Wilcom EmbroideryStudio", pain = 1, effort = 3, full = ["inks
 ansys = { name = "Ansys, Abaqus and COMSOL", pain = 3, effort = 5, coming = ["fieldcraft"], part = ["openfoam", "elmer", "calculix"] }
 bluebeam = { name = "Bluebeam Revu", pain = 3, effort = 3, full = ["open-pdf-studio"] }
 cricut = { name = "Cricut Design Space and Silhouette Studio", pain = 2, effort = 3, coming = ["stencilcraft"], part = ["inkscape-silhouette", "inkscape"] }
-eplan = { name = "EPLAN Electric", pain = 2, effort = 2, full = ["qelectrotech"] }
 ignition = { name = "Ignition and WinCC", pain = 3, effort = 2, full = ["fuxa"] }
 tia-portal = { name = "TIA Portal and CODESYS", pain = 3, effort = 5, part = ["openplc-editor", "beremiz"], note = "They program their own controllers, not Siemens or Rockwell ones." }
-pspice = { name = "OrCAD PSpice and Multisim", pain = 2, effort = 1, full = ["qucs-s"] }
 hysys = { name = "Aspen HYSYS", pain = 2, effort = 2, full = ["dwsim"] }
 etabs = { name = "ETABS and STAAD.Pro", pain = 3, effort = 5, part = ["pynite", "calculix"], note = "The maths exists. Building codes and a friendly app do not." }
 accumark = { name = "Gerber AccuMark", pain = 1, effort = 2, full = ["seamly2d"] }
+planner-5d = { name = "Planner 5D and RoomSketcher", pain = 3, effort = 2, full = ["openplan3d"], coming = ["3d-new-era-ai"], part = ["neonplan3d"] }
+vectorworks-landmark = { name = "Vectorworks Landmark and Realtime Landscaping", pain = 2, effort = 3, coming = ["open-garden-planner"], note = "It is for home gardens, and only for Windows." }
 
 [factory]
-title = "Factories, quality and electronics"
+title = "Factories and quality"
 [factory.tools]
 primavera = { name = "Primavera P6", pain = 3, effort = 3, full = ["libreplan"], part = ["ganttproject", "openproject"] }
 solidworks-pdm = { name = "SolidWorks PDM and Windchill", pain = 3, effort = 3, coming = ["easypdm"], part = ["odooplm", "docdokuplm"], note = "EasyPDM works with SolidWorks and FreeCAD and is a few months old. DocDokuPLM did more and stopped in 2021." }
@@ -206,18 +212,11 @@ mastercontrol = { name = "MasterControl and Greenlight Guru", pain = 3, effort =
 upkeep = { name = "UpKeep and Fiix", pain = 3, effort = 2, full = ["atlas-cmms"], note = "Atlas CMMS has web and phone apps. Its advanced features need a paid key." }
 doors = { name = "IBM DOORS and Jama", pain = 3, effort = 3, full = ["strictdoc"], part = ["doorstop"] }
 cameo = { name = "Enterprise Architect and Cameo", pain = 3, effort = 2, full = ["capella", "gaphor"], part = ["syson"] }
-anylogic = { name = "AnyLogic and FlexSim", pain = 2, effort = 4, full = ["jaamsim"], part = ["salabim"] }
-robodk = { name = "RoboDK", pain = 2, effort = 4, part = ["webots"], note = "Simulating a robot works. Writing programs for real factory arms does not." }
+anylogic = { name = "AnyLogic and FlexSim", pain = 2, effort = 4, full = ["jaamsim"], part = ["salabim", "netlogo", "mesa", "gama"] }
 geomagic = { name = "Geomagic Design X", pain = 2, effort = 4, coming = ["mesh2cad"], part = ["detessellate", "cloudcompare", "freecad"], note = "Turns a 3D scan back into an editable CAD part. mesh2cad finds simple shapes only." }
 polyworks = { name = "PolyWorks and GOM Inspect", pain = 2, effort = 4, part = ["cloudcompare"], note = "Comparing a scan with a drawing works. Tolerances and inspection reports do not." }
 moldflow = { name = "Moldflow", pain = 2, effort = 5, part = ["openinjmoldsim"], note = "The one project stopped in 2021. Its authors call it too awkward for normal industrial use.", source = "https://github.com/krebeljk/openInjMoldSim" }
 zemax = { name = "Zemax and CODE V", pain = 2, effort = 2, full = ["optiland"] }
-hfss = { name = "HFSS and CST", pain = 2, effort = 5, part = ["openems", "meep", "palace"], note = "The solvers exist. Drawing an antenna and reading the result in one app is missing." }
-cadence = { name = "Cadence and Synopsys", pain = 4, effort = 5, part = ["openroad", "klayout", "xschem", "magic-vlsi", "yosys"], note = "A digital chip can be made with these on older processes. The newest ones, and one app for it all, are out of reach." }
-vivado = { name = "Vivado and Quartus", pain = 3, effort = 5, part = ["yosys", "nextpnr", "icestudio"], note = "It works for Lattice, Gowin and a few other chips. The large AMD and Intel ones need the maker's own tool." }
-labview = { name = "LabVIEW", pain = 3, effort = 5, coming = ["labflow", "benchloom"], part = ["mylibrelab"], note = "LabFlow opens files made in LabVIEW. It is made for the Mac, and nobody has tested its Windows version. Benchloom runs on Windows and calls itself early." }
-canoe = { name = "CANoe and CANalyzer", pain = 2, effort = 2, full = ["ecubus-pro"], part = ["savvycan"] }
-keil = { name = "Keil MDK and IAR", pain = 3, effort = 2, full = ["platformio"], part = ["eide"] }
 civil-3d = { name = "Civil 3D", pain = 4, effort = 5, part = ["corridorroad", "freecad"], note = "CorridorRoad is one person's young add-on for FreeCAD. Roads, drains, earthworks and plans in one tool are missing." }
 agi32 = { name = "AGi32", pain = 2, effort = 4, part = ["radiance"], note = "The light calculation is covered. An app that a lighting planner can use is missing." }
 hap = { name = "Carrier HAP and IES VE", pain = 2, effort = 3, full = ["openstudio"], part = ["energyplus"] }
@@ -226,6 +225,8 @@ cabinet-vision = { name = "Cabinet Vision", pain = 2, effort = 3, coming = ["dow
 nicelabel = { name = "BarTender and NiceLabel", pain = 2, effort = 2, full = ["glabels"], part = ["zplab"] }
 i1profiler = { name = "i1Profiler", pain = 1, effort = 2, full = ["displaycal"] }
 onyx = { name = "ONYX and Caldera", pain = 2, effort = 4, note = "Driving a large printer: colour, tiling, cut lines and ink use." }
+simapro = { name = "SimaPro and LCA for Experts", pain = 2, effort = 1, full = ["openlca"] }
+manhattan = { name = "Manhattan and Blue Yonder", pain = 4, effort = 3, full = ["openboxes"], part = ["greaterwms"] }
 
 [video]
 title = "Video"
@@ -252,6 +253,14 @@ dragonframe = { name = "Dragonframe", pain = 1, effort = 2, full = ["eagle-anima
 resolume = { name = "Resolume and MadMapper", pain = 1, effort = 3, coming = ["phosphor-vj"], part = ["mapmap", "splash"], note = "Phosphor VJ mixes live and fits the picture to a building. It is months old." }
 touchdesigner = { name = "TouchDesigner", pain = 2, effort = 3, full = ["tixl", "cables"], part = ["ossia-score"] }
 grandma = { name = "grandMA and Lightkey", pain = 1, effort = 1, full = ["qlcplus"] }
+vizrt = { name = "Vizrt and XPression", pain = 3, effort = 3, full = ["casparcg", "spx"] }
+wowza = { name = "Wowza", pain = 2, effort = 1, full = ["mediamtx", "srs", "ovenmediaengine"] }
+eztitles = { name = "EZTitles", pain = 2, effort = 1, full = ["subtitle-edit", "aegisub"] }
+milestone = { name = "Milestone and Blue Iris", pain = 3, effort = 1, full = ["frigate", "zoneminder"] }
+teleprompters = { name = "Teleprompter Premium and PromptSmart", pain = 2, effort = 1, full = ["qprompt"] }
+stagetimer = { name = "Stagetimer", pain = 1, effort = 1, full = ["ontime"] }
+dslrbooth = { name = "dslrBooth", pain = 2, effort = 1, full = ["photobooth-app"] }
+stage-previz = { name = "Capture and WYSIWYG", pain = 2, effort = 3, part = ["blenderdmx"], note = "It works inside Blender. Libraries of real lamps and paperwork for the crew are thinner." }
 
 [audio]
 title = "Music and audio"
@@ -277,6 +286,8 @@ simply-piano = { name = "Simply Piano and Yousician", pain = 3, effort = 3, comi
 loopback = { name = "Loopback and SoundSource", pain = 2, effort = 1, full = ["background-music"], part = ["finetune", "blackhole"] }
 voicemod = { name = "Voicemod", pain = 1, effort = 2, full = ["vcclient"], part = ["avoc"] }
 krisp = { name = "Krisp", pain = 2, effort = 2, full = ["nonoise-mac", "getsu"], part = ["lull", "noise-suppression", "deepfilternet", "noisetorch"], note = "NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. Getsu installs VB-CABLE, a free driver that is closed source." }
+kemper = { name = "Kemper and Neural DSP", pain = 3, effort = 1, full = ["neural-amp-modeler", "aida-x"], part = ["guitarix"] }
+wideorbit = { name = "WideOrbit and other radio station software", pain = 2, effort = 1, full = ["azuracast", "rivendell", "libretime"] }
 
 [development]
 title = "Developer tools"
@@ -309,6 +320,7 @@ axe-devtools = { name = "axe DevTools Pro", pain = 2, effort = 1, full = ["acces
 siteimprove = { name = "Siteimprove and axe Monitor", pain = 3, effort = 2, full = ["equalify"], part = ["pa11y-dashboard", "oobee"], note = "This is about accessibility. Equalify needs an Amazon Web Services account. Siteimprove also checks links, spelling and search ranking." }
 crowdin = { name = "Crowdin and Lokalise", pain = 3, effort = 1, full = ["weblate", "pontoon"], part = ["tolgee"] }
 madcap = { name = "MadCap Flare and RoboHelp", pain = 2, effort = 4, part = ["dita-ot", "docusaurus"], note = "Publishing one text in many forms works. The editor a technical writer needs is missing." }
+cuda = { name = "NVIDIA CUDA", pain = 4, effort = 5, part = ["zluda", "adaptivecpp"], note = "ZLUDA runs programs made for CUDA on other chips. Not every program works yet.", source = "https://github.com/vosen/ZLUDA" }
 
 [hosting]
 title = "Hosting, data and operations"
@@ -349,6 +361,20 @@ pingdom = { name = "Pingdom and Cronitor", pain = 2, effort = 1, full = ["uptime
 infoblox = { name = "Infoblox and Device42", pain = 2, effort = 2, full = ["netbox"] }
 collibra = { name = "Collibra and Alation", pain = 4, effort = 2, full = ["openmetadata", "datahub"] }
 hex = { name = "Hex and Deepnote", pain = 2, effort = 2, full = ["marimo"] }
+amazon-s3 = { name = "Amazon S3", pain = 4, effort = 1, full = ["ceph", "seaweedfs", "garage", "rustfs"], note = "MinIO was the usual answer. Its owners closed the repository in 2026.", source = "https://github.com/minio/minio" }
+databricks = { name = "Databricks", pain = 5, effort = 3, full = ["apache-spark", "trino"], part = ["delta-lake", "apache-iceberg", "unity-catalog", "feast"] }
+dbt-cloud = { name = "dbt Cloud", pain = 3, effort = 1, full = ["dbt-core", "sqlmesh"] }
+informatica = { name = "Informatica and Talend", pain = 4, effort = 2, full = ["apache-nifi", "hop"], part = ["airbyte", "kestra"] }
+elastic = { name = "Elastic Cloud", pain = 4, effort = 1, full = ["opensearch"] }
+neo4j-enterprise = { name = "Neo4j Enterprise", pain = 3, effort = 2, full = ["janusgraph", "dgraph", "apache-age"], part = ["nebulagraph", "neo4j"] }
+influxdb-cloud = { name = "InfluxDB Cloud and kdb+", pain = 3, effort = 1, full = ["victoriametrics", "questdb"], part = ["timescaledb"] }
+planetscale = { name = "PlanetScale and Google Spanner", pain = 3, effort = 2, full = ["tidb", "vitess"], part = ["yugabytedb"] }
+monte-carlo = { name = "Monte Carlo and Bigeye", pain = 3, effort = 2, full = ["great-expectations", "elementary"] }
+trifacta = { name = "Tableau Prep and Trifacta", pain = 2, effort = 1, full = ["openrefine"] }
+lsf = { name = "IBM Spectrum LSF and PBS", pain = 2, effort = 1, full = ["slurm"] }
+f5 = { name = "F5 BIG-IP and NetScaler", pain = 4, effort = 2, full = ["haproxy"] }
+aws-iot = { name = "AWS IoT and Blynk", pain = 3, effort = 2, full = ["openremote"], part = ["magistrala", "mosquitto", "esphome"] }
+mobile-core = { name = "Ericsson and Nokia mobile networks", pain = 2, effort = 4, full = ["open5gs", "free5gc"], part = ["ocudu"], note = "Open5GS is the core and OCUDU the radio side. A network for a whole country needs far more." }
 
 [ai]
 title = "AI tools"
@@ -424,6 +450,9 @@ mambu = { name = "Mambu", pain = 2, effort = 3, full = ["fineract"] }
 bloomberg = { name = "Bloomberg Terminal", pain = 3, effort = 5, part = ["fincept", "openbb"], note = "The software exists. The live prices and the network of traders are what people pay for." }
 tradingview = { name = "TradingView", pain = 3, effort = 3, full = ["degenview"], part = ["openalgo"], note = "DegenView runs Pine Script on your own computer. It is a few months old." }
 revenuecat = { name = "RevenueCat", pain = 3, effort = 2, full = ["revenuedot", "openpurr"], part = ["wildberry"], note = "Both are months old. RevenueDot keeps some features paid." }
+sharetribe = { name = "Sharetribe and Mirakl", pain = 3, effort = 2, full = ["mercur"] }
+persefoni = { name = "Persefoni and Watershed", pain = 3, effort = 3, coming = ["carbonink"], part = ["openlca"] }
+chargepoint = { name = "ChargePoint and other charging networks", pain = 3, effort = 2, full = ["citrineos", "steve"], part = ["everest"] }
 
 [trades]
 title = "Clinics, trades and local businesses"
@@ -447,13 +476,19 @@ planswift = { name = "PlanSwift and Xactimate", pain = 2, effort = 3, coming = [
 hy-tek = { name = "Hy-Tek Meet Manager", pain = 1, effort = 2, full = ["swimclubmeet"] }
 boardeffect = { name = "Diligent and BoardEffect", pain = 2, effort = 3, part = ["openslides"], note = "Agendas, motions and votes are covered. Private board papers with notes and signatures are not." }
 fieldview = { name = "Climate FieldView", pain = 2, effort = 3, part = ["farmos", "ekylibre", "agopengps", "tania"], note = "Records and tractor guidance exist separately. Yield maps from the harvester are missing." }
+voting-machines = { name = "Dominion and ES&S voting machines", pain = 3, effort = 3, full = ["votingworks"] }
+seeclickfix = { name = "SeeClickFix", pain = 2, effort = 1, full = ["fixmystreet"] }
+engagementhq = { name = "EngagementHQ and Go Vocal", pain = 2, effort = 1, full = ["decidim", "consul-democracy"] }
+swiftly = { name = "Swiftly and other bus information", pain = 2, effort = 2, full = ["onebusaway"], part = ["opentripplanner"] }
+dispatch = { name = "Tyler and Motorola emergency dispatch", pain = 3, effort = 3, full = ["resgrid"] }
+pastperfect = { name = "PastPerfect and TMS", pain = 2, effort = 1, full = ["collectiveaccess", "omeka-s"] }
+preservica = { name = "Preservica", pain = 2, effort = 1, full = ["archivematica", "atom"] }
 
 [learning]
-title = "Health, schools and learning"
+title = "Schools and learning"
 [learning.tools]
 blackboard = { name = "Blackboard", pain = 4, effort = 2, full = ["moodle", "canvas-lms"] }
 teachable = { name = "Teachable and Kajabi", pain = 3, effort = 2, full = ["frappe-lms", "courselit"], part = ["moodle"] }
-epic = { name = "Clinic records (Athenahealth, SimplePractice)", pain = 4, effort = 5, full = ["openemr"], part = ["openmrs"] }
 duolingo = { name = "Duolingo Max", pain = 3, effort = 4, coming = ["freelingo"], part = ["linguacafe", "librelingo", "anki"], note = "FreeLingo writes its lessons with AI. Nobody has checked how well they teach." }
 kahoot = { name = "Kahoot!", pain = 2, effort = 1, full = ["classquiz"] }
 powerschool = { name = "PowerSchool", pain = 3, effort = 2, full = ["gibbon"] }
@@ -467,6 +502,10 @@ lanschool = { name = "LanSchool and NetSupport School", pain = 2, effort = 1, fu
 respondus = { name = "Respondus LockDown Browser", pain = 2, effort = 2, full = ["safe-exam-browser"] }
 smart-notebook = { name = "SMART Notebook", pain = 2, effort = 1, full = ["openboard"] }
 proloquo2go = { name = "Proloquo2Go", pain = 2, effort = 2, full = ["cboard"] }
+tynker = { name = "Tynker and CodeMonkey", pain = 2, effort = 1, full = ["scratch", "snap"], part = ["makecode"] }
+mymathlab = { name = "MyLab Math, ALEKS and WebAssign", pain = 4, effort = 2, full = ["webwork", "numbas", "imathas"] }
+ixl = { name = "IXL and Edmentum", pain = 3, effort = 3, part = ["kolibri"], note = "Kolibri brings free lessons to schools without internet. Practice that adapts to each child is missing." }
+duxbury = { name = "Duxbury Braille Translator", pain = 2, effort = 1, full = ["brailleblaster"] }
 
 [science]
 title = "Science, statistics and maps"
@@ -477,16 +516,26 @@ spss = { name = "SPSS", pain = 4, effort = 1, full = ["jamovi", "jasp"], part = 
 sas = { name = "SAS and Stata", pain = 4, effort = 3, full = ["r"] }
 graphpad-prism = { name = "GraphPad Prism and OriginPro", pain = 3, effort = 3, coming = ["helix-plots", "sigcurve"], part = ["labplot", "jamovi"], note = "Two projects from this year aim at Prism. Check their numbers before you publish." }
 chemdraw = { name = "ChemDraw", pain = 3, effort = 2, full = ["ketcher"] }
-snapgene = { name = "SnapGene", pain = 2, effort = 3, coming = ["pstash", "gatc"], part = ["ugene", "opencloning"], note = "Two plasmid editors from this year aim at all of it." }
-benchling = { name = "Benchling", pain = 3, effort = 4, part = ["elabftw", "scinote", "chemotion", "pstash"], note = "Notebooks are covered. Sequence design inside them is not." }
 nvivo = { name = "NVivo and MAXQDA", pain = 3, effort = 2, full = ["qualcoder"], part = ["taguette"] }
-arcgis = { name = "ArcGIS Pro", pain = 4, effort = 2, full = ["qgis"] }
-google-maps-platform = { name = "Google Maps Platform and Mapbox", pain = 4, effort = 4, part = ["maplibre", "protomaps", "valhalla", "nominatim"], note = "Maps, routes and search exist separately. Traffic and place data do not." }
 labware = { name = "LabWare", pain = 3, effort = 3, full = ["senaite"] }
-osirix = { name = "OsiriX MD", pain = 2, effort = 2, full = ["weasis", "ohif", "slicer"] }
-pixinsight = { name = "PixInsight", pain = 1, effort = 2, full = ["siril"] }
 covidence = { name = "Covidence", pain = 2, effort = 3, part = ["asreview"], note = "Choosing which papers to read is covered. Two people taking data out and settling differences is not." }
-medidata = { name = "Medidata Rave", pain = 3, effort = 3, full = ["libreclinica"] }
+gurobi = { name = "Gurobi, CPLEX and GAMS", pain = 3, effort = 3, full = ["highs", "scip", "or-tools"], part = ["pyomo", "jump"] }
+minitab = { name = "Minitab and JMP", pain = 3, effort = 2, full = ["jasp", "jamovi"], part = ["r", "minijmp"] }
+crystal-ball = { name = "Crystal Ball and @RISK", pain = 2, effort = 2, coming = ["openrisksim"] }
+gaussian = { name = "Gaussian and VASP", pain = 2, effort = 2, full = ["psi4", "quantum-espresso", "cp2k", "nwchem"], part = ["gpaw", "avogadro"] }
+materials-studio = { name = "Materials Studio", pain = 2, effort = 3, part = ["lammps", "gromacs", "avogadro"], note = "LAMMPS and GROMACS do the sums. One window that joins them is missing." }
+mcnp = { name = "MCNP", pain = 1, effort = 1, full = ["openmc", "geant4"] }
+highscore = { name = "HighScore Plus and TOPAS", pain = 1, effort = 1, full = ["gsas-ii"] }
+mestrenova = { name = "MestReNova", pain = 2, effort = 2, full = ["nmrium"] }
+logger-pro = { name = "Vernier Graphical Analysis and PASCO Capstone", pain = 2, effort = 2, part = ["phyphox", "tracker-video", "labplot"], note = "phyphox measures with the sensors in a phone. Reading the makers' own sensors is missing." }
+eprime = { name = "E-Prime and Gorilla", pain = 2, effort = 1, full = ["psychopy", "opensesame", "jspsych"] }
+tobii-pro = { name = "Tobii Pro and EyeLink", pain = 2, effort = 2, full = ["pupil"] }
+scholarone = { name = "ScholarOne and Editorial Manager", pain = 2, effort = 1, full = ["ojs"] }
+petrel = { name = "Petrel and Kingdom", pain = 3, effort = 2, full = ["opendtect"] }
+leapfrog = { name = "Leapfrog and Surpac", pain = 3, effort = 4, part = ["gempy", "loopstructural"], note = "They build the model of the ground, for programmers. Planning the mine is missing." }
+visual-modflow = { name = "Visual MODFLOW and GMS", pain = 2, effort = 2, full = ["modflow-6"], part = ["flopy"] }
+envi = { name = "ENVI and ERDAS Imagine", pain = 3, effort = 2, full = ["orfeo-toolbox"], part = ["qgis"] }
+terrascan = { name = "TerraScan and LAStools", pain = 2, effort = 1, full = ["pdal", "cloudcompare"] }
 
 [files]
 title = "Files, backup and virtual machines"
@@ -531,6 +580,7 @@ qustodio = { name = "Qustodio and Bark", pain = 3, effort = 4, part = ["screengu
 truecaller = { name = "Truecaller and RoboKiller", pain = 3, effort = 3, part = ["spamblocker", "spamsniper", "callguard"], note = "SpamBlocker is for Android and SpamSniper for the iPhone. Naming an unknown caller works only in India, with CallGuard." }
 incogni = { name = "Incogni and DeleteMe", pain = 3, effort = 2, full = ["auto-identity-remove"], part = ["openoptout"], note = "It asks data brokers in the United States to remove you. It is less than a year old." }
 mailstore = { name = "MailStore", pain = 2, effort = 1, full = ["mail-archiver", "open-archiver"] }
+maltego = { name = "Maltego", pain = 2, effort = 2, full = ["flowsint"] }
 
 [desktop]
 title = "Desktop utilities"
@@ -557,11 +607,12 @@ camscanner = { name = "CamScanner and Adobe Scan", pain = 3, effort = 1, full = 
 finereader = { name = "ABBYY FineReader", pain = 3, effort = 2, full = ["gimagereader"], part = ["ocrmypdf", "naps2", "umi-ocr"] }
 jaws = { name = "JAWS", pain = 3, effort = 1, full = ["nvda"] }
 speechify = { name = "Speechify", pain = 3, effort = 2, full = ["openreader"], part = ["readest"] }
+tobii-dynavox = { name = "Tobii Dynavox", pain = 3, effort = 1, full = ["optikey"] }
 
 [bundled]
 title = "Apps that come with your hardware"
 [bundled.tools]
-logi-options = { name = "Logitech Options+", pain = 4, effort = 2, full = ["mouser"], part = ["solaar", "linearmouse", "piper-mouse"], note = "Mouser remaps the MX mice and is less than a year old. Solaar covers more devices and is for Linux." }
+logi-options = { name = "Logitech Options+", pain = 4, effort = 2, full = ["openlogi", "mouser"], part = ["solaar", "linearmouse", "piper-mouse"], note = "OpenLogi and Mouser are both less than a year old, and OpenLogi says it may still change a lot. Solaar is older and for Linux." }
 icue = { name = "Razer Synapse and Corsair iCUE", pain = 3, effort = 3, coming = ["unsynapsed", "secretarybird"], part = ["openrgb", "openrazer", "ckb-next", "piper-mouse", "nagacontroller"], note = "Two new projects set buttons, macros and lights on Razer devices. For Corsair, buttons and macros work on Linux only." }
 stream-deck = { name = "Elgato Stream Deck app", pain = 2, effort = 1, full = ["opendeck", "companion"] }
 hp-smart = { name = "HP Smart and other printer apps", pain = 4, effort = 3, coming = ["inkvolt"], part = ["naps2", "pappl"], note = "Inkvolt shows ink, scans and copies with any brand, on Windows. It is months old." }
@@ -572,15 +623,14 @@ airserver = { name = "AirServer and Reflector", pain = 2, effort = 1, full = ["u
 betterdisplay = { name = "BetterDisplay", pain = 1, effort = 1, full = ["monitorcontrol"], part = ["crisp"] }
 garmin-connect = { name = "Fitbit, Whoop and Garmin apps", pain = 4, effort = 4, part = ["gadgetbridge"], note = "Gadgetbridge needs no account and supports many watches. It is for Android only." }
 obdeleven = { name = "OBDeleven and VCDS", pain = 2, effort = 3, full = ["caruspex"], part = ["openvehiclediag"], note = "Caruspex says it covers every brand. It is a few months old." }
+airdrop = { name = "AirDrop and Quick Share", pain = 3, effort = 1, full = ["localsend", "kde-connect"] }
+withings = { name = "Withings and Renpho scales", pain = 2, effort = 1, full = ["openscale"] }
+niimbot = { name = "Niimbot and other label printer apps", pain = 2, effort = 1, full = ["niimblue"] }
 
 [personal]
-title = "Home, media and personal life"
+title = "Personal life and hobbies"
 [personal.tools]
 google-photos = { name = "Google Photos and iCloud Photos", pain = 5, effort = 2, full = ["immich", "ente", "photoprism"] }
-plex-pass = { name = "Plex Pass", pain = 2, effort = 1, full = ["jellyfin"] }
-roon = { name = "Roon", pain = 1, effort = 3, full = ["lyrion", "music-assistant"], part = ["navidrome"], note = "Playing in every room works. Roon's notes and credits for each album are missing." }
-ring = { name = "Ring and Nest Aware", pain = 3, effort = 2, full = ["frigate", "zoneminder"] }
-control4 = { name = "Control4", pain = 2, effort = 2, full = ["home-assistant"] }
 ynab = { name = "YNAB", pain = 3, effort = 1, full = ["actual"], part = ["firefly"] }
 monarch = { name = "Monarch Money", pain = 3, effort = 2, full = ["sure"], part = ["firefly", "ghostfolio"] }
 splitwise = { name = "Splitwise Pro", pain = 1, effort = 1, full = ["spliit"] }
@@ -604,6 +654,373 @@ foreflight = { name = "ForeFlight", pain = 2, effort = 4, part = ["enroute", "av
 navionics = { name = "Navionics", pain = 2, effort = 2, full = ["opencpn"], note = "The plotter is open. Charts come from each country, and some are sold." }
 zwift = { name = "Zwift and TrainerRoad", pain = 3, effort = 4, coming = ["wattroom", "rezvivo", "veloforge", "penguin-pass"], part = ["auuki", "goldencheetah"], note = "Four projects from this year ride in 3D. WattRoom lets friends ride together." }
 hudl = { name = "Hudl and Dartfish", pain = 2, effort = 3, part = ["basketball-video-analyzer", "kinovea", "tracker-video"], note = "Tagging a whole match works for basketball. Other sports, and watching together online, are missing." }
-chessbase = { name = "ChessBase", pain = 1, effort = 1, full = ["en-croissant"] }
 ham-radio-deluxe = { name = "Ham Radio Deluxe", pain = 1, effort = 1, full = ["cqrlog"] }
 picturethis = { name = "PictureThis and Planta", pain = 3, effort = 3, coming = ["openplants"], note = "OpenPlants names plants on the phone itself. It is a few months old." }
+audible = { name = "Audible", pain = 4, effort = 3, part = ["audiobookshelf"], note = "It plays the audiobooks you have. Buying new ones is missing." }
+goodreads = { name = "Goodreads and StoryGraph", pain = 3, effort = 1, full = ["bookwyrm", "open-library"] }
+teslafi = { name = "TeslaFi and Tessie", pain = 2, effort = 1, full = ["teslamate"] }
+logten = { name = "LogTen", pain = 1, effort = 1, full = ["openpilotlog"] }
+beersmith = { name = "BeerSmith and Brewfather", pain = 1, effort = 1, full = ["brewtarget"] }
+traincontroller = { name = "TrainController and iTrain", pain = 1, effort = 1, full = ["jmri"] }
+
+[games]
+title = "Games"
+[games.tools]
+roll20 = { name = "Roll20 and D&D Beyond", pain = 2, effort = 2, full = ["maptool", "planarally"], part = ["atlas-vtt"], note = "The table is covered. The official rule books are sold separately." }
+inkarnate = { name = "Inkarnate and Dungeondraft", pain = 1, effort = 2, part = ["fantasy-map-generator"], note = "It makes whole worlds by itself. Drawing your own town or dungeon with good artwork is missing." }
+chessbase = { name = "ChessBase", pain = 1, effort = 1, full = ["en-croissant"] }
+minecraft = { name = "Minecraft", pain = 4, effort = 2, full = ["voxelibre", "luanti"], note = "VoxeLibre is the closest to Minecraft. It runs on Luanti, which has many other games too." }
+roblox = { name = "Roblox", pain = 4, effort = 4, part = ["luanti"], note = "Anyone can make and share worlds in Luanti. Simple building tools, free hosting and a way to pay creators are missing." }
+the-sims = { name = "The Sims", pain = 4, effort = 5, part = ["freeso"], note = "FreeSO rebuilds The Sims Online and needs that game's files." }
+stardew-valley = { name = "Stardew Valley and Animal Crossing", pain = 3, effort = 3, note = "We found only demos and unfinished copies." }
+terraria = { name = "Terraria", pain = 3, effort = 3, part = ["sandbox-2d"], note = "It is small and early." }
+factorio = { name = "Factorio and Satisfactory", pain = 3, effort = 4, part = ["mindustry", "shapez"], note = "Mindustry mixes factories with enemy waves, and shapez has only shapes. A big factory in 3D is missing." }
+civilization = { name = "Civilization", pain = 3, effort = 2, full = ["freeciv", "unciv"] }
+age-of-empires = { name = "Age of Empires", pain = 3, effort = 2, full = ["0ad"], part = ["openage"] }
+starcraft = { name = "StarCraft II and Command & Conquer", pain = 3, effort = 2, full = ["beyond-all-reason", "zero-k", "warzone-2100", "openhv"], part = ["openra"], note = "OpenRA plays the old Command & Conquer games with their own files." }
+warcraft-iii = { name = "Warcraft III", pain = 2, effort = 3, part = ["warsmash"], note = "Warsmash needs the files of a bought copy." }
+heroes = { name = "Heroes of Might and Magic", pain = 2, effort = 3, part = ["vcmi", "fheroes2"], note = "Both need the original game's files." }
+fire-emblem = { name = "Fire Emblem and Advance Wars", pain = 2, effort = 2, full = ["wesnoth"] }
+planet-coaster = { name = "Planet Coaster and RollerCoaster Tycoon", pain = 2, effort = 4, coming = ["freerct"], part = ["openrct2"], note = "OpenRCT2 needs the original game's files. FreeRCT has its own and is unfinished." }
+planet-zoo = { name = "Planet Zoo and Zoo Tycoon", pain = 2, effort = 4, part = ["openzt2"], note = "OpenZT2 rebuilds an old game's engine and needs its files." }
+transport-fever = { name = "Transport Fever", pain = 2, effort = 2, full = ["openttd", "simutrans"] }
+cities-skylines = { name = "Cities: Skylines", pain = 3, effort = 4, part = ["lincity-ng", "cytopia"], note = "Both are small and in an older style. A city with modern roads and traffic is missing." }
+diablo = { name = "Diablo", pain = 3, effort = 3, full = ["flare"], part = ["devilutionx"], note = "DevilutionX plays the first Diablo with its own files. Its licence isn't open source." }
+elder-scrolls = { name = "The Elder Scrolls", pain = 3, effort = 5, part = ["openmw", "daggerfall-unity"], note = "Both play older games in the series with their files. An open world of that size is missing." }
+doom = { name = "Doom and Quake", pain = 2, effort = 1, full = ["freedoom", "xonotic"], part = ["uzdoom"] }
+call-of-duty = { name = "Call of Duty and Battlefield", pain = 4, effort = 5, part = ["red-eclipse", "unvanquished", "hypersomnia"], note = "These are fast arena games. A modern military one with big maps is missing." }
+fortnite = { name = "Fortnite and PUBG", pain = 3, effort = 5, part = ["suroi"], note = "Suroi is a battle royale seen from above, in the browser." }
+mario-kart = { name = "Mario Kart", pain = 3, effort = 1, full = ["supertuxkart"] }
+super-mario = { name = "Super Mario", pain = 3, effort = 2, full = ["supertux"] }
+pokemon = { name = "Pokémon", pain = 4, effort = 4, coming = ["tuxemon"], part = ["pokemon-showdown"], note = "Tuxemon has its own monsters and an unfinished story. Showdown has only the battles." }
+worms = { name = "Worms", pain = 1, effort = 1, full = ["hedgewars"] }
+guitar-hero = { name = "Guitar Hero and Rock Band", pain = 2, effort = 2, full = ["yarg"] }
+beat-saber = { name = "Beat Saber", pain = 2, effort = 2, part = ["moon-rider"], note = "Moon Rider runs in the headset's browser. It has stopped." }
+ddr = { name = "Dance Dance Revolution", pain = 2, effort = 1, full = ["itgmania"], part = ["etterna"] }
+smule = { name = "Smule, KaraFun and SingStar", pain = 2, effort = 2, full = ["ultrastar-deluxe", "performous"], note = "You bring the songs." }
+magic-arena = { name = "Magic: The Gathering Arena", pain = 3, effort = 2, full = ["forge", "xmage"], part = ["cockatrice"], note = "The rules and thousands of cards work. The card names and pictures belong to Wizards of the Coast." }
+tabletop-simulator = { name = "Tabletop Simulator", pain = 2, effort = 3, coming = ["tabletop-club"], part = ["vassal"] }
+chess-com = { name = "Chess.com", pain = 4, effort = 1, full = ["lichess"] }
+gto-wizard = { name = "GTO Wizard and PioSOLVER", pain = 1, effort = 3, full = ["texassolver"] }
+football-manager = { name = "Football Manager", pain = 3, effort = 3, coming = ["openfootmanager"] }
+ea-fc = { name = "EA Sports FC and NBA 2K", pain = 4, effort = 5, part = ["google-research-football"], note = "Google's football game was made for research and has stopped." }
+rocket-league = { name = "Rocket League", pain = 2, effort = 4, part = ["nitroxide"], note = "Nitroxide is a small version for the first PlayStation." }
+pinball-fx = { name = "Pinball FX", pain = 1, effort = 1, full = ["visual-pinball"] }
+world-of-warcraft = { name = "World of Warcraft", pain = 3, effort = 5, coming = ["veloren"], part = ["ryzom-core", "azerothcore"], note = "Veloren has its own world and is still early. AzerothCore is a server for Warcraft's own game." }
+elite-dangerous = { name = "Elite Dangerous and EVE Online", pain = 2, effort = 3, part = ["pioneer", "oolite", "endless-sky", "naev"], note = "Each is for one player. A galaxy that players share is missing." }
+hearts-of-iron = { name = "Victoria and Hearts of Iron", pain = 2, effort = 4, part = ["project-alice", "openvic", "triplea"], note = "Project Alice and OpenVic need Victoria 2's files. TripleA is a board game about the same war." }
+anno = { name = "Anno and The Settlers", pain = 2, effort = 2, full = ["widelands"], part = ["return-to-the-roots"] }
+two-point-hospital = { name = "Two Point Hospital", pain = 1, effort = 3, part = ["corsixth"], note = "CorsixTH needs the files of Theme Hospital." }
+spore = { name = "Spore", pain = 1, effort = 3, coming = ["thrive"] }
+street-fighter = { name = "Street Fighter and Tekken", pain = 2, effort = 4, part = ["ikemen-go", "openbor"], note = "Both are engines. A finished game with its own fighters is missing." }
+among-us = { name = "Among Us", pain = 2, effort = 2, part = ["impostor"], note = "Impostor is only a server for the paid game." }
+jackbox = { name = "Jackbox Party Pack", pain = 2, effort = 2, coming = ["openpartygames", "lantern-party"], note = "Both are new and have only a few games." }
+rimworld = { name = "RimWorld", pain = 2, effort = 3, part = ["ingnomia"], note = "Ingnomia is a colony game in an older style." }
+project-zomboid = { name = "Project Zomboid", pain = 2, effort = 2, full = ["cataclysm-dda"], note = "Cataclysm is played in turns, and its pictures are simple." }
+slay-the-spire = { name = "Slay the Spire", pain = 2, effort = 2, part = ["slay-the-web", "end-of-eden"], note = "Both are small and still need more cards and monsters." }
+geoguessr = { name = "GeoGuessr", pain = 2, effort = 2, part = ["geoguess", "worldguessr"], note = "Both show Google's street pictures, which aren't open. Panoramax could take their place." }
+steam = { name = "Steam, Epic Games and GOG apps", pain = 4, effort = 4, part = ["lutris", "heroic", "playnite"], note = "They start and update games you bought elsewhere. An open shop that pays game makers is missing." }
+xbox = { name = "Xbox and PlayStation", pain = 4, effort = 4, part = ["bazzite", "chimeraos"], note = "They turn a computer into a games console. Games made only for the paid ones don't run." }
+retro-consoles = { name = "Analogue, Evercade and other retro consoles", pain = 2, effort = 1, full = ["retroarch", "batocera", "rocknix"], part = ["romm"], note = "You bring your own games." }
+geforce-now = { name = "GeForce NOW and Xbox Cloud Gaming", pain = 3, effort = 3, part = ["sunshine", "moonlight", "wolf"], note = "They send games from your own computer to other screens. Renting a fast one by the month is missing." }
+nitrado = { name = "Nitrado and other game server hosts", pain = 2, effort = 1, full = ["pterodactyl", "pelican"] }
+second-life = { name = "Second Life", pain = 2, effort = 3, full = ["opensimulator"], part = ["firestorm"] }
+rpg-maker = { name = "RPG Maker", pain = 2, effort = 3, coming = ["rpg-reactor"], part = ["gb-studio", "easyrpg"], note = "RPG Reactor opens RPG Maker projects and is unfinished. GB Studio needs no code and makes games like those of the first Game Boy." }
+world-anvil = { name = "World Anvil", pain = 1, effort = 2, part = ["kanka"], note = "Kanka's licence forbids selling it, so it isn't open source." }
+
+[simulation]
+title = "Simulators and physics"
+[simulation.tools]
+flight-simulator = { name = "Microsoft Flight Simulator and X-Plane", pain = 3, effort = 4, full = ["flightgear"], part = ["jsbsim"], note = "FlightGear flies well. Its scenery is far simpler." }
+air-manager = { name = "Air Manager and SPAD.neXt", pain = 1, effort = 1, full = ["mobiflight"] }
+liftoff = { name = "Liftoff and VelociDrone", pain = 1, effort = 3, coming = ["shramkogsfpv"], note = "It flies through scans of real places, in the browser." }
+train-simulator = { name = "Train Sim World and Train Simulator", pain = 2, effort = 3, full = ["open-rails", "openbve"] }
+beamng = { name = "BeamNG.drive", pain = 2, effort = 3, full = ["rigs-of-rods"] }
+iracing = { name = "iRacing and Assetto Corsa", pain = 3, effort = 4, part = ["vdrift", "stunt-rally"], note = "Measured tracks, real cars and fair online racing are missing." }
+simhub = { name = "SimHub", pain = 1, effort = 2, coming = ["raceiq"] }
+euro-truck-simulator = { name = "Euro Truck Simulator 2", pain = 3, effort = 4, part = ["rigs-of-rods"], note = "Rigs of Rods has trucks. Long roads, cities and jobs are missing." }
+farming-simulator = { name = "Farming Simulator", pain = 3, effort = 4, coming = ["openacre"], note = "OpenAcre is a very early game about living off a farm." }
+kerbal = { name = "Kerbal Space Program", pain = 2, effort = 4, part = ["orbiter", "open-space-program"], note = "Orbiter flies real spacecraft. Building your own is what Open Space Program wanted, and it has stopped." }
+gspro = { name = "GSPro and E6 Connect", pain = 2, effort = 3, coming = ["opentee"] }
+interactive-physics = { name = "Algodoo and Interactive Physics", pain = 2, effort = 2, full = ["step"] }
+labster = { name = "Labster and Gizmos", pain = 3, effort = 4, part = ["afrilab"], note = "AfriLab has 29 experiments and is new. PhET's lessons are free to use, but their current code is no longer public.", source = "https://github.com/phetsims/phet-info" }
+vissim = { name = "PTV Vissim and Aimsun", pain = 3, effort = 2, full = ["sumo"], part = ["matsim"] }
+legion = { name = "Legion and MassMotion", pain = 1, effort = 3, part = ["jupedsim"], note = "JuPedSim works out how a crowd moves. A window to draw the building in is missing." }
+carmaker = { name = "CarMaker and dSPACE ASM", pain = 2, effort = 4, part = ["carla", "esmini"] }
+dymola = { name = "Dymola and Simcenter Amesim", pain = 2, effort = 2, full = ["openmodelica"] }
+adams = { name = "Adams and RecurDyn", pain = 2, effort = 3, part = ["project-chrono"], note = "Chrono works out how machines move. A window to draw them in is missing." }
+ls-dyna = { name = "LS-DYNA and Radioss", pain = 3, effort = 3, coming = ["opencourant"], note = "Siemens closed OpenRadioss in October 2026. OpenCourant carries its code on.", source = "https://www.phoronix.com/news/openradioss-opencourant" }
+fluent = { name = "Ansys Fluent and STAR-CCM+", pain = 3, effort = 4, full = ["openfoam", "su2"], note = "Both work out the flow. Drawing and dividing up the model takes other tools." }
+pyrosim = { name = "PyroSim and Pathfinder", pain = 2, effort = 3, part = ["fds", "jupedsim"], note = "FDS works out how the fire spreads. A window to build the model in is missing." }
+cisco-modeling-labs = { name = "Cisco Modeling Labs and Packet Tracer", pain = 2, effort = 1, full = ["gns3", "containerlab"], note = "You need your own copies of the makers' software for some devices." }
+riverbed-modeler = { name = "Riverbed Modeler and QualNet", pain = 1, effort = 1, full = ["ns-3"], part = ["omnet"], note = "OMNeT++ is free only for teaching and research." }
+watergems = { name = "WaterGEMS and InfoWorks", pain = 2, effort = 3, part = ["epanet", "swmm"], note = "Both work out the pipes. Maps, water models of a whole city and live data are missing." }
+mike = { name = "MIKE and TUFLOW", pain = 2, effort = 2, full = ["anuga"] }
+homer = { name = "HOMER Pro", pain = 2, effort = 2, full = ["reopt"], part = ["sam", "pypsa"] }
+stella = { name = "Stella and Vensim", pain = 2, effort = 2, full = ["simlin"], part = ["pysd", "sdeverywhere"] }
+factory-io = { name = "Factory I/O and Emulate3D", pain = 2, effort = 3, coming = ["open-industry-project"] }
+ship-bridge = { name = "NAUTIS and other ship bridge simulators", pain = 1, effort = 3, full = ["bridge-command"] }
+simbionix = { name = "Simbionix and other surgery simulators", pain = 2, effort = 5, part = ["sofa"], note = "SOFA is a toolkit for making them." }
+
+[data]
+title = "Data, maps and media libraries"
+[data.tools]
+google-maps-platform = { name = "Google Maps Platform and Mapbox", pain = 4, effort = 4, part = ["maplibre", "protomaps", "valhalla", "nominatim"], note = "Maps, routes and search exist separately. Traffic and place data do not." }
+arcgis = { name = "ArcGIS Pro", pain = 4, effort = 2, full = ["qgis"] }
+scopus = { name = "Scopus and Web of Science", pain = 4, effort = 2, full = ["openalex"] }
+scifinder = { name = "SciFinder and Reaxys", pain = 3, effort = 5, part = ["open-reaction-database"], note = "It holds a small part of the reactions the paid ones do." }
+westlaw = { name = "Westlaw and LexisNexis", pain = 4, effort = 4, part = ["courtlistener"], note = "Decisions of courts in the United States are covered. Commentary and other countries aren't." }
+factiva = { name = "Factiva and Nexis", pain = 2, effort = 5, part = ["media-cloud"], note = "Media Cloud counts what the news writes about. The full articles are what people pay for." }
+statista = { name = "Statista", pain = 3, effort = 4, part = ["our-world-in-data"], note = "Health, energy, population and poverty are covered. Markets and companies aren't." }
+crunchbase = { name = "Crunchbase and PitchBook", pain = 4, effort = 4, note = "We found only lists of company names. Who invested, and how much, is missing." }
+costar = { name = "CoStar and Zillow", pain = 3, effort = 5, note = "We found only tools that copy the paid sites." }
+world-check = { name = "World-Check and Dow Jones Risk", pain = 2, effort = 3, part = ["opensanctions"], note = "The code is open. Companies pay for the data.", source = "https://www.opensanctions.org/licensing/" }
+i2 = { name = "i2 Analyst's Notebook and Palantir Gotham", pain = 3, effort = 4, part = ["openaleph", "flowsint"] }
+socrata = { name = "Socrata and Huwise", pain = 2, effort = 1, full = ["ckan"], part = ["datasette", "dataverse"] }
+shutterstock = { name = "Getty Images and Shutterstock", pain = 4, effort = 4, part = ["openverse"], note = "Openverse finds free pictures on many sites. New ones made to order are missing." }
+splice = { name = "Splice and Epidemic Sound", pain = 3, effort = 4, part = ["freesound"], note = "Freesound has sounds and short loops. Finished music for videos is missing." }
+adobe-fonts = { name = "Adobe Fonts", pain = 3, effort = 1, full = ["google-fonts", "fontsource"] }
+noun-project = { name = "Noun Project and Flaticon", pain = 2, effort = 1, full = ["iconify", "tabler-icons", "lucide"] }
+turbosquid = { name = "TurboSquid and Quixel Megascans", pain = 3, effort = 4, part = ["blenderkit"], note = "BlenderKit has many free models, for Blender. Some of it is paid." }
+sketchfab = { name = "Sketchfab and Thingiverse", pain = 2, effort = 2, full = ["manyfold"] }
+gracenote = { name = "Gracenote", pain = 1, effort = 1, full = ["musicbrainz"] }
+britannica = { name = "Britannica and World Book", pain = 2, effort = 1, full = ["mediawiki", "kiwix"], note = "MediaWiki runs Wikipedia. Kiwix keeps a copy of it that you can read offline." }
+weather-apis = { name = "AccuWeather and other weather services", pain = 2, effort = 1, full = ["open-meteo", "pirate-weather"], part = ["bright-sky"] }
+iqair = { name = "IQAir and BreezoMeter", pain = 1, effort = 2, part = ["openaq"] }
+flightradar24 = { name = "Flightradar24 and FlightAware", pain = 3, effort = 3, part = ["tar1090", "readsb", "adsb-lol"], note = "Live planes and past flights are covered. Timetables and delays aren't." }
+marinetraffic = { name = "MarineTraffic and VesselFinder", pain = 2, effort = 4, part = ["ais-catcher"], note = "It hears ships near your own aerial. Those far out at sea need satellites." }
+citymapper = { name = "Citymapper and Moovit", pain = 2, effort = 2, full = ["motis", "transitous"], part = ["opentripplanner"] }
+street-view = { name = "Google Street View", pain = 3, effort = 4, part = ["panoramax"], note = "Anyone can add pictures. Most so far are of France." }
+google-earth = { name = "Google Earth", pain = 2, effort = 3, part = ["marble", "cesiumjs"], note = "Sharp pictures of the whole world are the part that's missing." }
+earth-engine = { name = "Google Earth Engine and Sentinel Hub", pain = 3, effort = 4, part = ["open-data-cube", "openeo"], note = "Both work through satellite pictures on your own servers. The ready store of pictures is missing." }
+what3words = { name = "what3words", pain = 1, effort = 1, full = ["open-location-code"] }
+loqate = { name = "Loqate and Smarty", pain = 2, effort = 3, part = ["pelias", "photon", "libpostal", "openaddresses"], note = "Finding an address works. Proof that post arrives there is missing." }
+maxmind = { name = "MaxMind GeoIP", pain = 2, effort = 2, part = ["ip-location-db"], note = "It gathers free lists by country, city and network. The makers of the city list say their paid one is more exact.", source = "https://github.com/sapics/ip-location-db" }
+nutritionix = { name = "Nutritionix and Edamam", pain = 2, effort = 1, full = ["open-food-facts"] }
+opta = { name = "Opta and Sportradar", pain = 2, effort = 5, part = ["football-json"], note = "Football results only. Every pass and shot, live, is what people pay for." }
+
+[platforms]
+title = "Operating systems and platforms"
+[platforms.tools]
+windows = { name = "Microsoft Windows", pain = 5, effort = 3, full = ["linux-mint", "kde-plasma", "bazzite"], part = ["reactos", "wine"], note = "These are Linux. Wine runs many Windows programs on it, but not all." }
+macos = { name = "macOS", pain = 4, effort = 3, full = ["elementary-os", "gnome", "omarchy"], part = ["asahi-linux", "darling"], note = "Asahi puts Linux on some of Apple's own Macs." }
+chromeos = { name = "ChromeOS", pain = 3, effort = 2, full = ["bluefin"], part = ["openfyde"] }
+ios = { name = "iOS and Google's Android", pain = 5, effort = 4, full = ["grapheneos", "lineageos"], part = ["microg", "nura", "phosh"], short = true, note = "They run on certain phones. Some bank apps refuse to start on them.", source = "https://grapheneos.org/usage#banking-apps" }
+app-store = { name = "App Store and Google Play", pain = 4, effort = 4, part = ["f-droid", "obtainium", "accrescent", "zapstore", "aurora-store"], note = "Open apps for Android are covered. Selling apps, and iPhones, aren't." }
+carplay = { name = "CarPlay and Android Auto screens", pain = 3, effort = 2, full = ["headunit-revived"], part = ["openauto", "opendsh"] }
+active-directory = { name = "Microsoft Active Directory", pain = 5, effort = 3, full = ["samba", "univention", "freeipa"], part = ["kanidm"] }
+synology = { name = "Synology and QNAP storage", pain = 4, effort = 2, full = ["truenas", "openmediavault"], part = ["cockpit", "casaos"] }
+unifi = { name = "UniFi and other router software", pain = 4, effort = 2, full = ["openwrt"], part = ["openwisp"] }
+cisco-ios = { name = "Cisco IOS and Junos", pain = 4, effort = 4, full = ["vyos", "sonic"], part = ["frrouting"], note = "VyOS runs on ordinary computers. SONiC runs on certain data centre switches." }
+qnx = { name = "VxWorks and QNX", pain = 3, effort = 2, full = ["zephyr", "nuttx", "threadx", "freertos"] }
+ami = { name = "AMI and Insyde firmware", pain = 3, effort = 4, part = ["coreboot", "edk2"], note = "coreboot replaces the start-up software on certain boards." }
+ilo = { name = "Dell iDRAC and HPE iLO", pain = 3, effort = 4, part = ["openbmc"], note = "OpenBMC is for people who build servers. You can't easily put it on a Dell or an HPE." }
+aws = { name = "Amazon Web Services", pain = 5, effort = 5, part = ["openstack", "cloudstack"], note = "You run these on your own machines. Renting by the minute is what people pay for." }
+
+[smarthome]
+title = "Smart home and TV"
+[smarthome.tools]
+control4 = { name = "Control4", pain = 2, effort = 2, full = ["home-assistant"] }
+ring = { name = "Ring and Nest Aware", pain = 3, effort = 2, full = ["frigate", "zoneminder"] }
+roon = { name = "Roon", pain = 1, effort = 3, full = ["lyrion", "music-assistant"], part = ["navidrome"], note = "Playing in every room works. Roon's notes and credits for each album are missing." }
+plex-pass = { name = "Plex Pass", pain = 2, effort = 1, full = ["jellyfin"] }
+smartthings = { name = "SmartThings, Apple Home and Google Home", pain = 4, effort = 1, full = ["home-assistant", "openhab", "iobroker", "domoticz", "gladys"], part = ["homebridge", "matterbridge"] }
+alexa = { name = "Alexa and Google Home speakers", pain = 4, effort = 4, coming = ["home-assistant-voice", "openvoiceos"], part = ["willow"], note = "Home Assistant sells a speaker for this and calls it a preview.", source = "https://www.home-assistant.io/voice-pe/" }
+ifttt = { name = "IFTTT", pain = 2, effort = 1, full = ["nodered", "home-assistant"] }
+tuya = { name = "Tuya and Smart Life", pain = 4, effort = 2, full = ["esphome", "tasmota"], part = ["tuya-local"], note = "You put new software on the device. Some must be opened to do it." }
+hue = { name = "Philips Hue", pain = 3, effort = 1, full = ["zigbee2mqtt", "diyhue"], part = ["wled"] }
+sonos = { name = "Sonos", pain = 4, effort = 3, full = ["snapcast", "music-assistant"], note = "They play the same music in every room on speakers you already have." }
+apple-tv = { name = "Apple TV, Roku and Fire TV", pain = 4, effort = 4, full = ["kodi", "libreelec"], part = ["plasma-bigscreen"], note = "They play your own films well. Paid services such as Netflix are the weak side." }
+nest-thermostat = { name = "Nest and ecobee thermostats", pain = 4, effort = 3, part = ["otgateway", "hestiapi", "smart-thermostat"], note = "OTGateway controls boilers that speak OpenTherm. A finished thermostat is missing." }
+simplisafe = { name = "ADT and SimpliSafe", pain = 4, effort = 2, full = ["alarmo"], note = "It runs inside Home Assistant. Guards who come when it rings aren't included." }
+wyze = { name = "Wyze and Reolink cameras", pain = 3, effort = 2, full = ["thingino", "openipc"], note = "They replace the software in certain cameras." }
+myq = { name = "Chamberlain myQ", pain = 2, effort = 1, full = ["ratgdo"] }
+august-lock = { name = "August and Yale smart locks", pain = 3, effort = 4, part = ["homekey-esp32", "ultrawidelock"], note = "Both are for people who build their own lock. A finished one is missing." }
+nanit = { name = "Nanit and Owlet", pain = 2, effort = 3, part = ["openbabymonitor"], note = "It sends sound and pictures, and its maker has little time for it. Watching breath and sleep is missing." }
+roborock = { name = "Roborock and other robot vacuum apps", pain = 4, effort = 2, full = ["valetudo"], note = "It cuts supported vacuums off from the maker's servers. Check that yours is on the list.", source = "https://valetudo.cloud/pages/general/supported-robots/" }
+automower = { name = "Husqvarna Automower", pain = 3, effort = 3, part = ["openmower", "sunray"], note = "You rebuild a mower you buy, with this software. OpenMower's circuit boards may not be sold.", source = "https://github.com/ClemensElflein/OpenMower#license" }
+rachio = { name = "Rachio and Hunter sprinklers", pain = 2, effort = 1, full = ["opensprinkler"] }
+ambient-weather = { name = "Ambient Weather and Davis", pain = 1, effort = 1, full = ["weewx"] }
+sense = { name = "Sense and Emporia", pain = 2, effort = 1, full = ["emoncms"] }
+enphase = { name = "Enphase and Hoymiles", pain = 2, effort = 3, part = ["opendtu", "openems-energy"], note = "OpenDTU reads Hoymiles and two related makes." }
+powerwall = { name = "Tesla Powerwall", pain = 3, effort = 4, part = ["battery-emulator", "openems-energy", "evcc"], note = "Battery-Emulator turns the battery of an old electric car into one for the house. A finished one is missing." }
+wallbox = { name = "Wallbox and ChargePoint Home", pain = 3, effort = 2, full = ["openevse"], part = ["evcc"] }
+ets = { name = "KNX ETS", pain = 2, effort = 3, coming = ["xknx-editor", "baccata"], note = "Both are new and unfinished." }
+niagara = { name = "Niagara Framework and Metasys", pain = 3, effort = 4, part = ["volttron", "openems-energy"], note = "They read and control heating and power. Tools for the people who set up a whole building are missing." }
+
+[vr]
+title = "VR, AR and smart glasses"
+[vr.tools]
+horizon-os = { name = "Meta Horizon OS and visionOS", pain = 3, effort = 5, part = ["monado", "stardust-xr"], note = "They run on a Linux computer that the headset is plugged into. Nothing finished replaces the software inside a headset." }
+steamvr = { name = "SteamVR", pain = 3, effort = 3, full = ["monado"], part = ["wivrn", "opencomposite", "xrizer"] }
+virtual-desktop = { name = "Virtual Desktop and Immersed", pain = 3, effort = 1, full = ["alvr", "wivrn"], part = ["wayvr"] }
+vrchat = { name = "VRChat and Rec Room", pain = 3, effort = 3, full = ["overte"], part = ["hubs", "vircadia"] }
+vive-tracker = { name = "Vive Tracker and other body tracking", pain = 2, effort = 1, full = ["slimevr"] }
+face-tracking = { name = "Face and eye tracking for VR", pain = 2, effort = 3, part = ["vrcfacetracking", "eyetrackvr", "babble"], note = "EyeTrackVR and Babble may not be used for business, so they aren't open source." }
+quest = { name = "Meta Quest and Steam Frame", pain = 3, effort = 5, part = ["relativty", "north-star", "hadesvr"], note = "You build these headsets yourself, and all three have stopped." }
+manus = { name = "MANUS and HaptX gloves", pain = 1, effort = 3, part = ["lucidgloves"], note = "You print and build them. The project has stopped." }
+gravity-sketch = { name = "Gravity Sketch and ShapesXR", pain = 2, effort = 3, part = ["open-brush", "open-blocks"], note = "Painting and simple shapes work. Exact curves and working with others are missing." }
+vuforia = { name = "Vuforia and Wikitude", pain = 3, effort = 2, full = ["8th-wall"], part = ["ar-js", "mindar", "artoolkitx", "viroreact"] }
+cenariovr = { name = "CenarioVR and other VR training", pain = 2, effort = 3, part = ["a-frame", "vr-builder", "stereokit"] }
+matterport = { name = "Matterport", pain = 4, effort = 4, part = ["pannellum", "photo-sphere-viewer", "supersplat"], note = "They show rooms you have already captured. Scanning a home and getting its floor plan is missing." }
+polycam = { name = "Polycam and Luma AI", pain = 3, effort = 3, part = ["brush", "opensplat", "nerfstudio", "supersplat"], note = "They build the 3D scene on a computer. An app that scans with the phone is missing." }
+xreal = { name = "XREAL and VITURE glasses software", pain = 2, effort = 2, full = ["breezy-desktop"], part = ["xrlinuxdriver"] }
+ray-ban-meta = { name = "Ray-Ban Meta and Even Realities", pain = 3, effort = 4, part = ["mentraos", "frame", "omi"], note = "MentraOS runs apps on several makes. Frame's design is open, and nobody has worked on it this year." }
+trackir = { name = "TrackIR and Tobii Eye Tracker 5", pain = 2, effort = 1, full = ["opentrack"], part = ["aitrack", "openfov"] }
+
+[robots]
+title = "Robots and drones"
+[robots.tools]
+robodk = { name = "RoboDK", pain = 2, effort = 4, part = ["webots"], note = "Simulating a robot works. Writing programs for real factory arms does not." }
+coppeliasim = { name = "CoppeliaSim and Isaac Sim", pain = 3, effort = 1, full = ["gazebo", "webots", "mujoco"], part = ["genesis", "newton", "drake", "pybullet"] }
+moveit-pro = { name = "MoveIt Pro and Intrinsic Flowstate", pain = 2, effort = 3, part = ["moveit", "nav2", "ros"], note = "The parts for moving arms and vehicles are there, for programmers. Building a task by hand on the screen is missing." }
+foxglove = { name = "Foxglove", pain = 2, effort = 1, full = ["lichtblick", "plotjuggler"], part = ["rerun"] }
+formant = { name = "Formant and MiR Fleet", pain = 2, effort = 3, part = ["open-rmf", "transitive", "viam"] }
+skild = { name = "Skild AI and other robot brains", pain = 2, effort = 5, part = ["lerobot", "openpi"], note = "They teach one robot one job. A model that works on any robot is still research." }
+universal-robots = { name = "Universal Robots and FANUC arms", pain = 4, effort = 4, part = ["parol6", "faze4", "thor"], note = "These are small arms you print and build. A strong one that's safe beside people is missing." }
+franka = { name = "Franka and Kinova arms", pain = 2, effort = 2, full = ["openarm", "so-101"], part = ["aloha"] }
+spot = { name = "Boston Dynamics Spot and Unitree Go2", pain = 3, effort = 5, part = ["opencat", "mini-pupper", "open-dynamic-robot"], note = "These are small robots for learning. One that carries things outdoors is missing." }
+humanoids = { name = "Figure, Optimus and Unitree G1", pain = 3, effort = 5, coming = ["asimov", "roboto-origin"], part = ["berkeley-humanoid-lite", "toddlerbot", "open-duck-mini", "reachy-mini"] }
+motor-drives = { name = "maxon and Elmo motor drives", pain = 2, effort = 2, full = ["moteus"], part = ["odrive", "vesc", "simplefoc"] }
+dji = { name = "DJI drones", pain = 4, effort = 4, part = ["ardupilot", "px4", "betaflight", "inav", "expresslrs"], note = "They fly drones you put together yourself. One that's as easy as a DJI is missing." }
+ugcs = { name = "UgCS and DJI Pilot", pain = 2, effort = 1, full = ["qgroundcontrol", "mission-planner"], part = ["ardudeck"] }
+dronedeploy = { name = "DroneDeploy and Pix4D", pain = 3, effort = 2, full = ["webodm"], part = ["qgroundcontrol"] }
+dji-fpv = { name = "DJI and HDZero video for drones", pain = 2, effort = 3, full = ["openhd"], part = ["openipc"] }
+lego-spike = { name = "LEGO SPIKE and Mindstorms", pain = 2, effort = 1, full = ["pybricks"], note = "LEGO Education has retired SPIKE. Pybricks runs on its hubs.", source = "https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678/" }
+autopilot = { name = "Tesla Autopilot and Super Cruise", pain = 3, effort = 3, full = ["openpilot"], note = "It steers and brakes in supported cars. You have to watch the road.", source = "https://github.com/commaai/openpilot" }
+waymo = { name = "Waymo and Mobileye", pain = 3, effort = 5, part = ["autoware", "apollo"] }
+da-vinci = { name = "da Vinci surgical robot", pain = 3, effort = 5, part = ["dvrk"], note = "It runs old da Vinci robots for research, never on people." }
+
+[electronics]
+title = "Electronics and power"
+[electronics.tools]
+altium = { name = "Altium Designer", pain = 3, effort = 3, full = ["kicad"], coming = ["pcbcraft"], part = ["fritzing"] }
+pspice = { name = "OrCAD PSpice and Multisim", pain = 2, effort = 1, full = ["qucs-s"] }
+hfss = { name = "HFSS and CST", pain = 2, effort = 5, part = ["openems", "meep", "palace"], note = "The solvers exist. Drawing an antenna and reading the result in one app is missing." }
+eplan = { name = "EPLAN Electric", pain = 2, effort = 2, full = ["qelectrotech"] }
+cadence = { name = "Cadence and Synopsys", pain = 4, effort = 5, part = ["openroad", "klayout", "xschem", "magic-vlsi", "yosys"], note = "A digital chip can be made with these on older processes. The newest ones, and one app for it all, are out of reach." }
+vivado = { name = "Vivado and Quartus", pain = 3, effort = 5, part = ["yosys", "nextpnr", "icestudio"], note = "It works for Lattice, Gowin and a few other chips. The large AMD and Intel ones need the maker's own tool." }
+labview = { name = "LabVIEW", pain = 3, effort = 5, coming = ["labflow", "benchloom"], part = ["mylibrelab"], note = "LabFlow opens files made in LabVIEW. It is made for the Mac, and nobody has tested its Windows version. Benchloom runs on Windows and calls itself early." }
+canoe = { name = "CANoe and CANalyzer", pain = 2, effort = 2, full = ["ecubus-pro"], part = ["savvycan"] }
+keil = { name = "Keil MDK and IAR", pain = 3, effort = 2, full = ["platformio"], part = ["eide"] }
+flux = { name = "Flux", pain = 2, effort = 2, full = ["tscircuit", "atopile"], coming = ["kelvin"], note = "tscircuit and atopile describe a board in code. Kelvin draws it." }
+proteus = { name = "Proteus and Wokwi", pain = 2, effort = 2, full = ["simulide"], part = ["circuitjs", "avr8js"] }
+keysight-ads = { name = "Keysight ADS and AWR", pain = 2, effort = 4, part = ["qucs-s", "scikit-rf", "openems"] }
+lumerical = { name = "Ansys Lumerical and RSoft", pain = 2, effort = 3, part = ["meep", "gdsfactory", "fdtdx"], note = "The solvers exist, for programmers." }
+j-link = { name = "SEGGER J-Link and TRACE32", pain = 2, effort = 1, full = ["openocd", "probe-rs"], part = ["black-magic-probe"] }
+saleae = { name = "Saleae Logic", pain = 2, effort = 1, full = ["pulseview", "logicanalyzer"] }
+oscilloscopes = { name = "Tektronix and PicoScope", pain = 3, effort = 3, full = ["thunderscope", "haasoscopepro"], part = ["ngscopeclient", "openhantek", "openosc"] }
+network-analysers = { name = "Keysight and Rohde & Schwarz network analysers", pain = 2, effort = 3, full = ["librevna"], part = ["nanovna"] }
+usrp = { name = "USRP and other software radios", pain = 2, effort = 1, full = ["hackrf", "gnu-radio"], part = ["sdrpp", "sdrangel"] }
+multimeters = { name = "Fluke multimeters", pain = 3, effort = 3, coming = ["hydrameter"] }
+plecs = { name = "PLECS and PSIM", pain = 2, effort = 2, full = ["geckocircuits"] }
+motor-cad = { name = "Ansys Motor-CAD and JMAG", pain = 2, effort = 3, part = ["pyleecan", "xfemm"] }
+autolion = { name = "GT-AutoLion and Battery Design Studio", pain = 1, effort = 2, full = ["pybamm"] }
+harnesses = { name = "Capital and RapidHarness", pain = 2, effort = 3, part = ["wireviz", "harness-designer"], note = "WireViz draws a cable from a text file." }
+etap = { name = "ETAP and PSS/E", pain = 3, effort = 4, part = ["pandapower", "pypsa", "powsybl", "opendss"], note = "They do the sums. Drawing a network and clicking through a study is missing." }
+pscad = { name = "PSCAD and EMTP", pain = 2, effort = 3, part = ["dpsim"] }
+easypower = { name = "EasyPower and SKM PowerTools", pain = 3, effort = 3, part = ["pandapower"], note = "Short circuits are covered. Arc flash studies and their labels are missing." }
+
+[biology]
+title = "Biology and medicine"
+[biology.tools]
+snapgene = { name = "SnapGene", pain = 2, effort = 3, coming = ["pstash", "gatc"], part = ["ugene", "opencloning"], note = "Two plasmid editors from this year aim at all of it." }
+benchling = { name = "Benchling", pain = 3, effort = 4, part = ["elabftw", "scinote", "chemotion", "pstash"], note = "Notebooks are covered. Sequence design inside them is not." }
+osirix = { name = "OsiriX MD", pain = 2, effort = 2, full = ["weasis", "ohif", "slicer"] }
+medidata = { name = "Medidata Rave", pain = 3, effort = 3, full = ["libreclinica"] }
+epic = { name = "Clinic records (Athenahealth, SimplePractice)", pain = 4, effort = 5, full = ["openemr"], part = ["openmrs"] }
+geneious = { name = "Geneious and CLC Genomics", pain = 3, effort = 3, full = ["ugene"], part = ["igv", "jbrowse"] }
+basespace = { name = "DNAnexus and BaseSpace", pain = 3, effort = 1, full = ["galaxy", "nextflow"], part = ["snakemake"] }
+imaris = { name = "Imaris and arivis", pain = 3, effort = 3, full = ["fiji", "napari"], part = ["ilastik", "cellpose", "omero", "webknossos"] }
+harmony = { name = "Harmony and MetaXpress", pain = 2, effort = 2, full = ["cellprofiler"] }
+halo = { name = "HALO and Visiopharm", pain = 2, effort = 2, full = ["qupath"] }
+metamorph = { name = "MetaMorph and NIS-Elements", pain = 2, effort = 1, full = ["micro-manager"] }
+flowjo = { name = "FlowJo and FCS Express", pain = 3, effort = 3, part = ["flowkit", "easyflowq"] }
+cryosparc = { name = "cryoSPARC", pain = 2, effort = 1, full = ["relion"] }
+alphafold = { name = "AlphaFold 3", pain = 2, effort = 2, full = ["boltz", "openfold3", "chai-1"], part = ["colabfold"] }
+schrodinger = { name = "Schrödinger and MOE", pain = 3, effort = 4, part = ["autodock-vina", "gnina", "openmm", "gromacs", "rdkit"], note = "Each does one step, from the command line. One window that joins them is missing." }
+pymol = { name = "PyMOL", pain = 2, effort = 1, full = ["molstar", "pymol-open-source"] }
+mass-spectrometry = { name = "Compound Discoverer and MassLynx", pain = 2, effort = 2, full = ["mzmine", "openms"], part = ["proteowizard"] }
+biorender = { name = "BioRender", pain = 3, effort = 3, part = ["bioicons", "inkscape"], note = "Bioicons has the pictures and Inkscape draws. One app with both is missing." }
+ethovision = { name = "EthoVision and ANY-maze", pain = 2, effort = 1, full = ["deeplabcut", "boris"], part = ["sleap", "animalta", "bonsai-rx"] }
+pclamp = { name = "pCLAMP and other nerve recording software", pain = 1, effort = 2, full = ["open-ephys-gui", "stimfit"], part = ["spikeinterface"] }
+besa = { name = "BESA and BrainVision Analyzer", pain = 2, effort = 2, full = ["eeglab", "mne"] }
+emotiv = { name = "Emotiv and other brainwave headsets", pain = 1, effort = 2, part = ["openbci"] }
+mimics = { name = "Mimics", pain = 2, effort = 1, full = ["invesalius", "slicer"] }
+exocad = { name = "exocad and 3Shape", pain = 3, effort = 4, coming = ["apex-dentalcraft"] }
+treatment-planning = { name = "Eclipse and RayStation", pain = 2, effort = 5, part = ["matrad", "pyradplan"], note = "Both are for research and teaching, never for treating people." }
+oracle-health = { name = "Epic and Oracle Health", pain = 5, effort = 5, part = ["bahmni", "open-hospital", "openmrs"], note = "They run smaller hospitals in many countries. A system for a large one is missing." }
+sectra = { name = "Sectra and other X-ray archives", pain = 3, effort = 1, full = ["orthanc", "dcm4chee"] }
+rhapsody = { name = "Rhapsody and Mirth Connect", pain = 2, effort = 1, full = ["open-integration-engine"], note = "NextGen closed Mirth Connect. This is its last open version, carried on.", source = "https://github.com/OpenIntegrationEngine/engine" }
+dexcom = { name = "Dexcom and FreeStyle Libre apps", pain = 4, effort = 1, full = ["xdrip", "nightscout"] }
+insulin-pumps = { name = "Omnipod 5 and Control-IQ", pain = 4, effort = 3, full = ["trio", "androidaps", "loop"], note = "You build the app yourself, and it works with certain pumps." }
+resmed = { name = "ResMed myAir", pain = 2, effort = 1, full = ["oscar"], part = ["hms-cpap"] }
+hearing-aids = { name = "Phonak and Oticon hearing aids", pain = 4, effort = 5, part = ["openmha", "tympan"], note = "Both are for research. One small enough to wear every day is missing." }
+butterfly = { name = "Butterfly iQ", pain = 2, effort = 5, part = ["un0rick"], note = "un0rick is a board for learning how ultrasound works." }
+raven = { name = "Raven Pro and Kaleidoscope", pain = 1, effort = 2, part = ["opensoundscape"] }
+
+[space]
+title = "Space and astronomy"
+[space.tools]
+pixinsight = { name = "PixInsight", pain = 1, effort = 2, full = ["siril"] }
+skysafari = { name = "SkySafari and Starry Night", pain = 2, effort = 1, full = ["stellarium", "kstars"], part = ["celestia", "gaia-sky", "skychart"] }
+digistar = { name = "Digistar and other planetarium systems", pain = 2, effort = 2, full = ["openspace", "stellarium"] }
+asiair = { name = "ASIAIR", pain = 2, effort = 1, full = ["kstars", "indi"] }
+sequence-generator-pro = { name = "Sequence Generator Pro and Voyager", pain = 2, effort = 1, full = ["nina", "ccdciel"], part = ["phd2"] }
+maxim-dl = { name = "MaxIm DL", pain = 2, effort = 1, full = ["astroimagej", "ccdciel"] }
+seestar = { name = "Seestar app", pain = 2, effort = 2, full = ["seestar-alp"] }
+starsense = { name = "Celestron StarSense", pain = 1, effort = 1, full = ["pifinder"] }
+star-adventurer = { name = "Star Adventurer and other telescope mounts", pain = 2, effort = 2, part = ["onstepx", "openastrotracker"], note = "OnStepX is the controller for a mount you have. OpenAstroTracker is a whole one, and its licence forbids selling it." }
+all-sky = { name = "Alcor and other all-sky cameras", pain = 1, effort = 1, full = ["allsky"], part = ["rms"] }
+stk = { name = "Ansys STK and FreeFlyer", pain = 2, effort = 3, full = ["gmat"], part = ["orekit", "basilisk"] }
+mission-control = { name = "Kratos and other satellite control rooms", pain = 2, effort = 2, full = ["yamcs", "open-mct"], part = ["gpredict", "satnogs", "satdump"] }
+flight-software = { name = "Bright Ascension and other satellite flight software", pain = 1, effort = 2, full = ["f-prime", "cfs"] }
+rocksim = { name = "RockSim", pain = 1, effort = 1, full = ["openrocket"], part = ["rocketpy"] }
+
+[gadgets]
+title = "Gadgets, machines and lab gear"
+[gadgets.tools]
+apple-watch = { name = "Apple Watch and Wear OS", pain = 4, effort = 4, full = ["pebbleos", "infinitime", "bangle-js"], part = ["asteroidos"], note = "These are simpler watches whose battery lasts for days. Calls, payments and most health sensors are missing." }
+oura = { name = "Oura Ring", pain = 3, effort = 4, part = ["colmi-r02-client"], note = "It reads a cheap ring without the maker's app. An open ring is missing." }
+plaud = { name = "Plaud and other recording pendants", pain = 3, effort = 1, full = ["omi"] }
+airtag = { name = "AirTag and Tile", pain = 3, effort = 2, full = ["openhaystack"] }
+gotenna = { name = "goTenna and other radios without a network", pain = 2, effort = 1, full = ["meshtastic", "meshcore"], part = ["reticulum"] }
+yubikey = { name = "YubiKey", pain = 3, effort = 1, full = ["nitrokey-3", "solokeys"] }
+ledger = { name = "Ledger", pain = 3, effort = 1, full = ["trezor"] }
+kindle = { name = "Kindle and Kobo software", pain = 4, effort = 2, full = ["koreader"], part = ["calibre", "open-book"] }
+freewrite = { name = "Freewrite", pain = 1, effort = 1, full = ["zerowriter"] }
+ipod = { name = "Music players such as the iPod and Walkman", pain = 1, effort = 1, full = ["rockbox"] }
+graphing-calculators = { name = "TI-84 and Casio graphing calculators", pain = 3, effort = 3, coming = ["neocalculator"], part = ["numworks"], note = "NumWorks shows its code and keeps all rights to it. NeoCalculator is a new one you build." }
+laptops = { name = "MacBook and ThinkPad", pain = 4, effort = 5, part = ["mnt-reform"], note = "MNT Reform is open down to the circuit board. A fast one is missing." }
+keyboards = { name = "ZSA and Kinesis keyboards", pain = 2, effort = 1, full = ["corne", "qmk", "zmk"], part = ["vial", "kaleidoscope"] }
+mice = { name = "Kensington and Logitech mice and trackballs", pain = 2, effort = 1, full = ["ploopy"] }
+ip-kvm = { name = "Raritan and ATEN remote consoles", pain = 2, effort = 1, full = ["pikvm", "jetkvm"] }
+cinema-cameras = { name = "RED and Blackmagic cameras", pain = 2, effort = 5, part = ["cinepi", "axiom-camera"], note = "Both have stopped." }
+gopro = { name = "GoPro", pain = 3, effort = 4, part = ["gyroflow"], note = "Gyroflow makes shaky video steady. An open camera is missing." }
+garmin-edge = { name = "Garmin Edge and Wahoo", pain = 3, effort = 2, full = ["pi-zero-bikecomputer"] }
+trackman = { name = "TrackMan and Rapsodo", pain = 2, effort = 2, full = ["pitrac"] }
+fanatec = { name = "Fanatec and MOZA wheels", pain = 2, effort = 2, full = ["openffboard"] }
+motec = { name = "MoTeC and Haltech", pain = 2, effort = 1, full = ["rusefi", "speeduino"] }
+eurorack = { name = "Moog and other synthesizers", pain = 2, effort = 1, full = ["mutable-instruments", "zynthian"] }
+traeger = { name = "Traeger and MEATER", pain = 2, effort = 1, full = ["pifire"] }
+breville = { name = "Breville and Decent espresso machines", pain = 2, effort = 2, part = ["gaggimate"], note = "It adds a screen and controls to a Gaggia. Its licence forbids selling it, so it isn't open source." }
+eight-sleep = { name = "Eight Sleep", pain = 2, effort = 2, part = ["free-sleep"], note = "It frees a Pod you already have from the maker's servers." }
+aura-frames = { name = "Aura and Skylight frames", pain = 2, effort = 1, full = ["immichframe"] }
+neptune-apex = { name = "Neptune Apex", pain = 1, effort = 1, full = ["reef-pi"] }
+aerogarden = { name = "Rise Gardens and other indoor gardens", pain = 1, effort = 2, full = ["mycodo"], part = ["farmbot"] }
+bambu-lab = { name = "Bambu Lab and Prusa 3D printers", pain = 4, effort = 2, full = ["voron-2", "voron-trident"], part = ["sovol-sv08", "marlin", "klipper"], note = "You build a Voron from a kit." }
+bambu-cloud = { name = "Bambu Cloud and SimplyPrint", pain = 3, effort = 1, full = ["octoprint", "mainsail", "fluidd", "bambuddy"], part = ["fdm-monster"] }
+mach4 = { name = "Mach4 and Centroid", pain = 2, effort = 1, full = ["linuxcnc", "grblhal", "fluidnc"], part = ["cncjs"] }
+revopoint = { name = "Revopoint and EinScan", pain = 2, effort = 3, part = ["openscan"], note = "OpenScan takes photos of small things on a turntable. A scanner you hold is missing." }
+pick-and-place = { name = "Juki and Neoden pick-and-place machines", pain = 2, effort = 2, full = ["lumenpnp", "openpnp"] }
+soldering = { name = "Hakko and Weller soldering irons", pain = 2, effort = 1, full = ["ironos"], note = "IronOS is the software for several cheap irons." }
+designaknit = { name = "DesignaKnit", pain = 1, effort = 1, full = ["ayab"] }
+braille-embossers = { name = "Index and ViewPlus braille printers", pain = 1, effort = 1, full = ["braillerap"] }
+lab-robots = { name = "Hamilton and Tecan", pain = 3, effort = 2, full = ["opentrons"], part = ["pylabrobot"] }
+bioreactors = { name = "Sartorius and Eppendorf bioreactors", pain = 2, effort = 2, full = ["pioreactor"] }
+thermal-cyclers = { name = "Bio-Rad thermal cyclers", pain = 2, effort = 2, full = ["pocket-pcr"] }
+microscopes = { name = "Zeiss and Olympus microscopes", pain = 3, effort = 4, part = ["openflexure-microscope"], note = "It is printed in 3D and suits a school or a field lab. A research microscope is missing." }
+syringe-pumps = { name = "Harvard Apparatus syringe pumps", pain = 1, effort = 1, full = ["poseidon"] }
+spectrometers = { name = "Ocean Optics spectrometers", pain = 1, effort = 2, part = ["pyspectrometer"] }
+air-monitors = { name = "Awair and Airthings", pain = 2, effort = 1, full = ["airgradient", "smart-citizen"] }
+bird-buddy = { name = "Bird Buddy and Haikubox", pain = 2, effort = 2, part = ["birdnet-go", "whobird"], note = "BirdNET-Go may not be used for business, so it isn't open source." }

@@ -6,6 +6,13 @@
   "named": true,
   "status": 200
  },
+ "https://admanager.google.com/home/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://admanager.google.com/home/",
+  "named": true,
+  "status": 200
+ },
  "https://aftershoot.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -20,10 +27,45 @@
   "named": true,
   "status": 200
  },
+ "https://ai-solutions.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ai-solutions.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://alexa.amazon.com/about": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://alexa.amazon.com/about",
+  "named": true,
+  "status": 200
+ },
+ "https://alphafoldserver.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://alphafoldserver.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://ambientweather.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ambientweather.com/",
+  "named": true,
+  "status": 200
+ },
  "https://amplitude.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://amplitude.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://animalcrossing.nintendo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://animalcrossing.nintendo.com/",
   "named": true,
   "status": 200
  },
@@ -41,10 +83,45 @@
   "named": true,
   "status": 200
  },
+ "https://ansys.synopsys.com/products/electronics/ansys-motor-cad": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ansys.synopsys.com/products/electronics/ansys-motor-cad",
+  "named": true,
+  "status": 200
+ },
+ "https://ansys.synopsys.com/products/fluids/ansys-fluent": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ansys.synopsys.com/products/fluids/ansys-fluent",
+  "named": true,
+  "status": 200
+ },
+ "https://ansys.synopsys.com/products/missions/ansys-stk": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ansys.synopsys.com/products/missions/ansys-stk",
+  "named": true,
+  "status": 200
+ },
+ "https://ansys.synopsys.com/products/optics": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ansys.synopsys.com/products/optics",
+  "named": true,
+  "status": 200
+ },
  "https://ansys.synopsys.com/products/optics/ansys-zemax-opticstudio": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://ansys.synopsys.com/products/optics/ansys-zemax-opticstudio",
+  "named": true,
+  "status": 200
+ },
+ "https://ansys.synopsys.com/products/structures/ansys-ls-dyna": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ansys.synopsys.com/products/structures/ansys-ls-dyna",
   "named": true,
   "status": 200
  },
@@ -62,10 +139,24 @@
   "named": true,
   "status": 200
  },
+ "https://aquaveo.com/software/gms/introduction": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://aquaveo.com/software/gms/introduction",
+  "named": true,
+  "status": 200
+ },
  "https://asana.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://asana.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://assettocorsa.gg/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://assettocorsa.gg/",
   "named": true,
   "status": 200
  },
@@ -75,6 +166,27 @@
   "final": "https://astropad.com/product/luna-display/",
   "named": false,
   "status": 404
+ },
+ "https://atari.com/collections/rollercoaster-tycoon": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://atari.com/collections/rollercoaster-tycoon",
+  "named": false,
+  "status": 403
+ },
+ "https://august.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://august.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://auraframes.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://auraframes.com/",
+  "named": true,
+  "status": 200
  },
  "https://aurorasolar.com/": {
   "checked": "2026-12-24",
@@ -88,6 +200,62 @@
   "ending": [],
   "final": "https://auth0.com/",
   "named": true,
+  "status": 200
+ },
+ "https://aws.amazon.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://aws.amazon.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://aws.amazon.com/iot-core/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://aws.amazon.com/iot-core/",
+  "named": true,
+  "status": 200
+ },
+ "https://aws.amazon.com/s3/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://aws.amazon.com/s3/",
+  "named": true,
+  "status": 200
+ },
+ "https://bambulab.com/en-us": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://bambulab.com/en-us",
+  "named": true,
+  "status": 200
+ },
+ "https://beatsaber.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://beatsaber.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://beersmith.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://beersmith.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://berros.eu/en/itrain/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://berros.eu/en/itrain/",
+  "named": true,
+  "status": 200
+ },
+ "https://bethesda.net/en-US/game/doom": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://bethesda.net/en/game/doom",
+  "named": false,
   "status": 200
  },
  "https://betterdisplay.pro/": {
@@ -111,10 +279,52 @@
   "named": true,
   "status": 200
  },
+ "https://blueirissoftware.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://blueirissoftware.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://blueyonder.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://blueyonder.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://blynk.io/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.blynk.io/",
+  "named": true,
+  "status": 200
+ },
  "https://bolt.new/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://bolt.new/",
+  "named": true,
+  "status": 200
+ },
+ "https://bostondynamics.com/products/spot/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://bostondynamics.com/products/spot/",
+  "named": true,
+  "status": 200
+ },
+ "https://brewfather.app/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://brewfather.app/",
+  "named": true,
+  "status": 200
+ },
+ "https://brightascension.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://brightascension.com/",
   "named": true,
   "status": 200
  },
@@ -132,6 +342,13 @@
   "named": true,
   "status": 200
  },
+ "https://cancercare.siemens-healthineers.com/products/radiotherapy/treatment-planning/eclipse": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://cancercare.siemens-healthineers.com/products/radiotherapy/treatment-planning/eclipse",
+  "named": true,
+  "status": 200
+ },
  "https://canny.io/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -143,6 +360,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://carta.com/uk/en/",
+  "named": true,
+  "status": 200
+ },
+ "https://cast-soft.com/wysiwyg-lighting-design/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://cast-soft.com/wysiwyg/",
   "named": true,
   "status": 200
  },
@@ -167,6 +391,13 @@
   "named": true,
   "status": 200
  },
+ "https://chromeos.google/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://chromeos.google/",
+  "named": true,
+  "status": 200
+ },
  "https://circle.so/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -178,6 +409,28 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://circleci.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://citymapper.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://citymapper.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://civilization.2k.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://2k.com/games/civilization/",
+  "named": true,
+  "status": 200
+ },
+ "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/",
+  "missed": "2026-12-24",
   "named": true,
   "status": 200
  },
@@ -223,6 +476,13 @@
   "named": true,
   "status": 200
  },
+ "https://cloud.google.com/spanner": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://cloud.google.com/spanner",
+  "named": true,
+  "status": 200
+ },
  "https://cloudinary.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -251,6 +511,13 @@
   "named": true,
   "status": 200
  },
+ "https://create.roblox.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://create.roblox.com/",
+  "named": false,
+  "status": 200
+ },
  "https://cronitor.io/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -262,6 +529,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://crowdin.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://cryosparc.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://cryosparc.com/",
   "named": true,
   "status": 200
  },
@@ -286,6 +560,13 @@
   "named": true,
   "status": 200
  },
+ "https://decentespresso.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://decentespresso.com/",
+  "named": true,
+  "status": 200
+ },
  "https://deepnote.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -297,6 +578,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://delinea.com/strongdm",
+  "named": true,
+  "status": 200
+ },
+ "https://denovosoftware.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://denovosoftware.com/",
   "named": true,
   "status": 200
  },
@@ -314,11 +602,60 @@
   "named": true,
   "status": 200
  },
+ "https://developer.accuweather.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://developer.accuweather.com/home",
+  "named": true,
+  "status": 200
+ },
  "https://developer.gimp.org/core/roadmap/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://developer.gimp.org/core/roadmap/",
   "named": false,
+  "status": 200
+ },
+ "https://developer.nvidia.com/cuda-toolkit": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://developer.nvidia.com/cuda/toolkit",
+  "named": true,
+  "status": 200
+ },
+ "https://developer.nvidia.com/isaac/sim": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://developer.nvidia.com/isaac/sim",
+  "named": true,
+  "status": 200
+ },
+ "https://diablo4.blizzard.com/en-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://diablo4.blizzard.com/en-us/",
+  "named": true,
+  "status": 200
+ },
+ "https://diffractionlimited.com/product/maxim-dl/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://diffractionlimited.com/product/maxim-dl/",
+  "named": true,
+  "status": 200
+ },
+ "https://digitalinsights.qiagen.com/products-overview/discovery-insights-portfolio/analysis-and-visualization/qiagen-clc-genomics-workbench/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://digitalinsights.qiagen.com/products-overview/discovery-insights-portfolio/analysis-and-visualization/qiagen-clc-genomics-workbench/",
+  "named": true,
+  "status": 200
+ },
+ "https://dimagi.com/commcare/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://commcare.dimagi.com/",
+  "named": true,
   "status": 200
  },
  "https://discord.com/nitro": {
@@ -349,10 +686,38 @@
   "named": true,
   "status": 200
  },
+ "https://dslrbooth.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://dslrbooth.com/",
+  "named": true,
+  "status": 200
+ },
  "https://dungeondraft.net/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://dungeondraft.net/",
+  "named": true,
+  "status": 200
+ },
+ "https://e6golf.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://e6golf.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://earth.google.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://earth.google.com/web/",
+  "named": true,
+  "status": 200
+ },
+ "https://earthengine.google.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://earthengine.google.com/",
   "named": true,
   "status": 200
  },
@@ -363,10 +728,40 @@
   "named": true,
   "status": 200
  },
+ "https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678/": {
+  "checked": "2026-12-24",
+  "ending": [
+   "Can I buy replacement parts after end of sales by LEGO Education on June 30, 2026?"
+  ],
+  "final": "https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678/",
+  "named": true,
+  "status": 200
+ },
+ "https://education.ti.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://education.ti.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://elderscrolls.bethesda.net/en-US/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://elderscrolls.bethesda.net/en-US",
+  "named": true,
+  "status": 200
+ },
  "https://electricquilt.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://electricquilt.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://electronics.sony.com/audio/walkman-digital-recorders/c/all-walkman-digital-recorders": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://electronics.sony.com/audio/walkman-digital-recorders/c/all-walkman-digital-recorders",
   "named": true,
   "status": 200
  },
@@ -391,6 +786,13 @@
   "named": true,
   "status": 200
  },
+ "https://enphase.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://enphase.com/da-dk",
+  "named": true,
+  "status": 200
+ },
  "https://envoy.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -405,11 +807,39 @@
   "named": true,
   "status": 200
  },
+ "https://etap.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://etap.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://eurotrucksimulator2.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://eurotrucksimulator2.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://evercade.co.uk/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://evercade.co.uk/",
+  "named": true,
+  "status": 200
+ },
  "https://evernote.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://evernote.com/",
   "named": true,
+  "status": 200
+ },
+ "https://evidentscientific.com/en/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://evidentscientific.com/en/",
+  "named": false,
   "status": 200
  },
  "https://exlibrisgroup.com/products/alma-library-services-platform/": {
@@ -419,10 +849,31 @@
   "named": true,
   "status": 200
  },
+ "https://exocad.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://exocad.com/",
+  "named": true,
+  "status": 200
+ },
  "https://exoside.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://exoside.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://factoryio.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://factoryio.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://fanatec.com/us-en/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.fanatec.com/us/en",
   "named": true,
   "status": 200
  },
@@ -468,10 +919,24 @@
   "named": true,
   "status": 200
  },
+ "https://fonts.adobe.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://fonts.adobe.com/",
+  "named": true,
+  "status": 200
+ },
  "https://foreflight.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://foreflight.com/europe/",
+  "named": true,
+  "status": 200
+ },
+ "https://foxglove.dev/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://foxglove.dev/",
   "named": true,
   "status": 200
  },
@@ -482,6 +947,13 @@
   "named": true,
   "status": 200
  },
+ "https://franka.de/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://franka.de/",
+  "named": true,
+  "status": 200
+ },
  "https://freedom.to/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -489,10 +961,31 @@
   "named": true,
   "status": 200
  },
+ "https://freiwaldsoftware.de/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://freiwaldsoftware.de/",
+  "named": false,
+  "status": 200
+ },
+ "https://functionbay.com/en/page/single/2/recurdyn-overview": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://functionbay.com/en/page/single/2/recurdyn-overview",
+  "named": true,
+  "status": 200
+ },
  "https://gamemaker.io/en": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://gamemaker.io/en",
+  "named": true,
+  "status": 200
+ },
+ "https://gaming.tobii.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gaming.tobii.com/",
   "named": true,
   "status": 200
  },
@@ -510,10 +1003,24 @@
   "named": false,
   "status": 200
  },
+ "https://gaussian.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gaussian.com/",
+  "named": true,
+  "status": 200
+ },
  "https://getcoldturkey.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://getcoldturkey.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://getfreewrite.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://getfreewrite.com/",
   "named": true,
   "status": 200
  },
@@ -531,10 +1038,31 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/AdvancedPhotonSource/GSAS-II/blob/main/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/AdvancedPhotonSource/GSAS-II/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/AngelLM/Thor/blob/main/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/AngelLM/Thor/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/AppFlowy-IO/AppFlowy-Cloud": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/AppFlowy-IO/AppFlowy-Cloud",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Ardumower/Sunray/blob/master/sunray/sunray.ino": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/Ardumower/Sunray/blob/master/sunray/sunray.ino",
   "named": false,
   "status": 200
  },
@@ -566,10 +1094,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/ClemensElflein/OpenMower#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/ClemensElflein/OpenMower#license",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Fillet.md": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Fillet.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Geant4/geant4/blob/master/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/Geant4/geant4/blob/master/LICENSE",
   "named": false,
   "status": 200
  },
@@ -608,6 +1150,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/LibreELEC/LibreELEC.tv": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/LibreELEC/LibreELEC.tv",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/LineageOS/android_vendor_lineage/blob/HEAD/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/LineageOS/android_vendor_lineage/blob/HEAD/LICENSE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/Lumieducation/Lumi/blob/master/package.json": {
   "checked": "2026-12-24",
   "ending": [],
@@ -622,10 +1178,45 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/OpenAstroTech/OpenAstroTracker/blob/master/license.md": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/OpenAstroTech/OpenAstroTracker/blob/master/license.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/OpenEVSE/OpenEVSE_ESP32_firmware#licence": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/OpenEVSE/OpenEVSE_ESP32_firmware#licence",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/OpenIntegrationEngine/engine": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/OpenIntegrationEngine/engine",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/OpenModelica/OpenModelica/blob/master/OSMC-License.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/OpenModelica/OpenModelica/blob/master/OSMC-License.txt",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/Receipt-Wrangler/receipt-wrangler/tree/main/api": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/Receipt-Wrangler/receipt-wrangler/tree/main/api",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Rockbox/rockbox/blob/master/docs/COPYING": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/Rockbox/rockbox/blob/master/docs/COPYING",
   "named": false,
   "status": 200
  },
@@ -643,10 +1234,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/USEPA/Stormwater-Management-Model#readme": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/USEPA/Stormwater-Management-Model#readme",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/Zackriya-Solutions/meetily/issues/226": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/Zackriya-Solutions/meetily/issues/226",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/airgradienthq/arduino/blob/master/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/Open-Air-Foundation/firmware-one-openair/blob/master/LICENSE",
   "named": false,
   "status": 200
  },
@@ -692,6 +1297,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/bookwyrm-social/bookwyrm": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/bookwyrm-social/bookwyrm",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/brummer10/guitarix/blob/master/trunk/COPYING": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/brummer10/guitarix/blob/master/trunk/COPYING",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/cables-gl/cables/blob/master/package.json": {
   "checked": "2026-12-24",
   "ending": [],
@@ -710,6 +1329,20 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/childscreentime/cst/blob/main/README.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/commaai/openpilot": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/commaai/openpilot",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/dcm4che/dcm4chee-arc-light#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/dcm4che/dcm4chee-arc-light#license",
   "named": false,
   "status": 200
  },
@@ -732,6 +1365,20 @@
   "ending": [],
   "final": "https://github.com/features/copilot",
   "named": true,
+  "status": 200
+ },
+ "https://github.com/firemodels/fds/blob/master/LICENSE.md": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/firemodels/fds/blob/master/LICENSE.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/flareteam/flare-game/blob/master/LICENSE.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/flareteam/flare-game/blob/master/LICENSE.txt",
+  "named": false,
   "status": 200
  },
  "https://github.com/floe-audio/Floe": {
@@ -762,6 +1409,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/google/fonts#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/google/fonts#license",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/grafana/grafana/blob/main/LICENSE": {
   "checked": "2026-12-24",
   "ending": [],
@@ -776,6 +1430,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/haproxy/haproxy/blob/master/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/haproxy/haproxy/blob/master/LICENSE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/helge17/tuxguitar/blob/master/README.md": {
   "checked": "2026-12-24",
   "ending": [],
@@ -783,10 +1444,31 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/iconify/icon-sets/blob/master/collections.md": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/ip7z/7zip/blob/main/DOC/License.txt": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/ip7z/7zip/blob/main/DOC/License.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/jniebuhr/gaggimate#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/jniebuhr/gaggimate#license",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/joeycastillo/The-Open-Book/blob/main/LICENSE.md": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/joeycastillo/The-Open-Book/blob/main/LICENSE.md",
   "named": false,
   "status": 200
  },
@@ -804,10 +1486,31 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/leezer3/OpenBVE/blob/master/Contributing.md": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/leezer3/OpenBVE/blob/master/Contributing.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/liberapay/liberapay.com#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/liberapay/liberapay.com#license",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/matsim-org/matsim-libs/blob/main/matsim/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/matsim-org/matsim-libs/blob/main/matsim/LICENSE",
   "named": false,
   "status": 200
  },
@@ -832,6 +1535,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/micro-manager/micro-manager/blob/main/doc/copyright.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/micro-manager/micro-manager/blob/main/doc/copyright.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/minio/minio": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/minio/minio",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/netdata/netdata/blob/master/README.md": {
   "checked": "2026-12-24",
   "ending": [],
@@ -846,10 +1563,38 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/numworks/epsilon#copyright": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/numworks/epsilon#copyright",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/nwchemgit/nwchem/blob/master/LICENSE.TXT": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/nwchemgit/nwchem/blob/master/LICENSE.TXT",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/omnetpp/omnetpp/blob/omnetpp-6.x/doc/License": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/omnetpp/omnetpp/blob/omnetpp-6.x/doc/License",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/openmediavault/openmediavault/blob/master/COPYING": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/openmediavault/openmediavault/blob/master/COPYING",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt",
   "named": false,
   "status": 200
  },
@@ -867,6 +1612,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/opentrack/opentrack/blob/master/OPENTRACK-LICENSING.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/opentrack/opentrack/blob/master/OPENTRACK-LICENSING.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/opulo-inc/lumenpnp/blob/main/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/opulo-inc/lumenpnp/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/osmandapp/OsmAnd/blob/master/LICENSE": {
   "checked": "2026-12-24",
   "ending": [],
@@ -874,10 +1633,38 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/pchev/skychart/blob/master/skychart/gpl.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/pchev/skychart/blob/master/skychart/gpl.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/phetsims/phet-info": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/phetsims/phet-info",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/pichenettes/eurorack#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/pichenettes/eurorack#license",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/pimcore/pimcore/blob/12.x/LICENSE.md": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/pimcore/pimcore/blob/2026.x/LICENSE.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/pioneerspacesim/pioneer": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/pioneerspacesim/pioneer",
   "named": false,
   "status": 200
  },
@@ -902,10 +1689,31 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/redeclipse/docs/blob/master/License.md": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/redeclipse/docs/blob/master/License.md",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/resourcespace/resourcespace/blob/master/documentation/licenses/resourcespace.txt": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/resourcespace/resourcespace/blob/master/documentation/licenses/resourcespace.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/ros-navigation/navigation2/blob/main/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/ros-navigation/navigation2/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/ros2/rclcpp/blob/rolling/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/ros2/rclcpp/blob/rolling/LICENSE",
   "named": false,
   "status": 200
  },
@@ -930,6 +1738,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/sapics/ip-location-db": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/sapics/ip-location-db",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/schrodinger/pymol-open-source/blob/master/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/schrodinger/pymol-open-source/blob/master/LICENSE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/scribusproject/scribus/blob/master/COPYING": {
   "checked": "2026-12-24",
   "ending": [],
@@ -941,6 +1763,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/siddharthvaddem/openscreen",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/simutrans/simutrans/blob/master/LICENSE.txt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/simutrans/simutrans/blob/master/LICENSE.txt",
   "named": false,
   "status": 200
  },
@@ -969,6 +1798,41 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://github.com/thunderbird/thunderbird-desktop/blob/main/mail/moz.build",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/timescale/timescaledb/blob/main/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/timescale/timescaledb/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/tphakala/birdnet-go/blob/main/LICENSE": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/tphakala/birdnet-go/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/ttrftech/NanoVNA/blob/master/main.c": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/ttrftech/NanoVNA/blob/master/main.c",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/vedderb/bldc#license": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/vedderb/bldc#license",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/vosen/ZLUDA": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://github.com/vosen/ZLUDA",
   "named": false,
   "status": 200
  },
@@ -1021,6 +1885,20 @@
   "named": false,
   "status": 200
  },
+ "https://gizmos.explorelearning.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gizmos.explorelearning.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://global.revopoint3d.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://global.revopoint3d.com/en-eur",
+  "named": true,
+  "status": 200
+ },
  "https://glyphsapp.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1035,10 +1913,75 @@
   "named": false,
   "status": 200
  },
+ "https://gopro.com/en/us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gopro.com/en/us/",
+  "named": true,
+  "status": 200
+ },
+ "https://gorilla.sc/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gorilla.sc/",
+  "named": true,
+  "status": 200
+ },
  "https://goteleport.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://goteleport.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://gracenote.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gracenote.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://granicus.com/product/engagementhq/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://granicus.com/product/sentiment-feedback-engagementhq/",
+  "named": true,
+  "status": 200
+ },
+ "https://grapheneos.org/faq#copyright-and-licensing": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://grapheneos.org/faq#copyright-and-licensing",
+  "named": false,
+  "status": 200
+ },
+ "https://grapheneos.org/usage#banking-apps": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://grapheneos.org/usage#banking-apps",
+  "named": false,
+  "status": 200
+ },
+ "https://gravitysketch.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gravitysketch.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://gsprogolf.com/": {
+  "checked": "2026-12-24",
+  "ending": [
+   "The GSPro Lifetime Add-on is no longer available"
+  ],
+  "final": "https://gsprogolf.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://gtowizard.com/en/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://gtowizard.com/?app=false",
   "named": true,
   "status": 200
  },
@@ -1048,6 +1991,34 @@
   "final": "https://gusto.com/",
   "named": false,
   "status": 403
+ },
+ "https://haikubox.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://haikubox.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://hakkousa.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://hakkousa.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://haptx.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://haptx.com/",
+  "named": false,
+  "status": 502
+ },
+ "https://hello.vrchat.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://hello.vrchat.com/",
+  "named": true,
+  "status": 200
  },
  "https://hex-rays.com/ida-pro": {
   "checked": "2026-12-24",
@@ -1067,6 +2038,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://hexagon.com/products/geomagic-design-x",
+  "named": false,
+  "status": 403
+ },
+ "https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams",
   "named": false,
   "status": 403
  },
@@ -1100,6 +2078,13 @@
   "named": true,
   "status": 200
  },
+ "https://homerenergy.com/products/pro/index.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://homerenergy.com/homer-pro",
+  "named": true,
+  "status": 200
+ },
  "https://hyper3d.ai/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1114,6 +2099,27 @@
   "named": true,
   "status": 200
  },
+ "https://i2group.com/solutions/i2-analysts-notebook": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://i2group.com/solutions/i2-analysts-notebook",
+  "named": true,
+  "status": 200
+ },
+ "https://ifttt.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ifttt.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://imaris.oxinst.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://imaris.oxinst.com/",
+  "named": true,
+  "status": 200
+ },
  "https://imazing.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1121,10 +2127,31 @@
   "named": true,
   "status": 200
  },
+ "https://immersed.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://immersed.com/",
+  "named": true,
+  "status": 200
+ },
  "https://incogni.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://incogni.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://indexbraille.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://indexbraille.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://indicalab.com/halo/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://indicalab.com/halo/",
   "named": true,
   "status": 200
  },
@@ -1191,10 +2218,24 @@
   "named": false,
   "status": 200
  },
+ "https://kinesis-ergo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://kinesis-ergo.com/",
+  "named": true,
+  "status": 200
+ },
  "https://kling.ai/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://kling.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://ko-fi.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ko-fi.com/",
   "named": true,
   "status": 200
  },
@@ -1209,6 +2250,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://krisp.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://kx.com/products/kdb/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://kx.com/products/kdb/",
   "named": true,
   "status": 200
  },
@@ -1230,6 +2278,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://launchdarkly.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://legal.thomsonreuters.com/en/westlaw": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://legal.thomsonreuters.com/en/westlaw",
   "named": true,
   "status": 200
  },
@@ -1278,9 +2333,16 @@
  "https://lmms.io/news": {
   "checked": "2026-12-24",
   "ending": [],
-  "final": "https://lmms.io/news",
+  "final": "https://lmms.io/news/2026-09-06",
   "named": false,
-  "status": "timed out"
+  "status": 200
+ },
+ "https://logten.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://logten.com/",
+  "named": true,
+  "status": 200
  },
  "https://lokalise.com/": {
   "checked": "2026-12-24",
@@ -1310,10 +2372,24 @@
   "named": true,
   "status": 200
  },
+ "https://lumalabs.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://lumalabs.ai/",
+  "named": true,
+  "status": 200
+ },
  "https://lumion.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://lumion.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://lumivero.com/products/at-risk/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://lumivero.com/products/at-risk/",
   "named": true,
   "status": 200
  },
@@ -1335,6 +2411,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://madmapper.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://magic.wizards.com/en/mtgarena": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://magic.wizards.com/en/mtgarena",
   "named": true,
   "status": 200
  },
@@ -1366,6 +2449,13 @@
   "named": true,
   "status": 200
  },
+ "https://mario.nintendo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://mario.nintendo.com/",
+  "named": false,
+  "status": 200
+ },
  "https://marketingplatform.google.com/about/analytics-360/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1387,10 +2477,32 @@
   "named": true,
   "status": 200
  },
+ "https://matterport.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://matterport.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://mcnp.lanl.gov/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://mcnp.lanl.gov/",
+  "named": true,
+  "status": 200
+ },
+ "https://medical.sectra.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://medical.sectra.com/",
+  "named": true,
+  "status": 200
+ },
  "https://medium.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://medium.com/",
+  "missed": "2026-12-24",
   "named": true,
   "status": 200
  },
@@ -1399,6 +2511,13 @@
   "ending": [],
   "final": "https://mention.com/en/",
   "named": true,
+  "status": 200
+ },
+ "https://mestrelab.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://mestrelab.com/",
+  "named": false,
   "status": 200
  },
  "https://miro.com/": {
@@ -1415,10 +2534,24 @@
   "named": true,
   "status": 200
  },
+ "https://mitratech.com/products/hotdocs/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://mitratech.com/products/hotdocs/",
+  "named": true,
+  "status": 200
+ },
  "https://mixpanel.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://mixpanel.com/home/",
+  "named": true,
+  "status": 200
+ },
+ "https://mlm.pearson.com/northamerica/mylabmath/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pearson.com/en-gb/higher-education/products-services/mylab-and-mastering-login.html",
   "named": true,
   "status": 200
  },
@@ -1429,6 +2562,13 @@
   "named": true,
   "status": 200
  },
+ "https://mobile-industrial-robots.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://mobile-industrial-robots.com/",
+  "named": true,
+  "status": 200
+ },
  "https://monday.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1436,10 +2576,59 @@
   "named": true,
   "status": 200
  },
+ "https://montecarlo.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://montecarlo.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://moovitapp.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://moovitapp.com/",
+  "named": false,
+  "status": 202
+ },
+ "https://mozaracing.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://mozaracing.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://museumsoftware.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://museumsoftware.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://myair.resmed.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://myair.resmed.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://mybirdbuddy.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.mybirdbuddy.com/",
+  "named": true,
+  "status": 200
+ },
  "https://mybrightwheel.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://mybrightwheel.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://myskylight.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://myskylight.com/",
   "named": true,
   "status": 200
  },
@@ -1457,10 +2646,31 @@
   "named": false,
   "status": 200
  },
+ "https://nba.2k.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://nba.2k.com/",
+  "named": true,
+  "status": 200
+ },
  "https://nearpod.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://nearpod.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://neo4j.com/product/neo4j-graph-database/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://neo4j.com/product/neo4j-graph-database/",
+  "named": true,
+  "status": 200
+ },
+ "https://neuraldsp.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://neuraldsp.com/",
   "named": true,
   "status": 200
  },
@@ -1482,6 +2692,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://ngrok.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://noldus.com/ethovision-xt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://noldus.com/ethovision",
   "named": true,
   "status": 200
  },
@@ -1517,6 +2734,27 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://otter.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://ouraring.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ouraring.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://owletcare.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://owletcare.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://p.eagate.573.jp/game/ddr/ddrworld/top/index.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://p.eagate.573.jp/game/ddr/ddrworld/top/index.html",
   "named": true,
   "status": 200
  },
@@ -1562,6 +2800,27 @@
   "named": true,
   "status": 200
  },
+ "https://picknik.ai/pro": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://picknik.ai/pro/",
+  "named": true,
+  "status": 200
+ },
+ "https://piosolver.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://piosolver.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://pitchbook.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://pitchbook.com/",
+  "named": false,
+  "status": 403
+ },
  "https://pixieset.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1576,10 +2835,38 @@
   "named": true,
   "status": 200
  },
+ "https://planetscale.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://planetscale.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://planner5d.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://planner5d.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://play.google.com/store/games": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://play.google.com/store/games",
+  "named": true,
+  "status": 200
+ },
  "https://playfab.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://playfab.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://poly.cam/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://poly.cam/",
   "named": true,
   "status": 200
  },
@@ -1594,6 +2881,14 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://pos.toasttab.com/",
+  "missed": "2026-12-24",
+  "named": true,
+  "status": 200
+ },
+ "https://preservica.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://preservica.com/",
   "named": true,
   "status": 200
  },
@@ -1611,6 +2906,13 @@
   "named": true,
   "status": 200
  },
+ "https://projectzomboid.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://projectzomboid.com/",
+  "named": false,
+  "status": 403
+ },
  "https://proxyman.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1618,10 +2920,31 @@
   "named": true,
   "status": 200
  },
+ "https://pstnet.com/products/e-prime/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://pstnet.com/products/e-prime/",
+  "named": false,
+  "status": "RemoteDisconnected"
+ },
+ "https://pubg.com/en-na/main": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://pubg.com/en/main",
+  "named": true,
+  "status": 200
+ },
  "https://qlab.app/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://qlab.app/",
+  "named": true,
+  "status": 200
+ },
+ "https://qnx.software/en": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://qnx.software/en",
   "named": true,
   "status": 200
  },
@@ -1639,12 +2962,47 @@
   "named": true,
   "status": 200
  },
+ "https://quixel.com/megascans/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://quixel.com/megascans/",
+  "named": true,
+  "status": 200
+ },
  "https://quizlet.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://quizlet.com/",
   "named": false,
   "status": 403
+ },
+ "https://rachio.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://rachio.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://rapidharness.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://rapidharness.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://rapidlasso.de/lastools/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://rapidlasso.de/product-overview/",
+  "named": true,
+  "status": 200
+ },
+ "https://rapsodo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://rapsodo.com/",
+  "named": true,
+  "status": 200
  },
  "https://readme.com/": {
   "checked": "2026-12-24",
@@ -1660,6 +3018,13 @@
   "named": true,
   "status": 200
  },
+ "https://recroom.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://recroom.com/",
+  "named": true,
+  "status": 200
+ },
  "https://redis.io/enterprise/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1671,6 +3036,20 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://rekordbox.com/en/",
+  "named": true,
+  "status": 200
+ },
+ "https://renpho.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://renpho.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://reolink.com/us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://reolink.com/us/",
   "named": true,
   "status": 200
  },
@@ -1709,10 +3088,31 @@
   "named": true,
   "status": 200
  },
+ "https://rhapsody.health/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://rhapsody.health/",
+  "named": true,
+  "status": 200
+ },
+ "https://rimworldgame.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://rimworldgame.com/",
+  "named": true,
+  "status": 200
+ },
  "https://ring.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://ring.com/eu/en",
+  "named": true,
+  "status": 200
+ },
+ "https://risegardens.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://risegardens.com/",
   "named": true,
   "status": 200
  },
@@ -1793,10 +3193,31 @@
   "named": true,
   "status": 200
  },
+ "https://secondlife.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://secondlife.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://seeclickfix.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://seeclickfix.com/",
+  "named": true,
+  "status": 200
+ },
  "https://seesaw.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://seesaw.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://sense.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://sense.com/",
   "named": true,
   "status": 200
  },
@@ -1814,10 +3235,66 @@
   "named": true,
   "status": 200
  },
+ "https://server.nitrado.net/en-US": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://server.nitrado.net/en-US",
+  "named": false,
+  "status": 200
+ },
+ "https://shopyalehome.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://shopyalehome.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://simapro.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://simapro.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://siminnovations.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://siminnovations.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://simplisafe.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://simplisafe.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://simplyprint.io/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://simplyprint.io/",
+  "named": true,
+  "status": 200
+ },
+ "https://sketchfab.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://sketchfab.com/",
+  "named": false,
+  "status": 202
+ },
  "https://sketchup.trimble.com/en": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://sketchup.trimble.com/en",
+  "named": true,
+  "status": 200
+ },
+ "https://skysafariastronomy.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://skysafariastronomy.com/",
   "named": true,
   "status": 200
  },
@@ -1849,6 +3326,29 @@
   "named": true,
   "status": 200
  },
+ "https://software.starkeeper.it/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://software.starkeeper.it/",
+  "named": true,
+  "status": 200
+ },
+ "https://sourceforge.net/projects/gmat/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://sourceforge.net/projects/gmat/",
+  "named": false,
+  "status": 200
+ },
+ "https://spadnext.com/": {
+  "checked": "2026-12-24",
+  "ending": [
+   "026 by Ulrich Strauss Online Profile Services Are Being Retired After 10 years, SPAD.neXt is retiring the old Online Profile publishing service"
+  ],
+  "final": "https://www.spadnext.com/",
+  "named": true,
+  "status": 200
+ },
  "https://sparxsystems.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1863,6 +3363,27 @@
   "named": true,
   "status": 200
  },
+ "https://sphera.com/solutions/product-stewardship/life-cycle-assessment-software-and-data/lca-for-experts/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://sphera.com/solutions/product-stewardship/life-cycle-assessment-software-and-data/lca-for-experts/",
+  "named": true,
+  "status": 200
+ },
+ "https://splice.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://splice.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://sportradar.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://sportradar.com/",
+  "named": true,
+  "status": 200
+ },
  "https://squareup.com/us/en": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1870,10 +3391,73 @@
   "named": true,
   "status": 200
  },
+ "https://stagetimer.io/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://stagetimer.io/",
+  "named": true,
+  "status": 200
+ },
+ "https://starcraft2.blizzard.com/en-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://starcraft2.blizzard.com/en-us/",
+  "named": true,
+  "status": 200
+ },
+ "https://starrynight.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "http://starrynight.com/starry-night-8-professional-astronomy-telescope-control-software.html",
+  "named": true,
+  "status": 200
+ },
  "https://start.docuware.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://start.docuware.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://store.epicgames.com/en-US/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://store.epicgames.com/en-US/",
+  "named": false,
+  "status": 403
+ },
+ "https://store.google.com/category/nest_thermostats": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://consent.google.com/c/o?continue=https://store.google.com/category/nest_thermostats&hl=en&ppc=%5B%5B43,null,null,%5Bnull,null,null,null,%5Bnull,2%5D%5D%5D,%5B106153937,57,null,null,5%5D,%5B%5Bnull,null,%22d4ed7aad-b739-461a-8c74-6daeb3caa9cb%22%5D%5D,%5Bnull,1,2%5D,%5B%5B0%5D%5D%5D",
+  "named": false,
+  "status": 200
+ },
+ "https://store.steampowered.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://store.steampowered.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://store.steampowered.com/app/250820/SteamVR/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://store.steampowered.com/app/250820/SteamVR/",
+  "named": true,
+  "status": 200
+ },
+ "https://store.steampowered.com/app/3105440/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://store.steampowered.com/app/3105440/",
+  "named": true,
+  "status": 200
+ },
+ "https://store.steampowered.com/hardware/steamframe": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://store.steampowered.com/hardware/steamframe",
   "named": true,
   "status": 200
  },
@@ -1912,6 +3496,13 @@
   "named": true,
   "status": 200
  },
+ "https://support.apple.com/en-us/119857": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://support.apple.com/en-us/119857",
+  "named": true,
+  "status": 200
+ },
  "https://support.google.com/fitbit": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1924,6 +3515,13 @@
   "ending": [],
   "final": "https://support.hp.com/us-en/document/ish_12599989-12600034-16",
   "named": false,
+  "status": 200
+ },
+ "https://surgicalscience.com/simulators/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://surgicalscience.com/simulators/",
+  "named": true,
   "status": 200
  },
  "https://symless.com/synergy": {
@@ -1947,6 +3545,13 @@
   "named": true,
   "status": 200
  },
+ "https://tech.cosm.com/digistar": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://tech.cosm.com/digistar",
+  "named": true,
+  "status": 200
+ },
  "https://termius.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -1954,10 +3559,38 @@
   "named": true,
   "status": 200
  },
+ "https://terraria.org/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://terraria.org/",
+  "named": true,
+  "status": 200
+ },
+ "https://terrasolid.com/products/terrascan/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://terrasolid.com/products/terrascan/",
+  "named": true,
+  "status": 200
+ },
+ "https://tessie.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tessie.com/",
+  "named": true,
+  "status": 200
+ },
  "https://textexpander.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://textexpander.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://thenounproject.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://thenounproject.com/",
   "named": true,
   "status": 200
  },
@@ -1996,6 +3629,13 @@
   "named": true,
   "status": 200
  },
+ "https://ui.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ui.com/",
+  "named": true,
+  "status": 200
+ },
  "https://unity.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2031,6 +3671,20 @@
   "named": true,
   "status": 200
  },
+ "https://us.roborock.com/": {
+  "checked": "2026-12-25",
+  "ending": [],
+  "final": "https://us.roborock.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://us.tobiidynavox.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://us.tobiidynavox.com/",
+  "named": true,
+  "status": 200
+ },
  "https://use.expensify.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2045,6 +3699,13 @@
   "named": true,
   "status": 200
  },
+ "https://vensim.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://vensim.com/",
+  "named": true,
+  "status": 200
+ },
  "https://vercel.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2052,10 +3713,24 @@
   "named": true,
   "status": 200
  },
+ "https://viewplus.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://viewplus.com/",
+  "named": true,
+  "status": 200
+ },
  "https://vimeo.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://vimeo.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://visiopharm.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://visiopharm.com/",
   "named": true,
   "status": 200
  },
@@ -2073,11 +3748,46 @@
   "named": true,
   "status": 200
  },
+ "https://wallbox.com/en_us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://wallbox.com/en_us/",
+  "named": true,
+  "status": 200
+ },
  "https://wandb.ai/site/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://wandb.ai/site/",
   "named": false,
+  "status": 200
+ },
+ "https://warcraft3.blizzard.com/en-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://warcraft3.blizzard.com/en-us/",
+  "named": true,
+  "status": 200
+ },
+ "https://watershed.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://watershed.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://waymo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://waymo.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://wearos.google.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://wearos.google.com/",
+  "named": true,
   "status": 200
  },
  "https://web.respondus.com/he/lockdownbrowser/": {
@@ -2098,6 +3808,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://wetransfer.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://what3words.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://what3words.com/pages.explores.reaction?redirect=true",
   "named": true,
   "status": 200
  },
@@ -2129,6 +3846,13 @@
   "named": true,
   "status": 200
  },
+ "https://wokwi.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://wokwi.com/",
+  "named": true,
+  "status": 200
+ },
  "https://wonderunit.com/thoughts-on-free-and-open-source/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2143,6 +3867,13 @@
   "named": true,
   "status": 200
  },
+ "https://worldofwarcraft.blizzard.com/en-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://worldofwarcraft.blizzard.com/en-us/",
+  "named": true,
+  "status": 200
+ },
  "https://www.3cx.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2150,10 +3881,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.3ds.com/products/biovia/materials-studio": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.3ds.com/products/biovia/materials-studio",
+  "named": true,
+  "status": 200
+ },
+ "https://www.3ds.com/products/catia/dymola": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.3ds.com/products/catia/dymola",
+  "named": true,
+  "status": 200
+ },
  "https://www.3ds.com/products/catia/no-magic/cameo-systems-modeler": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.3ds.com/products/catia/no-magic/cameo-systems-modeler",
+  "named": true,
+  "status": 200
+ },
+ "https://www.3ds.com/products/geovia/surpac": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.3ds.com/products/geovia/surpac",
   "named": true,
   "status": 200
  },
@@ -2168,6 +3920,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.3ds.com/products/simulia/cst-studio-suite",
+  "named": true,
+  "status": 200
+ },
+ "https://www.3shape.com/en": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.3shape.com/en",
   "named": true,
   "status": 200
  },
@@ -2278,10 +4037,32 @@
   "named": true,
   "status": 200
  },
+ "https://www.adt.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.adt.com/",
+  "named": false,
+  "status": 403
+ },
+ "https://www.ageofempires.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ageofempires.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.agisoft.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.agisoft.com/",
+  "missed": "2026-12-24",
+  "named": true,
+  "status": 200
+ },
+ "https://www.aimsun.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.aimsun.com/",
   "named": true,
   "status": 200
  },
@@ -2306,6 +4087,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.airthings.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.airthings.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.akeneo.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2320,12 +4108,33 @@
   "named": true,
   "status": 200
  },
+ "https://www.alcor-system.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.alcor-system.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.aleks.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.aleks.com/",
+  "named": false,
+  "status": 200
+ },
  "https://www.alfredapp.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.alfredapp.com/",
   "named": true,
   "status": 200
+ },
+ "https://www.algodoo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.algodoo.com/",
+  "named": false,
+  "status": 403
  },
  "https://www.algolia.com/": {
   "checked": "2026-12-24",
@@ -2362,10 +4171,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.amazon.com/fire-tv": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.amazon.com/b?node=8521791011",
+  "named": true,
+  "status": 200
+ },
+ "https://www.amazon.com/kindle-dbs/fd/kcp": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.amazon.com/gp/browse.html?node=16571048011&ref=kcp_fd_hz",
+  "named": true,
+  "status": 200
+ },
  "https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ami.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ami.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.analogue.co/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.analogue.co/",
   "named": true,
   "status": 200
  },
@@ -2376,10 +4213,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.android.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.android.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.android.com/auto/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.android.com/auto/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.android.com/better-together/quick-share-app/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.android.com/quick-share/with-windows-pc/",
+  "named": true,
+  "status": 200
+ },
  "https://www.antarestech.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.antarestech.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.any-maze.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.any-maze.com/",
   "named": true,
   "status": 200
  },
@@ -2389,6 +4254,13 @@
   "final": "https://www.anylogic.com/",
   "named": false,
   "status": 403
+ },
+ "https://www.apogeerockets.com/RockSim/RockSim_Information": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apogeerockets.com/RockSim/RockSim_Information",
+  "named": true,
+  "status": 200
  },
  "https://www.apollo.io/": {
   "checked": "2026-12-24",
@@ -2411,6 +4283,34 @@
   "named": true,
   "status": 200
  },
+ "https://www.apple.com/airtag/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/airtag/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/app-store/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/app-store/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/apple-tv-4k/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/apple-tv-4k/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/home-app/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/home-app/",
+  "named": true,
+  "status": 200
+ },
  "https://www.apple.com/icloud/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2418,10 +4318,59 @@
   "named": true,
   "status": 200
  },
+ "https://www.apple.com/ios/carplay/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/ios/carplay/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/mac/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/mac/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/os/ios/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/os/ios/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/os/macos/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/os/macos/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/os/visionos/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/os/visionos/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/watch/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.apple.com/watch/",
+  "named": true,
+  "status": 200
+ },
  "https://www.appsflyer.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.appsflyer.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ariessys.com/solutions/editorial-manager/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ariessys.com/solutions/editorial-manager/",
   "named": true,
   "status": 200
  },
@@ -2469,6 +4418,15 @@
   "named": true,
   "status": 200
  },
+ "https://www.aten.com/us/en/": {
+  "checked": "2026-12-24",
+  "ending": [
+   "on More Product Information ATEN Product Compatible List 3rd-Party Device Compatible List Discontinued Products Downloads ATEN FAQ Video Channel This channel is f"
+  ],
+  "final": "https://www.aten.com/us/en/",
+  "named": true,
+  "status": 200
+ },
  "https://www.athenahealth.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2494,6 +4452,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.atlassian.com/software/statuspage",
+  "named": true,
+  "status": 200
+ },
+ "https://www.audible.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.audible.com/",
   "named": true,
   "status": 200
  },
@@ -2543,6 +4508,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.autodesk.com/products/fusion-360/overview",
+  "named": true,
+  "status": 200
+ },
+ "https://www.autodesk.com/products/infoworks-ws-pro/overview": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.autodesk.com/products/infoworks-ws-pro/overview",
   "named": true,
   "status": 200
  },
@@ -2609,6 +4581,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.bandainamcoent.com/games/tekken-8": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.bandainamcoent.com/games/tekken-8",
+  "named": true,
+  "status": 200
+ },
  "https://www.bark.us/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2623,10 +4602,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.beamng.com/game/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.beamng.com/game/",
+  "named": true,
+  "status": 200
+ },
  "https://www.benchling.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.benchling.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.bentley.com/software/legion/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.bentley.com/en/products/legion/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.bentley.com/software/openflows-watergems/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.bentley.com/en/products/openflows-water/",
   "named": true,
   "status": 200
  },
@@ -2637,10 +4637,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.besa.de/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.besa.de/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.bigeye.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.bigeye.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.bill.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.bill.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.bio-rad.com/en-us/category/thermal-cyclers": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://commerce.bio-rad.com/en-us/category/thermal-cyclers",
+  "named": false,
+  "status": 403
+ },
+ "https://www.biorender.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.biorender.com/",
   "named": true,
   "status": 200
  },
@@ -2655,6 +4683,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.blackboard.com/solutions/lms",
+  "named": true,
+  "status": 200
+ },
+ "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera",
   "named": true,
   "status": 200
  },
@@ -2686,6 +4721,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.brainproducts.com/solutions/analyzer/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.brainproducts.com/solutions/analyzer/",
+  "named": true,
+  "status": 200
+ },
  "https://www.branch.io/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2707,6 +4749,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.breville.com/en-us": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.breville.com/en-us",
+  "named": true,
+  "status": 200
+ },
+ "https://www.britannica.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.britannica.com/",
+  "named": false,
+  "status": 403
+ },
  "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2725,6 +4781,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.buildium.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.butterflynetwork.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.butterflynetwork.com/",
   "named": true,
   "status": 200
  },
@@ -2756,6 +4819,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.callofduty.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.callofduty.com/da/",
+  "named": true,
+  "status": 200
+ },
  "https://www.calm.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2774,6 +4844,7 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.canva.com/pro/",
+  "missed": "2026-12-24",
   "named": true,
   "status": 200
  },
@@ -2781,6 +4852,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.capcut.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.capture.se/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.capture.se/",
   "named": true,
   "status": 200
  },
@@ -2798,10 +4876,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.cas.org/solutions/cas-scifinder-discovery-platform/cas-scifinder": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.cas.org/solutions/cas-scifinder-discovery-platform/cas-scifinder",
+  "named": true,
+  "status": 200
+ },
+ "https://www.casio.com/us/scientific-calculators/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.casio.com/us/scientific-calculators/",
+  "named": false,
+  "status": 403
+ },
  "https://www.celemony.com/en/melodyne/what-is-melodyne": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.celemony.com/en/melodyne/what-is-melodyne",
+  "named": true,
+  "status": 200
+ },
+ "https://www.celestron.com/pages/starsense-explorer-technology": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.celestron.com/pages/starsense-explorer-technology",
+  "named": true,
+  "status": 200
+ },
+ "https://www.centroidcnc.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.centroidcnc.com/",
   "named": true,
   "status": 200
  },
@@ -2826,10 +4932,52 @@
   "named": true,
   "status": 200
  },
+ "https://www.chargepoint.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.chargepoint.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.chargepoint.com/drivers/home": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.chargepoint.com/home-charging/home-flex",
+  "named": true,
+  "status": 200
+ },
  "https://www.charlesproxy.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.charlesproxy.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.chemcomp.com/en/Products.htm": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.chemcomp.com/en/Products.htm",
+  "named": true,
+  "status": 200
+ },
+ "https://www.chess.com/membership": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.chess.com/membership",
+  "named": true,
+  "status": 200
+ },
+ "https://www.cisco.com/c/en/us/products/ios-nx-os-software/index.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.cisco.com/site/us/en/products/networking/software/ios-nx-os/index.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.cisco.com/site/us/en/learn/training-certifications/training/modeling-labs/index.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.cisco.com/site/us/en/learn/training-certifications/training/modeling-labs/index.html",
   "named": true,
   "status": 200
  },
@@ -2896,6 +5044,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.codemonkey.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.codemonkey.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.coderabbit.ai/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2952,6 +5107,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.coppeliarobotics.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.coppeliarobotics.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.coreldraw.com/en/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -2963,6 +5125,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.corsair.com/us/en/s/icue",
+  "named": true,
+  "status": 200
+ },
+ "https://www.costar.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.costar.com/news/gb",
   "named": true,
   "status": 200
  },
@@ -2994,6 +5163,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.crunchbase.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.crunchbase.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.csiamerica.com/products/etabs": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3022,10 +5198,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.databricks.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.databricks.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.datadoghq.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.datadoghq.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.davisinstruments.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.davisinstruments.com/",
   "named": true,
   "status": 200
  },
@@ -3071,6 +5261,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.design-simulation.com/ip/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.design-simulation.com/IPWeb/index.php",
+  "named": true,
+  "status": 200
+ },
  "https://www.device42.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3078,10 +5275,47 @@
   "named": true,
   "status": 200
  },
+ "https://www.dexcom.com/en-us": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dexcom.com/?ipc=DK",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dhigroup.com/technologies/mikepoweredbydhi": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dhigroup.com/technologies/mikepoweredbydhi",
+  "named": true,
+  "status": 200
+ },
  "https://www.diligent.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.diligent.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dji.com/": {
+  "checked": "2026-12-24",
+  "ending": [
+   "- Official Website DJI.COM Accessibility Please Change Your Browser Internet Explorer is no longer supported"
+  ],
+  "final": "https://www.dji.com/dk",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dji.com/o4-air-unit": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dji.com/dk/o4-air-unit",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dnanexus.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dnanexus.com/",
   "named": true,
   "status": 200
  },
@@ -3120,6 +5354,27 @@
   "named": true,
   "status": 200
  },
+ "https://www.dovetailgames.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://dovetailgames.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dowjones.com/business-intelligence/risk/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dowjones.com/business-intelligence/risk/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dowjones.com/professional/factiva/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dowjones.com/business-intelligence/factiva/",
+  "named": true,
+  "status": 200
+ },
  "https://www.dragonframe.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3127,10 +5382,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.dronedeploy.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dronedeploy.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.dropbox.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.dropbox.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.dspace.com/en/pub/home/products/sw/automotive_simulation_models.cfm": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.dspace.com/en/pub/home/products/sw/automotive_simulation_models.cfm",
   "named": true,
   "status": 200
  },
@@ -3155,10 +5424,108 @@
   "named": true,
   "status": 200
  },
+ "https://www.duxburysystems.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.duxburysystems.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ea.com/games/battlefield": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ea.com/games/battlefield",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ea.com/games/command-and-conquer": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ea.com/games/command-and-conquer",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ea.com/games/ea-sports-fc": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ea.com/games/ea-sports-fc",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ea.com/games/spore/spore": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ea.com/games/spore/spore",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ea.com/games/the-sims": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ea.com/games/the-sims",
+  "named": true,
+  "status": 200
+ },
  "https://www.easeus.com/datarecoverywizard/free-data-recovery-software.htm": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.easeus.com/datarecoverywizard/free-data-recovery-software.htm",
+  "named": true,
+  "status": 200
+ },
+ "https://www.easypower.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.easypower.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ecobee.com/en-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ecobee.com/en-us/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.edamam.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.edamam.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.edmentum.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.edmentum.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.eightsleep.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.eightsleep.com/dk/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.einscan.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.einscan.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.elastic.co/cloud": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.elastic.co/cloud",
+  "named": true,
+  "status": 200
+ },
+ "https://www.elblearning.com/create-learning/cenariovr": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://products.elblearning.com/create-learning/cenariovr",
   "named": true,
   "status": 200
  },
@@ -3169,10 +5536,73 @@
   "named": true,
   "status": 200
  },
+ "https://www.elitedangerous.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.elitedangerous.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.elmomc.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.elmomc.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.elsevier.com/products/reaxys": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.elsevier.com/products/reaxys",
+  "named": true,
+  "status": 200
+ },
+ "https://www.elsevier.com/products/scopus": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.elsevier.com/products/scopus",
+  "named": true,
+  "status": 200
+ },
+ "https://www.emotiv.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.emotiv.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.emporiaenergy.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.emporiaenergy.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.emtp.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://emtp.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.ep.com/movie-magic-budgeting/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.ep.com/movie-magic-budgeting/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.epic.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.epic.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.epidemicsound.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.epidemicsound.com/",
   "named": true,
   "status": 200
  },
@@ -3183,10 +5613,45 @@
   "named": true,
   "status": 200
  },
+ "https://www.eppendorf.com/us-en/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.eppendorf.com/us-en/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ericsson.com/en/core-network": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ericsson.com/en/core-network",
+  "named": true,
+  "status": 200
+ },
  "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview",
+  "named": true,
+  "status": 200
+ },
+ "https://www.essvote.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.essvote.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ettus.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ettus.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.evenrealities.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.evenrealities.com/",
   "named": true,
   "status": 200
  },
@@ -3197,10 +5662,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.eveonline.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.eveonline.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.exterro.com/digital-forensics-software/ftk-forensic-toolkit": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.exterro.com/digital-forensics-software/ftk-forensic-toolkit",
+  "named": true,
+  "status": 200
+ },
+ "https://www.eztitles.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://eztitles.com/",
   "named": true,
   "status": 200
  },
@@ -3211,6 +5690,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.f5.com/products/big-ip": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.f5.com/products/big-ip",
+  "named": true,
+  "status": 200
+ },
  "https://www.fabfilter.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3218,10 +5704,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.factorio.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.factorio.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.fanucamerica.com/products/robots": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.fanucamerica.com/products/robot",
+  "named": true,
+  "status": 200
+ },
+ "https://www.farming-simulator.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.farming-simulator.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.figma.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.figma.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.figure.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.figure.ai/",
   "named": true,
   "status": 200
  },
@@ -3253,6 +5767,55 @@
   "named": true,
   "status": 200
  },
+ "https://www.flaticon.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.flaticon.com/",
+  "named": false,
+  "status": 200
+ },
+ "https://www.flightaware.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.flightaware.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.flightradar24.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.flightradar24.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.flightsimulator.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.flightsimulator.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.flowjo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.flowjo.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.fluke.com/en-us/products/electrical-testing/digital-multimeters": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.fluke.com/en-us/products/electrical-testing/digital-multimeters",
+  "named": true,
+  "status": 200
+ },
+ "https://www.flux.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.flux.ai/p",
+  "named": true,
+  "status": 200
+ },
  "https://www.fluxx.io/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3274,6 +5837,27 @@
   "named": true,
   "status": 200
  },
+ "https://www.footballmanager.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.footballmanager.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.formant.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.formant.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.forterra.com/gotenna": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.forterra.com/gotenna",
+  "named": true,
+  "status": 200
+ },
  "https://www.fortinet.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3281,11 +5865,32 @@
   "named": true,
   "status": 200
  },
+ "https://www.fortnite.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.fortnite.com/",
+  "named": false,
+  "status": 403
+ },
  "https://www.foundry.com/products/nuke-family/nuke": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.foundry.com/products/nuke-family/nuke",
   "named": true,
+  "status": 200
+ },
+ "https://www.freestyle.abbott/us-en/home.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.freestyle.abbott/en-us/home.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.freiefarbe.de/en/thema-farbe/hlc-colour-atlas/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://freiefarbe.de/en/thema-farbe/hlc-colour-atlas/",
+  "named": false,
   "status": 200
  },
  "https://www.fresha.com/for-business": {
@@ -3314,7 +5919,7 @@
   "ending": [],
   "final": "https://www.ftrack.com/en/",
   "named": false,
-  "status": 202
+  "status": 520
  },
  "https://www.fullstory.com/": {
   "checked": "2026-12-24",
@@ -3337,10 +5942,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.gallerysystems.com/solutions/collections-management/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gallerysystems.com/solutions-museums/museum-collections-management/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.gams.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gams.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.garmin.com/en-US/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.garmin.com/en-US/",
+  "named": true,
+  "status": 200
+ },
  "https://www.garmin.com/en-US/c/marine-cartography/third-party-marine-maps/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.garmin.com/en-US/c/marine-cartography/third-party-marine-maps/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.geneious.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.geneious.com/",
   "named": true,
   "status": 200
  },
@@ -3351,10 +5984,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.geoguessr.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.geoguessr.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.geotab.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.geotab.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.getawair.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.getawair.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.getdbt.com/product/dbt": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.getdbt.com/product/dbt",
   "named": true,
   "status": 200
  },
@@ -3371,6 +6025,13 @@
   "final": "https://www.getjobber.com/",
   "named": true,
   "status": 200
+ },
+ "https://www.gettyimages.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gettyimages.com/",
+  "named": false,
+  "status": 403
  },
  "https://www.ghisler.com/": {
   "checked": "2026-12-24",
@@ -3407,6 +6068,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.gmc.com/connectivity-technology/super-cruise": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gmc.com/explore-gmc/technology/super-cruise",
+  "named": true,
+  "status": 200
+ },
+ "https://www.gog.com/galaxy": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gog.com/galaxy",
+  "named": true,
+  "status": 200
+ },
  "https://www.gong.io/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3421,10 +6096,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.goodreads.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.goodreads.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.google.com/photos/about/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.google.com/photos/about/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.google.com/streetview/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.google.com/streetview/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.goswift.ly/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.goswift.ly/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.govocal.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.govocal.com/",
   "named": true,
   "status": 200
  },
@@ -3470,10 +6173,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.gtisoft.com/gt-autolion/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gtisoft.com/products/gt-autolion/",
+  "named": true,
+  "status": 200
+ },
  "https://www.guitar-pro.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.guitar-pro.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.gurobi.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.gurobi.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.haltech.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.haltech.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.hamiltoncompany.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.hamiltoncompany.com/",
   "named": true,
   "status": 200
  },
@@ -3500,6 +6231,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.harmonixmusic.com/games": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.harmonixmusic.com/games",
+  "named": true,
+  "status": 200
+ },
+ "https://www.harvardapparatus.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.harvardapparatus.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.hashicorp.com/en/products/terraform": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3513,6 +6258,13 @@
   "final": "https://www.hashicorp.com/en/products/vault",
   "named": false,
   "status": 429
+ },
+ "https://www.hd-zero.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.hd-zero.com/",
+  "named": true,
+  "status": 200
  },
  "https://www.headspace.com/": {
   "checked": "2026-12-24",
@@ -3556,6 +6308,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.home-assistant.io/voice-pe/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.home-assistant.io/voice-pe/",
+  "named": false,
+  "status": 200
+ },
  "https://www.honeybook.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3567,6 +6326,27 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.hootsuite.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.hoymiles.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.hoymiles.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.hpe.com/us/en/hpe-integrated-lights-out-ilo.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.hpe.com/us/en/products/compute/integrated-lights-out-ilo.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.hpe.com/us/en/products/networking/junos-os.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.hpe.com/us/en/products/networking/junos-os.html",
   "named": true,
   "status": 200
  },
@@ -3584,10 +6364,45 @@
   "named": true,
   "status": 200
  },
+ "https://www.hunterirrigation.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.hunterirrigation.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.husqvarna.com/us/robotic-lawn-mowers/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.husqvarna.com/us/robotic-lawn-mowers/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.huwise.com/en/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.huwise.com/en/",
+  "named": true,
+  "status": 200
+ },
  "https://www.iar.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.iar.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ibm.com/products/hpc-workload-management": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ibm.com/products/spectrum-lsf",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ibm.com/products/ilog-cplex-optimization-studio": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ibm.com/products/ilog-cplex-optimization-studio",
   "named": true,
   "status": 200
  },
@@ -3605,10 +6420,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.ideaspectrum.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://ideaspectrum.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.iesve.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.iesve.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.illumina.com/products/by-type/informatics-products/basespace-sequence-hub.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.illumina.com/products/by-type/informatics-products/basespace-sequence-hub.html",
   "named": true,
   "status": 200
  },
@@ -3619,6 +6448,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.influxdata.com/products/influxdb-cloud/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.influxdata.com/products/influxdb-overview/",
+  "named": true,
+  "status": 200
+ },
  "https://www.infoblox.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3626,10 +6462,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.informatica.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.informatica.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.innersloth.com/games/among-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.innersloth.com/games/among-us/",
+  "named": true,
+  "status": 200
+ },
  "https://www.instapaper.com/premium": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.instapaper.com/premium",
+  "named": true,
+  "status": 200
+ },
+ "https://www.insyde.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.insyde.com/",
   "named": true,
   "status": 200
  },
@@ -3647,12 +6504,68 @@
   "named": true,
   "status": 200
  },
+ "https://www.intrinsic.ai/flowstate": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.intrinsic.ai/flowstate",
+  "named": true,
+  "status": 200
+ },
+ "https://www.intuitive.com/en-us/products-and-services/da-vinci": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.intuitive.com/en-us/products-and-services/da-vinci",
+  "named": false,
+  "status": 200
+ },
+ "https://www.ipg-automotive.com/en/products-solutions/software/carmaker/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ipg-automotive.com/de/solutions/product-portfolio/carmaker",
+  "named": true,
+  "status": 200
+ },
+ "https://www.iqair.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.iqair.com/",
+  "named": false,
+  "status": 429
+ },
+ "https://www.iracing.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.iracing.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.iseesystems.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.iseesystems.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ixl.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ixl.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.izotope.com/en/products/rx.html": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.izotope.com/en/products/rx.html",
   "named": false,
   "status": 429
+ },
+ "https://www.jackboxgames.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.jackboxgames.com/",
+  "named": true,
+  "status": 200
  },
  "https://www.jamasoftware.com/": {
   "checked": "2026-12-24",
@@ -3682,10 +6595,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.jmag-international.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.jmag-international.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.jmp.com/en/home": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.jmp.com/en/home",
+  "named": true,
+  "status": 200
+ },
+ "https://www.johnsoncontrols.com/building-automation-and-controls/building-automation-systems-bas": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.johnsoncontrols.com/building-automation-and-controls/metasys",
+  "named": true,
+  "status": 200
+ },
  "https://www.kajabi.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.kajabi.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.karafun.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.karafun.com/",
   "named": true,
   "status": 200
  },
@@ -3696,12 +6637,40 @@
   "named": true,
   "status": 200
  },
+ "https://www.kemper-amps.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.kemper-amps.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.kensington.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.kensington.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.kerbalspaceprogram.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.kerbalspaceprogram.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.keyboardmaestro.com/main/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.keyboardmaestro.com/main/",
   "named": true,
   "status": 200
+ },
+ "https://www.keysight.com/us/en/products/network-test/network-modeling.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.keysight.com/us/en/products/network-test/network-modeling.html",
+  "named": false,
+  "status": 403
  },
  "https://www.keysight.com/us/en/products/software/optical-solutions-software/optical-design-solutions/codev.html": {
   "checked": "2026-12-24",
@@ -3710,10 +6679,59 @@
   "named": false,
   "status": 403
  },
+ "https://www.keysight.com/us/en/products/software/pathwave-design-software/pathwave-advanced-design-system.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.keysight.com/us/en/products/software/pathwave-design-software/pathwave-advanced-design-system.html",
+  "named": false,
+  "status": 403
+ },
+ "https://www.kinovarobotics.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.kinovarobotics.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.knowbe4.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.knowbe4.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.knx.org/knx-en/for-professionals/software/ets-professional/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.knx.org/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.kobo.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.kobo.com/",
+  "named": false,
+  "status": 403
+ },
+ "https://www.kratosdefense.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.kratosdefense.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.labcenter.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.labcenter.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.labster.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.labster.com/",
   "named": true,
   "status": 200
  },
@@ -3738,10 +6756,33 @@
   "named": true,
   "status": 200
  },
+ "https://www.lauterbach.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.lauterbach.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.lectra.com/en/fashion/products/gerber-accumark-fashion": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.lectra.com/en/fashion/products/gerber-accumark-fashion",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ledger.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ledger.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.lenovo.com/us/en/thinkpad/": {
+  "checked": "2026-12-24",
+  "ending": [
+   "ur ThinkPad products are made and shipped to how they are used, serviced, and returned at end of life, Lenovo is committed to reducing environmental impact while"
+  ],
+  "final": "https://www.lenovo.com/us/en/c/laptops/thinkpad/",
   "named": true,
   "status": 200
  },
@@ -3752,10 +6793,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.lexisnexis.com/en-us/products/lexis-plus.page": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
+  "named": true,
+  "status": 200
+ },
  "https://www.life360.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.life360.com/da-dk",
+  "named": true,
+  "status": 200
+ },
+ "https://www.liftoff-game.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.liftoff-game.com/",
   "named": true,
   "status": 200
  },
@@ -3808,6 +6863,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.loqate.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.loqate.com/en-gb/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.lseg.com/en/risk-intelligence/screening-solutions/world-check-kyc-screening": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.lseg.com/en/risk-intelligence/screening-solutions/world-check-kyc-screening",
+  "named": true,
+  "status": 200
+ },
  "https://www.m-files.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3819,6 +6888,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.macbartender.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.machsupport.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.machsupport.com/",
   "named": true,
   "status": 200
  },
@@ -3857,6 +6933,22 @@
   "named": true,
   "status": 200
  },
+ "https://www.maltego.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.maltego.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.malvernpanalytical.com/en/products/category/software/x-ray-diffraction-software/highscore-with-plus-option": {
+  "checked": "2026-12-24",
+  "ending": [
+   "For existing Audit Trail customers, we have made an End Of Life version of HighScore 4.9"
+  ],
+  "final": "https://www.malvernpanalytical.com/en/products/category/software/x-ray-diffraction-software/highscore-with-plus-option",
+  "named": true,
+  "status": 200
+ },
  "https://www.malwarebytes.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3864,10 +6956,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.manh.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.manh.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.manus-meta.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.manus-meta.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.mapbox.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.mapbox.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.marinetraffic.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.marinetraffic.com/",
   "named": true,
   "status": 200
  },
@@ -3882,6 +6995,15 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.mastercontrol.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.materialise.com/en/healthcare/mimics-innovation-suite": {
+  "checked": "2026-12-24",
+  "ending": [
+   "The term ‘Mimics Innovation Suite’ will be discontinued"
+  ],
+  "final": "https://www.materialise.com/en/healthcare/mimics-innovation-suite",
   "named": true,
   "status": 200
  },
@@ -3906,6 +7028,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.maxmind.com/en/geoip-databases": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.maxmind.com/en/geoip-databases",
+  "named": true,
+  "status": 200
+ },
  "https://www.maxon.net/en/cinema-4d": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3920,10 +7049,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.maxongroup.com/en/drives-and-systems": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.maxongroup.com/en/drives-and-systems",
+  "named": true,
+  "status": 200
+ },
  "https://www.maxqda.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.maxqda.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.meater.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://meater.eu/de-de",
   "named": true,
   "status": 200
  },
@@ -3941,6 +7084,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.megacrit.com/games/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.megacrit.com/games/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.memoq.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.memoq.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.mentimeter.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -3954,6 +7111,27 @@
   "final": "https://www.meshy.ai/",
   "named": false,
   "status": 403
+ },
+ "https://www.meta.com/quest/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.meta.com/dk/en/quest/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.meta.com/quest/quest-3/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.meta.com/dk/en/quest/quest-3/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.microscope.healthcare.nikon.com/products/software/nis-elements": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.microscope.healthcare.nikon.com/en_EU/products/software/nis-elements",
+  "named": true,
+  "status": 200
  },
  "https://www.microsoft.com/en-us/microsoft-365": {
   "checked": "2026-12-24",
@@ -4027,6 +7205,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+  "named": true,
+  "status": 200
+ },
  "https://www.microsoft.com/en-us/security/business/microsoft-intune": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4050,12 +7235,26 @@
   "named": true,
   "status": 200
  },
+ "https://www.microsoft.com/en-us/windows": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.microsoft.com/en-us/windows",
+  "named": true,
+  "status": 200
+ },
  "https://www.midjourney.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.midjourney.com/",
   "named": false,
   "status": 403
+ },
+ "https://www.milestonesys.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.milestonesys.com/",
+  "named": true,
+  "status": 200
  },
  "https://www.mimecast.com/": {
   "checked": "2026-12-24",
@@ -4078,6 +7277,48 @@
   "named": true,
   "status": 200
  },
+ "https://www.minecraft.net/en-us": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.minecraft.net/en-us",
+  "named": true,
+  "status": 200
+ },
+ "https://www.minitab.com/en-us/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.minitab.com/en-us/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.mirakl.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.mirakl.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.mobileye.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.mobileye.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.moleculardevices.com/products/axon-patch-clamp-system/acquisition-and-analysis-software/pclamp-software-suite": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.moleculardevices.com/products/axon-patch-clamp-system/acquisition-and-analysis-software/pclamp-software-suite",
+  "named": true,
+  "status": 200
+ },
+ "https://www.moleculardevices.com/products/cellular-imaging-systems/high-content-analysis/metaxpress": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.moleculardevices.com/products/cellular-imaging-systems/high-content-imaging/metaxpress",
+  "named": true,
+  "status": 200
+ },
  "https://www.monarch.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4089,6 +7330,27 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.mongodb.com/products/platform/atlas-database",
+  "named": true,
+  "status": 200
+ },
+ "https://www.moogmusic.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.moogmusic.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.motec.com.au/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.motec.com.au/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.motorolasolutions.com/en_us.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.motorolasolutions.com/en_us.html",
   "named": true,
   "status": 200
  },
@@ -4106,6 +7368,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.myq.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.myq.com/",
+  "named": false,
+  "status": 403
+ },
+ "https://www.nanit.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nanit.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.native-instruments.com/en/products/komplete/samplers/kontakt-8/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4120,10 +7396,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.neodenusa.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.neodenusa.com/",
+  "named": false,
+  "status": 403
+ },
+ "https://www.neptunesystems.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.neptunesystems.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.netlify.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.netlify.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.netscaler.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.netscaler.com/",
   "named": true,
   "status": 200
  },
@@ -4155,10 +7452,45 @@
   "named": true,
   "status": 200
  },
+ "https://www.niimbot.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.niimbot.com/us",
+  "named": true,
+  "status": 200
+ },
  "https://www.ninjaone.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.ninjaone.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.nintendo.com/us/store/products/advance-wars-1-plus-2-re-boot-camp-switch/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nintendo.com/us/store/products/advance-wars-1-plus-2-re-boot-camp-switch/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.nintendo.com/us/store/products/fire-emblem-engage-switch/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nintendo.com/us/store/products/fire-emblem-engage-switch/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.nokia.com/core-networks/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nokia.com/core-networks/",
   "named": true,
   "status": 200
  },
@@ -4169,6 +7501,34 @@
   "named": true,
   "status": 200
  },
+ "https://www.nutritionix.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nutritionix.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.nv5geospatialsoftware.com/Products/ENVI": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nv5geospatialsoftware.com/Products/ENVI",
+  "named": true,
+  "status": 200
+ },
+ "https://www.nvidia.com/en-us/geforce-now/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.nvidia.com/en-us/geforce-now/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.oasys-software.com/products/massmotion/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.oasys-software.com/products/pedestrian-simulation-software/massmotion/",
+  "named": true,
+  "status": 200
+ },
  "https://www.obdev.at/products/littlesnitch/index.html": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4176,10 +7536,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.oceanoptics.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.oceanoptics.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.okta.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.okta.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.omnipod.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.omnipod.com/",
   "named": true,
   "status": 200
  },
@@ -4195,6 +7569,13 @@
   "ending": [],
   "final": "https://onyxgfx.com/",
   "named": true,
+  "status": 200
+ },
+ "https://www.opensanctions.org/licensing/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.opensanctions.org/licensing/",
+  "named": false,
   "status": 200
  },
  "https://www.opentable.com/restaurant-solutions/": {
@@ -4225,6 +7606,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.oracle.com/applications/crystalball/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.oracle.com/applications/crystalball/",
+  "named": true,
+  "status": 200
+ },
  "https://www.oracle.com/construction-engineering/primavera-p6/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4236,6 +7624,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.oracle.com/database/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.oracle.com/health/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.oracle.com/health/",
   "named": true,
   "status": 200
  },
@@ -4257,6 +7652,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.osirix-viewer.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.oticon.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.oticon.com/",
   "named": true,
   "status": 200
  },
@@ -4288,10 +7690,45 @@
   "named": true,
   "status": 200
  },
+ "https://www.palantir.com/platforms/gotham/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.palantir.com/platforms/gotham/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.pantone.com/pantone-connect": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pantone.com/pantone-connect",
+  "named": true,
+  "status": 200
+ },
  "https://www.paprikaapp.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.paprikaapp.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.paradoxinteractive.com/games/cities-skylines-ii/about": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.paradoxinteractive.com/games/cities-skylines-ii/about",
+  "named": true,
+  "status": 200
+ },
+ "https://www.paradoxinteractive.com/games/hearts-of-iron-iv/about": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.paradoxinteractive.com/games/hearts-of-iron-iv/about",
+  "named": true,
+  "status": 200
+ },
+ "https://www.paradoxinteractive.com/games/victoria-3/about": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.paradoxinteractive.com/games/victoria-3/about",
   "named": true,
   "status": 200
  },
@@ -4306,6 +7743,20 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.parallels.com/products/desktop/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.pasco.com/products/software/capstone": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pasco.com/products/software/capstone",
+  "named": true,
+  "status": 200
+ },
+ "https://www.patreon.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.patreon.com/",
   "named": true,
   "status": 200
  },
@@ -4337,6 +7788,36 @@
   "named": false,
   "status": 403
  },
+ "https://www.persefoni.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.persefoni.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.philips-hue.com/en-us": {
+  "checked": "2026-12-24",
+  "ending": [
+   "d opt-out rights Website terms of use Product Terms of use FAQs Declaration of Conformity End of Support Policy About Us Contact Philips Site owner Press room Caree"
+  ],
+  "final": "https://www.philips-hue.com/en-us",
+  "named": true,
+  "status": 200
+ },
+ "https://www.phonak.com/en-us": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.phonak.com/en-us",
+  "named": true,
+  "status": 200
+ },
+ "https://www.phoronix.com/news/openradioss-opencourant": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.phoronix.com/news/OpenRadioss-OpenCourant",
+  "named": false,
+  "status": 200
+ },
  "https://www.pic-time.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4344,10 +7825,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.picotech.com/products/oscilloscope": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.picotech.com/products/oscilloscope",
+  "named": true,
+  "status": 200
+ },
  "https://www.picturethisai.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.picturethisai.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.pinballfx.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pinballfx.com/",
   "named": true,
   "status": 200
  },
@@ -4379,6 +7874,27 @@
   "named": true,
   "status": 200
  },
+ "https://www.pix4d.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pix4d.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.planetcoaster.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.planetcoaster.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.planetzoogame.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.planetzoogame.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.planningcenter.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4393,6 +7909,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.plaud.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.plaud.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.playstation.com/en-us/ps5/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.playstation.com/en-us/ps5/",
+  "named": true,
+  "status": 200
+ },
  "https://www.plex.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4404,6 +7934,20 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.plex.tv/plans/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.plexim.com/products/plecs": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.plexim.com/products/plecs",
+  "named": true,
+  "status": 200
+ },
+ "https://www.pokemon.com/us/pokemon-video-games": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pokemon.com/us/pokemon-video-games",
   "named": true,
   "status": 200
  },
@@ -4449,10 +7993,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.prusa3d.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.prusa3d.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.pscad.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.pscad.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ptc.com/en/products/vuforia": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ptc.com/en/products/vuforia",
+  "named": true,
+  "status": 200
+ },
  "https://www.ptc.com/en/products/windchill": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.ptc.com/en/products/windchill",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ptvgroup.com/en/products/ptv-vissim": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ptvgroup.com/en/products/ptv-vissim",
   "named": true,
   "status": 200
  },
@@ -4461,6 +8033,34 @@
   "ending": [],
   "final": "https://www.pvsyst.com/",
   "named": false,
+  "status": 200
+ },
+ "https://www.pymol.org/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://pymol.org/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.qlik.com/us/products/talend-data-fabric": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.qlik.com/us/di/products/talend-data-fabric",
+  "named": true,
+  "status": 200
+ },
+ "https://www.qnap.com/en-us": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.qnap.com/en-us",
+  "named": true,
+  "status": 200
+ },
+ "https://www.qualtrics.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.qualtrics.com/",
+  "named": true,
   "status": 200
  },
  "https://www.quest.com/erwin/": {
@@ -4477,10 +8077,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.raritan.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.raritan.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ravensoundsoftware.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ravensoundsoftware.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ray-ban.com/usa/ray-ban-meta-ai-glasses": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ray-ban.com/usa/ray-ban-meta-ai-glasses",
+  "named": false,
+  "status": 403
+ },
  "https://www.raycast.com/pro": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.raycast.com/pro",
+  "named": true,
+  "status": 200
+ },
+ "https://www.raysearchlabs.com/raystation/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.raysearchlabs.com/raystation/",
   "named": true,
   "status": 200
  },
@@ -4502,6 +8130,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.reallusion.com/character-creator/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.reddigitalcinema.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.reddigitalcinema.com/",
   "named": true,
   "status": 200
  },
@@ -4603,10 +8238,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.rocketleague.com/en": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.rocketleague.com/en",
+  "named": false,
+  "status": 403
+ },
  "https://www.rocketmoney.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.rocketmoney.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.rohde-schwarz.com/us/products/test-and-measurement/network-analyzers_64043.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.rohde-schwarz.com/us/products/test-and-measurement/network-analyzers_64043.html",
   "named": true,
   "status": 200
  },
@@ -4617,11 +8266,46 @@
   "named": true,
   "status": 200
  },
+ "https://www.roku.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.roku.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.roomsketcher.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.roomsketcher.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.ross-tech.com/vcds/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.ross-tech.com/vcds/",
   "named": false,
+  "status": 200
+ },
+ "https://www.rossvideo.com/live-production/graphics/xpression/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.rossvideo.com/products/graphics-and-virtual/xpression/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.rpgmakerweb.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.rpgmakerweb.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.saleae.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.saleae.com/",
+  "named": true,
   "status": 200
  },
  "https://www.salesforce.com/": {
@@ -4645,6 +8329,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.samsung.com/us/smartthings/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.samsung.com/us/smartthings/",
+  "named": true,
+  "status": 200
+ },
  "https://www.sap.com/products/erp/business-one.html": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4659,10 +8350,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.sartorius.com/en/products/fermentation-bioreactors": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sartorius.com/en/products/fermentation-bioreactors",
+  "named": true,
+  "status": 200
+ },
  "https://www.sas.com/en_us/home.html": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.sas.com/en_us/home.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.satisfactorygame.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.satisfactorygame.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.schrodinger.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.schrodinger.com/",
   "named": true,
   "status": 200
  },
@@ -4673,10 +8385,45 @@
   "named": true,
   "status": 200
  },
+ "https://www.seequent.com/products-solutions/leapfrog-geo/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.seequent.com/products-solutions/leapfrog-geo/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.seestar.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.seestar.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.segger.com/products/debug-probes/j-link/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.segger.com/products/debug-probes/j-link/",
+  "named": true,
+  "status": 200
+ },
  "https://www.semrush.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.semrush.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.sentinel-hub.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sentinel-hub.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.sequencegeneratorpro.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sequencegeneratorpro.com/",
   "named": true,
   "status": 200
  },
@@ -4694,6 +8441,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.shapesxr.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.shapesxr.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.sharetribe.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sharetribe.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.shipstation.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4708,10 +8469,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.shutterstock.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.shutterstock.com/",
+  "named": false,
+  "status": 403
+ },
  "https://www.sidefx.com/products/houdini/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.sidefx.com/products/houdini/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.siemens.com/en-us/products/hpcworks/pbs-professional/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.siemens.com/en-us/products/hpcworks/pbs-professional/",
   "named": true,
   "status": 200
  },
@@ -4722,10 +8497,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.siemens.com/en-us/products/simcenter/mechanical-simulation/radioss/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.siemens.com/en-us/products/simcenter/mechanical-simulation/radioss/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.siemens.com/en-us/products/simcenter/systems-simulation/psim/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.siemens.com/en-us/products/simcenter/systems-simulation/psim/",
+  "named": true,
+  "status": 200
+ },
  "https://www.siemens.com/en-us/products/tia-portal/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.siemens.com/en-us/products/tia-portal/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.siemens.com/global/en/products/energy/grid-software/planning/pss-software/pss-e.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.siemens.com/en-us/products/pss-software/gridscale-x-pss-e/",
   "named": true,
   "status": 200
  },
@@ -4743,10 +8539,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.silverchair.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.silverchair.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.silverfast.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.silverfast.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.simhubdash.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.simhubdash.com/",
   "named": true,
   "status": 200
  },
@@ -4780,6 +8590,34 @@
   "named": true,
   "status": 200
  },
+ "https://www.skild.ai/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.skild.ai/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.skm.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.skm.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.skywatcherusa.com/collections/star-adventurer": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.skywatcherusa.com/collections/star-adventurer",
+  "named": false,
+  "status": 429
+ },
+ "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/petrel-subsurface-software/petrel": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/petrel-subsurface-software/petrel",
+  "named": true,
+  "status": 200
+ },
  "https://www.slido.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4794,6 +8632,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.smarty.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.smarty.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.smule.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.smule.com/",
+  "named": false,
+  "status": 403
+ },
  "https://www.snapgene.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4805,6 +8657,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.snowflake.com/en/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.softbyte.co.uk/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.softbyte.co.uk/",
   "named": true,
   "status": 200
  },
@@ -4836,6 +8695,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.sonos.com/en-us/home": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sonos.com/en-us/home",
+  "named": true,
+  "status": 200
+ },
  "https://www.sophos.com/en-us/products/next-gen-firewall": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4847,6 +8713,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.sortly.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.sphengineering.com/flight-planning/ugcs": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sphengineering.com/flight-planning/ugcs",
   "named": true,
   "status": 200
  },
@@ -4892,6 +8765,20 @@
   "named": true,
   "status": 200
  },
+ "https://www.sr-research.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.sr-research.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.stardewvalley.net/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.stardewvalley.net/",
+  "named": true,
+  "status": 200
+ },
  "https://www.stardock.com/products/start11/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4906,10 +8793,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.statista.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.statista.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.statsperform.com/opta/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.statsperform.com/products/opta-data/",
+  "named": true,
+  "status": 200
+ },
  "https://www.strava.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.strava.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.streetfighter.com/6": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.streetfighter.com/6",
   "named": true,
   "status": 200
  },
@@ -4941,10 +8849,24 @@
   "named": false,
   "status": 403
  },
+ "https://www.surveycto.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.surveycto.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.surveymonkey.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.surveymonkey.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.synology.com/en-us/dsm": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.synology.com/en-us/dsm",
   "named": true,
   "status": 200
  },
@@ -4969,6 +8891,27 @@
   "named": true,
   "status": 200
  },
+ "https://www.tableau.com/products/prep": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tableau.com/products/prep",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tabletopsimulator.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tabletopsimulator.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tandemdiabetes.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tandemdiabetes.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.taxjar.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4983,6 +8926,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.team17.com/games/worms-w-m-d": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.team17.com/games/worms-w-m-d",
+  "named": true,
+  "status": 200
+ },
  "https://www.teamsnap.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -4990,10 +8940,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.teamspeak.com/en/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.teamspeak.com/en/",
+  "named": true,
+  "status": 200
+ },
  "https://www.teamviewer.com/en/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.teamviewer.com/en/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tecan.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tecan.com/",
   "named": true,
   "status": 200
  },
@@ -5011,10 +8975,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.tek.com/en/products/oscilloscopes": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tek.com/en/products/oscilloscopes",
+  "named": false,
+  "status": 403
+ },
  "https://www.tekmetric.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.tekmetric.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.teleprompter.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.teleprompter.com/",
   "named": true,
   "status": 200
  },
@@ -5025,10 +9003,66 @@
   "named": true,
   "status": 200
  },
+ "https://www.tesla.com/AI": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tesla.com/AI",
+  "named": false,
+  "status": 403
+ },
+ "https://www.tesla.com/fsd": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tesla.com/fsd",
+  "named": false,
+  "status": 403
+ },
+ "https://www.tesla.com/powerwall": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tesla.com/powerwall",
+  "named": false,
+  "status": 403
+ },
+ "https://www.teslafi.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.teslafi.com/userlogin.php",
+  "named": true,
+  "status": 200
+ },
  "https://www.testrail.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.testrail.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-software/multi-omics-data-analysis/compound-discoverer-software.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.thermofisher.com/dk/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-software/multi-omics-data-analysis/compound-discoverer-software.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.thestorygraph.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.thestorygraph.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.thingiverse.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.thingiverse.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.thunderheadeng.com/pyrosim": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.thunderheadeng.com/pyrosim/",
   "named": true,
   "status": 200
  },
@@ -5039,10 +9073,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.tobii.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tobii.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.todoist.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.todoist.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tomorrow.io/weather-api/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tomorrow.io/weather-api/",
   "named": true,
   "status": 200
  },
@@ -5081,10 +9129,38 @@
   "named": true,
   "status": 200
  },
+ "https://www.trackir.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.trackir.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.trackman.com/golf": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.trackman.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.tradingview.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.tradingview.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.trados.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.trados.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.traeger.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.traeger.com/",
   "named": true,
   "status": 200
  },
@@ -5099,6 +9175,20 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.trainingpeaks.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.transportfever2.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.transportfever2.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tridium.com/us/en/Products/niagara": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tridium.com/us/en/Products/niagara",
   "named": true,
   "status": 200
  },
@@ -5123,10 +9213,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.tuflow.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tuflow.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.turbosquid.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.turbosquid.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.turnitin.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.turnitin.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tuya.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tuya.com/",
   "named": true,
   "status": 200
  },
@@ -5158,10 +9269,52 @@
   "named": true,
   "status": 200
  },
+ "https://www.twopointstudios.com/en": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.twopointstudios.com/en",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tylertech.com/products/data-insights": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tylertech.com/products/data-insights",
+  "named": false,
+  "status": 200
+ },
+ "https://www.tylertech.com/products/enterprise-public-safety": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tylertech.com/products/enterprise-public-safety",
+  "named": true,
+  "status": 200
+ },
+ "https://www.tynker.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.tynker.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.typeform.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.typeform.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ubisoft.com/en-us/game/anno/117-pax-romana": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ubisoft.com/en-us/game/anno/117-pax-romana",
+  "named": true,
+  "status": 200
+ },
+ "https://www.ubisoft.com/en-us/game/the-settlers/new-allies": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.ubisoft.com/en-gb/games/the-settlers-new-allies",
   "named": true,
   "status": 200
  },
@@ -5179,10 +9332,45 @@
   "named": true,
   "status": 200
  },
+ "https://www.unitree.com/g1": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.unitree.com/g1/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.unitree.com/go2": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.unitree.com/go2/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.universal-robots.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.universal-robots.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.unrealengine.com/en-US": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.unrealengine.com/en-US",
+  "named": false,
+  "status": 403
+ },
  "https://www.vanta.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.vanta.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vasp.at/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://vasp.at/",
   "named": true,
   "status": 200
  },
@@ -5200,6 +9388,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.vectorworks.net/en-US/landmark": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vectorworks.net/en-US/landmark",
+  "named": true,
+  "status": 200
+ },
  "https://www.veeam.com/": {
   "checked": "2026-12-24",
   "ending": [],
@@ -5207,10 +9402,59 @@
   "named": true,
   "status": 200
  },
+ "https://www.velocidrone.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.velocidrone.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.verisk.com/products/xactimate/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.verisk.com/products/xactimate/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vernier.com/product/graphical-analysis/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vernier.com/product/graphical-analysis/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vesselfinder.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vesselfinder.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.viture.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.viture.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vive.com/us/accessory/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vive.com/us/accessory/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vive.com/us/accessory/vive-ultimate-tracker/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vive.com/us/accessory/vive-ultimate-tracker/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vizrt.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vizrt.com/",
   "named": true,
   "status": 200
  },
@@ -5235,6 +9479,27 @@
   "named": false,
   "status": 200
  },
+ "https://www.vrdesktop.net/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.vrdesktop.net/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.vstepsimulation.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://vstepsimulation.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.wahoofitness.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://eu.wahoofitness.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.wallpaperengine.io/en": {
   "checked": "2026-12-24",
   "ending": [],
@@ -5242,10 +9507,34 @@
   "named": true,
   "status": 200
  },
+ "https://www.waterloohydrogeologic.com/products/visual-modflow-flex/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.waterloohydrogeologic.com/products/visual-modflow-flex/",
+  "named": false,
+  "status": "RemoteDisconnected"
+ },
  "https://www.waves.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.waves.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.webassign.net/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.webassign.net/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.weller-tools.com/us/en": {
+  "checked": "2026-12-24",
+  "ending": [
+   "Menu Help Center Weller software updates Media Center https://www.weller-tools.com/us/en/discontinued-products Spare Parts Company Company Close Menu Why Weller",
+   "rvice/Support Service/Support Close Menu Help Center Weller software updates Media Center Discontinued products Spare Parts Company Company Close Menu Why Weller"
+  ],
+  "final": "https://www.weller-tools.com/us/en",
   "named": true,
   "status": 200
  },
@@ -5256,10 +9545,24 @@
   "named": false,
   "status": 403
  },
+ "https://www.wideorbit.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://wideorbit.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.wildapricot.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.wildapricot.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.wildlifeacoustics.com/products/kaleidoscope-pro": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.wildlifeacoustics.com/products/kaleidoscope-pro",
   "named": true,
   "status": 200
  },
@@ -5270,12 +9573,26 @@
   "named": true,
   "status": 200
  },
+ "https://www.windriver.com/products/vxworks": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.windriver.com/products/embedded/vxworks",
+  "named": true,
+  "status": 200
+ },
  "https://www.wirecast.io/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.wirecast.io/",
   "named": true,
   "status": 200
+ },
+ "https://www.withings.com/us/en/scales": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.withings.com/en-us/collections/scales",
+  "named": false,
+  "status": 429
  },
  "https://www.wix.com/": {
   "checked": "2026-12-24",
@@ -5305,10 +9622,66 @@
   "named": true,
   "status": 200
  },
+ "https://www.worldanvil.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.worldanvil.com/",
+  "named": false,
+  "status": 403
+ },
+ "https://www.worldbook.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.worldbook.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.wowza.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.wowza.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.wyze.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.wyze.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.x-plane.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.x-plane.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.xbox.com/en-US/cloud-gaming": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.xbox.com/en-US/cloud-gaming",
+  "named": true,
+  "status": 200
+ },
+ "https://www.xbox.com/en-US/consoles": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.xbox.com/en-US/consoles",
+  "named": true,
+  "status": 200
+ },
  "https://www.xero.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.xero.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.xreal.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.xreal.com/",
   "named": true,
   "status": 200
  },
@@ -5333,10 +9706,31 @@
   "named": true,
   "status": 200
  },
+ "https://www.yubico.com/products/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.yubico.com/products/",
+  "named": true,
+  "status": 200
+ },
  "https://www.zeiss.com/metrology/en/software/zeiss-inspect.html": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.zeiss.com/metrology/en/software/zeiss-inspect.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.zeiss.com/microscopy/en/home.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.zeiss.com/microscopy/en/home.html",
+  "named": true,
+  "status": 200
+ },
+ "https://www.zeiss.com/microscopy/en/products/software/arivis-pro.html": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.zeiss.com/microscopy/en/products/software/arivis-pro.html",
   "named": true,
   "status": 200
  },
@@ -5347,10 +9741,24 @@
   "named": true,
   "status": 200
  },
+ "https://www.zillow.com/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.zillow.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.zoom.com/": {
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.zoom.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.zsa.io/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.zsa.io/wireless-voyager",
   "named": true,
   "status": 200
  },
@@ -5365,6 +9773,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.zwift.com/eu",
+  "named": true,
+  "status": 200
+ },
+ "https://www.zwoastro.com/product/asiair/": {
+  "checked": "2026-12-24",
+  "ending": [],
+  "final": "https://www.zwoastro.com/software/asiair/",
   "named": true,
   "status": 200
  },

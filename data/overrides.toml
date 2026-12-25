@@ -183,6 +183,285 @@ grade = "clean"
 licence = "AGPL-3.0"
 why = "The server and desktop folders each hold the AGPL. There is no licence at the top."
 source = "https://github.com/Receipt-Wrangler/receipt-wrangler/tree/main/api"
+[airgradient]
+grade = "clean"
+licence = "CC-BY-SA-4.0"
+why = "Creative Commons BY-SA, which lets anyone use, change and sell it."
+source = "https://github.com/airgradienthq/arduino/blob/master/LICENSE"
+
+[birdnet-go]
+grade = "restricted"
+licence = "CC BY-NC-SA 4.0"
+why = "Its Creative Commons licence forbids commercial use."
+source = "https://github.com/tphakala/birdnet-go/blob/main/LICENSE"
+
+[bookwyrm]
+created = "2020-01-27"
+why = "It moved from GitHub to Codeberg in 2026."
+source = "https://github.com/bookwyrm-social/bookwyrm"
+
+[dcm4chee]
+grade = "clean"
+licence = "MPL-1.1"
+why = "Mozilla Public License 1.1, stated in its README."
+source = "https://github.com/dcm4che/dcm4chee-arc-light#license"
+
+[fds]
+grade = "clean"
+licence = "Public domain"
+why = "Written by the United States government, so it isn't under copyright there. Anyone may use and change it."
+source = "https://github.com/firemodels/fds/blob/master/LICENSE.md"
+
+[flare]
+grade = "clean"
+licence = "CC-BY-SA-3.0"
+why = "The game's content is Creative Commons BY-SA. Its engine is GPL-3.0, in a repository of its own."
+source = "https://github.com/flareteam/flare-game/blob/master/LICENSE.txt"
+
+[gaggimate]
+grade = "restricted"
+licence = "CC BY-NC-SA 4.0"
+why = "Its Creative Commons licence forbids commercial use."
+source = "https://github.com/jniebuhr/gaggimate#license"
+
+[geant4]
+grade = "clean"
+licence = "Geant4 Software License"
+why = "Its own licence lets anyone use, change and pass on the code, for any purpose."
+source = "https://github.com/Geant4/geant4/blob/master/LICENSE"
+
+[gmat]
+created = "2007-07-17"
+why = "It moved to GitHub in 2026. The project on SourceForge is from 2007."
+source = "https://sourceforge.net/projects/gmat/"
+
+[google-fonts]
+grade = "clean"
+licence = "OFL-1.1"
+why = "Each font is under the Open Font License, Apache or the Ubuntu Font Licence, by folder."
+source = "https://github.com/google/fonts#license"
+
+[grapheneos]
+grade = "clean"
+licence = "MIT"
+why = "Its makers say all of it is under open source licences. Their own parts are MIT, and changed parts keep Android's."
+source = "https://grapheneos.org/faq#copyright-and-licensing"
+
+[gsas-ii]
+grade = "clean"
+licence = "GSAS-II Open Source License"
+why = "Its own licence lets anyone use, change and pass on the code, for any purpose."
+source = "https://github.com/AdvancedPhotonSource/GSAS-II/blob/main/LICENSE"
+
+[guitarix]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL version 3 as a whole. The licence sits in the trunk folder, where the check doesn't look."
+source = "https://github.com/brummer10/guitarix/blob/master/trunk/COPYING"
+
+[haproxy]
+grade = "clean"
+licence = "GPL-2.0"
+why = "GPL version 2, and LGPL for the headers that add-ons use."
+source = "https://github.com/haproxy/haproxy/blob/master/LICENSE"
+
+[iconify]
+grade = "clean"
+licence = "Mixed open licences"
+why = "Over 200 icon sets, each under its own open licence, such as MIT, Apache or CC BY."
+source = "https://github.com/iconify/icon-sets/blob/master/collections.md"
+
+[ip-location-db]
+grade = "open-core"
+licence = "PDDL and CC BY 4.0"
+why = "Its own lists are open data. The GeoLite2 ones beside them have MaxMind's terms."
+source = "https://github.com/sapics/ip-location-db"
+
+[liberapay]
+grade = "clean"
+licence = "CC0-1.0"
+why = "Given to the public domain, stated in its README."
+source = "https://github.com/liberapay/liberapay.com#license"
+
+[libreelec]
+grade = "clean"
+licence = "GPL-2.0"
+why = "GPL version 2 for its own code, stated in its README. The parts it packs keep theirs."
+source = "https://github.com/LibreELEC/LibreELEC.tv"
+
+[lineageos]
+grade = "clean"
+licence = "Apache-2.0"
+why = "Apache for its own code. The parts it takes from Android and Linux keep theirs."
+source = "https://github.com/LineageOS/android_vendor_lineage/blob/HEAD/LICENSE"
+
+[lumenpnp]
+grade = "clean"
+licence = "CERN-OHL-W-2.0"
+why = "The machine is under the CERN licence for open hardware. Software and drawings beside it are MPL-2.0 and CC BY-SA."
+source = "https://github.com/opulo-inc/lumenpnp/blob/main/LICENSE"
+
+[matsim]
+grade = "clean"
+licence = "GPL-2.0"
+why = "GPL version 2 or later. The licence sits in the matsim folder, where the check doesn't look."
+source = "https://github.com/matsim-org/matsim-libs/blob/main/matsim/LICENSE"
+
+[micro-manager]
+grade = "clean"
+licence = "BSD"
+why = "BSD for the window and LGPL for the core that controls the microscope."
+source = "https://github.com/micro-manager/micro-manager/blob/main/doc/copyright.txt"
+
+[mutable-instruments]
+grade = "clean"
+licence = "MIT and GPL-3.0"
+why = "MIT or GPL for the code, and CC BY-SA for the circuit boards."
+source = "https://github.com/pichenettes/eurorack#license"
+
+[nanovna]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL version 3 or later, stated at the top of each file."
+source = "https://github.com/ttrftech/NanoVNA/blob/master/main.c"
+
+[nav2]
+grade = "clean"
+licence = "Apache-2.0"
+why = "Apache, BSD and LGPL, by package."
+source = "https://github.com/ros-navigation/navigation2/blob/main/LICENSE"
+
+[numworks]
+grade = "restricted"
+licence = "All rights reserved"
+why = "The code can be read. Its README says all rights are reserved."
+source = "https://github.com/numworks/epsilon#copyright"
+
+[nwchem]
+grade = "clean"
+licence = "ECL-2.0"
+why = "Educational Community License, an open source licence based on Apache."
+source = "https://github.com/nwchemgit/nwchem/blob/master/LICENSE.TXT"
+
+[omnet]
+grade = "restricted"
+licence = "Academic Public License"
+why = "Free for teaching and research. Companies need a paid licence."
+source = "https://github.com/omnetpp/omnetpp/blob/omnetpp-6.x/doc/License"
+
+[open-book]
+grade = "clean"
+licence = "CC-BY-SA-4.0"
+why = "Creative Commons BY-SA, which lets anyone use, change and sell it."
+source = "https://github.com/joeycastillo/The-Open-Book/blob/main/LICENSE.md"
+
+[openastrotracker]
+grade = "restricted"
+licence = "CC BY-NC 4.0"
+why = "Its Creative Commons licence forbids commercial use."
+source = "https://github.com/OpenAstroTech/OpenAstroTracker/blob/master/license.md"
+
+[openbve]
+grade = "clean"
+licence = "Public domain and BSD-2-Clause"
+why = "The first code was given to the public domain. Newer parts are BSD."
+source = "https://github.com/leezer3/OpenBVE/blob/master/Contributing.md"
+
+[openevse]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL version 3, stated in its README."
+source = "https://github.com/OpenEVSE/OpenEVSE_ESP32_firmware#licence"
+
+[openmm]
+grade = "clean"
+licence = "MIT and LGPL"
+why = "MIT for the main part and LGPL for the parts that run on graphics cards."
+source = "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt"
+
+[openmodelica]
+grade = "clean"
+licence = "AGPL-3.0"
+why = "Everyone may use it under the AGPL. Members of its foundation can choose other terms."
+source = "https://github.com/OpenModelica/OpenModelica/blob/master/OSMC-License.txt"
+
+[opentrack]
+grade = "clean"
+licence = "ISC"
+why = "ISC for most of it, with each part's licence listed."
+source = "https://github.com/opentrack/opentrack/blob/master/OPENTRACK-LICENSING.txt"
+
+[pioneer]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL version 3, stated in its README."
+source = "https://github.com/pioneerspacesim/pioneer"
+
+[pymol-open-source]
+grade = "clean"
+licence = "PyMOL licence"
+why = "Its own short licence lets anyone use, change and pass on the code. Schrödinger sells a finished build."
+source = "https://github.com/schrodinger/pymol-open-source/blob/master/LICENSE"
+
+[red-eclipse]
+grade = "clean"
+licence = "Zlib"
+why = "Zlib for the code and CC BY-SA for the maps, pictures and sounds."
+source = "https://github.com/redeclipse/docs/blob/master/License.md"
+
+[rockbox]
+grade = "clean"
+licence = "GPL-2.0"
+why = "GPL version 2 or later. The licence sits in the docs folder, where the check doesn't look."
+source = "https://github.com/Rockbox/rockbox/blob/master/docs/COPYING"
+
+[ros]
+grade = "clean"
+licence = "Apache-2.0"
+why = "This repository lists the parts of ROS. The main ones are Apache-2.0."
+source = "https://github.com/ros2/rclcpp/blob/rolling/LICENSE"
+
+[simutrans]
+grade = "clean"
+licence = "Artistic-1.0"
+why = "Artistic License, for the program and what comes with it."
+source = "https://github.com/simutrans/simutrans/blob/master/LICENSE.txt"
+
+[skychart]
+grade = "clean"
+licence = "GPL-2.0"
+why = "GPL version 2 or later. The licence sits in the skychart folder, where the check doesn't look."
+source = "https://github.com/pchev/skychart/blob/master/skychart/gpl.txt"
+
+[sunray]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL version 3, stated at the top of each file. A commercial licence is sold as an alternative."
+source = "https://github.com/Ardumower/Sunray/blob/master/sunray/sunray.ino"
+
+[swmm]
+grade = "clean"
+licence = "Public domain"
+why = "Written by the United States government and released into the public domain."
+source = "https://github.com/USEPA/Stormwater-Management-Model#readme"
+
+[thor]
+grade = "clean"
+licence = "CC-BY-SA-4.0"
+why = "Creative Commons BY-SA, which lets anyone use, change and sell it."
+source = "https://github.com/AngelLM/Thor/blob/main/LICENSE"
+
+[timescaledb]
+grade = "open-core"
+licence = "Apache-2.0"
+why = "Apache, except the tsl folder, which has the Timescale License."
+source = "https://github.com/timescale/timescaledb/blob/main/LICENSE"
+
+[vesc]
+grade = "clean"
+licence = "GPL-3.0"
+why = "GPL version 3, stated in its README."
+source = "https://github.com/vedderb/bldc#license"
 
 # Names only. The check graded these correctly but named a licence that covers a smaller part.
 

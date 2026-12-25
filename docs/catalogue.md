@@ -2,17 +2,17 @@
 
 # Paid tools and their open alternatives
 
-499 paid tools, checked against 1023 open projects.
+872 paid tools, checked against 1741 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
-| Exists | 313 | An open project does the job and is at least a year old |
-| Exists, falls short | 13 | An open project covers the job, but something people pay for is missing or worse |
-| New, unproven | 87 | An open project does the job or aims to, but is new or unfinished |
-| Exists, short of people | 6 | An open project does the job, but almost nobody works on it |
+| Exists | 527 | An open project does the job and is at least a year old |
+| Exists, falls short | 14 | An open project covers the job, but something people pay for is missing or worse |
+| New, unproven | 110 | An open project does the job or aims to, but is new or unfinished |
+| Exists, short of people | 17 | An open project does the job, but almost nobody works on it |
 | Missing: paid parts only | 7 | The best project keeps some features for paying customers |
-| Missing: partly covered | 67 | Open projects do some of the job |
-| Missing | 6 | Nothing open found |
+| Missing: partly covered | 187 | Open projects do some of the job |
+| Missing | 10 | Nothing open found |
 
 [method.md](method.md) explains how this is worked out and what nobody has tested.
 [build-list.md](build-list.md) says what openclone should do about each gap.
@@ -42,6 +42,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Resume.io and Zety** | Exists | [Reactive Resume](https://github.com/reactive-resume/reactive-resume) | MIT |  |  |
 | **MindManager and XMind** | Exists | [Freeplane](https://github.com/freeplane/freeplane) | GPL-2.0 |  |  |
 | **Final Draft** | Exists | [Story Architect](https://github.com/story-apps/starc) | GPL-3.0 | [Beat](https://github.com/lmparppei/Beat), [Trelby](https://github.com/trelby/trelby) (stopped) | Beat is for the Mac only. Story Architect runs on Windows and Linux too. |
+| **Trados and memoQ** | Exists | [MateCat](https://github.com/matecat/MateCat) | LGPL-3.0 |  |  |
+| **Qualtrics** | Exists | [LimeSurvey](https://github.com/LimeSurvey/LimeSurvey) | GPL-2.0 | [Formbricks](https://github.com/formbricks/formbricks) (paid parts) |  |
+| **SurveyCTO and CommCare** | Exists | [ODK Collect](https://github.com/getodk/collect) | Apache-2.0 | [KoboToolbox](https://github.com/kobotoolbox/kpi) |  |
+| **HotDocs and Contract Express** | Exists | [docassemble](https://github.com/jhpyle/docassemble) | MIT |  |  |
 
 ## Notes, wikis and writing
 
@@ -76,6 +80,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Zendesk** | Exists | [Zammad](https://github.com/zammad/zammad) | AGPL-3.0 | [FreeScout](https://github.com/freescout-help-desk/freescout), [Frappe Helpdesk](https://github.com/frappe/helpdesk), [Libredesk](https://github.com/abhinavxd/libredesk), [Chatwoot](https://github.com/chatwoot/chatwoot) (paid parts) |  |
 | **Loom** | Exists | [Cap](https://github.com/CapSoftware/Cap) | AGPL-3.0 | [OBS Studio](https://github.com/obsproject/obs-studio), [Screenity](https://github.com/alyssaxuu/screenity) |  |
 | **WeTransfer Pro** | Exists | [Send](https://github.com/timvisee/send) | MPL-2.0 |  |  |
+| **TeamSpeak** | Exists | [Mumble](https://github.com/mumble-voip/mumble) | BSD |  |  |
 
 ## Marketing, websites and publishing
 
@@ -109,6 +114,8 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Yodeck and ScreenCloud** | Exists | [Anthias](https://github.com/Screenly/Anthias) | GPL-2.0 | [Xibo](https://github.com/xibosignage/xibo-cms) |  |
 | **Brandwatch and Mention** | Missing: partly covered | [OpenMagpie](https://github.com/obris-dev/openmagpie) (paid parts, new) | Apache-2.0 |  | OpenMagpie collects posts from a command line. Charts, alerts and a screen to work in are missing. |
 | **AppsFlyer and Branch** | Missing: partly covered | [LinkForty](https://github.com/LinkForty/core) | AGPL-3.0 |  | Links into an app are covered. Counting which advert led to an install is not. |
+| **Google Ad Manager 360** | Exists | [Revive Adserver](https://github.com/revive-adserver/revive-adserver) | GPL-2.0 |  |  |
+| **Patreon and Ko-fi** | Missing: partly covered | [Ghost](https://github.com/TryGhost/Ghost) | MIT | [Liberapay](https://github.com/liberapay/liberapay.com), [Open Collective](https://github.com/opencollective/opencollective-frontend) | Liberapay takes regular gifts. Members' posts and downloads tied to payments are missing. |
 
 ## Projects, tasks and time
 
@@ -131,7 +138,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 
 | Paid tool | Status | Try first | Licence | Others | Note |
 | --- | --- | --- | --- | --- | --- |
-| **Adobe Photoshop** | Exists, falls short | [Krita](https://github.com/KDE/krita) | GPL-3.0 | [GIMP](https://github.com/GNOME/gimp), [PhotoCraft](https://github.com/storytold/photocraft) (new), [Graphite](https://github.com/GraphiteEditor/Graphite) | GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting. ([source](https://developer.gimp.org/core/roadmap/)) |
+| **Adobe Photoshop** | Exists, falls short | [Krita](https://github.com/KDE/krita) | GPL-3.0 | [GIMP](https://github.com/GNOME/gimp), [PhotoCraft](https://github.com/storytold/photocraft) (new), [Graphite](https://github.com/GraphiteEditor/Graphite), [Compositor](https://github.com/robbietilton/Compositor) (new) | GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting. ([source](https://developer.gimp.org/core/roadmap/)) |
 | **Adobe Lightroom** | Exists | [darktable](https://github.com/darktable-org/darktable) | GPL-3.0 | [RawTherapee](https://github.com/RawTherapee/RawTherapee), [LightCraft](https://github.com/storytold/lightcraft) (new), [RapidRAW](https://github.com/CyberTimon/RapidRAW), [digiKam](https://invent.kde.org/graphics/digikam) |  |
 | **Adobe Illustrator** | Exists, falls short | [Inkscape](https://gitlab.com/inkscape/inkscape) | GPL-2.0-or-later | [VectorCraft](https://github.com/storytold/vectorcraft) (new), [Graphite](https://github.com/GraphiteEditor/Graphite) | Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine. ([source](https://inkscape.org/learn/faq/)) |
 | **Adobe InDesign** | Exists | [Scribus](https://github.com/scribusproject/scribus) | GPL-2.0-or-later | [DesignCraft](https://github.com/storytold/designcraft) (new) |  |
@@ -149,8 +156,9 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Helicon Focus** | Exists | [Shine Stacker](https://github.com/lucalista/shinestacker) | LGPL-3.0 | [focus-stack](https://github.com/PetteriAimonen/focus-stack) (quiet) |  |
 | **Clip Studio Paint** | Exists | [Krita](https://github.com/KDE/krita) | GPL-3.0 |  |  |
 | **Electric Quilt** | Missing |  |  |  | Drawing quilt blocks, trying fabrics and printing the cutting plan. |
+| **Pantone Connect** | Missing |  |  |  | The HLC Colour Atlas gives open values for colours in print and on screen. An app for it, and printers who agree on it, are missing. ([source](https://www.freiefarbe.de/en/thema-farbe/hlc-colour-atlas/)) |
 
-## 3D, texturing and games
+## 3D and game making
 
 | Paid tool | Status | Try first | Licence | Others | Note |
 | --- | --- | --- | --- | --- | --- |
@@ -178,8 +186,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Rive** | New, unproven | [Lumetrope](https://github.com/thisisprabhat/lumetrope) (new) | MIT | [Lottie Open Studio](https://github.com/marciogranzotto/lottie-tools) (quiet) | Lumetrope makes Lottie animations that react to the user. It is months old. |
 | **FMOD and Wwise** | Missing: partly covered | [Amplitude Audio SDK](https://github.com/AmplitudeAudio/sdk) | Apache-2.0 |  | The sound engine exists. The app where a sound designer builds the mix does not. |
 | **PlayFab** | Exists | [Nakama](https://github.com/heroiclabs/nakama) | Apache-2.0 |  |  |
-| **Roll20 and D&D Beyond** | Exists | [MapTool](https://github.com/RPTools/maptool) | AGPL-3.0 | [PlanarAlly](https://github.com/Kruptein/PlanarAlly), [Atlas VTT](https://github.com/atlas-vtt/atlas-vtt) (new) | The table is covered. The official rule books are sold separately. |
-| **Inkarnate and Dungeondraft** | Missing: partly covered | [Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator) | MIT |  | It makes whole worlds by itself. Drawing your own town or dungeon with good artwork is missing. |
+| **Unreal Engine** | Missing: partly covered | [Godot](https://github.com/godotengine/godot) | MIT | [Bevy](https://github.com/bevyengine/bevy), [O3DE](https://github.com/o3de/o3de), [Stride](https://github.com/stride3d/stride) | Godot covers most games. Unreal's lighting and its tools for huge worlds are missing. |
 
 ## CAD, engineering and making
 
@@ -190,7 +197,6 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Revit** | New, unproven | [BIMCraft](https://github.com/IPedrax/BIMCraft) (new) | Apache-2.0 | [ConstructCraft](https://github.com/francisreboucas/constructcraft) (new), [FreeCAD](https://github.com/FreeCAD/FreeCAD), [Pascal Editor](https://github.com/pascalorg/editor), [Bonsai (IfcOpenShell)](https://github.com/IfcOpenShell/IfcOpenShell) |  |
 | **SketchUp Pro** | New, unproven | [IngeTrazo](https://github.com/ingelibre/ingetrazo) (new) | GPL-3.0 | [SketchCraft](https://github.com/jasonsutter87/sketchcraft) (new), [FreeCAD](https://github.com/FreeCAD/FreeCAD), [Pascal Editor](https://github.com/pascalorg/editor), [Blender](https://github.com/blender/blender) | IngeTrazo opens SketchUp files. It is a few months old. |
 | **Rhino** | New, unproven | [Serpentine3D](https://github.com/chisomobanzi/Serpentine3D) (new) | MIT | [FreeCAD](https://github.com/FreeCAD/FreeCAD), [Blender](https://github.com/blender/blender) |  |
-| **Altium Designer** | Exists | [KiCad](https://github.com/KiCad/kicad-source-mirror) | GPL-3.0 | [PCBCraft](https://github.com/tangency-labs/pcbcraft) (new) |  |
 | **Simplify3D** | Exists | [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) | AGPL-3.0 | [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) |  |
 | **Mastercam** | Missing: partly covered | [FreeCAD](https://github.com/FreeCAD/FreeCAD) | LGPL-2.1 | [Kiri:Moto](https://github.com/GridSpace/grid-apps) | Simple milling works in FreeCAD. Five-axis work and proven machine output are missing. |
 | **LightBurn** | Exists | [MeerK40t](https://github.com/meerk40t/meerk40t) | MIT | [Rayforge](https://github.com/rayforge-org/rayforge) |  |
@@ -198,15 +204,15 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Ansys, Abaqus and COMSOL** | New, unproven | [FieldCraft](https://github.com/tangency-labs/fieldcraft) (new) | Apache-2.0 | [OpenFOAM](https://github.com/OpenFOAM/OpenFOAM-dev), [Elmer FEM](https://github.com/ElmerCSC/elmerfem), [CalculiX](https://github.com/Dhondtguido/CalculiX) |  |
 | **Bluebeam Revu** | New, unproven | [Open PDF Studio](https://github.com/OpenAEC-Foundation/open-pdf-studio) (new) | LGPL-3.0 |  |  |
 | **Cricut Design Space and Silhouette Studio** | New, unproven | [StencilCraft](https://github.com/storytold/stencilcraft) (new) | Apache-2.0 | [Inkscape](https://gitlab.com/inkscape/inkscape), [Inkscape-Silhouette](https://github.com/fablabnbg/inkscape-silhouette) |  |
-| **EPLAN Electric** | Exists | [QElectroTech](https://github.com/qelectrotech/qelectrotech-source-mirror) | GPL-2.0 |  |  |
 | **Ignition and WinCC** | Exists | [FUXA](https://github.com/frangoteam/FUXA) | MIT |  |  |
 | **TIA Portal and CODESYS** | Missing: partly covered | [Beremiz](https://github.com/beremiz/beremiz) | GPL-3.0 | [OpenPLC Editor](https://github.com/Autonomy-Logic/openplc-editor) | They program their own controllers, not Siemens or Rockwell ones. |
-| **OrCAD PSpice and Multisim** | Exists | [Qucs-S](https://github.com/ra3xdh/qucs_s) | GPL-2.0 |  |  |
 | **Aspen HYSYS** | Exists | [DWSIM](https://github.com/DanWBR/dwsim11) | GPL-3.0 |  |  |
 | **ETABS and STAAD.Pro** | Missing: partly covered | [PyNite](https://github.com/JWock82/Pynite) | MIT | [CalculiX](https://github.com/Dhondtguido/CalculiX) | The maths exists. Building codes and a friendly app do not. |
 | **Gerber AccuMark** | Exists | [Seamly2D](https://github.com/FashionFreedom/Seamly2D) | GPL-3.0 |  |  |
+| **Planner 5D and RoomSketcher** | New, unproven | [openPlan3D](https://github.com/laanlabs/openPlan3D) (new) | MIT | [3D New Era](https://github.com/3dneweraai/3d-new-era-ai) (new), [NeonPlan3D](https://github.com/Mastershort/neonplan3d) (new) |  |
+| **Vectorworks Landmark and Realtime Landscaping** | New, unproven | [Open Garden Planner](https://github.com/cofade/open-garden-planner) (new) | GPL-3.0 |  | It is for home gardens, and only for Windows. |
 
-## Factories, quality and electronics
+## Factories and quality
 
 | Paid tool | Status | Try first | Licence | Others | Note |
 | --- | --- | --- | --- | --- | --- |
@@ -217,18 +223,11 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **UpKeep and Fiix** | Missing: paid parts only | [Atlas CMMS](https://github.com/Grashjs/cmms) (paid parts) | AGPL-3.0 |  | Atlas CMMS has web and phone apps. Its advanced features need a paid key. |
 | **IBM DOORS and Jama** | Exists | [StrictDoc](https://github.com/strictdoc-project/strictdoc) | Apache-2.0 | [Doorstop](https://github.com/doorstop-dev/doorstop) |  |
 | **Enterprise Architect and Cameo** | Exists | [Gaphor](https://github.com/gaphor/gaphor) | Apache-2.0 | [Capella](https://github.com/eclipse-capella/capella), [SysON](https://github.com/eclipse-syson/syson) |  |
-| **AnyLogic and FlexSim** | Exists | [JaamSim](https://github.com/jaamsim/jaamsim) | Apache-2.0 | [salabim](https://github.com/salabim/salabim) (quiet) |  |
-| **RoboDK** | Missing: partly covered | [Webots](https://github.com/cyberbotics/webots) | Apache-2.0 |  | Simulating a robot works. Writing programs for real factory arms does not. |
+| **AnyLogic and FlexSim** | Exists | [JaamSim](https://github.com/jaamsim/jaamsim) | Apache-2.0 | [Mesa](https://github.com/mesa/mesa), [NetLogo](https://github.com/NetLogo/NetLogo), [GAMA](https://github.com/gama-platform/gama), [salabim](https://github.com/salabim/salabim) (quiet) |  |
 | **Geomagic Design X** | New, unproven | [mesh2cad](https://github.com/emirmrkaljevic/mesh2cad) (new) | MIT | [FreeCAD](https://github.com/FreeCAD/FreeCAD), [CloudCompare](https://github.com/CloudCompare/CloudCompare), [Detessellate](https://github.com/DesignWeaver3D/Detessellate) | Turns a 3D scan back into an editable CAD part. mesh2cad finds simple shapes only. |
 | **PolyWorks and GOM Inspect** | Missing: partly covered | [CloudCompare](https://github.com/CloudCompare/CloudCompare) | GPL-2.0 |  | Comparing a scan with a drawing works. Tolerances and inspection reports do not. |
 | **Moldflow** | Missing: partly covered |  |  | [openInjMoldSim](https://github.com/krebeljk/openInjMoldSim) (stopped) | The one project stopped in 2021. Its authors call it too awkward for normal industrial use. ([source](https://github.com/krebeljk/openInjMoldSim)) |
 | **Zemax and CODE V** | Exists | [Optiland](https://github.com/optiland/optiland) | MIT |  |  |
-| **HFSS and CST** | Missing: partly covered | [Meep](https://github.com/NanoComp/meep) | GPL-2.0 | [openEMS](https://github.com/thliebig/openEMS), [Palace](https://github.com/awslabs/palace) | The solvers exist. Drawing an antenna and reading the result in one app is missing. |
-| **Cadence and Synopsys** | Missing: partly covered | [Yosys](https://github.com/YosysHQ/yosys) | ISC | [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD), [KLayout](https://github.com/KLayout/klayout), [Magic](https://github.com/RTimothyEdwards/magic), [Xschem](https://github.com/StefanSchippers/xschem) | A digital chip can be made with these on older processes. The newest ones, and one app for it all, are out of reach. |
-| **Vivado and Quartus** | Missing: partly covered | [Yosys](https://github.com/YosysHQ/yosys) | ISC | [Icestudio](https://github.com/FPGAwars/icestudio), [nextpnr](https://github.com/YosysHQ/nextpnr) | It works for Lattice, Gowin and a few other chips. The large AMD and Intel ones need the maker's own tool. |
-| **LabVIEW** | New, unproven | [Benchloom](https://github.com/criscrafter/benchloom) (new) | AGPL-3.0 | [LabFlow](https://github.com/AKamaly/LabFlow) (quiet, new), [MyLibreLab](https://github.com/MyLibreLab/MyLibreLab) | LabFlow opens files made in LabVIEW. It is made for the Mac, and nobody has tested its Windows version. Benchloom runs on Windows and calls itself early. |
-| **CANoe and CANalyzer** | Exists | [EcuBus-Pro](https://github.com/ecubus/EcuBus-Pro) | Apache-2.0 | [SavvyCAN](https://github.com/collin80/SavvyCAN) |  |
-| **Keil MDK and IAR** | Exists | [PlatformIO](https://github.com/platformio/platformio-core) | Apache-2.0 | [Embedded IDE](https://github.com/github0null/eide) |  |
 | **Civil 3D** | Missing: partly covered | [FreeCAD](https://github.com/FreeCAD/FreeCAD) | LGPL-2.1 | [CorridorRoad](https://github.com/ganadara135/CorridorRoad) (new) | CorridorRoad is one person's young add-on for FreeCAD. Roads, drains, earthworks and plans in one tool are missing. |
 | **AGi32** | Missing: partly covered | [Radiance](https://github.com/LBNL-ETA/Radiance) | Radiance Software License 2.0 |  | The light calculation is covered. An app that a lighting planner can use is missing. |
 | **Carrier HAP and IES VE** | Exists | [OpenStudio](https://github.com/NatLabRockies/OpenStudio) | BSD | [EnergyPlus](https://github.com/NatLabRockies/EnergyPlus) |  |
@@ -237,6 +236,8 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **BarTender and NiceLabel** | Exists | [gLabels](https://github.com/j-evins/glabels-qt) | GPL-3.0 | [ZPLab](https://github.com/u8array/ZPLab) (new) |  |
 | **i1Profiler** | Exists | [DisplayCAL](https://github.com/eoyilmaz/displaycal-py3) | GPL-3.0 |  |  |
 | **ONYX and Caldera** | Missing |  |  |  | Driving a large printer: colour, tiling, cut lines and ink use. |
+| **SimaPro and LCA for Experts** | Exists | [openLCA](https://github.com/GreenDelta/olca-app) | MPL-2.0 |  |  |
+| **Manhattan and Blue Yonder** | Exists | [OpenBoxes](https://github.com/openboxes/openboxes) | EPL-1.0 | [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) (quiet) |  |
 
 ## Video
 
@@ -264,6 +265,14 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Resolume and MadMapper** | New, unproven | [Phosphor VJ](https://github.com/gworkshopapps/phosphor) (new) | GPL-3.0 | [MapMap](https://github.com/mapmapteam/mapmap), [Splash](https://gitlab.com/splashmapper/splash) | Phosphor VJ mixes live and fits the picture to a building. It is months old. |
 | **TouchDesigner** | Exists | [TiXL](https://github.com/tixl3d/tixl) | MIT | [cables](https://github.com/cables-gl/cables), [ossia score](https://github.com/ossia/score) |  |
 | **grandMA and Lightkey** | Exists | [QLC+](https://github.com/mcallegari/qlcplus) | Apache-2.0 |  |  |
+| **Vizrt and XPression** | Exists | [CasparCG](https://github.com/CasparCG/server) | GPL-3.0 | [SPX](https://github.com/TuomoKu/SPX-GC) |  |
+| **Wowza** | Exists | [SRS](https://github.com/ossrs/srs) | MIT | [MediaMTX](https://github.com/bluenviron/mediamtx), [OvenMediaEngine](https://github.com/OvenMediaLabs/OvenMediaEngine) |  |
+| **EZTitles** | Exists | [Subtitle Edit](https://github.com/SubtitleEdit/subtitleedit) | MIT | [Aegisub](https://github.com/TypesettingTools/Aegisub) |  |
+| **Milestone and Blue Iris** | Exists | [Frigate](https://github.com/blakeblackshear/frigate) | MIT | [ZoneMinder](https://github.com/ZoneMinder/zoneminder) |  |
+| **Teleprompter Premium and PromptSmart** | Exists | [QPrompt](https://github.com/Cuperino/QPrompt-Teleprompter) | GPL-3.0 |  |  |
+| **Stagetimer** | Exists | [Ontime](https://github.com/cpvalente/ontime) | GPL-3.0 |  |  |
+| **dslrBooth** | Exists | [photobooth-app](https://github.com/photobooth-app/photobooth-app) | MIT |  |  |
+| **Capture and WYSIWYG** | Missing: partly covered | [BlenderDMX](https://github.com/open-stage/blender-dmx) | GPL-3.0 |  | It works inside Blender. Libraries of real lamps and paperwork for the crew are thinner. |
 
 ## Music and audio
 
@@ -290,6 +299,8 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Loopback and SoundSource** | Exists | [Background Music](https://github.com/kyleneideck/BackgroundMusic) | GPL-2.0 | [BlackHole](https://github.com/ExistentialAudio/BlackHole), [FineTune](https://github.com/ronitsingh10/FineTune) (new) |  |
 | **Voicemod** | Exists | [VCClient](https://github.com/w-okada/voice-changer) | MIT | [AVoc](https://github.com/develOseven/avoc) (quiet) |  |
 | **Krisp** | New, unproven | [NoNoise Mac](https://github.com/ivalsaraj/NoNoise-Mac) (new) | MIT | [Getsu](https://github.com/skttr87/getsu) (paid parts, new), [Noise suppression for voice](https://github.com/werman/noise-suppression-for-voice), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (quiet), [Lull](https://github.com/psanders/lull) (quiet, new), [NoiseTorch](https://github.com/noisetorch/NoiseTorch) (stopped) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. Getsu installs VB-CABLE, a free driver that is closed source. |
+| **Kemper and Neural DSP** | Exists | [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerPlugin) | MIT | [AIDA-X](https://github.com/AidaDSP/AIDA-X), [Guitarix](https://github.com/brummer10/guitarix) |  |
+| **WideOrbit and other radio station software** | Exists | [AzuraCast](https://github.com/AzuraCast/AzuraCast) | AGPL-3.0 | [LibreTime](https://github.com/libretime/libretime), [Rivendell](https://github.com/ElvishArtisan/rivendell) |  |
 
 ## Developer tools
 
@@ -323,6 +334,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Siteimprove and axe Monitor** | Exists | [Equalify](https://github.com/EqualifyEverything/equalify) | AGPL-3.0 | [Pa11y Dashboard](https://github.com/pa11y/pa11y-dashboard), [Oobee](https://github.com/GovTechSG/oobee) | This is about accessibility. Equalify needs an Amazon Web Services account. Siteimprove also checks links, spelling and search ranking. |
 | **Crowdin and Lokalise** | Exists | [Weblate](https://github.com/WeblateOrg/weblate) | GPL-3.0 | [Pontoon](https://github.com/mozilla/pontoon), [Tolgee](https://github.com/tolgee/tolgee-platform) (paid parts) |  |
 | **MadCap Flare and RoboHelp** | Missing: partly covered | [Docusaurus](https://github.com/meta/docusaurus) | MIT | [DITA Open Toolkit](https://github.com/dita-ot/dita-ot) | Publishing one text in many forms works. The editor a technical writer needs is missing. |
+| **NVIDIA CUDA** | Missing: partly covered | [ZLUDA](https://github.com/vosen/ZLUDA) | Apache-2.0 | [AdaptiveCpp](https://github.com/AdaptiveCpp/AdaptiveCpp) | ZLUDA runs programs made for CUDA on other chips. Not every program works yet. ([source](https://github.com/vosen/ZLUDA)) |
 
 ## Hosting, data and operations
 
@@ -364,6 +376,20 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Infoblox and Device42** | Exists | [NetBox](https://github.com/netbox-community/netbox) | Apache-2.0 |  |  |
 | **Collibra and Alation** | Exists | [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | Apache-2.0 | [DataHub](https://github.com/datahub-project/datahub) |  |
 | **Hex and Deepnote** | Exists | [marimo](https://github.com/marimo-team/marimo) | Apache-2.0 |  |  |
+| **Amazon S3** | Exists | [RustFS](https://github.com/rustfs/rustfs) | Apache-2.0 | [SeaweedFS](https://github.com/seaweedfs/seaweedfs), [Ceph](https://github.com/ceph/ceph), [Garage](https://git.deuxfleurs.fr/Deuxfleurs/garage) | MinIO was the usual answer. Its owners closed the repository in 2026. ([source](https://github.com/minio/minio)) |
+| **Databricks** | Exists | [Apache Spark](https://github.com/apache/spark) | Apache-2.0 | [Trino](https://github.com/trinodb/trino), [Apache Iceberg](https://github.com/apache/iceberg), [Delta Lake](https://github.com/delta-io/delta), [Feast](https://github.com/feast-dev/feast), [Unity Catalog](https://github.com/unitycatalog/unitycatalog) |  |
+| **dbt Cloud** | Exists | [dbt Core](https://github.com/dbt-labs/dbt) | Apache-2.0 | [SQLMesh](https://github.com/SQLMesh/sqlmesh) |  |
+| **Informatica and Talend** | Exists | [Apache NiFi](https://github.com/apache/nifi) | Apache-2.0 | [Apache Hop](https://github.com/apache/hop), [Kestra](https://github.com/kestra-io/kestra), [Airbyte](https://github.com/airbytehq/airbyte) (not open source) |  |
+| **Elastic Cloud** | Exists | [OpenSearch](https://github.com/opensearch-project/OpenSearch) | Apache-2.0 |  |  |
+| **Neo4j Enterprise** | Exists | [Dgraph](https://github.com/dgraph-io/dgraph) | Apache-2.0 | [JanusGraph](https://github.com/JanusGraph/janusgraph), [Apache AGE](https://github.com/apache/age), [Neo4j](https://github.com/neo4j/neo4j), [NebulaGraph](https://github.com/vesoft-inc/nebula) (quiet) |  |
+| **InfluxDB Cloud and kdb+** | Exists | [VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics) | Apache-2.0 | [QuestDB](https://github.com/questdb/questdb), [TimescaleDB](https://github.com/timescale/timescaledb) (paid parts) |  |
+| **PlanetScale and Google Spanner** | Exists | [TiDB](https://github.com/pingcap/tidb) | Apache-2.0 | [Vitess](https://github.com/vitessio/vitess), [YugabyteDB](https://github.com/yugabyte/yugabyte-db) (not open source) |  |
+| **Monte Carlo and Bigeye** | Exists | [Great Expectations](https://github.com/fivetran/great_expectations) | Apache-2.0 | [Elementary](https://github.com/elementary-data/elementary) |  |
+| **Tableau Prep and Trifacta** | Exists | [OpenRefine](https://github.com/OpenRefine/OpenRefine) | BSD-3-Clause |  |  |
+| **IBM Spectrum LSF and PBS** | Exists | [Slurm](https://github.com/SchedMD/slurm) | GPL-2.0 |  |  |
+| **F5 BIG-IP and NetScaler** | Exists | [HAProxy](https://github.com/haproxy/haproxy) | GPL-2.0 |  |  |
+| **AWS IoT and Blynk** | Exists | [OpenRemote](https://github.com/openremote/core) | AGPL-3.0 | [ESPHome](https://github.com/esphome/esphome), [Mosquitto](https://github.com/eclipse-mosquitto/mosquitto), [Magistrala](https://github.com/absmach/magistrala) |  |
+| **Ericsson and Nokia mobile networks** | Exists | [Open5GS](https://github.com/open5gs/open5gs) | AGPL-3.0 | [free5GC](https://github.com/free5gc/free5gc), [OCUDU](https://gitlab.com/ocudu/ocudu) | Open5GS is the core and OCUDU the radio side. A network for a whole country needs far more. |
 
 ## AI tools
 
@@ -441,6 +467,9 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Bloomberg Terminal** | Missing: partly covered | [OpenBB](https://github.com/openbq-org/OpenBB) | Apache-2.0 | [Fincept Terminal](https://github.com/Fincept-Corporation/FinceptTerminal) | The software exists. The live prices and the network of traders are what people pay for. |
 | **TradingView** | New, unproven | [DegenView](https://github.com/degenview/degenview) (new) | GPL-3.0 | [OpenAlgo](https://github.com/marketcalls/openalgo) | DegenView runs Pine Script on your own computer. It is a few months old. |
 | **RevenueCat** | New, unproven | [openpurr](https://github.com/openpurr/openpurr) (new) | Apache-2.0 | [RevenueDot](https://github.com/revenuedot/revenuedot) (paid parts, new), [Wildberry](https://github.com/ProjWildBerry/wildberry) (stopped) | Both are months old. RevenueDot keeps some features paid. |
+| **Sharetribe and Mirakl** | Exists | [Mercur](https://github.com/mercurjs/mercur) | MIT |  |  |
+| **Persefoni and Watershed** | New, unproven | [CarbonInk](https://github.com/lxzxl/carbonink) (new) | MIT | [openLCA](https://github.com/GreenDelta/olca-app) |  |
+| **ChargePoint and other charging networks** | Exists | [SteVe](https://github.com/steve-community/steve) | GPL-3.0 | [CitrineOS](https://github.com/citrineos/citrineos-core), [EVerest](https://github.com/EVerest/EVerest) |  |
 
 ## Clinics, trades and local businesses
 
@@ -465,14 +494,20 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Hy-Tek Meet Manager** | Exists, short of people | [SwimClubMeet](https://github.com/Artanemus/SCM_SwimClubMeet-R) (quiet) | GPL-3.0 |  |  |
 | **Diligent and BoardEffect** | Missing: partly covered | [OpenSlides](https://github.com/OpenSlides/OpenSlides) | MIT |  | Agendas, motions and votes are covered. Private board papers with notes and signatures are not. |
 | **Climate FieldView** | Missing: partly covered | [farmOS](https://github.com/farmOS/farmOS) | GPL-2.0 | [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS), [Ekylibre](https://github.com/ekylibre/ekylibre), [Tania](https://github.com/usetania/tania-core) (quiet) | Records and tractor guidance exist separately. Yield maps from the harvester are missing. |
+| **Dominion and ES&S voting machines** | Exists | [VotingWorks](https://github.com/votingworks/vxsuite) | GPL-3.0 |  |  |
+| **SeeClickFix** | Exists | [FixMyStreet](https://github.com/mysociety/fixmystreet) | AGPL-3.0 |  |  |
+| **EngagementHQ and Go Vocal** | Exists | [Decidim](https://github.com/decidim/decidim) | AGPL-3.0 | [CONSUL Democracy](https://github.com/consuldemocracy/consuldemocracy) |  |
+| **Swiftly and other bus information** | Exists | [OneBusAway](https://github.com/OneBusAway/onebusaway-application-modules) | Apache-2.0 | [OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner) |  |
+| **Tyler and Motorola emergency dispatch** | Exists | [Resgrid](https://github.com/Resgrid/Core) | Apache-2.0 |  |  |
+| **PastPerfect and TMS** | Exists | [Omeka S](https://github.com/omeka/omeka-s) | GPL-3.0 | [CollectiveAccess](https://github.com/collectiveaccess/providence) |  |
+| **Preservica** | Exists | [Archivematica](https://github.com/artefactual/archivematica) | AGPL-3.0 | [AtoM](https://github.com/artefactual/atom) |  |
 
-## Health, schools and learning
+## Schools and learning
 
 | Paid tool | Status | Try first | Licence | Others | Note |
 | --- | --- | --- | --- | --- | --- |
 | **Blackboard** | Exists | [Moodle](https://github.com/moodle/moodle) | GPL-3.0 | [Canvas LMS](https://github.com/instructure/canvas-lms) |  |
 | **Teachable and Kajabi** | Exists | [Frappe Learning](https://github.com/frappe/lms) | AGPL-3.0 | [CourseLit](https://github.com/codelitdev/courselit), [Moodle](https://github.com/moodle/moodle) |  |
-| **Clinic records (Athenahealth, SimplePractice)** | Exists | [OpenEMR](https://github.com/openemr/openemr) | GPL-3.0 | [OpenMRS](https://github.com/openmrs/openmrs-core) |  |
 | **Duolingo Max** | New, unproven | [FreeLingo](https://github.com/artcc/freelingo) (new) | AGPL-3.0 | [Anki](https://github.com/ankitects/anki), [LinguaCafe](https://github.com/simjanos-dev/LinguaCafe), [LibreLingo](https://github.com/kantord/LibreLingo) (stopped) | FreeLingo writes its lessons with AI. Nobody has checked how well they teach. |
 | **Kahoot!** | Exists | [ClassQuiz](https://github.com/mawoka-myblock/ClassQuiz) | MPL-2.0 |  |  |
 | **PowerSchool** | Exists | [Gibbon](https://github.com/GibbonEdu/core) | GPL-3.0 |  |  |
@@ -486,6 +521,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Respondus LockDown Browser** | Exists | [Safe Exam Browser](https://github.com/SafeExamBrowser/seb-win-refactoring) | MPL-2.0 |  |  |
 | **SMART Notebook** | Exists | [OpenBoard](https://github.com/OpenBoard-org/OpenBoard) | GPL-3.0 |  |  |
 | **Proloquo2Go** | Exists | [Cboard](https://github.com/cboard-org/cboard) | GPL-3.0 |  |  |
+| **Tynker and CodeMonkey** | Exists | [Snap](https://github.com/jmoenig/Snap) | AGPL-3.0 | [Scratch](https://github.com/scratchfoundation/scratch-editor), [MakeCode](https://github.com/microsoft/pxt-microbit) |  |
+| **MyLab Math, ALEKS and WebAssign** | Exists | [Numbas](https://github.com/numbas/Numbas) | Apache-2.0 | [WeBWorK](https://github.com/openwebwork/webwork2), [IMathAS](https://github.com/drlippman/IMathAS) |  |
+| **IXL and Edmentum** | Missing: partly covered | [Kolibri](https://github.com/learningequality/kolibri) | MIT |  | Kolibri brings free lessons to schools without internet. Practice that adapts to each child is missing. |
+| **Duxbury Braille Translator** | Exists | [BrailleBlaster](https://github.com/aphtech/brailleblaster) | GPL-3.0 |  |  |
 
 ## Science, statistics and maps
 
@@ -497,16 +536,26 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **SAS and Stata** | Exists | [R](https://github.com/wch/r-source) | GPL-2.0 |  |  |
 | **GraphPad Prism and OriginPro** | New, unproven | [SigCurve](https://github.com/jameshyojaelee/SigCurve) (new) | MIT | [Helix](https://github.com/mickaphd/Helix) (new), [jamovi](https://github.com/jamovi/jamovi), [LabPlot](https://github.com/KDE/labplot) | Two projects from this year aim at Prism. Check their numbers before you publish. |
 | **ChemDraw** | Exists | [Ketcher](https://github.com/epam/ketcher) | Apache-2.0 |  |  |
-| **SnapGene** | New, unproven | [pStash](https://github.com/jameshyojaelee/pStash) (new) | MIT | [GATC](https://github.com/ArchitektSpeer/GATC) (new), [UGENE](https://github.com/ugeneunipro/ugene), [OpenCloning](https://github.com/OpenCloning/OpenCloning) | Two plasmid editors from this year aim at all of it. |
-| **Benchling** | Missing: partly covered | [eLabFTW](https://github.com/elabftw/elabftw) | AGPL-3.0 | [SciNote](https://github.com/scinote-eln/scinote-web), [Chemotion ELN](https://github.com/ComPlat/chemotion_ELN), [pStash](https://github.com/jameshyojaelee/pStash) (new) | Notebooks are covered. Sequence design inside them is not. |
 | **NVivo and MAXQDA** | Exists | [QualCoder](https://github.com/ccbogel/QualCoder) | LGPL-3.0 | [Taguette](https://github.com/remram44/taguette) (quiet) |  |
-| **ArcGIS Pro** | Exists | [QGIS](https://github.com/qgis/QGIS) | GPL-2.0 |  |  |
-| **Google Maps Platform and Mapbox** | Missing: partly covered | [MapLibre](https://github.com/maplibre/maplibre-gl-js) | MIT | [Valhalla](https://github.com/valhalla/valhalla), [Nominatim](https://github.com/osm-search/Nominatim), [Protomaps](https://github.com/protomaps/PMTiles) | Maps, routes and search exist separately. Traffic and place data do not. |
 | **LabWare** | Exists | [SENAITE](https://github.com/senaite/senaite.core) | GPL-2.0 |  |  |
-| **OsiriX MD** | Exists | [OHIF Viewer](https://github.com/OHIF/Viewers) | MIT | [3D Slicer](https://github.com/Slicer/Slicer), [Weasis](https://github.com/nroduit/Weasis) |  |
-| **PixInsight** | Exists | [Siril](https://gitlab.com/free-astro/siril) | GPL-3.0 |  |  |
 | **Covidence** | Missing: partly covered | [ASReview](https://github.com/asreview/asreview) | Apache-2.0 |  | Choosing which papers to read is covered. Two people taking data out and settling differences is not. |
-| **Medidata Rave** | Exists | [LibreClinica](https://github.com/reliatec-gmbh/LibreClinica) | LGPL-3.0 |  |  |
+| **Gurobi, CPLEX and GAMS** | Exists | [OR-Tools](https://github.com/google/or-tools) | Apache-2.0 | [HiGHS](https://github.com/ERGO-Code/HiGHS), [SCIP](https://github.com/scipopt/scip), [Pyomo](https://github.com/Pyomo/pyomo), [JuMP](https://github.com/jump-dev/JuMP.jl) |  |
+| **Minitab and JMP** | Exists | [JASP](https://github.com/jasp-stats/jasp-desktop) | AGPL-3.0 | [jamovi](https://github.com/jamovi/jamovi), [R](https://github.com/wch/r-source), [Minijmp](https://github.com/garrydu/Minijmp) |  |
+| **Crystal Ball and @RISK** | Missing: partly covered | [OpenRiskSim](https://github.com/fernandevdaza/openrisksim) (quiet, new) | GPL-3.0 |  |  |
+| **Gaussian and VASP** | Exists | [CP2K](https://github.com/cp2k/cp2k) | GPL-2.0 | [Psi4](https://github.com/psi4/psi4), [Quantum ESPRESSO](https://github.com/QEF/q-e), [NWChem](https://github.com/nwchemgit/nwchem), [Avogadro](https://github.com/OpenChemistry/avogadroapp), [GPAW](https://gitlab.com/gpaw/gpaw) |  |
+| **Materials Studio** | Missing: partly covered | [LAMMPS](https://github.com/lammps/lammps) | GPL-2.0 | [GROMACS](https://github.com/gromacs/gromacs), [Avogadro](https://github.com/OpenChemistry/avogadroapp) | LAMMPS and GROMACS do the sums. One window that joins them is missing. |
+| **MCNP** | Exists | [OpenMC](https://github.com/openmc-dev/openmc) | MIT | [Geant4](https://github.com/Geant4/geant4) (quiet) |  |
+| **HighScore Plus and TOPAS** | Exists | [GSAS-II](https://github.com/AdvancedPhotonSource/GSAS-II) | GSAS-II Open Source License |  |  |
+| **MestReNova** | Exists | [NMRium](https://github.com/cheminfo/nmrium) | MIT |  |  |
+| **Vernier Graphical Analysis and PASCO Capstone** | Missing: partly covered | [phyphox](https://github.com/phyphox/phyphox-android) | GPL-3.0 | [LabPlot](https://github.com/KDE/labplot), [Tracker](https://github.com/OpenSourcePhysics/tracker) | phyphox measures with the sensors in a phone. Reading the makers' own sensors is missing. |
+| **E-Prime and Gorilla** | Exists | [PsychoPy](https://github.com/psychopy/psychopy) | GPL-3.0 | [jsPsych](https://github.com/jspsych/jsPsych), [OpenSesame](https://github.com/open-cogsci/OpenSesame) |  |
+| **Tobii Pro and EyeLink** | Exists, short of people | [Pupil](https://github.com/pupil-labs/pupil) (quiet) | LGPL-3.0 |  |  |
+| **ScholarOne and Editorial Manager** | Exists | [OJS](https://github.com/pkp/ojs) | GPL-3.0 |  |  |
+| **Petrel and Kingdom** | Exists | [OpendTect](https://github.com/OpendTect/OpendTect) | GPL-3.0 |  |  |
+| **Leapfrog and Surpac** | Missing: partly covered | [GemPy](https://github.com/gempy-project/gempy) | EUPL-1.2 | [LoopStructural](https://github.com/Loop3D/LoopStructural) | They build the model of the ground, for programmers. Planning the mine is missing. |
+| **Visual MODFLOW and GMS** | Exists | [MODFLOW 6](https://github.com/MODFLOW-ORG/modflow6) | CC0-1.0 | [FloPy](https://github.com/modflowpy/flopy) |  |
+| **ENVI and ERDAS Imagine** | Exists | [Orfeo ToolBox](https://github.com/orfeotoolbox/OTB) | Apache-2.0 | [QGIS](https://github.com/qgis/QGIS) |  |
+| **TerraScan and LAStools** | Exists | [CloudCompare](https://github.com/CloudCompare/CloudCompare) | GPL-2.0 | [PDAL](https://github.com/PDAL/PDAL) |  |
 
 ## Files, backup and virtual machines
 
@@ -553,6 +602,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Truecaller and RoboKiller** | Missing: partly covered | [SpamBlocker](https://github.com/aj3423/SpamBlocker) | MIT | [CallGuard](https://github.com/al-shukran/callguard) (new), [SpamSniper](https://github.com/ffimnsr/spam-sniper) (new) | SpamBlocker is for Android and SpamSniper for the iPhone. Naming an unknown caller works only in India, with CallGuard. |
 | **Incogni and DeleteMe** | New, unproven | [auto-identity-remove](https://github.com/stephenlthorn/auto-identity-remove) (new) | MIT | [OpenOptOut](https://github.com/rlnunez/OpenOptOut) (new) | It asks data brokers in the United States to remove you. It is less than a year old. |
 | **MailStore** | Exists | [Open Archiver](https://github.com/LogicLabs-OU/OpenArchiver) | AGPL-3.0 | [Mail-Archiver](https://github.com/s1t5/mail-archiver) |  |
+| **Maltego** | Exists | [Flowsint](https://github.com/flowsint/flowsint) | Apache-2.0 |  |  |
 
 ## Desktop utilities
 
@@ -580,12 +630,13 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **ABBYY FineReader** | Exists | [gImageReader](https://github.com/manisandro/gImageReader) | GPL-3.0 | [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF), [NAPS2](https://github.com/cyanfish/naps2), [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) (stopped) |  |
 | **JAWS** | Exists | [NVDA](https://github.com/nvaccess/nvda) | GPL-2.0 |  |  |
 | **Speechify** | Exists | [OpenReader](https://github.com/richardr1126/openreader) | MIT | [Readest](https://github.com/readest/readest) |  |
+| **Tobii Dynavox** | Exists | [OptiKey](https://github.com/OptiKey/OptiKey) | GPL-3.0 |  |  |
 
 ## Apps that come with your hardware
 
 | Paid tool | Status | Try first | Licence | Others | Note |
 | --- | --- | --- | --- | --- | --- |
-| **Logitech Options+** | New, unproven | [Mouser](https://github.com/TomBadash/Mouser) (new) | MIT | [Solaar](https://github.com/pwr-Solaar/Solaar), [LinearMouse](https://github.com/linearmouse/linearmouse), [Piper](https://github.com/libratbag/piper) (quiet) | Mouser remaps the MX mice and is less than a year old. Solaar covers more devices and is for Linux. |
+| **Logitech Options+** | New, unproven | [OpenLogi](https://github.com/AprilNEA/OpenLogi) (new) | Apache-2.0 | [Mouser](https://github.com/TomBadash/Mouser) (new), [Solaar](https://github.com/pwr-Solaar/Solaar), [LinearMouse](https://github.com/linearmouse/linearmouse), [Piper](https://github.com/libratbag/piper) (quiet) | OpenLogi and Mouser are both less than a year old, and OpenLogi says it may still change a lot. Solaar is older and for Linux. |
 | **Razer Synapse and Corsair iCUE** | New, unproven | [Secretarybird](https://github.com/infinityInfinite/secbird) (new) | Apache-2.0 | [UnSynapsed](https://github.com/remesis/UnSynapsed) (new), [OpenRGB](https://github.com/CalcProgrammer1/OpenRGB), [OpenRazer](https://github.com/openrazer/openrazer), [ckb-next](https://github.com/ckb-next/ckb-next), [NagaController](https://github.com/DParent10/NagaController), [Piper](https://github.com/libratbag/piper) (quiet) | Two new projects set buttons, macros and lights on Razer devices. For Corsair, buttons and macros work on Linux only. |
 | **Elgato Stream Deck app** | Exists | [OpenDeck](https://github.com/nekename/OpenDeck) | GPL-3.0 | [Bitfocus Companion](https://github.com/bitfocus/companion) |  |
 | **HP Smart and other printer apps** | New, unproven | [Inkvolt](https://github.com/gabandres/inkvolt) (new) | AGPL-3.0 | [NAPS2](https://github.com/cyanfish/naps2), [PAPPL](https://github.com/michaelrsweet/pappl) | Inkvolt shows ink, scans and copies with any brand, on Windows. It is months old. |
@@ -596,16 +647,15 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **BetterDisplay** | Exists | [MonitorControl](https://github.com/MonitorControl/MonitorControl) | MIT | [Crisp](https://github.com/didriksg/Crisp) (new) |  |
 | **Fitbit, Whoop and Garmin apps** | Missing: partly covered | [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge) | AGPL-3.0 |  | Gadgetbridge needs no account and supports many watches. It is for Android only. |
 | **OBDeleven and VCDS** | New, unproven | [Caruspex](https://github.com/SenseiIssei/Caruspex) (new) | MIT | [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) (stopped) | Caruspex says it covers every brand. It is a few months old. |
+| **AirDrop and Quick Share** | Exists | [LocalSend](https://github.com/localsend/localsend) | Apache-2.0 | [KDE Connect](https://github.com/KDE/kdeconnect-kde) |  |
+| **Withings and Renpho scales** | Exists | [openScale](https://github.com/oliexdev/openScale) | GPL-3.0 |  |  |
+| **Niimbot and other label printer apps** | Exists | [NiimBlue](https://github.com/MultiMote/niimblue) | MIT |  |  |
 
-## Home, media and personal life
+## Personal life and hobbies
 
 | Paid tool | Status | Try first | Licence | Others | Note |
 | --- | --- | --- | --- | --- | --- |
 | **Google Photos and iCloud Photos** | Exists | [Immich](https://github.com/immich-app/immich) | AGPL-3.0 | [PhotoPrism](https://github.com/photoprism/photoprism), [Ente](https://github.com/ente/ente) |  |
-| **Plex Pass** | Exists | [Jellyfin](https://github.com/jellyfin/jellyfin) | GPL-2.0 |  |  |
-| **Roon** | Exists | [Music Assistant](https://github.com/music-assistant/server) | Apache-2.0 | [Lyrion Music Server](https://github.com/LMS-Community/slimserver), [Navidrome](https://github.com/navidrome/navidrome) | Playing in every room works. Roon's notes and credits for each album are missing. |
-| **Ring and Nest Aware** | Exists | [Frigate](https://github.com/blakeblackshear/frigate) | MIT | [ZoneMinder](https://github.com/ZoneMinder/zoneminder) |  |
-| **Control4** | Exists | [Home Assistant](https://github.com/home-assistant/core) | Apache-2.0 |  |  |
 | **YNAB** | Exists | [Actual Budget](https://github.com/actualbudget/actual) | MIT | [Firefly III](https://github.com/firefly-iii/firefly-iii) |  |
 | **Monarch Money** | Exists | [Sure](https://github.com/we-promise/sure) | AGPL-3.0 | [Firefly III](https://github.com/firefly-iii/firefly-iii), [Ghostfolio](https://github.com/ghostfolio/ghostfolio) |  |
 | **Splitwise Pro** | Exists | [Spliit](https://github.com/spliit-app/spliit) | MIT |  |  |
@@ -629,6 +679,384 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Navionics** | Exists | [OpenCPN](https://github.com/OpenCPN/OpenCPN) | GPL-2.0 |  | The plotter is open. Charts come from each country, and some are sold. |
 | **Zwift and TrainerRoad** | New, unproven | [REZVIVO](https://github.com/thpg/rezvivo) (new) | GPL-3.0 | [VeloForge](https://github.com/hmaltawil/veloforge-1) (new), [WattRoom](https://github.com/natrontech/wattroom) (new), [Penguin Pass](https://github.com/shotah/penguin_pass) (new), [GoldenCheetah](https://github.com/GoldenCheetah/GoldenCheetah), [Auuki](https://github.com/dvmarinoff/Auuki) | Four projects from this year ride in 3D. WattRoom lets friends ride together. |
 | **Hudl and Dartfish** | Missing: partly covered | [Kinovea](https://github.com/Kinovea/Kinovea) | GPL-2.0 | [Tracker](https://github.com/OpenSourcePhysics/tracker), [Basketball Video Analyzer](https://github.com/kauredo/basketball-video-analyzer) | Tagging a whole match works for basketball. Other sports, and watching together online, are missing. |
-| **ChessBase** | Exists | [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant) | GPL-3.0 |  |  |
 | **Ham Radio Deluxe** | Exists | [CQRLOG](https://github.com/ok2cqr/cqrlog) | GPL-2.0 |  |  |
 | **PictureThis and Planta** | New, unproven | [OpenPlants](https://github.com/domai-tb/OpenPlants) (new) | AGPL-3.0 |  | OpenPlants names plants on the phone itself. It is a few months old. |
+| **Audible** | Missing: partly covered | [Audiobookshelf](https://github.com/audiobookshelf/audiobookshelf) | GPL-3.0 |  | It plays the audiobooks you have. Buying new ones is missing. |
+| **Goodreads and StoryGraph** | Exists | [Open Library](https://github.com/internetarchive/openlibrary) | AGPL-3.0 | [BookWyrm](https://codeberg.org/bookwyrm-social/bookwyrm) |  |
+| **TeslaFi and Tessie** | Exists | [TeslaMate](https://github.com/teslamate-org/teslamate) | AGPL-3.0 |  |  |
+| **LogTen** | Exists | [OpenPilotLog](https://github.com/fiffty-50/openPilotLog) | GPL-3.0 |  |  |
+| **BeerSmith and Brewfather** | Exists | [Brewtarget](https://github.com/Brewtarget/brewtarget) | GPL-3.0 |  |  |
+| **TrainController and iTrain** | Exists | [JMRI](https://github.com/JMRI/JMRI) | GPL-2.0 |  |  |
+
+## Games
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Roll20 and D&D Beyond** | Exists | [MapTool](https://github.com/RPTools/maptool) | AGPL-3.0 | [PlanarAlly](https://github.com/Kruptein/PlanarAlly), [Atlas VTT](https://github.com/atlas-vtt/atlas-vtt) (new) | The table is covered. The official rule books are sold separately. |
+| **Inkarnate and Dungeondraft** | Missing: partly covered | [Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator) | MIT |  | It makes whole worlds by itself. Drawing your own town or dungeon with good artwork is missing. |
+| **ChessBase** | Exists | [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant) | GPL-3.0 |  |  |
+| **Minecraft** | Exists | [Luanti](https://github.com/luanti-org/luanti) | LGPL-2.1 | [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre) | VoxeLibre is the closest to Minecraft. It runs on Luanti, which has many other games too. |
+| **Roblox** | Missing: partly covered | [Luanti](https://github.com/luanti-org/luanti) | LGPL-2.1 |  | Anyone can make and share worlds in Luanti. Simple building tools, free hosting and a way to pay creators are missing. |
+| **The Sims** | Missing: partly covered | [FreeSO](https://github.com/riperiperi/FreeSO) | MPL-2.0 |  | FreeSO rebuilds The Sims Online and needs that game's files. |
+| **Stardew Valley and Animal Crossing** | Missing |  |  |  | We found only demos and unfinished copies. |
+| **Terraria** | Missing: partly covered | [Sandbox-2D](https://github.com/Acerx-AMJ/Sandbox-2D) | MIT |  | It is small and early. |
+| **Factorio and Satisfactory** | Missing: partly covered | [Mindustry](https://github.com/Anuken/Mindustry) | GPL-3.0 | [shapez](https://github.com/tobspr-games/shapez.io) (quiet) | Mindustry mixes factories with enemy waves, and shapez has only shapes. A big factory in 3D is missing. |
+| **Civilization** | Exists | [Unciv](https://github.com/yairm210/Unciv) | MPL-2.0 | [Freeciv](https://github.com/freeciv/freeciv) |  |
+| **Age of Empires** | Exists | [0 A.D.](https://gitea.wildfiregames.com/0ad/0ad) | GPL-2.0 | [openage](https://github.com/SFTtech/openage) |  |
+| **StarCraft II and Command & Conquer** | Exists | [Beyond All Reason](https://github.com/beyond-all-reason/Beyond-All-Reason) | GPL-2.0 | [Warzone 2100](https://github.com/Warzone2100/warzone2100), [OpenHV](https://github.com/OpenHV/OpenHV), [Zero-K](https://github.com/ZeroK-RTS/Zero-K), [OpenRA](https://github.com/OpenRA/OpenRA) | OpenRA plays the old Command & Conquer games with their own files. |
+| **Warcraft III** | Missing: partly covered | [Warsmash](https://github.com/Retera/WarsmashModEngine) | AGPL-3.0 |  | Warsmash needs the files of a bought copy. |
+| **Heroes of Might and Magic** | Missing: partly covered | [VCMI](https://github.com/vcmi/vcmi) | GPL-2.0 | [fheroes2](https://github.com/ihhub/fheroes2) | Both need the original game's files. |
+| **Fire Emblem and Advance Wars** | Exists | [Battle for Wesnoth](https://github.com/wesnoth/wesnoth) | GPL-2.0 |  |  |
+| **Planet Coaster and RollerCoaster Tycoon** | New, unproven | [FreeRCT](https://github.com/FreeRCT/FreeRCT) | GPL-2.0 | [OpenRCT2](https://github.com/OpenRCT2/OpenRCT2) | OpenRCT2 needs the original game's files. FreeRCT has its own and is unfinished. |
+| **Planet Zoo and Zoo Tycoon** | Missing: partly covered | [OpenZT2](https://github.com/overyonder/openzt2) (new) | MIT |  | OpenZT2 rebuilds an old game's engine and needs its files. |
+| **Transport Fever** | Exists | [OpenTTD](https://github.com/OpenTTD/OpenTTD) | GPL-2.0 | [Simutrans](https://github.com/simutrans/simutrans) |  |
+| **Cities: Skylines** | Missing: partly covered | [LinCity-NG](https://github.com/lincity-ng/lincity-ng) | GPL-2.0 | [Cytopia](https://github.com/CytopiaTeam/Cytopia) (quiet) | Both are small and in an older style. A city with modern roads and traffic is missing. |
+| **Diablo** | Exists | [Flare](https://github.com/flareteam/flare-game) | CC-BY-SA-3.0 | [DevilutionX](https://github.com/diasurgical/DevilutionX) (not open source) | DevilutionX plays the first Diablo with its own files. Its licence isn't open source. |
+| **The Elder Scrolls** | Missing: partly covered | [OpenMW](https://github.com/OpenMW/openmw) | GPL-3.0 | [Daggerfall Unity](https://github.com/Interkarma/daggerfall-unity) | Both play older games in the series with their files. An open world of that size is missing. |
+| **Doom and Quake** | Exists | [Freedoom](https://github.com/freedoom/freedoom) | BSD | [Xonotic](https://github.com/xonotic/xonotic), [UZDoom](https://github.com/UZDoom/UZDoom) |  |
+| **Call of Duty and Battlefield** | Missing: partly covered | [Hypersomnia](https://github.com/TeamHypersomnia/Hypersomnia) | AGPL-3.0 | [Unvanquished](https://github.com/Unvanquished/Unvanquished), [Red Eclipse](https://github.com/redeclipse/base) | These are fast arena games. A modern military one with big maps is missing. |
+| **Fortnite and PUBG** | Missing: partly covered | [Suroi](https://github.com/HasangerGames/suroi) | GPL-3.0 |  | Suroi is a battle royale seen from above, in the browser. |
+| **Mario Kart** | Exists | [SuperTuxKart](https://github.com/supertuxkart/stk-code) | GPL-3.0 |  |  |
+| **Super Mario** | Exists | [SuperTux](https://github.com/SuperTux/supertux) | GPL-3.0 |  |  |
+| **Pokémon** | New, unproven | [Tuxemon](https://github.com/Tuxemon/Tuxemon) | GPL-3.0 | [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) | Tuxemon has its own monsters and an unfinished story. Showdown has only the battles. |
+| **Worms** | Exists | [Hedgewars](https://github.com/hedgewars/hw) | GPL-2.0 |  |  |
+| **Guitar Hero and Rock Band** | Exists | [YARG](https://github.com/YARC-Official/YARG) | LGPL-3.0 |  |  |
+| **Beat Saber** | Missing: partly covered |  |  | [Moon Rider](https://github.com/supermedium/moonrider) (stopped) | Moon Rider runs in the headset's browser. It has stopped. |
+| **Dance Dance Revolution** | Exists | [ITGmania](https://github.com/itgmania/itgmania) | GPL-3.0 | [Etterna](https://github.com/etternagame/etterna) |  |
+| **Smule, KaraFun and SingStar** | Exists | [UltraStar Deluxe](https://github.com/UltraStar-Deluxe/USDX) | GPL-2.0 | [Performous](https://github.com/performous/performous) | You bring the songs. |
+| **Magic: The Gathering Arena** | Exists | [Forge](https://github.com/Card-Forge/forge) | GPL-3.0 | [XMage](https://github.com/magefree/mage), [Cockatrice](https://github.com/Cockatrice/Cockatrice) | The rules and thousands of cards work. The card names and pictures belong to Wizards of the Coast. |
+| **Tabletop Simulator** | New, unproven | [Tabletop Club](https://github.com/drwhut/tabletop-club) | MIT | [VASSAL](https://github.com/vassalengine/vassal) |  |
+| **Chess.com** | Exists | [Lichess](https://github.com/lichess-org/lila) | AGPL-3.0 |  |  |
+| **GTO Wizard and PioSOLVER** | Exists, short of people | [TexasSolver](https://github.com/bupticybee/TexasSolver) (quiet) | AGPL-3.0 |  |  |
+| **Football Manager** | New, unproven | [OpenFootManager](https://github.com/openfootmanager/openfootmanager) | GPL-3.0 |  |  |
+| **EA Sports FC and NBA 2K** | Missing: partly covered |  |  | [Google Research Football](https://github.com/google-research/football) (stopped) | Google's football game was made for research and has stopped. |
+| **Rocket League** | Missing: partly covered | [Nitroxide](https://github.com/EBonura/nitroxide) (new) | GPL-2.0 |  | Nitroxide is a small version for the first PlayStation. |
+| **Pinball FX** | Exists | [Visual Pinball](https://github.com/vpinball/vpinball) | GPL-3.0 |  |  |
+| **World of Warcraft** | New, unproven | [Veloren](https://github.com/veloren/veloren) | GPL-3.0 | [AzerothCore](https://github.com/azerothcore/azerothcore-wotlk), [Ryzom Core](https://github.com/ryzom/ryzomcore) | Veloren has its own world and is still early. AzerothCore is a server for Warcraft's own game. |
+| **Elite Dangerous and EVE Online** | Missing: partly covered | [Endless Sky](https://github.com/endless-sky/endless-sky) | GPL-3.0 | [Pioneer](https://github.com/pioneerspacesim/pioneer), [Naev](https://github.com/naev/naev), [Oolite](https://github.com/OoliteProject/oolite) | Each is for one player. A galaxy that players share is missing. |
+| **Victoria and Hearts of Iron** | Missing: partly covered | [TripleA](https://github.com/triplea-game/triplea) | GPL-3.0 | [Project Alice](https://github.com/schombert/Project-Alice), [OpenVic](https://github.com/OpenVicProject/OpenVic) | Project Alice and OpenVic need Victoria 2's files. TripleA is a board game about the same war. |
+| **Anno and The Settlers** | Exists | [Widelands](https://github.com/widelands/widelands) | GPL-2.0 | [Return to the Roots](https://github.com/Return-To-The-Roots/s25client) |  |
+| **Two Point Hospital** | Missing: partly covered | [CorsixTH](https://github.com/CorsixTH/CorsixTH) | Apache-2.0 |  | CorsixTH needs the files of Theme Hospital. |
+| **Spore** | New, unproven | [Thrive](https://github.com/Revolutionary-Games/Thrive) | GPL-3.0 |  |  |
+| **Street Fighter and Tekken** | Missing: partly covered | [Ikemen GO](https://github.com/ikemen-engine/Ikemen-GO) | MIT | [OpenBOR](https://github.com/DCurrent/openbor) | Both are engines. A finished game with its own fighters is missing. |
+| **Among Us** | Missing: partly covered | [Impostor](https://github.com/Impostor/Impostor) | GPL-3.0 |  | Impostor is only a server for the paid game. |
+| **Jackbox Party Pack** | New, unproven | [OpenPartyGames](https://github.com/asaf-shitrit/openpartygames) (new) | AGPL-3.0 | [Lantern Party](https://github.com/qthequartermasterman/lantern-party) (new) | Both are new and have only a few games. |
+| **RimWorld** | Missing: partly covered | [Ingnomia](https://github.com/rschurade/Ingnomia) | AGPL-3.0 |  | Ingnomia is a colony game in an older style. |
+| **Project Zomboid** | Exists | [Cataclysm: DDA](https://github.com/CleverRaven/Cataclysm-DDA) | Apache-2.0 |  | Cataclysm is played in turns, and its pictures are simple. |
+| **Slay the Spire** | Missing: partly covered | [Slay the Web](https://github.com/oskarrough/slaytheweb) (quiet) | AGPL-3.0 | [End of Eden](https://github.com/BigJk/end_of_eden) (stopped) | Both are small and still need more cards and monsters. |
+| **GeoGuessr** | Missing: partly covered | [GeoGuess](https://github.com/GeoGuess/GeoGuess) | MIT | [WorldGuessr](https://github.com/codergautam/worldguessr) (not open source) | Both show Google's street pictures, which aren't open. Panoramax could take their place. |
+| **Steam, Epic Games and GOG apps** | Missing: partly covered | [Playnite](https://github.com/JosefNemec/Playnite) | MIT | [Heroic](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher), [Lutris](https://github.com/lutris/lutris) | They start and update games you bought elsewhere. An open shop that pays game makers is missing. |
+| **Xbox and PlayStation** | Missing: partly covered | [Bazzite](https://github.com/ublue-os/bazzite) | Apache-2.0 | [ChimeraOS](https://github.com/ChimeraOS/chimeraos) | They turn a computer into a games console. Games made only for the paid ones don't run. |
+| **Analogue, Evercade and other retro consoles** | Exists | [RetroArch](https://github.com/libretro/RetroArch) | GPL-3.0 | [Batocera](https://github.com/batocera-linux/batocera.linux), [ROCKNIX](https://github.com/ROCKNIX/distribution), [RomM](https://github.com/rommapp/romm) | You bring your own games. |
+| **GeForce NOW and Xbox Cloud Gaming** | Missing: partly covered | [Sunshine](https://github.com/SunshineStream/Sunshine) | GPL-3.0 | [Moonlight](https://github.com/moonlight-stream/moonlight-qt), [Wolf](https://github.com/games-on-whales/wolf) | They send games from your own computer to other screens. Renting a fast one by the month is missing. |
+| **Nitrado and other game server hosts** | Exists | [Pterodactyl](https://github.com/pterodactyl/panel) | MIT | [Pelican](https://github.com/pelican/panel) |  |
+| **Second Life** | Exists | [OpenSimulator](https://github.com/opensim/opensim) | BSD | [Firestorm](https://github.com/FirestormViewer/phoenix-firestorm) |  |
+| **RPG Maker** | New, unproven | [RPG Reactor](https://github.com/Psychronic-Games/RPGReactor) | MIT | [GB Studio](https://github.com/chrismaltby/gb-studio), [EasyRPG Player](https://github.com/EasyRPG/Player) | RPG Reactor opens RPG Maker projects and is unfinished. GB Studio needs no code and makes games like those of the first Game Boy. |
+| **World Anvil** | Missing: partly covered |  |  | [Kanka](https://github.com/owlchester/kanka) (not open source) | Kanka's licence forbids selling it, so it isn't open source. |
+
+## Simulators and physics
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Microsoft Flight Simulator and X-Plane** | Exists | [FlightGear](https://gitlab.com/flightgear/flightgear) | GPL-2.0 | [JSBSim](https://github.com/JSBSim-Team/jsbsim) | FlightGear flies well. Its scenery is far simpler. |
+| **Air Manager and SPAD.neXt** | Exists | [MobiFlight](https://github.com/MobiFlight/MobiFlight-Connector) | MIT |  |  |
+| **Liftoff and VelociDrone** | New, unproven | [ShramkoGSFPV](https://github.com/AndriiShramko/ShramkoGSFPV) (new) | MIT |  | It flies through scans of real places, in the browser. |
+| **Train Sim World and Train Simulator** | Exists | [OpenBVE](https://github.com/leezer3/OpenBVE) | Public domain and BSD-2-Clause | [Open Rails](https://github.com/openrails/openrails) |  |
+| **BeamNG.drive** | Exists | [Rigs of Rods](https://github.com/RigsOfRods/rigs-of-rods) | GPL-3.0 |  |  |
+| **iRacing and Assetto Corsa** | Missing: partly covered | [VDrift](https://github.com/VDrift/vdrift) | GPL-3.0 | [Stunt Rally](https://github.com/stuntrally/stuntrally3) | Measured tracks, real cars and fair online racing are missing. |
+| **SimHub** | New, unproven | [RaceIQ](https://github.com/SpeedHQ/RaceIQ) (new) | AGPL-3.0 |  |  |
+| **Euro Truck Simulator 2** | Missing: partly covered | [Rigs of Rods](https://github.com/RigsOfRods/rigs-of-rods) | GPL-3.0 |  | Rigs of Rods has trucks. Long roads, cities and jobs are missing. |
+| **Farming Simulator** | New, unproven | [OpenAcre](https://github.com/OpenAcre-Project/OpenAcre) (new) | GPL-3.0 |  | OpenAcre is a very early game about living off a farm. |
+| **Kerbal Space Program** | Missing: partly covered | [Orbiter](https://github.com/orbitersim/orbiter) | MIT | [Open Space Program](https://github.com/TheOpenSpaceProgram/osp-magnum) (stopped) | Orbiter flies real spacecraft. Building your own is what Open Space Program wanted, and it has stopped. |
+| **GSPro and E6 Connect** | New, unproven | [OpenTee](https://github.com/naymid/opentee) (new) | MIT |  |  |
+| **Algodoo and Interactive Physics** | Exists | [Step](https://github.com/KDE/step) | BSD |  |  |
+| **Labster and Gizmos** | Missing: partly covered | [AfriLab](https://github.com/ghwmelite-dotcom/AfriLab) (new) | MIT |  | AfriLab has 29 experiments and is new. PhET's lessons are free to use, but their current code is no longer public. ([source](https://github.com/phetsims/phet-info)) |
+| **PTV Vissim and Aimsun** | Exists | [SUMO](https://github.com/eclipse-sumo/sumo) | EPL-2.0 | [MATSim](https://github.com/matsim-org/matsim-libs) |  |
+| **Legion and MassMotion** | Missing: partly covered | [JuPedSim](https://github.com/PedestrianDynamics/jupedsim) | LGPL-3.0 |  | JuPedSim works out how a crowd moves. A window to draw the building in is missing. |
+| **CarMaker and dSPACE ASM** | Missing: partly covered | [CARLA](https://github.com/carla-simulator/carla) | MIT | [esmini](https://github.com/esmini/esmini) |  |
+| **Dymola and Simcenter Amesim** | Exists | [OpenModelica](https://github.com/OpenModelica/OpenModelica) | AGPL-3.0 |  |  |
+| **Adams and RecurDyn** | Missing: partly covered | [Project Chrono](https://github.com/projectchrono/chrono) | BSD-3-Clause |  | Chrono works out how machines move. A window to draw them in is missing. |
+| **LS-DYNA and Radioss** | New, unproven | [OpenCourant](https://github.com/OpenCourant/OpenCourant) (new) | AGPL-3.0 |  | Siemens closed OpenRadioss in October 2026. OpenCourant carries its code on. ([source](https://www.phoronix.com/news/openradioss-opencourant)) |
+| **Ansys Fluent and STAR-CCM+** | Exists | [OpenFOAM](https://github.com/OpenFOAM/OpenFOAM-dev) | GPL-3.0 | [SU2](https://github.com/su2code/SU2) | Both work out the flow. Drawing and dividing up the model takes other tools. |
+| **PyroSim and Pathfinder** | Missing: partly covered | [Fire Dynamics Simulator](https://github.com/firemodels/fds) | Public domain | [JuPedSim](https://github.com/PedestrianDynamics/jupedsim) | FDS works out how the fire spreads. A window to build the model in is missing. |
+| **Cisco Modeling Labs and Packet Tracer** | Exists | [containerlab](https://github.com/srl-labs/containerlab) | BSD-3-Clause | [GNS3](https://github.com/GNS3/gns3-gui) | You need your own copies of the makers' software for some devices. |
+| **Riverbed Modeler and QualNet** | Exists | [ns-3](https://gitlab.com/nsnam/ns-3-dev) | GPL-2.0 | [OMNeT++](https://github.com/omnetpp/omnetpp) (not open source) | OMNeT++ is free only for teaching and research. |
+| **WaterGEMS and InfoWorks** | Missing: partly covered | [EPANET](https://github.com/OpenWaterAnalytics/EPANET) | MIT | [SWMM](https://github.com/USEPA/Stormwater-Management-Model) (stopped) | Both work out the pipes. Maps, water models of a whole city and live data are missing. |
+| **MIKE and TUFLOW** | Exists | [ANUGA](https://github.com/anuga-community/anuga_core) | Apache-2.0 |  |  |
+| **HOMER Pro** | Exists | [REopt](https://github.com/NatLabRockies/REopt.jl) | Apache-2.0 | [PyPSA](https://github.com/PyPSA/PyPSA), [System Advisor Model](https://github.com/NatLabRockies/SAM) |  |
+| **Stella and Vensim** | Exists | [Simlin](https://github.com/bpowers/simlin) | Apache-2.0 | [PySD](https://github.com/SDXorg/pysd), [SDEverywhere](https://github.com/climateinteractive/SDEverywhere) |  |
+| **Factory I/O and Emulate3D** | New, unproven | [Open Industry Project](https://github.com/Open-Industry-Project/Open-Industry-Project) (new) | MIT |  |  |
+| **NAUTIS and other ship bridge simulators** | Exists | [Bridge Command](https://github.com/bridgecommand/bc) | LGPL-2.0 |  |  |
+| **Simbionix and other surgery simulators** | Missing: partly covered | [SOFA](https://github.com/sofa-framework/sofa) | LGPL-2.1 |  | SOFA is a toolkit for making them. |
+
+## Data, maps and media libraries
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Google Maps Platform and Mapbox** | Missing: partly covered | [MapLibre](https://github.com/maplibre/maplibre-gl-js) | MIT | [Valhalla](https://github.com/valhalla/valhalla), [Nominatim](https://github.com/osm-search/Nominatim), [Protomaps](https://github.com/protomaps/PMTiles) | Maps, routes and search exist separately. Traffic and place data do not. |
+| **ArcGIS Pro** | Exists | [QGIS](https://github.com/qgis/QGIS) | GPL-2.0 |  |  |
+| **Scopus and Web of Science** | Exists | [OpenAlex](https://github.com/ourresearch/openalex-walden) | MIT |  |  |
+| **SciFinder and Reaxys** | Missing: partly covered | [Open Reaction Database](https://github.com/open-reaction-database/ord-schema) | Apache-2.0 |  | It holds a small part of the reactions the paid ones do. |
+| **Westlaw and LexisNexis** | Missing: partly covered | [CourtListener](https://github.com/freelawproject/courtlistener) | AGPL-3.0 |  | Decisions of courts in the United States are covered. Commentary and other countries aren't. |
+| **Factiva and Nexis** | Missing: partly covered | [Media Cloud](https://github.com/mediacloud/web-search) | Apache-2.0 |  | Media Cloud counts what the news writes about. The full articles are what people pay for. |
+| **Statista** | Missing: partly covered | [Our World in Data](https://github.com/owid/etl) | MIT |  | Health, energy, population and poverty are covered. Markets and companies aren't. |
+| **Crunchbase and PitchBook** | Missing |  |  |  | We found only lists of company names. Who invested, and how much, is missing. |
+| **CoStar and Zillow** | Missing |  |  |  | We found only tools that copy the paid sites. |
+| **World-Check and Dow Jones Risk** | Missing: partly covered | [OpenSanctions](https://github.com/opensanctions/opensanctions) | MIT |  | The code is open. Companies pay for the data. ([source](https://www.opensanctions.org/licensing/)) |
+| **i2 Analyst's Notebook and Palantir Gotham** | Missing: partly covered | [Flowsint](https://github.com/flowsint/flowsint) | Apache-2.0 | [OpenAleph](https://github.com/openaleph/openaleph) |  |
+| **Socrata and Huwise** | Exists | [CKAN](https://github.com/ckan/ckan) | AGPL-3.0 | [Datasette](https://github.com/simonw/datasette), [Dataverse](https://github.com/IQSS/dataverse) |  |
+| **Getty Images and Shutterstock** | Missing: partly covered | [Openverse](https://github.com/WordPress/openverse) | MIT |  | Openverse finds free pictures on many sites. New ones made to order are missing. |
+| **Splice and Epidemic Sound** | Missing: partly covered | [Freesound](https://github.com/MTG/freesound) | AGPL-3.0 |  | Freesound has sounds and short loops. Finished music for videos is missing. |
+| **Adobe Fonts** | Exists | [Google Fonts](https://github.com/google/fonts) | OFL-1.1 | [Fontsource](https://github.com/fontsource/fontsource) |  |
+| **Noun Project and Flaticon** | Exists | [Lucide](https://github.com/lucide-icons/lucide) | MIT | [Tabler Icons](https://github.com/tabler/tabler-icons), [Iconify](https://github.com/iconify/icon-sets) |  |
+| **TurboSquid and Quixel Megascans** | Missing: partly covered | [BlenderKit](https://github.com/BlenderKit/Blendkit) | GPL-2.0 |  | BlenderKit has many free models, for Blender. Some of it is paid. |
+| **Sketchfab and Thingiverse** | Exists | [Manyfold](https://github.com/manyfold3d/manyfold) | AGPL-3.0 |  |  |
+| **Gracenote** | Exists | [MusicBrainz](https://github.com/metabrainz/musicbrainz-server) | GPL-2.0 |  |  |
+| **Britannica and World Book** | Exists | [MediaWiki](https://github.com/wikimedia/mediawiki) | GPL-2.0 | [Kiwix](https://github.com/kiwix/kiwix-desktop) | MediaWiki runs Wikipedia. Kiwix keeps a copy of it that you can read offline. |
+| **AccuWeather and other weather services** | Exists | [Open-Meteo](https://github.com/open-meteo/open-meteo) | AGPL-3.0 | [Pirate Weather](https://github.com/Pirate-Weather/pirateweather), [Bright Sky](https://github.com/jdemaeyer/brightsky) |  |
+| **IQAir and BreezoMeter** | Missing: partly covered | [OpenAQ](https://github.com/openaq/openaq-api) | MIT |  |  |
+| **Flightradar24 and FlightAware** | Missing: partly covered | [tar1090](https://github.com/wiedehopf/tar1090) | GPL-2.0 | [readsb](https://github.com/wiedehopf/readsb), [ADSB.lol](https://github.com/adsblol/api) (stopped) | Live planes and past flights are covered. Timetables and delays aren't. |
+| **MarineTraffic and VesselFinder** | Missing: partly covered | [AIS-catcher](https://github.com/jvde-github/AIS-catcher) | GPL-3.0 |  | It hears ships near your own aerial. Those far out at sea need satellites. |
+| **Citymapper and Moovit** | Exists | [Transitous](https://github.com/public-transport/transitous) | AGPL-3.0 | [MOTIS](https://github.com/motis-project/motis), [OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner) |  |
+| **Google Street View** | Missing: partly covered | [Panoramax](https://gitlab.com/panoramax/server/api) | MIT |  | Anyone can add pictures. Most so far are of France. |
+| **Google Earth** | Missing: partly covered | [CesiumJS](https://github.com/CesiumGS/cesium) | Apache-2.0 | [Marble](https://github.com/KDE/marble) | Sharp pictures of the whole world are the part that's missing. |
+| **Google Earth Engine and Sentinel Hub** | Missing: partly covered | [Open Data Cube](https://github.com/opendatacube/datacube-core) | Apache-2.0 | [openEO](https://github.com/Open-EO/openeo-python-driver) | Both work through satellite pictures on your own servers. The ready store of pictures is missing. |
+| **what3words** | Exists, short of people | [Open Location Code](https://github.com/google/open-location-code) (quiet) | Apache-2.0 |  |  |
+| **Loqate and Smarty** | Missing: partly covered | [OpenAddresses](https://github.com/openaddresses/openaddresses) | BSD-3-Clause | [Photon](https://github.com/komoot/photon), [Pelias](https://github.com/pelias/pelias) (quiet), [libpostal](https://github.com/openvenues/libpostal) (stopped) | Finding an address works. Proof that post arrives there is missing. |
+| **MaxMind GeoIP** | Missing: partly covered | [ip-location-db](https://github.com/sapics/ip-location-db) (paid parts) | PDDL and CC BY 4.0 |  | It gathers free lists by country, city and network. The makers of the city list say their paid one is more exact. ([source](https://github.com/sapics/ip-location-db)) |
+| **Nutritionix and Edamam** | Exists | [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server) | AGPL-3.0 |  |  |
+| **Opta and Sportradar** | Missing: partly covered | [football.json](https://github.com/openfootball/football.json) | CC0-1.0 |  | Football results only. Every pass and shot, live, is what people pay for. |
+
+## Operating systems and platforms
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Microsoft Windows** | Exists | [Bazzite](https://github.com/ublue-os/bazzite) | Apache-2.0 | [Linux Mint](https://github.com/linuxmint/cinnamon), [KDE Plasma](https://github.com/KDE/plasma-desktop), [ReactOS](https://github.com/reactos/reactos), [Wine](https://github.com/wine-mirror/wine) | These are Linux. Wine runs many Windows programs on it, but not all. |
+| **macOS** | Exists | [Omarchy](https://github.com/omacom/omarchy) | MIT | [elementary OS](https://github.com/elementary/os), [GNOME](https://gitlab.gnome.org/GNOME/gnome-shell), [Darling](https://github.com/darlinghq/darling), [Asahi Linux](https://github.com/AsahiLinux/asahi-installer) | Asahi puts Linux on some of Apple's own Macs. |
+| **ChromeOS** | Exists | [Bluefin](https://github.com/ublue-os/bluefin) | Apache-2.0 | [openFyde](https://github.com/openFyde/overlay-rpi4-openfyde) |  |
+| **iOS and Google's Android** | Exists, falls short | [LineageOS](https://github.com/LineageOS/android) | Apache-2.0 | [GrapheneOS](https://github.com/GrapheneOS/platform_manifest), [microG](https://github.com/microg/GmsCore), [Phosh](https://gitlab.gnome.org/World/Phosh/phosh), [Nura (was postmarketOS)](https://gitlab.nura.eco/nura/pmaports) | They run on certain phones. Some bank apps refuse to start on them. ([source](https://grapheneos.org/usage#banking-apps)) |
+| **App Store and Google Play** | Missing: partly covered | [Obtainium](https://github.com/ImranR98/Obtainium) | GPL-3.0 | [F-Droid](https://gitlab.com/fdroid/fdroidclient), [Accrescent](https://github.com/accrescent/accrescent), [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore), [Zapstore](https://github.com/zapstore/zapstore) | Open apps for Android are covered. Selling apps, and iPhones, aren't. |
+| **CarPlay and Android Auto screens** | Exists | [Headunit Revived](https://github.com/andreknieriem/open-headunit) | AGPL-3.0 | [OpenAuto](https://github.com/opencardev/openauto), [OpenDsh](https://github.com/openDsh/dash) (stopped) |  |
+| **Microsoft Active Directory** | Exists | [FreeIPA](https://github.com/freeipa/freeipa) | GPL-3.0 | [Samba](https://github.com/samba-team/samba), [Univention](https://github.com/univention/univention-corporate-server), [Kanidm](https://github.com/kanidm/kanidm) |  |
+| **Synology and QNAP storage** | Exists | [openmediavault](https://github.com/openmediavault/openmediavault) | GPL-3.0 | [TrueNAS](https://github.com/truenas/middleware), [Cockpit](https://github.com/cockpit-project/cockpit), [CasaOS](https://github.com/IceWhaleTech/CasaOS) (quiet) |  |
+| **UniFi and other router software** | Exists | [OpenWrt](https://github.com/openwrt/openwrt) | GPL-2.0 | [OpenWISP](https://github.com/openwisp/ansible-openwisp2) |  |
+| **Cisco IOS and Junos** | Exists | [VyOS](https://github.com/vyos/vyos-build) | GPL-2.0 | [SONiC](https://github.com/sonic-net/sonic-buildimage), [FRRouting](https://github.com/FRRouting/frr) | VyOS runs on ordinary computers. SONiC runs on certain data centre switches. |
+| **VxWorks and QNX** | Exists | [Zephyr](https://github.com/zephyrproject-rtos/zephyr) | Apache-2.0 | [FreeRTOS](https://github.com/FreeRTOS/FreeRTOS), [NuttX](https://github.com/apache/nuttx), [ThreadX](https://github.com/eclipse-threadx/threadx) |  |
+| **AMI and Insyde firmware** | Missing: partly covered | [EDK II](https://github.com/tianocore/edk2) | BSD | [coreboot](https://github.com/coreboot/coreboot) | coreboot replaces the start-up software on certain boards. |
+| **Dell iDRAC and HPE iLO** | Missing: partly covered | [OpenBMC](https://github.com/openbmc/openbmc) | GPL-2.0 |  | OpenBMC is for people who build servers. You can't easily put it on a Dell or an HPE. |
+| **Amazon Web Services** | Missing: partly covered | [OpenStack](https://github.com/openstack/openstack) | Apache-2.0 | [CloudStack](https://github.com/apache/cloudstack) | You run these on your own machines. Renting by the minute is what people pay for. |
+
+## Smart home and TV
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Control4** | Exists | [Home Assistant](https://github.com/home-assistant/core) | Apache-2.0 |  |  |
+| **Ring and Nest Aware** | Exists | [Frigate](https://github.com/blakeblackshear/frigate) | MIT | [ZoneMinder](https://github.com/ZoneMinder/zoneminder) |  |
+| **Roon** | Exists | [Music Assistant](https://github.com/music-assistant/server) | Apache-2.0 | [Lyrion Music Server](https://github.com/LMS-Community/slimserver), [Navidrome](https://github.com/navidrome/navidrome) | Playing in every room works. Roon's notes and credits for each album are missing. |
+| **Plex Pass** | Exists | [Jellyfin](https://github.com/jellyfin/jellyfin) | GPL-2.0 |  |  |
+| **SmartThings, Apple Home and Google Home** | Exists | [Home Assistant](https://github.com/home-assistant/core) | Apache-2.0 | [Domoticz](https://github.com/domoticz/domoticz), [Gladys](https://github.com/GladysAssistant/Gladys), [ioBroker](https://github.com/ioBroker/ioBroker), [openHAB](https://github.com/openhab/openhab-distro), [Homebridge](https://github.com/homebridge/homebridge), [Matterbridge](https://github.com/Luligu/matterbridge) |  |
+| **Alexa and Google Home speakers** | New, unproven | [Home Assistant Voice](https://github.com/esphome/home-assistant-voice-pe) | GPL-3.0 | [OpenVoiceOS](https://github.com/OpenVoiceOS/ovos-core), [Willow](https://github.com/HeyWillow/willow) | Home Assistant sells a speaker for this and calls it a preview. ([source](https://www.home-assistant.io/voice-pe/)) |
+| **IFTTT** | Exists | [Home Assistant](https://github.com/home-assistant/core) | Apache-2.0 | [Node-RED](https://github.com/node-red/node-red) |  |
+| **Tuya and Smart Life** | Exists | [Tasmota](https://github.com/arendst/Tasmota) | GPL-3.0 | [ESPHome](https://github.com/esphome/esphome), [Tuya Local](https://github.com/make-all/tuya-local) | You put new software on the device. Some must be opened to do it. |
+| **Philips Hue** | Exists | [Zigbee2MQTT](https://github.com/Koenkk/zigbee2mqtt) | GPL-3.0 | [diyHue](https://github.com/diyhue/diyHue), [WLED](https://github.com/wled/WLED) |  |
+| **Sonos** | Exists | [Snapcast](https://github.com/snapcast/snapcast) | GPL-3.0 | [Music Assistant](https://github.com/music-assistant/server) | They play the same music in every room on speakers you already have. |
+| **Apple TV, Roku and Fire TV** | Exists | [Kodi](https://github.com/xbmc/xbmc) | GPL-2.0 | [LibreELEC](https://github.com/LibreELEC/LibreELEC.tv), [Plasma Bigscreen](https://github.com/KDE/plasma-bigscreen) | They play your own films well. Paid services such as Netflix are the weak side. |
+| **Nest and ecobee thermostats** | Missing: partly covered | [OTGateway](https://github.com/Laxilef/OTGateway) | GPL-3.0 | [Smart Thermostat](https://github.com/smeisner/smart-thermostat), [HestiaPi](https://github.com/HestiaPi/hestia-touch-openhab) (quiet) | OTGateway controls boilers that speak OpenTherm. A finished thermostat is missing. |
+| **ADT and SimpliSafe** | Exists | [Alarmo](https://github.com/nielsfaber/alarmo) | Apache-2.0 |  | It runs inside Home Assistant. Guards who come when it rings aren't included. |
+| **Wyze and Reolink cameras** | Exists | [Thingino](https://github.com/themactep/thingino-firmware) | MIT | [OpenIPC](https://github.com/OpenIPC/firmware) | They replace the software in certain cameras. |
+| **Chamberlain myQ** | Exists | [ratgdo](https://github.com/ratgdo/homekit-ratgdo) | GPL-3.0 |  |  |
+| **August and Yale smart locks** | Missing: partly covered | [HomeKey-ESP32](https://github.com/rednblkx/HomeKey-ESP32) | MIT | [UltraWideLock](https://github.com/ultrawidelock/ultrawidelock) (new) | Both are for people who build their own lock. A finished one is missing. |
+| **Nanit and Owlet** | Missing: partly covered | [OpenBabyMonitor](https://github.com/lars-frogner/OpenBabyMonitor) (quiet) | GPL-3.0 |  | It sends sound and pictures, and its maker has little time for it. Watching breath and sleep is missing. |
+| **Roborock and other robot vacuum apps** | Exists | [Valetudo](https://github.com/Hypfer/Valetudo) | Apache-2.0 |  | It cuts supported vacuums off from the maker's servers. Check that yours is on the list. ([source](https://valetudo.cloud/pages/general/supported-robots/)) |
+| **Husqvarna Automower** | Missing: partly covered | [OpenMower (software)](https://github.com/ClemensElflein/open_mower_ros) | GPL-3.0 | [Sunray](https://github.com/Ardumower/Sunray) | You rebuild a mower you buy, with this software. OpenMower's circuit boards may not be sold. ([source](https://github.com/ClemensElflein/OpenMower#license)) |
+| **Rachio and Hunter sprinklers** | Exists | [OpenSprinkler](https://github.com/OpenSprinkler/OpenSprinkler-Firmware) | GPL-3.0 |  |  |
+| **Ambient Weather and Davis** | Exists | [WeeWX](https://github.com/weewx/weewx) | GPL-3.0 |  |  |
+| **Sense and Emporia** | Exists | [emonCMS](https://github.com/emoncms/emoncms) | AGPL-3.0 |  |  |
+| **Enphase and Hoymiles** | Missing: partly covered | [OpenDTU](https://github.com/tbnobody/OpenDTU) | GPL-2.0 | [OpenEMS (energy)](https://github.com/OpenEMS/openems) | OpenDTU reads Hoymiles and two related makes. |
+| **Tesla Powerwall** | Missing: partly covered | [evcc](https://github.com/evcc-io/evcc) | MIT | [Battery-Emulator](https://github.com/dalathegreat/Battery-Emulator), [OpenEMS (energy)](https://github.com/OpenEMS/openems) | Battery-Emulator turns the battery of an old electric car into one for the house. A finished one is missing. |
+| **Wallbox and ChargePoint Home** | Exists | [OpenEVSE](https://github.com/OpenEVSE/openevse_esp32_firmware) | GPL-3.0 | [evcc](https://github.com/evcc-io/evcc) |  |
+| **KNX ETS** | New, unproven | [XKNX Editor](https://github.com/XKNX/xknx-editor) (new) | GPL-2.0 | [Baccata](https://github.com/b0bs0n/baccata) (new) | Both are new and unfinished. |
+| **Niagara Framework and Metasys** | Missing: partly covered | [OpenEMS (energy)](https://github.com/OpenEMS/openems) | AGPL-3.0 | [VOLTTRON](https://github.com/VOLTTRON/volttron) | They read and control heating and power. Tools for the people who set up a whole building are missing. |
+
+## VR, AR and smart glasses
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Meta Horizon OS and visionOS** | Missing: partly covered | [Stardust XR](https://github.com/StardustXR/server) | GPL-2.0 | [Monado](https://gitlab.freedesktop.org/monado/monado) | They run on a Linux computer that the headset is plugged into. Nothing finished replaces the software inside a headset. |
+| **SteamVR** | Exists | [Monado](https://gitlab.freedesktop.org/monado/monado) | MIT | [WiVRn](https://github.com/WiVRn/WiVRn), [xrizer](https://github.com/Supreeeme/xrizer), [OpenComposite](https://gitlab.com/znixian/OpenOVR) |  |
+| **Virtual Desktop and Immersed** | Exists | [ALVR](https://github.com/alvr-org/ALVR) | MIT | [WiVRn](https://github.com/WiVRn/WiVRn), [WayVR](https://github.com/wayvr-org/wayvr) |  |
+| **VRChat and Rec Room** | Exists | [Overte](https://github.com/overte-org/overte) | Apache-2.0 | [Hubs](https://github.com/Hubs-Foundation/hubs), [Vircadia](https://github.com/vircadia/vircadia-world) |  |
+| **Vive Tracker and other body tracking** | Exists | [SlimeVR](https://github.com/SlimeVR/SlimeVR-Server) | Apache-2.0 |  |  |
+| **Face and eye tracking for VR** | Missing: partly covered | [VRCFaceTracking](https://github.com/benaclejames/VRCFaceTracking) | Apache-2.0 | [EyeTrackVR](https://github.com/EyeTrackVR/EyeTrackVR) (not open source), [Project Babble](https://github.com/Project-Babble/Baballonia) (not open source) | EyeTrackVR and Babble may not be used for business, so they aren't open source. |
+| **Meta Quest and Steam Frame** | Missing: partly covered |  |  | [Relativty](https://github.com/relativty/Relativty) (stopped), [North Star](https://github.com/leapmotion/ProjectNorthStar) (stopped), [HadesVR](https://github.com/HadesVR/HadesVR) (stopped) | You build these headsets yourself, and all three have stopped. |
+| **MANUS and HaptX gloves** | Missing: partly covered |  |  | [LucidGloves](https://github.com/LucidVR/lucidgloves) (stopped) | You print and build them. The project has stopped. |
+| **Gravity Sketch and ShapesXR** | Missing: partly covered | [Open Brush](https://github.com/icosa-foundation/open-brush) | Apache-2.0 | [Open Blocks](https://github.com/icosa-foundation/open-blocks) | Painting and simple shapes work. Exact curves and working with others are missing. |
+| **Vuforia and Wikitude** | New, unproven | [8th Wall](https://github.com/8thwall/8thwall) (new) | MIT | [ViroReact](https://github.com/ReactVision/viro), [artoolkitX](https://github.com/artoolkitx/artoolkitx), [AR.js](https://github.com/AR-js-org/AR.js) (quiet), [MindAR](https://github.com/hiukim/mind-ar-js) (stopped) |  |
+| **CenarioVR and other VR training** | Missing: partly covered | [A-Frame](https://github.com/aframevr/aframe) | MIT | [StereoKit](https://github.com/StereoKit/StereoKit), [VR Builder](https://github.com/MindPort-GmbH/VR-Builder) |  |
+| **Matterport** | Missing: partly covered | [SuperSplat](https://github.com/playcanvas/supersplat) | MIT | [Pannellum](https://github.com/mpetroff/pannellum), [Photo Sphere Viewer](https://github.com/mistic100/Photo-Sphere-Viewer) | They show rooms you have already captured. Scanning a home and getting its floor plan is missing. |
+| **Polycam and Luma AI** | Missing: partly covered | [SuperSplat](https://github.com/playcanvas/supersplat) | MIT | [Brush](https://github.com/ArthurBrussee/brush), [OpenSplat](https://github.com/WebODM/OpenSplat), [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio) (stopped) | They build the 3D scene on a computer. An app that scans with the phone is missing. |
+| **XREAL and VITURE glasses software** | Exists | [Breezy Desktop](https://github.com/wheaney/breezy-desktop) | GPL-3.0 | [XR Linux Driver](https://github.com/wheaney/XRLinuxDriver) |  |
+| **Ray-Ban Meta and Even Realities** | Missing: partly covered | [Omi](https://github.com/BasedHardware/omi) | MIT | [MentraOS](https://github.com/Mentra-Community/MentraOS), [Frame](https://github.com/brilliantlabsAR/frame-codebase) (stopped) | MentraOS runs apps on several makes. Frame's design is open, and nobody has worked on it this year. |
+| **TrackIR and Tobii Eye Tracker 5** | Exists | [opentrack](https://github.com/opentrack/opentrack) | ISC | [OpenFOV](https://github.com/epalosh/openfov) (new), [AITrack](https://github.com/AIRLegend/aitrack) (stopped) |  |
+
+## Robots and drones
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **RoboDK** | Missing: partly covered | [Webots](https://github.com/cyberbotics/webots) | Apache-2.0 |  | Simulating a robot works. Writing programs for real factory arms does not. |
+| **CoppeliaSim and Isaac Sim** | Exists | [MuJoCo](https://github.com/google-deepmind/mujoco) | Apache-2.0 | [Webots](https://github.com/cyberbotics/webots), [Gazebo](https://github.com/gazebosim/gz-sim), [Genesis](https://github.com/Genesis-Embodied-AI/genesis-world), [Newton](https://github.com/newton-physics/newton), [Drake](https://github.com/RobotLocomotion/drake), [PyBullet](https://github.com/bulletphysics/bullet3) (quiet) |  |
+| **MoveIt Pro and Intrinsic Flowstate** | Missing: partly covered | [ROS 2](https://github.com/ros2/ros2) | Apache-2.0 | [Nav2](https://github.com/ros-navigation/navigation2), [MoveIt 2](https://github.com/moveit/moveit2) | The parts for moving arms and vehicles are there, for programmers. Building a task by hand on the screen is missing. |
+| **Foxglove** | Exists | [PlotJuggler](https://github.com/PlotJuggler/PlotJuggler) | MPL-2.0 | [Lichtblick](https://github.com/lichtblick-suite/lichtblick), [Rerun](https://github.com/rerun-io/rerun) |  |
+| **Formant and MiR Fleet** | Missing: partly covered | [Viam](https://github.com/viamrobotics/rdk) | AGPL-3.0 | [Transitive](https://github.com/transitiverobotics/transitive), [Open-RMF](https://github.com/open-rmf/rmf) (quiet) |  |
+| **Skild AI and other robot brains** | Missing: partly covered | [LeRobot](https://github.com/huggingface/lerobot) | Apache-2.0 | [openpi](https://github.com/Physical-Intelligence/openpi) | They teach one robot one job. A model that works on any robot is still research. |
+| **Universal Robots and FANUC arms** | Missing: partly covered | [PAROL6](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm) | CERN-OHL-S-2.0 | [Faze4](https://github.com/Source-Robotics/Faze4-Robotic-arm) (quiet), [Thor](https://github.com/AngelLM/Thor) (stopped) | These are small arms you print and build. A strong one that's safe beside people is missing. |
+| **Franka and Kinova arms** | Exists | [SO-101](https://github.com/TheRobotStudio/SO-ARM100) | Apache-2.0 | [OpenArm](https://github.com/enactic/openarm), [ALOHA](https://github.com/tonyzhaozh/aloha) (stopped) |  |
+| **Boston Dynamics Spot and Unitree Go2** | Missing: partly covered | [OpenCat](https://github.com/PetoiCamp/OpenCat-Quadruped-Robot) | MIT | [Mini Pupper](https://github.com/mangdangroboticsclub/mini-pupper-ros) (quiet), [Open Dynamic Robot](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) (stopped) | These are small robots for learning. One that carries things outdoors is missing. |
+| **Figure, Optimus and Unitree G1** | New, unproven | [Roboto Origin](https://github.com/Roboparty/roboto_origin) (new) | GPL-3.0 | [Asimov](https://github.com/asimovinc/asimov-1) (new), [Reachy Mini](https://github.com/pollen-robotics/reachy_mini), [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) (quiet), [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) (quiet), [ToddlerBot](https://github.com/hshi74/toddlerbot) (quiet) |  |
+| **maxon and Elmo motor drives** | Exists | [moteus](https://github.com/mjbots/moteus) | Apache-2.0 | [VESC](https://github.com/vedderb/bldc), [SimpleFOC](https://github.com/simplefoc/Arduino-FOC), [ODrive](https://github.com/odriverobotics/ODrive) (quiet) |  |
+| **DJI drones** | Missing: partly covered | [ArduPilot](https://github.com/ArduPilot/ardupilot) | GPL-3.0 | [PX4](https://github.com/PX4/PX4-Autopilot), [Betaflight](https://github.com/betaflight/betaflight), [ExpressLRS](https://github.com/ExpressLRS/ExpressLRS), [INAV](https://github.com/iNavFlight/inav) | They fly drones you put together yourself. One that's as easy as a DJI is missing. |
+| **UgCS and DJI Pilot** | Exists | [QGroundControl](https://github.com/mavlink/qgroundcontrol) | Apache-2.0 | [Mission Planner](https://github.com/ArduPilot/MissionPlanner), [ArduDeck](https://github.com/rubenCodeforges/ardudeck) (new) |  |
+| **DroneDeploy and Pix4D** | Exists | [WebODM](https://github.com/WebODM/WebODM) | AGPL-3.0 | [QGroundControl](https://github.com/mavlink/qgroundcontrol) |  |
+| **DJI and HDZero video for drones** | Exists | [OpenHD](https://github.com/OpenHD/OpenHD) | GPL-3.0 | [OpenIPC](https://github.com/OpenIPC/firmware) |  |
+| **LEGO SPIKE and Mindstorms** | Exists | [Pybricks](https://github.com/pybricks/pybricks-micropython) | MIT |  | LEGO Education has retired SPIKE. Pybricks runs on its hubs. ([source](https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678/)) |
+| **Tesla Autopilot and Super Cruise** | Exists | [openpilot](https://github.com/commaai/openpilot) | MIT |  | It steers and brakes in supported cars. You have to watch the road. ([source](https://github.com/commaai/openpilot)) |
+| **Waymo and Mobileye** | Missing: partly covered | [Apollo](https://github.com/ApolloAuto/apollo) | Apache-2.0 | [Autoware](https://github.com/autowarefoundation/autoware) |  |
+| **da Vinci surgical robot** | Missing: partly covered | [dVRK](https://github.com/jhu-dvrk/sawIntuitiveResearchKit) | MIT |  | It runs old da Vinci robots for research, never on people. |
+
+## Electronics and power
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Altium Designer** | Exists | [KiCad](https://github.com/KiCad/kicad-source-mirror) | GPL-3.0 | [PCBCraft](https://github.com/tangency-labs/pcbcraft) (new), [Fritzing](https://github.com/fritzing/fritzing-app) |  |
+| **OrCAD PSpice and Multisim** | Exists | [Qucs-S](https://github.com/ra3xdh/qucs_s) | GPL-2.0 |  |  |
+| **HFSS and CST** | Missing: partly covered | [Meep](https://github.com/NanoComp/meep) | GPL-2.0 | [openEMS](https://github.com/thliebig/openEMS), [Palace](https://github.com/awslabs/palace) | The solvers exist. Drawing an antenna and reading the result in one app is missing. |
+| **EPLAN Electric** | Exists | [QElectroTech](https://github.com/qelectrotech/qelectrotech-source-mirror) | GPL-2.0 |  |  |
+| **Cadence and Synopsys** | Missing: partly covered | [Yosys](https://github.com/YosysHQ/yosys) | ISC | [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD), [KLayout](https://github.com/KLayout/klayout), [Magic](https://github.com/RTimothyEdwards/magic), [Xschem](https://github.com/StefanSchippers/xschem) | A digital chip can be made with these on older processes. The newest ones, and one app for it all, are out of reach. |
+| **Vivado and Quartus** | Missing: partly covered | [Yosys](https://github.com/YosysHQ/yosys) | ISC | [Icestudio](https://github.com/FPGAwars/icestudio), [nextpnr](https://github.com/YosysHQ/nextpnr) | It works for Lattice, Gowin and a few other chips. The large AMD and Intel ones need the maker's own tool. |
+| **LabVIEW** | New, unproven | [Benchloom](https://github.com/criscrafter/benchloom) (new) | AGPL-3.0 | [LabFlow](https://github.com/AKamaly/LabFlow) (quiet, new), [MyLibreLab](https://github.com/MyLibreLab/MyLibreLab) | LabFlow opens files made in LabVIEW. It is made for the Mac, and nobody has tested its Windows version. Benchloom runs on Windows and calls itself early. |
+| **CANoe and CANalyzer** | Exists | [EcuBus-Pro](https://github.com/ecubus/EcuBus-Pro) | Apache-2.0 | [SavvyCAN](https://github.com/collin80/SavvyCAN) |  |
+| **Keil MDK and IAR** | Exists | [PlatformIO](https://github.com/platformio/platformio-core) | Apache-2.0 | [Embedded IDE](https://github.com/github0null/eide) |  |
+| **Flux** | Exists | [atopile](https://github.com/atopile/atopile) | MIT | [tscircuit](https://github.com/tscircuit/tscircuit), [Kelvin](https://github.com/hridaya423/kelvin) (new) | tscircuit and atopile describe a board in code. Kelvin draws it. |
+| **Proteus and Wokwi** | Exists | [SimulIDE](https://github.com/Arcachofo/SimulIDE-dev) | AGPL-3.0 | [CircuitJS](https://github.com/pfalstad/circuitjs1), [avr8js](https://github.com/wokwi/avr8js) |  |
+| **Keysight ADS and AWR** | Missing: partly covered | [Qucs-S](https://github.com/ra3xdh/qucs_s) | GPL-2.0 | [scikit-rf](https://github.com/scikit-rf/scikit-rf), [openEMS](https://github.com/thliebig/openEMS) |  |
+| **Ansys Lumerical and RSoft** | Missing: partly covered | [Meep](https://github.com/NanoComp/meep) | GPL-2.0 | [gdsfactory](https://github.com/gdsfactory/gdsfactory), [FDTDX](https://github.com/ymahlau/fdtdx) | The solvers exist, for programmers. |
+| **SEGGER J-Link and TRACE32** | Exists | [probe-rs](https://github.com/probe-rs/probe-rs) | Apache-2.0 | [OpenOCD](https://github.com/openocd-org/openocd), [Black Magic Probe](https://github.com/blackmagic-debug/blackmagic) (stopped) |  |
+| **Saleae Logic** | Exists, short of people | [LogicAnalyzer](https://github.com/gusmanb/logicanalyzer) (quiet) | GPL-3.0 | [PulseView](https://github.com/sigrokproject/pulseview) (stopped) |  |
+| **Tektronix and PicoScope** | Exists | [ThunderScope](https://github.com/EEVengers/ThunderScope) | MIT | [HaasoscopePro](https://github.com/drandyhaas/HaasoscopePro), [OpenHantek](https://github.com/OpenHantek/OpenHantek6022), [ngscopeclient](https://github.com/ngscopeclient/scopehal-apps), [OpenOSC](https://github.com/bve/OpenOSC) (new) |  |
+| **Keysight and Rohde & Schwarz network analysers** | Exists | [LibreVNA](https://github.com/jankae/LibreVNA) | GPL-3.0 | [NanoVNA](https://github.com/ttrftech/NanoVNA) (stopped) |  |
+| **USRP and other software radios** | Exists | [HackRF](https://github.com/greatscottgadgets/hackrf) | GPL-2.0 | [GNU Radio](https://github.com/gnuradio/gnuradio), [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus), [SDRangel](https://github.com/f4exb/sdrangel) |  |
+| **Fluke multimeters** | Missing: partly covered | [HydraMeter](https://github.com/jduffy105/HydraMeter_0.4) (quiet) | CERN-OHL-S-2.0 |  |  |
+| **PLECS and PSIM** | Exists | [GeckoCIRCUITS](https://github.com/geckocircuits/GeckoCIRCUITS) | GPL-3.0 |  |  |
+| **Ansys Motor-CAD and JMAG** | Missing: partly covered | [Pyleecan](https://github.com/Eomys/pyleecan) | Apache-2.0 | [xfemm](https://github.com/crobarcro/xfemm) |  |
+| **GT-AutoLion and Battery Design Studio** | Exists | [PyBaMM](https://github.com/pybamm-team/PyBaMM) | BSD-3-Clause |  |  |
+| **Capital and RapidHarness** | Missing: partly covered | [Harness Designer](https://github.com/HarnessDesigner/HarnessDesigner) | GPL-2.0 | [WireViz](https://github.com/wireviz/WireViz) (quiet) | WireViz draws a cable from a text file. |
+| **ETAP and PSS/E** | Missing: partly covered | [PyPSA](https://github.com/PyPSA/PyPSA) | MIT | [pandapower](https://github.com/e2nIEE/pandapower), [PowSyBl](https://github.com/powsybl/powsybl-core), [OpenDSS](https://github.com/dss-extensions/DSS-Python) | They do the sums. Drawing a network and clicking through a study is missing. |
+| **PSCAD and EMTP** | Missing: partly covered | [DPsim](https://github.com/sogno-platform/dpsim) | MPL-2.0 |  |  |
+| **EasyPower and SKM PowerTools** | Missing: partly covered | [pandapower](https://github.com/e2nIEE/pandapower) | BSD |  | Short circuits are covered. Arc flash studies and their labels are missing. |
+
+## Biology and medicine
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **SnapGene** | New, unproven | [pStash](https://github.com/jameshyojaelee/pStash) (new) | MIT | [GATC](https://github.com/ArchitektSpeer/GATC) (new), [UGENE](https://github.com/ugeneunipro/ugene), [OpenCloning](https://github.com/OpenCloning/OpenCloning) | Two plasmid editors from this year aim at all of it. |
+| **Benchling** | Missing: partly covered | [eLabFTW](https://github.com/elabftw/elabftw) | AGPL-3.0 | [SciNote](https://github.com/scinote-eln/scinote-web), [Chemotion ELN](https://github.com/ComPlat/chemotion_ELN), [pStash](https://github.com/jameshyojaelee/pStash) (new) | Notebooks are covered. Sequence design inside them is not. |
+| **OsiriX MD** | Exists | [OHIF Viewer](https://github.com/OHIF/Viewers) | MIT | [3D Slicer](https://github.com/Slicer/Slicer), [Weasis](https://github.com/nroduit/Weasis) |  |
+| **Medidata Rave** | Exists | [LibreClinica](https://github.com/reliatec-gmbh/LibreClinica) | LGPL-3.0 |  |  |
+| **Clinic records (Athenahealth, SimplePractice)** | Exists | [OpenEMR](https://github.com/openemr/openemr) | GPL-3.0 | [OpenMRS](https://github.com/openmrs/openmrs-core) |  |
+| **Geneious and CLC Genomics** | Exists | [UGENE](https://github.com/ugeneunipro/ugene) | GPL-2.0 | [IGV](https://github.com/igvteam/igv), [JBrowse](https://github.com/GMOD/jbrowse-components) |  |
+| **DNAnexus and BaseSpace** | Exists | [Nextflow](https://github.com/nextflow-io/nextflow) | Apache-2.0 | [Galaxy](https://github.com/galaxyproject/galaxy), [Snakemake](https://github.com/snakemake/snakemake) |  |
+| **Imaris and arivis** | Exists | [napari](https://github.com/napari/napari) | BSD-3-Clause | [Fiji](https://github.com/fiji/fiji), [Cellpose](https://github.com/MouseLand/cellpose), [ilastik](https://github.com/ilastik/ilastik), [OMERO](https://github.com/ome/openmicroscopy), [WEBKNOSSOS](https://github.com/scalableminds/webknossos) |  |
+| **Harmony and MetaXpress** | Exists | [CellProfiler](https://github.com/CellProfiler/CellProfiler) | BSD |  |  |
+| **HALO and Visiopharm** | Exists | [QuPath](https://github.com/qupath/qupath) | GPL-3.0 |  |  |
+| **MetaMorph and NIS-Elements** | Exists | [Micro-Manager](https://github.com/micro-manager/micro-manager) | BSD |  |  |
+| **FlowJo and FCS Express** | Missing: partly covered | [FlowKit](https://github.com/whitews/FlowKit) | BSD-3-Clause | [EasyFlowQ](https://github.com/ym3141/EasyFlowQ) |  |
+| **cryoSPARC** | Exists | [RELION](https://github.com/3dem/relion) | GPL-2.0 |  |  |
+| **AlphaFold 3** | Exists | [OpenFold3](https://github.com/aqlaboratory/openfold-3) | Apache-2.0 | [Boltz](https://github.com/jwohlwend/boltz) (quiet), [Chai-1](https://github.com/chaidiscovery/chai-lab) (quiet), [ColabFold](https://github.com/sokrypton/ColabFold) |  |
+| **Schrödinger and MOE** | Missing: partly covered | [RDKit](https://github.com/rdkit/rdkit) | BSD-3-Clause | [OpenMM](https://github.com/openmm/openmm), [GNINA](https://github.com/gnina/gnina), [GROMACS](https://github.com/gromacs/gromacs), [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) (quiet) | Each does one step, from the command line. One window that joins them is missing. |
+| **PyMOL** | Exists | [Open-Source PyMOL](https://github.com/schrodinger/pymol-open-source) | PyMOL licence | [Mol*](https://github.com/molstar/molstar) |  |
+| **Compound Discoverer and MassLynx** | Exists | [OpenMS](https://github.com/OpenMS/OpenMS) | BSD | [mzmine](https://github.com/mzmine/mzmine), [ProteoWizard](https://github.com/ProteoWizard/pwiz) |  |
+| **BioRender** | Missing: partly covered | [Inkscape](https://gitlab.com/inkscape/inkscape) | GPL-2.0-or-later | [Bioicons](https://github.com/duerrsimon/bioicons) | Bioicons has the pictures and Inkscape draws. One app with both is missing. |
+| **EthoVision and ANY-maze** | Exists | [DeepLabCut](https://github.com/DeepLabCut/DeepLabCut) | LGPL-3.0 | [BORIS](https://github.com/olivierfriard/BORIS), [SLEAP](https://github.com/talmolab/sleap), [Bonsai](https://github.com/bonsai-rx/bonsai), [AnimalTA](https://github.com/VioletteChiara/AnimalTA) |  |
+| **pCLAMP and other nerve recording software** | Exists | [Open Ephys GUI](https://github.com/open-ephys/plugin-GUI) | GPL-3.0 | [Stimfit](https://github.com/neurodroid/stimfit), [SpikeInterface](https://github.com/SpikeInterface/spikeinterface) |  |
+| **BESA and BrainVision Analyzer** | Exists | [MNE-Python](https://github.com/mne-tools/mne-python) | BSD-3-Clause | [EEGLAB](https://github.com/sccn/eeglab) |  |
+| **Emotiv and other brainwave headsets** | Missing: partly covered | [OpenBCI](https://github.com/OpenBCI/OpenBCI_GUI) (quiet) | MIT |  |  |
+| **Mimics** | Exists | [3D Slicer](https://github.com/Slicer/Slicer) | 3D Slicer License | [InVesalius](https://github.com/invesalius/invesalius3) |  |
+| **exocad and 3Shape** | New, unproven | [Apex DentalCraft](https://github.com/amengarci/Apex-DentalCraft) (new) | GPL-3.0 |  |  |
+| **Eclipse and RayStation** | Missing: partly covered | [matRad](https://github.com/e0404/matRad) | BSD | [PyRadPlan](https://github.com/e0404/pyRadPlan) | Both are for research and teaching, never for treating people. |
+| **Epic and Oracle Health** | Missing: partly covered | [OpenMRS](https://github.com/openmrs/openmrs-core) | MPL-2.0 | [Open Hospital](https://github.com/informatici/openhospital), [Bahmni](https://github.com/Bahmni/openmrs-module-bahmniapps) | They run smaller hospitals in many countries. A system for a large one is missing. |
+| **Sectra and other X-ray archives** | Exists | [dcm4chee](https://github.com/dcm4che/dcm4chee-arc-light) | MPL-1.1 | [Orthanc](https://github.com/jodogne/OrthancMirror) |  |
+| **Rhapsody and Mirth Connect** | Exists | [Open Integration Engine](https://github.com/OpenIntegrationEngine/engine) | MPL-2.0 |  | NextGen closed Mirth Connect. This is its last open version, carried on. ([source](https://github.com/OpenIntegrationEngine/engine)) |
+| **Dexcom and FreeStyle Libre apps** | Exists | [Nightscout](https://github.com/nightscout/cgm-remote-monitor) | AGPL-3.0 | [xDrip](https://github.com/NightscoutFoundation/xDrip) |  |
+| **Omnipod 5 and Control-IQ** | Exists | [Loop](https://github.com/LoopKit/Loop) | Apache-2.0 | [AndroidAPS](https://github.com/nightscout/AndroidAPS), [Trio](https://github.com/nightscout/Trio) | You build the app yourself, and it works with certain pumps. |
+| **ResMed myAir** | Exists | [OSCAR](https://gitlab.com/CrimsonNape/OSCAR-code) | GPL-3.0 | [hms-cpap](https://github.com/hms-homelab/hms-cpap) (new) |  |
+| **Phonak and Oticon hearing aids** | Missing: partly covered | [openMHA](https://github.com/HoerTech-gGmbH/openMHA) | AGPL-3.0 | [Tympan](https://github.com/Tympan/Tympan_Library) | Both are for research. One small enough to wear every day is missing. |
+| **Butterfly iQ** | Missing: partly covered | [un0rick](https://github.com/kelu124/un0rick) (quiet) | GPL |  | un0rick is a board for learning how ultrasound works. |
+| **Raven Pro and Kaleidoscope** | Missing: partly covered | [OpenSoundscape](https://github.com/kitzeslab/opensoundscape) | MIT |  |  |
+
+## Space and astronomy
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **PixInsight** | Exists | [Siril](https://gitlab.com/free-astro/siril) | GPL-3.0 |  |  |
+| **SkySafari and Starry Night** | Exists | [Stellarium](https://github.com/Stellarium/stellarium) | GPL-2.0 | [KStars](https://github.com/KDE/kstars), [Celestia](https://github.com/CelestiaProject/Celestia), [Gaia Sky](https://codeberg.org/gaiasky/gaiasky), [Cartes du Ciel](https://github.com/pchev/skychart) |  |
+| **Digistar and other planetarium systems** | Exists | [Stellarium](https://github.com/Stellarium/stellarium) | GPL-2.0 | [OpenSpace](https://github.com/OpenSpace/OpenSpace) |  |
+| **ASIAIR** | Exists | [INDI](https://github.com/indilib/indi) | LGPL-2.1 | [KStars](https://github.com/KDE/kstars) |  |
+| **Sequence Generator Pro and Voyager** | Exists | [NINA](https://github.com/isbeorn/nina) | MPL-2.0 | [CCDciel](https://github.com/pchev/ccdciel), [PHD2](https://github.com/OpenPHDGuiding/phd2) |  |
+| **MaxIm DL** | Exists | [CCDciel](https://github.com/pchev/ccdciel) | GPL-3.0 | [AstroImageJ](https://github.com/AstroImageJ/astroimagej) |  |
+| **Seestar app** | Exists | [seestar_alp](https://github.com/smart-underworld/seestar_alp) | MIT |  |  |
+| **Celestron StarSense** | Exists | [PiFinder](https://github.com/brickbots/PiFinder) | GPL-3.0 |  |  |
+| **Star Adventurer and other telescope mounts** | Missing: partly covered | [OnStepX](https://github.com/hjd1964/OnStepX) | GPL-3.0 | [OpenAstroTracker](https://github.com/OpenAstroTech/OpenAstroTracker) (not open source, stopped) | OnStepX is the controller for a mount you have. OpenAstroTracker is a whole one, and its licence forbids selling it. |
+| **Alcor and other all-sky cameras** | Exists | [Allsky](https://github.com/AllskyTeam/allsky) | MIT | [RMS](https://github.com/CroatianMeteorNetwork/RMS) |  |
+| **Ansys STK and FreeFlyer** | Exists, short of people | [GMAT](https://github.com/nasa/GMAT) (quiet) | Apache-2.0 | [Basilisk](https://github.com/AVSLab/basilisk), [Orekit](https://github.com/CS-SI/Orekit) |  |
+| **Kratos and other satellite control rooms** | Exists | [Open MCT](https://github.com/nasa/openmct) | Apache-2.0 | [Yamcs](https://github.com/yamcs/yamcs), [SatDump](https://github.com/SatDump/SatDump), [Gpredict](https://github.com/csete/gpredict), [SatNOGS](https://gitlab.com/librespacefoundation/satnogs/satnogs-client) |  |
+| **Bright Ascension and other satellite flight software** | Exists | [F Prime](https://github.com/nasa/fprime) | Apache-2.0 | [cFS](https://github.com/nasa/cFS) |  |
+| **RockSim** | Exists | [OpenRocket](https://github.com/openrocket/openrocket) | GPL-3.0 | [RocketPy](https://github.com/RocketPy-Team/RocketPy) |  |
+
+## Gadgets, machines and lab gear
+
+| Paid tool | Status | Try first | Licence | Others | Note |
+| --- | --- | --- | --- | --- | --- |
+| **Apple Watch and Wear OS** | Exists | [InfiniTime](https://github.com/InfiniTimeOrg/InfiniTime) | GPL-3.0 | [PebbleOS](https://github.com/coredevices/PebbleOS), [Bangle.js](https://github.com/espruino/BangleApps), [AsteroidOS](https://github.com/AsteroidOS/asteroid) | These are simpler watches whose battery lasts for days. Calls, payments and most health sensors are missing. |
+| **Oura Ring** | Missing: partly covered | [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) (quiet) | MIT |  | It reads a cheap ring without the maker's app. An open ring is missing. |
+| **Plaud and other recording pendants** | Exists | [Omi](https://github.com/BasedHardware/omi) | MIT |  |  |
+| **AirTag and Tile** | Exists, short of people | [OpenHaystack](https://github.com/seemoo-lab/openhaystack) (quiet) | AGPL-3.0 |  |  |
+| **goTenna and other radios without a network** | Exists | [Meshtastic](https://github.com/meshtastic/firmware) | GPL-3.0 | [MeshCore](https://github.com/meshcore-dev/MeshCore), [Reticulum](https://github.com/markqvist/Reticulum) |  |
+| **YubiKey** | Exists | [SoloKeys](https://github.com/solokeys/solo2) | Apache-2.0 | [Nitrokey 3](https://github.com/Nitrokey/nitrokey-3-firmware) |  |
+| **Ledger** | Exists | [Trezor](https://github.com/trezor/trezor-firmware) | GPL-3.0 |  |  |
+| **Kindle and Kobo software** | Exists | [KOReader](https://github.com/koreader/koreader) | AGPL-3.0 | [calibre](https://github.com/kovidgoyal/calibre), [Open Book](https://github.com/joeycastillo/The-Open-Book) (stopped) |  |
+| **Freewrite** | Exists, short of people | [Zerowriter](https://github.com/zerowriter/zerowriter1) (quiet) | MIT |  |  |
+| **Music players such as the iPod and Walkman** | Exists | [Rockbox](https://github.com/Rockbox/rockbox) | GPL-2.0 |  |  |
+| **TI-84 and Casio graphing calculators** | New, unproven | [NeoCalculator](https://github.com/El-EnderJ/NeoCalculator) (new) | CERN-OHL-S-2.0 | [NumWorks](https://github.com/numworks/epsilon) (not open source) | NumWorks shows its code and keeps all rights to it. NeoCalculator is a new one you build. |
+| **MacBook and ThinkPad** | Missing: partly covered | [MNT Reform](https://source.mnt.re/reform/reform) | CERN-OHL-S-2.0 |  | MNT Reform is open down to the circuit board. A fast one is missing. |
+| **ZSA and Kinesis keyboards** | Exists | [QMK](https://github.com/qmk/qmk_firmware) | GPL-2.0 | [Corne](https://github.com/foostan/crkbd), [ZMK](https://github.com/zmkfirmware/zmk), [Vial](https://github.com/vial-kb/vial-qmk), [Kaleidoscope](https://github.com/keyboardio/Kaleidoscope) (stopped) |  |
+| **Kensington and Logitech mice and trackballs** | Exists, short of people |  |  | [Ploopy Mouse](https://github.com/ploopyco/mouse) (stopped) |  |
+| **Raritan and ATEN remote consoles** | Exists | [PiKVM](https://github.com/pikvm/pikvm) | GPL-3.0 | [JetKVM](https://github.com/jetkvm/kvm) |  |
+| **RED and Blackmagic cameras** | Missing: partly covered | [AXIOM camera](https://github.com/apertus-open-source-cinema/axiom-firmware) (quiet) | GPL-3.0 | [CinePi](https://github.com/cinepi/cinepi-raw) (stopped) | Both have stopped. |
+| **GoPro** | Missing: partly covered | [Gyroflow](https://github.com/gyroflow/gyroflow) | GPL-3.0 |  | Gyroflow makes shaky video steady. An open camera is missing. |
+| **Garmin Edge and Wahoo** | Exists | [Pi Zero Bikecomputer](https://github.com/hishizuka/pizero_bikecomputer) | GPL-3.0 |  |  |
+| **TrackMan and Rapsodo** | Exists | [PiTrac](https://github.com/PiTracLM/PiTrac) | GPL-2.0 |  |  |
+| **Fanatec and MOZA wheels** | Exists | [OpenFFBoard](https://github.com/Ultrawipf/OpenFFBoard) | MIT |  |  |
+| **MoTeC and Haltech** | Exists | [Speeduino](https://github.com/speeduino/speeduino) | GPL-2.0 | [rusEFI](https://github.com/rusefi/rusefi) |  |
+| **Moog and other synthesizers** | Exists | [Zynthian](https://github.com/zynthian/zynthian-ui) | GPL-3.0 | [Mutable Instruments](https://github.com/pichenettes/eurorack) (quiet) |  |
+| **Traeger and MEATER** | Exists | [PiFire](https://github.com/nebhead/PiFire) | MIT |  |  |
+| **Breville and Decent espresso machines** | Missing: partly covered |  |  | [GaggiMate](https://github.com/jniebuhr/gaggimate) (not open source) | It adds a screen and controls to a Gaggia. Its licence forbids selling it, so it isn't open source. |
+| **Eight Sleep** | Missing: partly covered | [free-sleep](https://github.com/throwaway31265/free-sleep) | MIT |  | It frees a Pod you already have from the maker's servers. |
+| **Aura and Skylight frames** | Exists | [ImmichFrame](https://github.com/immichFrame/ImmichFrame) | GPL-3.0 |  |  |
+| **Neptune Apex** | Exists | [reef-pi](https://github.com/reef-pi/reef-pi) | Apache-2.0 |  |  |
+| **Rise Gardens and other indoor gardens** | Exists | [Mycodo](https://github.com/kizniche/Mycodo) | GPL-3.0 | [Farmbot](https://github.com/FarmBot/Farmbot-Web-App) |  |
+| **Bambu Lab and Prusa 3D printers** | Exists, short of people | [Voron 2](https://github.com/VoronDesign/Voron-2) (quiet) | GPL-3.0 | [Voron Trident](https://github.com/VoronDesign/Voron-Trident) (quiet), [Marlin](https://github.com/MarlinFirmware/Marlin), [Klipper](https://github.com/Klipper3d/klipper), [Sovol SV08](https://github.com/Sovol3d/SV08) (stopped) | You build a Voron from a kit. |
+| **Bambu Cloud and SimplyPrint** | Exists | [OctoPrint](https://github.com/OctoPrint/OctoPrint) | AGPL-3.0 | [Bambuddy](https://github.com/maziggy/bambuddy), [Mainsail](https://github.com/mainsail-crew/mainsail), [Fluidd](https://github.com/fluidd-core/fluidd), [FDM Monster](https://github.com/fdm-monster/fdm-monster) |  |
+| **Mach4 and Centroid** | Exists | [FluidNC](https://github.com/bdring/FluidNC) | GPL-3.0 | [LinuxCNC](https://github.com/LinuxCNC/linuxcnc), [grblHAL](https://github.com/grblHAL/core), [CNCjs](https://github.com/cncjs/cncjs) |  |
+| **Revopoint and EinScan** | Missing: partly covered | [OpenScan](https://github.com/OpenScan-org/OpenScan3) | GPL-3.0 |  | OpenScan takes photos of small things on a turntable. A scanner you hold is missing. |
+| **Juki and Neoden pick-and-place machines** | Exists | [LumenPnP](https://github.com/opulo-inc/lumenpnp) | CERN-OHL-W-2.0 | [OpenPnP](https://github.com/openpnp/openpnp) |  |
+| **Hakko and Weller soldering irons** | Exists | [IronOS](https://github.com/Ralim/IronOS) | GPL-3.0 |  | IronOS is the software for several cheap irons. |
+| **DesignaKnit** | Exists | [AYAB](https://github.com/AllYarnsAreBeautiful/ayab-desktop) | GPL-3.0 |  |  |
+| **Index and ViewPlus braille printers** | Exists | [BrailleRap](https://github.com/braillerap/BrailleRap) | CERN-OHL-P-2.0 |  |  |
+| **Hamilton and Tecan** | Exists | [Opentrons](https://github.com/Opentrons/opentrons) | Apache-2.0 | [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) |  |
+| **Sartorius and Eppendorf bioreactors** | Exists | [Pioreactor](https://github.com/Pioreactor/pioreactor) | MIT |  |  |
+| **Bio-Rad thermal cyclers** | Exists, short of people |  |  | [Pocket PCR](https://github.com/GaudiLabs/PocketPCR) (stopped) |  |
+| **Zeiss and Olympus microscopes** | Missing: partly covered | [OpenFlexure Microscope](https://gitlab.com/openflexure/openflexure-microscope) | CERN-OHL-S-2.0 |  | It is printed in 3D and suits a school or a field lab. A research microscope is missing. |
+| **Harvard Apparatus syringe pumps** | Exists, short of people |  |  | [Poseidon](https://github.com/pachterlab/poseidon) (stopped) |  |
+| **Ocean Optics spectrometers** | Missing: partly covered |  |  | [PySpectrometer](https://github.com/leswright1977/PySpectrometer2) (stopped) |  |
+| **Awair and Airthings** | Exists | [AirGradient](https://github.com/Open-Air-Foundation/firmware-one-openair) | CC-BY-SA-4.0 | [Smart Citizen](https://github.com/fablabbcn/smartcitizen-kit-2x) |  |
+| **Bird Buddy and Haikubox** | Missing: partly covered | [whoBIRD](https://github.com/woheller69/whoBIRD) | GPL-3.0 | [BirdNET-Go](https://github.com/tphakala/birdnet-go) (not open source) | BirdNET-Go may not be used for business, so it isn't open source. |

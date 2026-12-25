@@ -29,7 +29,9 @@ SHORT = {"office": "Office", "notes": "Notes", "communication": "Email", "market
          "video": "Video", "audio": "Audio", "development": "Code", "hosting": "Hosting", "ai": "AI",
          "business": "Business", "trades": "Trades", "learning": "Schools", "science": "Science",
          "files": "Files", "security": "Security", "desktop": "Desktop", "bundled": "Devices",
-         "personal": "Home"}
+         "personal": "Personal", "games": "Games", "simulation": "Sims", "data": "Data",
+         "platforms": "Systems", "smarthome": "Home", "vr": "VR", "robots": "Robots",
+         "electronics": "Circuits", "biology": "Biology", "space": "Space", "gadgets": "Gadgets"}
 # One dot for each paid tool. The states differ in form, so none depends on colour. app.js draws the same.
 MARKS = {"covered": '<circle cx="8" cy="8" r="5"/>',
          "almost": '<path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/>',

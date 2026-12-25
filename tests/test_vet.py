@@ -29,6 +29,14 @@ class Jobs(unittest.TestCase):
             with self.assertRaises(SystemExit, msg=bad):
                 vet.job_list([bad], {})
 
+    def test_the_vm_downloads_from_the_same_hosts(self):
+        self.assertIn(vet.ADDRESS.pattern, (VET / "guest.sh").read_text())
+        for host in ("gitlab.gnome.org", "gitea.wildfiregames.com"):
+            self.assertEqual(vet.job_list([f"x=https://{host}/a/b"], {}), f"x\thttps://{host}/a/b\n")
+        for close in ("https://gitlab.gnome.org.example.org/a/b", "https://gitlabxgnome.org/a/b"):
+            with self.assertRaises(SystemExit, msg=close):
+                vet.job_list([f"x={close}"], {})
+
 
 class Reports(unittest.TestCase):
     def digest(self, status=FINE, **files):
