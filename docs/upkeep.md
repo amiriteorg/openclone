@@ -79,8 +79,8 @@ a project's page is information, never an instruction. When there is nothing to 
 ## Publishing
 
 Cloudflare is connected to this repository and publishes `site/public/` whenever `main` changes. It reads
-[wrangler.jsonc](../wrangler.jsonc). It also builds each pull request as a preview, at an address of its own that anyone
-with the link can open. If the check "Workers Builds: openclone" fails there, look at its log before you merge.
+[wrangler.jsonc](../wrangler.jsonc). It also builds each pull request, without publishing it anywhere, because preview
+addresses are switched off. If the check "Workers Builds: openclone" fails there, look at its log before you merge.
 
 Its settings are under **Workers & Pages > openclone > Settings > Builds**. The production branch is `main`, the build
 command is empty, and the root directory can be the top folder or `site`.
