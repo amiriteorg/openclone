@@ -87,6 +87,16 @@ class Text(unittest.TestCase):
         self.assertIn(brief.HELP_DONE[0], text)
         self.assertNotIn(brief.DONE[0], text)
 
+    def test_one_job_can_be_named(self):
+        helped = spec(jobs=3)
+        text = brief.software(helped, tool(action="help"), PROJECTS, 2)
+        self.assertIn("Do only job 2 above, then stop", text)
+        self.assertNotIn("the first job above", text)
+        self.assertIn('brief.py x 2)"', brief.start("x", helped, tool(action="help"), PROJECTS, 2)[-1])
+        self.assertEqual(brief.problems("x", helped, tool(action="help"), 3), [])
+        self.assertIn("there is no job 4", brief.problems("x", helped, tool(action="help"), 4)[0])
+        self.assertIn("only for a project we help", brief.problems("x", spec(), tool(), 2)[0])
+
     def test_software_is_always_built_in_a_clean_room(self):
         for base in (["b"], []):
             command = brief.start("x", spec(), tool(base=base), PROJECTS)[-1]
