@@ -78,6 +78,13 @@ On 24 and 25 December 2026, on one Mac and a Linux machine inside it:
 - Alchemi reviewed all of it. Of its five notes, two led to fixes: a failure that was never shown, and a
   script without tests. Using the program on both systems found what it can't see: files that other accounts could
   read, and an old page shown after an update.
-- None of this has been offered to the owners of Meshwright or pyQuadriFlow yet.
+- On 25 December the work went to the owners: Smooth in
+  [#6](https://github.com/GeekatplayStudio/Meshwright/pull/6) and the normal map in
+  [#7](https://github.com/GeekatplayStudio/Meshwright/pull/7), once Meshwright's own tests passed on Windows, and the
+  Mac fix for pyQuadriFlow, tried on one Mac, in [#1](https://github.com/satabol/pyQuadriFlow/pull/1).
+  [Issue #8](https://github.com/GeekatplayStudio/Meshwright/issues/8) asks whether Meshwright's owner wants the Mac
+  and Linux versions. All tests pass there too, on both kinds of processor.
+- GitHub's machines found what our own had missed: a busy download site made the installer leave out rebuilding in
+  quads.
 - Bonkbuild at `b59debe` designed a CO2 monitor from one sentence, with parts, wiring, case and firmware.
   No language model was used and nothing was built.
