@@ -99,6 +99,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .filters button span { font: 500 .85rem var(--mono); color: var(--quiet); }
 .filters [aria-pressed="true"] { border-color: #3b3b41; background: #1b1b1e; color: var(--ink); }
 .filters [aria-pressed="true"] .mark { fill: var(--lamp); --ring: var(--lamp); }
+.filters label { position: relative; display: flex; align-items: center; margin-inline-start: .55rem; }
+.filters label::after { content: ""; position: absolute; inset-inline-end: .95rem; inline-size: .4rem; block-size: .4rem; margin-block-start: -.2rem; border: solid var(--quiet); border-width: 0 1.5px 1.5px 0; rotate: 45deg; pointer-events: none; }
+select { margin-inline-start: .5rem; padding: .32rem 2rem .32rem .8rem; border: 1px solid var(--line); border-radius: 99px; background: var(--page); color: var(--ink); font: inherit; cursor: pointer; appearance: none; transition: border-color .15s; }
+select:hover, body[data-on]:not([data-on=""]) select { border-color: #3b3b41; }
 .filters p { margin-inline-start: auto; align-self: center; font-size: .95rem; }
 canvas { display: block; inline-size: 100%; margin-block-start: .6rem; cursor: crosshair; touch-action: pan-y; }
 
@@ -151,6 +155,18 @@ li h3 { font-size: 1.125rem; letter-spacing: -.02em; line-height: 1.4; }
 .state { color: var(--quiet); }
 li div { display: grid; gap: .25rem; }
 li .note { color: var(--ink); }
+.star { padding-inline: .1em; text-decoration: none; }
+.star:hover { color: var(--lamp); }
+/* With a system chosen, the projects that don't run there step back. */
+body[data-on="mac"] a[data-on]:not([data-on~="mac"]),
+body[data-on="windows"] a[data-on]:not([data-on~="windows"]),
+body[data-on="linux"] a[data-on]:not([data-on~="linux"]),
+body[data-on="ios"] a[data-on]:not([data-on~="ios"]),
+body[data-on="android"] a[data-on]:not([data-on~="android"]),
+body[data-on="vr"] a[data-on]:not([data-on~="vr"]),
+body[data-on="web"] a[data-on]:not([data-on~="web"]),
+body[data-on="device"] a[data-on]:not([data-on~="device"]) { color: var(--quiet); text-decoration-style: dotted; }
+#creative-commons { font-size: 1rem; }
 
 .plan { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-block-start: clamp(4rem, 9vw, 8rem); border-block: 1px solid var(--line); }
 .plan h2, .method h2 { font-size: clamp(1.8rem, 3.2vw, 2.75rem); letter-spacing: -.045em; line-height: 1.05; }
@@ -197,6 +213,7 @@ footer { display: flex; justify-content: space-between; gap: .6rem 3rem; padding
   details[open] summary h2 { font-size: 1.3rem; padding-inline-end: 1.5rem; }
   li[data-state] { grid-template-columns: 1rem minmax(0, 1fr); gap: .2rem .7rem; }
   .state, li[data-state] div { grid-column: 2; }
+  .filters label { margin-inline-start: 0; }
   .filters p { inline-size: 100%; margin-block-start: .2rem; }
   footer { display: grid; }
 }

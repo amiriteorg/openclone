@@ -16,7 +16,8 @@ class Page(unittest.TestCase):
     def setUpClass(cls):
         cls.projects, categories, cls.rows = catalogue.catalogue()
         cls.html = webpage.render(cls.projects, categories, cls.rows,
-                                  catalogue.sort_queue(cls.rows), catalogue.tag)
+                                  catalogue.sort_queue(cls.rows), catalogue.tag,
+                                  catalogue.creative, catalogue.PLACES)
 
     def test_project_names_are_escaped(self):
         project = {"id": "x", "name": "<script>x</script>", "url": 'https://a.example/"><b>'}
@@ -33,6 +34,25 @@ class Page(unittest.TestCase):
         filters = re.search(r'<div class="filters".*?</div>', self.html, re.DOTALL).group()
         total, *parts = [int(n) for n in re.findall(r"<span>(\d+)</span>", filters)]
         self.assertEqual((total, sum(parts)), (len(self.rows), len(self.rows)))
+
+    def test_where_a_project_runs_reads_as_a_sentence(self):
+        for places, text in (("mac", "Runs on Mac"), ("mac windows linux", "Runs on Mac, Windows and Linux"),
+                             ("web", "Runs in the browser"), ("ios web", "Runs on iOS and the browser"),
+                             ("device", "Its own device or system"),
+                             ("windows web device", "Its own device or system, with software for Windows and the browser")):
+            self.assertEqual(webpage.runs(places.split(), catalogue.PLACES), text)
+
+    def test_the_filter_knows_every_place_and_so_does_the_style_sheet(self):
+        self.assertEqual(re.findall(r'<option value="([^"]+)"', self.html), list(catalogue.PLACES))
+        style = (webpage.SITE / "public" / "styles.css").read_text()
+        for place in catalogue.PLACES:
+            self.assertIn(f'body[data-on="{place}"] a[data-on]:not([data-on~="{place}"])', style)
+        for tool, places in re.findall(r'<li id="([^"]+)" data-state="[a-z]+" data-on="([^"]*)"', self.html):
+            self.assertLessEqual(set(places.split()), set(catalogue.PLACES), tool)
+
+    def test_every_asterisk_leads_to_the_explanation(self):
+        self.assertIn('class="star" href="#creative-commons"', self.html)
+        self.assertIn('<p id="creative-commons">* ', self.html)
 
     def test_a_drawing_is_solid_as_far_as_its_category_is_covered(self):
         groups = re.findall(r'<details.*?<span class="count">(\d+) of (\d+)</span>.*?data-edge="(\d+)".*?'

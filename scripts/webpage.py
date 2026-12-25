@@ -36,14 +36,34 @@ SHORT = {"office": "Office", "notes": "Notes", "communication": "Email", "market
 MARKS = {"covered": '<circle cx="8" cy="8" r="5"/>',
          "almost": '<path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/>',
          "missing": '<circle cx="8" cy="8" r="4.4" class="ring"/>'}
+WHERE = {"mac": "on Mac", "windows": "on Windows", "linux": "on Linux", "ios": "on iOS", "android": "on Android",
+         "vr": "in VR", "web": "in the browser", "device": "as a device or system of its own"}
 LINES = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"'
 START = "photoshop"  # the tool that is open when the page loads
 
 
-def link(project):
+def link(project, more=""):
     if not project["url"].startswith("https://"):
         raise ValueError(f"{project['id']}: not an https link")
-    return f'<a href="{escape(project["url"])}">{escape(project["name"])}</a>'
+    return f'<a href="{escape(project["url"])}"{more}>{escape(project["name"])}</a>'
+
+
+def choice(project):
+    """A link the platform filter can dim."""
+    return link(project, f' data-on="{" ".join(project["places"])}"')
+
+
+def listing(words):
+    return " and ".join([", ".join(words[:-1]), words[-1]] if len(words) > 1 else words)
+
+
+def runs(places, names):
+    """Where a project runs, as a sentence."""
+    systems = [names[place] for place in places if place not in ("web", "device")]
+    where = systems + ["the browser"] * ("web" in places)
+    if "device" in places:
+        return "Its own device or system" + (f", with software for {listing(where)}" if where else "")
+    return "Runs " + (f"on {listing(where)}" if systems else "in the browser")
 
 
 def shapes(names):
@@ -95,6 +115,11 @@ def plan(tool, projects):
     return f"{PLAN[tool['action']]} {base}"
 
 
+def starred(project):
+    return ('<a class="star" href="#creative-commons" aria-label="About this licence" '
+            'title="A Creative Commons licence">*</a>') if project["creative"] else ""
+
+
 def answer(tool, projects, tag):
     """What to use instead, and what is wrong with it."""
     names = [p for p, _ in tool["matches"]]
@@ -103,8 +128,9 @@ def answer(tool, projects, tag):
     if first:
         lead = "Closest:" if STATE_OF[tool["status"]] == "missing" else "Try"
         about = escape(tag(projects[first]))
-        text.append(f"{lead} {link(projects[first])}{about}, {escape(projects[first]['licence'])}")
-    others = [link(projects[p]) + escape(tag(projects[p])) for p in names if p != first]
+        text.append(f"{lead} {choice(projects[first])}{about}, {escape(projects[first]['licence'])}"
+                    f"{starred(projects[first])}. {projects[first]['runs']}")
+    others = [choice(projects[p]) + starred(projects[p]) + escape(tag(projects[p])) for p in names if p != first]
     if others:
         text.append("Also " + ", ".join(others))
     if plan(tool, projects):
@@ -117,7 +143,7 @@ def answer(tool, projects, tag):
 
 def row(tool, projects, tag):
     state = STATE_OF[tool["status"]]
-    return (f'<li id="{tool["id"]}" data-state="{state}">{mark(state)}<h3>{escape(tool["name"])}</h3>'
+    return (f'<li id="{tool["id"]}" data-state="{state}" data-on="{" ".join(tool["places"])}">{mark(state)}<h3>{escape(tool["name"])}</h3>'
             f'<span class="state">{said(tool)}</span>{answer(tool, projects, tag)}</li>')
 
 
@@ -150,8 +176,10 @@ def picked(tool, title, tools, projects, tag):
             '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></p></div>')
 
 
-def render(projects, categories, rows, queue, tag):
-    """queue is every tool with work to do, best first. tag says what to know about a project."""
+def render(projects, categories, rows, queue, tag, creative, names):
+    """queue is every tool with work to do, best first. tag says what to know about a project, creative whether its
+    licence is a Creative Commons one, and names has the places a project can run."""
+    projects = {key: p | {"creative": creative(p), "runs": runs(p["places"], names)} for key, p in projects.items()}
     counts = {state: sum(STATE_OF[t["status"]] == state for t in rows) for state in STATES}
     inside = {key: [t for t in rows if t["category"] == key] for key in categories}
     order = sorted(categories, key=lambda key: -share(inside[key]))  # best covered first
@@ -162,18 +190,19 @@ def render(projects, categories, rows, queue, tag):
     after = []
     for action, label in PLAN.items():
         tools = [t for t in queue if t["action"] == action]
-        names = "; ".join([escape(t["name"]) for t in tools if not t["first"]][:2])
+        top = "; ".join([escape(t["name"]) for t in tools if not t["first"]][:2])
         after.append(f"<div><dt>{label.split()[0]} <span>{len(tools)}</span></dt>"
-                     f"<dd>{MEANING[action]}</dd><dd>Top of the list: {names}</dd></div>")
+                     f"<dd>{MEANING[action]}</dd><dd>Top of the list: {top}</dd></div>")
     filters = [f'<button type="button" data-state="{state}" data-about="{meaning}" aria-pressed="false">'
                f"{mark(state)}{label} <span>{counts[state]}</span></button>"
                for state, (label, meaning) in STATES.items()]
+    places = [f'<option value="{place}" data-about="{WHERE[place]}">{name}</option>' for place, name in names.items()]
     start = next(t for t in rows if t["id"] == START)
     checked = datetime.date.fromisoformat(max(p["fetched"] for p in projects.values()))
     template = string.Template((SITE / "template.html").read_text())
     return template.substitute(
         tools=len(rows), projects=f"{len(projects):,}", covered=counts["covered"],
         checked=f"{checked.day} {checked:%B %Y}", shapes=shapes(dict.fromkeys([*categories, *map(picture, starts)])),
-        filters="\n".join(filters),
+        filters="\n".join(filters), places="\n".join(places),
         pick=picked(start, categories[start["category"]], inside[start["category"]], projects, tag),
         groups="\n".join(groups), first="\n".join(first), after="\n".join(after))

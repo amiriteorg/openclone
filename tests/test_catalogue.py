@@ -18,8 +18,8 @@ def facts(kind="open", paid=None, commits=100, archived=False, created="2020-01-
     }
 
 
-def project(grade="clean", health="active", young=False, stars=10):
-    return {"grade": grade, "health": health, "young": young, "stars": stars}
+def project(grade="clean", health="active", young=False, stars=10, places="mac"):
+    return {"grade": grade, "health": health, "young": young, "stars": stars, "places": places.split()}
 
 
 def assess(projects, **tool):
@@ -101,6 +101,28 @@ class Assess(unittest.TestCase):
         self.assertEqual(found, ("exists", "help", ["b"]))
 
 
+class Places(unittest.TestCase):
+    def test_only_what_earned_the_state_counts(self):
+        projects = {"good": project(places="linux"), "new": project(young=True, places="mac"),
+                    "paid": project("open-core", places="ios"), "bit": project(places="web")}
+        found = assess(projects, full=["good", "new", "paid"], part=["bit"])
+        self.assertEqual((found["status"], found["places"]), ("exists", ["linux"]))
+        found = assess(projects, full=["new", "paid"], part=["bit"])
+        self.assertEqual((found["status"], found["places"]), ("young", ["mac"]))
+        found = assess(projects, full=["paid"], part=["bit"])
+        self.assertEqual((found["status"], found["places"]), ("open-core", ["ios"]))
+
+    def test_a_missing_tool_has_the_places_of_what_does_a_part(self):
+        projects = {"a": project(places="windows vr"), "b": project(places="mac"), "off": project("restricted", places="ios")}
+        self.assertEqual(assess(projects, part=["a", "b", "off"])["places"], ["mac", "windows", "vr"])
+        self.assertEqual(assess({})["places"], [])
+
+    def test_a_creative_commons_licence_that_counts_as_open_is_marked(self):
+        for licence, grade, marked in (("CC-BY-SA-4.0", "clean", True), ("CC0-1.0", "clean", True), ("MIT", "clean", False),
+                                       ("CC BY-NC 4.0", "restricted", False), (None, "clean", False)):
+            self.assertIs(catalogue.creative({"licence": licence, "grade": grade}), marked, licence)
+
+
 class Queue(unittest.TestCase):
     def test_score(self):
         self.assertEqual(catalogue.score({"pain": 5, "effort": 1}), 25)
@@ -108,14 +130,18 @@ class Queue(unittest.TestCase):
 
 
 class Problems(unittest.TestCase):
-    def find(self, tool, overrides=None, page="https://t.example/"):
+    def find(self, tool, overrides=None, page="https://t.example/", project=("A", "a/a", "mac web")):
         tools = {"x": {"title": "X", "tools": {"t": {"name": "T", "pain": 1, "effort": 1, **tool}}}}
-        return catalogue.problems({"a": ["A", "a/a"]}, tools, overrides or {}, {"a": facts()},
+        return catalogue.problems({"a": project}, tools, overrides or {}, {"a": facts()},
                                   {"t": [page]} if page else {})
 
     def test_every_tool_needs_its_makers_page(self):
         for page in (None, "http://t.example/"):
             self.assertTrue(self.find({"full": ["a"]}, page=page), page)
+
+    def test_every_project_says_where_it_runs(self):
+        for project in (("A", "a/a"), ("A", "a/a", ""), ("A", "a/a", "amiga"), ("A", "a/a", "web mac"), ("A", "a/a", "mac mac")):
+            self.assertIn("say where it runs", " ".join(self.find({"full": ["a"]}, project=project)), project)
 
     def test_good_data_has_none(self):
         self.assertEqual(self.find({"full": ["a"]}), [])

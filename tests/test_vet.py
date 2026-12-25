@@ -29,6 +29,11 @@ class Jobs(unittest.TestCase):
             with self.assertRaises(SystemExit, msg=bad):
                 vet.job_list([bad], {})
 
+    def test_only_a_new_project_or_address_is_checked_again(self):
+        before = {"a": ["A", "a/a"], "b": ["B", "b/b", "mac"], "moved": ["M", "m/old", "web"]}
+        now = {"a": ["A", "a/a", "web"], "b": ["B", "b/b", "mac ios"], "moved": ["M", "m/new", "web"], "new": ["N", "n/n", "vr"]}
+        self.assertEqual(vet.changed(before, now), ["moved", "new"])
+
     def test_the_vm_downloads_from_the_same_hosts(self):
         self.assertIn(vet.ADDRESS.pattern, (VET / "guest.sh").read_text())
         for host in ("gitlab.gnome.org", "gitea.wildfiregames.com"):
