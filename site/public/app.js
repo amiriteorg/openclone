@@ -4,6 +4,7 @@ const form = $("form");
 const search = $("#search");
 const chart = $(".chart");
 const buttons = [...chart.querySelectorAll("button")];
+const system = $("select", chart);
 const canvas = $("canvas");
 const found = $(".found");
 const pick = $(".pick");
@@ -21,6 +22,7 @@ const groups = [...document.querySelectorAll("details")].map((element) => {
     row,
     group,
     state: row.dataset.state,
+    on: row.dataset.on.split(" "), // where what earned that state runs
     name: $("h3", row).textContent,
     said: $(".state", row).textContent,
     text: ` ${row.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")}`,
@@ -268,14 +270,16 @@ function choose(tool) {
 function update() {
   const typed = search.value.trim();
   const words = typed.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  narrowed = words.length > 0 || state !== "";
+  const place = system.value;
+  narrowed = words.length > 0 || state !== "" || place !== "";
+  document.body.dataset.on = place; // the style sheet dims the projects that don't run there
   let anywhere = 0;
   for (const { element, tools: inside } of groups) {
     let shown = 0;
     for (const tool of inside) {
       // Match from the start of a word, so "word" doesn't find "password".
       const said = words.every((word) => tool.text.includes(` ${word}`));
-      tool.match = said && (!state || tool.state === state);
+      tool.match = said && (!state || tool.state === state) && (!place || tool.on.includes(place));
       anywhere += said;
       tool.row.hidden = !tool.match;
       shown += tool.match;
@@ -296,11 +300,15 @@ function update() {
     matches.sort((a, b) => rank(a) - rank(b));
   }
   const total = matches.length;
-  const about = buttons.find((button) => button.dataset.state === state).dataset.about;
+  const { about } = buttons.find((button) => button.dataset.state === state).dataset;
+  const where = system.selectedOptions[0].dataset.about;
+  // Nothing does the whole job of a missing tool, so what runs there is something smaller.
+  const which = where ? `${state === "missing" ? " with something smaller" : state ? "" : " with something open"} ${where}` : "";
+  const other = ["mac", "windows", "linux", "ios", "android"].includes(place) ? ". What runs in a browser is under Web browser." : "";
   if (!narrowed) found.textContent = explain;
   else if (total === 1) found.textContent = `Only ${matches[0].name} matches.`;
-  else if (total) found.textContent = `${total} tools${about ? `: ${about}` : ""}`;
-  else if (anywhere) found.textContent = `Nothing for “${typed}” in this state. ${anywhere === 1 ? "1 tool matches" : `${anywhere} tools match`} under All.`;
+  else if (total) found.textContent = `${total} tools${which}${about ? `: ${about}` : ""}${other}`;
+  else if (anywhere) found.textContent = `Nothing for “${typed}” with these filters. ${anywhere === 1 ? "1 tool matches" : `${anywhere} tools match`} without them.`;
   else found.textContent = `“${typed}” isn't on the list.`;
   suggest.href = typed && !anywhere ? `${suggestUrl}?title=${encodeURIComponent(`Add ${typed}`)}` : suggestUrl;
   if (narrowed && total && (words.length || !picked.match)) choose(matches[0]);
@@ -309,7 +317,9 @@ function update() {
 
 function filter(next) {
   state = next;
+  const there = tools.filter((tool) => !system.value || tool.on.includes(system.value));
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.state === state));
+  for (const button of buttons) $("span", button).textContent = there.filter((tool) => !button.dataset.state || tool.state === button.dataset.state).length;
   update();
 }
 
@@ -319,6 +329,7 @@ function show() {
   if (!tool) return;
   if (tool.row.hidden || tool.group.element.hidden) {
     search.value = "";
+    system.value = "";
     filter("");
   }
   tool.group.element.open = true;
@@ -335,6 +346,7 @@ chart.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (button) filter(button.dataset.state);
 });
+system.addEventListener("change", () => filter(state));
 function point(event) {
   const box = canvas.getBoundingClientRect();
   const x = event.clientX - box.left;
@@ -374,5 +386,5 @@ new ResizeObserver(() => {
   if (canvas.clientWidth !== width) layout();
 }).observe(canvas);
 document.fonts.ready.then(wake);
-if (search.value) update();
+if (search.value || system.value) filter(state); // a browser may keep both when the page is loaded again
 show();

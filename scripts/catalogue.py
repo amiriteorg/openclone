@@ -41,6 +41,9 @@ MEANING = {
     "partial": "Open projects do some of the job",
     "none": "Nothing open found",
 }
+# Where people use a project. data/projects.toml says which apply.
+PLACES = {"mac": "Mac", "windows": "Windows", "linux": "Linux", "ios": "iOS", "android": "Android",
+          "vr": "VR headsets", "web": "Web browser", "device": "Its own device"}
 ACTIONS = ["use", "help", "maintain", "fork", "build"]
 PLANS = {
     "build": ("Build", "Nothing open does the whole job. Start from the project named, if there is "
@@ -116,7 +119,7 @@ def is_young(facts, override=None):
 
 def describe(projects, overrides, facts):
     out = {}
-    for key, (name, _) in projects.items():
+    for key, (name, _, places) in projects.items():
         fact, override = facts[key], overrides.get(key)
         out[key] = {
             "id": key, "name": name, "url": fact["url"], "description": fact["description"],
@@ -128,7 +131,7 @@ def describe(projects, overrides, facts):
             "archived": (override or {}).get("archived", fact["archived"]),
             "last_commit": fact["last_commit"], "commits_year": fact["commits_year"],
             "why": (override or {}).get("why"), "source": (override or {}).get("source"),
-            "fetched": fact["fetched"],
+            "fetched": fact["fetched"], "places": places.split(),
         }
     return out
 
@@ -148,7 +151,8 @@ def assess(key, tool, category, projects):
     clean = [p for p in full if p["grade"] == "clean"]
     paid = [p for p in full if p["grade"] == "open-core" and p["health"] != "dormant"]
     lively = [p for p in clean + coming if p["grade"] == "clean" and p["health"] == "active"]
-    if any(p["health"] == "active" and not p["young"] for p in clean):
+    proven = [p for p in clean if p["health"] == "active" and not p["young"]]
+    if proven:
         behind = tool.get("short")
         status, action = ("behind", "help") if behind else ("exists", "use")
         base = clean[:1]
@@ -167,10 +171,13 @@ def assess(key, tool, category, projects):
                 and projects[p]["health"] != "dormant"]
     if status == "partial":  # no part is better than another, so prefer the one to start from
         open_now.sort(key=lambda p: p not in tool.get("base", []))
+    earned = {"exists": proven, "behind": proven, "young": lively, "at-risk": clean, "open-core": paid,
+              "partial": [projects[p] for p in open_now], "none": []}[status]
     return {
         "id": key, "name": tool["name"], "category": category, "status": status,
         "action": action, "base": [p["id"] for p in base], "matches": matches,
-        "today": open_now[0] if open_now else None, "pain": tool["pain"],
+        "today": open_now[0] if open_now else None,
+        "places": [place for place in PLACES if any(place in p["places"] for p in earned)], "pain": tool["pain"],
         "effort": tool["effort"], "asked": tool.get("asked", False), "note": tool.get("note"),
         "source": tool.get("source"),
         "first": tool.get("first"), "why": tool.get("why"),
@@ -192,6 +199,9 @@ def problems(projects, tools, overrides, facts, makers):
     """Everything a person has to fix before the catalogue can be trusted."""
     found, seen = [], set()
     for key in projects:
+        places = projects[key][2].split() if len(projects[key]) == 3 else []
+        if not places or places != [place for place in PLACES if place in places]:
+            found.append(f"{key}: say where it runs, in this order: {' '.join(PLACES)}")
         if key not in facts:
             found.append(f"{key}: no facts yet, run scripts/fetch.py {key}")
         elif grade(facts[key], overrides.get(key)) not in GRADES:
@@ -257,6 +267,8 @@ CREATE TABLE project (
   language TEXT, licence TEXT, grade TEXT NOT NULL, health TEXT NOT NULL, stars INTEGER NOT NULL,
   last_commit TEXT, commits_year INTEGER, created TEXT NOT NULL, young INTEGER NOT NULL,
   archived INTEGER NOT NULL, people INTEGER, why TEXT, source TEXT, fetched TEXT NOT NULL);
+CREATE TABLE runs_on (
+  project TEXT NOT NULL REFERENCES project(id), place TEXT NOT NULL, PRIMARY KEY (project, place));
 CREATE TABLE tool (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL REFERENCES category(id),
   status TEXT NOT NULL, action TEXT NOT NULL, today TEXT REFERENCES project(id),
@@ -282,6 +294,8 @@ def write_database(path, projects, categories, rows):
         [p[k] for k in ("id", "name", "url", "homepage", "description", "language", "licence",
                         "grade", "health", "stars", "last_commit", "commits_year", "created",
                         "young", "archived", "people", "why", "source", "fetched")] for p in projects.values()])
+    db.executemany("INSERT INTO runs_on VALUES (?, ?)",
+                   [(p["id"], place) for p in projects.values() for place in p["places"]])
     for t in rows:
         db.execute(f"INSERT INTO tool VALUES ({', '.join('?' * 15)})", [
             t["id"], t["name"], t["category"], t["status"], t["action"], t["today"], t["pain"],
@@ -309,6 +323,11 @@ def tag(project):
     return f" ({', '.join(found)})" if found else ""
 
 
+def creative(project):
+    """True for a Creative Commons licence that counts as open. It gets an asterisk: it isn't made for software."""
+    return project["grade"] == "clean" and (project["licence"] or "").startswith("CC")
+
+
 def remark(tool):
     source = f" ([source]({tool['source']}))" if tool["source"] else ""
     return tool["note"] and tool["note"] + source
@@ -330,18 +349,21 @@ def catalogue_page(projects, categories, rows):
            "[build-list.md](build-list.md) says what openclone should do about each gap.", "",
            "Notes beside a project: *new* is under a year old, *quiet* had fewer than "
            f"{ACTIVE_COMMITS} commits in a year, *stopped* had none, *paid parts* and *not open "
-           "source* are about the licence.", ""]
+           "source* are about the licence. An asterisk marks a Creative Commons licence: anyone may use, "
+           "change and sell the work, but it isn't made for software. *Runs on* is about the project to try "
+           "first.", ""]
     for category, title in categories.items():
         body = []
         for tool in (t for t in rows if t["category"] == category):
             today = tool["today"] and projects[tool["today"]]
-            others = [link(projects[p]) + tag(projects[p]) for p, _ in tool["matches"]
+            others = [link(projects[p]) + "\\*" * creative(projects[p]) + tag(projects[p]) for p, _ in tool["matches"]
                       if p != tool["today"]]
             body.append((f"**{tool['name']}**", STATUS[tool["status"]],
-                         today and link(today) + tag(today), today and today["licence"],
+                         today and link(today) + tag(today), today and today["licence"] + "\\*" * creative(today),
+                         today and ", ".join(PLACES[place] for place in today["places"]),
                          ", ".join(others), remark(tool)))
         out += [f"## {title}", "",
-                table(["Paid tool", "Status", "Try first", "Licence", "Others", "Note"], body), ""]
+                table(["Paid tool", "Status", "Try first", "Licence", "Runs on", "Others", "Note"], body), ""]
     return "\n".join(out)
 
 
@@ -376,7 +398,7 @@ def build_page(projects, rows):
 def pages(projects, categories, rows):
     return {DOCS / "catalogue.md": catalogue_page(projects, categories, rows),
             DOCS / "build-list.md": build_page(projects, rows),
-            webpage.OUTPUT: webpage.render(projects, categories, rows, sort_queue(rows), tag)}
+            webpage.OUTPUT: webpage.render(projects, categories, rows, sort_queue(rows), tag, creative, PLACES)}
 
 
 def main(command):

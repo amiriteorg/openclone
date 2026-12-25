@@ -97,7 +97,7 @@ def main(days):
     since = str(today - datetime.timedelta(days=days))
     projects, tools, overrides, facts, makers = catalogue.load()
     status = {key: state for key, (_, state) in refresh.statuses(projects, tools, overrides, facts).items()}
-    known = {address.lower() for _, address in projects.values()} | {f["repo"].lower() for f in facts.values()}
+    known = {address.lower() for _, address, _ in projects.values()} | {f["repo"].lower() for f in facts.values()}
     for path in OUT.glob("*.json"):  # what earlier weeks showed was read then
         if path.stem != str(today):
             known |= set(json.loads(path.read_text()))

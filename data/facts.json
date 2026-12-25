@@ -43791,6 +43791,32 @@
   "tree_truncated": false,
   "url": "https://github.com/StardustXR/server"
  },
+ "starwright": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 59,
+  "created": "2026-11-20",
+  "description": null,
+  "fetched": "2026-12-25",
+  "homepage": null,
+  "host_licence": "MIT",
+  "language": "JavaScript",
+  "last_commit": "2026-12-05",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 2,
+  "release": null,
+  "repo": "jsmith0475/Starwright",
+  "stars": 19,
+  "tree_truncated": false,
+  "url": "https://github.com/jsmith0475/Starwright"
+ },
  "stats": {
   "archived": false,
   "commits_year": 430,

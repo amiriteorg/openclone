@@ -20,6 +20,9 @@ licence. BY, BY-SA and CC0 count as open, because anyone may use, change and sel
 [Open Definition](https://opendefinition.org/licenses/) lists them too. Versions with NC (no selling) or ND (no
 changes) don't count.
 
+These licences aren't made for software: they say nothing about source code or patents. So an asterisk marks every
+project that has one.
+
 `scripts/fetch.py` reads the licence files in each repository and `scripts/licences.py` classifies
 the text. Where that is wrong or not enough, `data/overrides.toml` holds the correction with its
 reason and source.
@@ -32,6 +35,30 @@ reason and source.
   frees a device you own from its maker counts too, and the note says that you need the device.
 
 A game's pictures and music can have another licence than its code. The check reads the code's.
+
+## Where a project runs
+
+The third value in `data/projects.toml` says where people can use a project today:
+
+| Word | Meaning |
+| --- | --- |
+| `mac` `windows` `linux` | A program for it, or a command-line tool or code library that works there |
+| `ios` `android` | An app for it |
+| `vr` | Made to be used in a headset |
+| `web` | Used in a browser, on somebody's server or your own |
+| `device` | Something you build or buy, its firmware, or a system you install in place of another |
+
+- What a project only plans doesn't count, and neither does running it through WSL or Wine.
+- An app doesn't count when the project's page says that its code is closed.
+- A web app is `web`, whatever its server runs on. It gets `mac` or `ios` as well when it has an app for that.
+- An add-on has the places of the program it belongs to.
+
+The filter on the site shows a tool when the project that earns it its state runs there. "Covered" on Mac means that
+a settled open project runs on a Mac, not that any of the projects named does.
+
+AI read this from each project's page, release files and store links on 25 December 2026, and nobody installed them
+to check. We looked twice at the projects the catalogue names first. Of 110 others picked at random, about three were
+wrong, so expect a few mistakes. The daily check doesn't look at this.
 
 ## What counts as looked after
 

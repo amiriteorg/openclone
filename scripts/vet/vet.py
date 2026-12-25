@@ -42,8 +42,12 @@ def listed(text):
 def added(since):
     before = subprocess.run(["git", "show", f"{since}:data/projects.toml"], cwd=ROOT, check=True,
                             capture_output=True, text=True).stdout
-    now = listed((ROOT / "data/projects.toml").read_text())
-    return [key for key in now if now[key] != listed(before).get(key)]
+    return changed(listed(before), listed((ROOT / "data/projects.toml").read_text()))
+
+
+def changed(before, now):
+    """New projects, and those with another address. Where one runs doesn't change what we'd download."""
+    return [key for key in now if key not in before or now[key][:2] != before[key][:2]]
 
 
 def job_list(ids, facts):

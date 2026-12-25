@@ -56,6 +56,7 @@
   definition. Loosening it is a product decision, not a fix.
 - Measured facts come from `fetch.py`. Never type a licence, star count or date by hand. A
   correction goes in `data/overrides.toml` with a reason and a source link.
+- Where a project runs is read from its own page, by the rules in `docs/method.md`. A plan isn't a version.
 - Judgements (`full`, `coming`, `part`, `pain`, `effort`, `note`) stay labelled as judgements.
 - Search GitHub, the web and a directory before calling a tool missing. Memory has been wrong often.
 - Builds are clean room. Never use Craft Anything's deep mode on a paid product.

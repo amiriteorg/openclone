@@ -63,7 +63,8 @@ This is the agent's task. It ends with one pull request, and a person decides.
 3. Settle the open `upkeep` issue, as described above.
 4. Read what we say about each tool under "Changed". Correct what is no longer true, with a source.
 5. Read the page of each new project on GitHub. Add it only when it does, or honestly aims to do, the paid tool's
-   job. [method.md](method.md) has the rules. Ten good ones are better than sixty.
+   job. [method.md](method.md) has the rules. Ten good ones are better than sixty. Say where it runs, and correct
+   that for a listed project when its news names a new system or drops one.
 6. Open ten of the pages that refuse programs, starting with those nobody has looked at. Note what changed.
 7. Look for up to five paid tools, or paid devices, that people ask to replace and that aren't listed.
 8. Run `scripts/fetch.py` and `scripts/pages.py` for what you added, then the security check in

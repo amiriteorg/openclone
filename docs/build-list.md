@@ -161,7 +161,6 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **CarMaker and dSPACE ASM** | 4 | 2 | 4 |  |  |
 | **PolyWorks and GOM Inspect** | 4 | 2 | 4 |  | Comparing a scan with a drawing works. Tolerances and inspection reports do not. |
 | **RoboDK** | 4 | 2 | 4 |  | Simulating a robot works. Writing programs for real factory arms does not. |
-| **Kerbal Space Program** | 4 | 2 | 4 |  | Orbiter flies real spacecraft. Building your own is what Open Space Program wanted, and it has stopped. |
 | **Street Fighter and Tekken** | 4 | 2 | 4 |  | Both are engines. A finished game with its own fighters is missing. |
 | **Victoria and Hearts of Iron** | 4 | 2 | 4 |  | Project Alice and OpenVic need Victoria 2's files. TripleA is a board game about the same war. |
 | **Keysight ADS and AWR** | 4 | 2 | 4 |  |  |
@@ -367,6 +366,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Geomagic Design X** | 4 | 2 | 4 | [mesh2cad](https://github.com/emirmrkaljevic/mesh2cad) (new) | Turns a 3D scan back into an editable CAD part. mesh2cad finds simple shapes only. |
 | **Marvelous Designer and CLO** | 4 | 2 | 4 | [FashionCraft](https://github.com/opopina/fashioncraft) (new) |  |
 | **Planet Coaster and RollerCoaster Tycoon** | 4 | 2 | 4 | [FreeRCT](https://github.com/FreeRCT/FreeRCT) | OpenRCT2 needs the original game's files. FreeRCT has its own and is unfinished. |
+| **Kerbal Space Program** | 4 | 2 | 4 | [Starwright](https://github.com/jsmith0475/Starwright) (new) | Starwright does most of it in a browser, and started in November 2026. We are planning a desktop game, Kaputnik, at github.com/amiriteorg/kaputnik. |
 | **ezyVet and Cornerstone** | 4 | 2 | 4 | [OpenVPM](https://github.com/evangauer/openvpm) (new) |  |
 | **Rive** | 4 | 2 | 4 | [Lumetrope](https://github.com/thisisprabhat/lumetrope) (new) | Lumetrope makes Lottie animations that react to the user. It is months old. |
 | **TripIt Pro** | 4 | 1 | 2 | [TREK](https://github.com/liketrek/TREK) (new) |  |
