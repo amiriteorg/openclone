@@ -68,5 +68,13 @@ class Paths(unittest.TestCase):
             self.assertFalse(licences.is_commercial_licence(path), path)
 
 
+class Hardware(unittest.TestCase):
+    def test_the_licence_of_open_hardware(self):
+        for kind, name in (("Strongly Reciprocal", "CERN-OHL-S-2.0"), ("Weakly Reciprocal", "CERN-OHL-W-2.0"),
+                           ("Permissive", "CERN-OHL-P-2.0")):
+            text = f"CERN Open Hardware Licence Version 2 - {kind}\n\nPreamble\n\nCERN has developed this licence"
+            self.assertEqual(licences.classify(text), ("open", name))
+
+
 if __name__ == "__main__":
     unittest.main()

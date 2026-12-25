@@ -108,9 +108,14 @@ class Queue(unittest.TestCase):
 
 
 class Problems(unittest.TestCase):
-    def find(self, tool, overrides=None):
+    def find(self, tool, overrides=None, page="https://t.example/"):
         tools = {"x": {"title": "X", "tools": {"t": {"name": "T", "pain": 1, "effort": 1, **tool}}}}
-        return catalogue.problems({"a": ["A", "a/a"]}, tools, overrides or {}, {"a": facts()})
+        return catalogue.problems({"a": ["A", "a/a"]}, tools, overrides or {}, {"a": facts()},
+                                  {"t": [page]} if page else {})
+
+    def test_every_tool_needs_its_makers_page(self):
+        for page in (None, "http://t.example/"):
+            self.assertTrue(self.find({"full": ["a"]}, page=page), page)
 
     def test_good_data_has_none(self):
         self.assertEqual(self.find({"full": ["a"]}), [])

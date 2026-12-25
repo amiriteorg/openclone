@@ -6,3 +6,5 @@ __pycache__/
 data/openclone.db
 site/.wrangler/
 .vet/
+.upkeep/
+.leads/

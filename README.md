@@ -53,6 +53,7 @@ Everything is free, with no paid edition.
 ## Read more
 
 - [How the catalogue works](docs/method.md): what is measured, what is a judgement and how to change it
+- [How it stays up to date](docs/upkeep.md): the daily check and the weekly reading
 - [Project plan](docs/plan.md): architecture, roadmap, funding and risks
 - [Brand kit](brand/README.md): logo, colours, type and the drawings
 

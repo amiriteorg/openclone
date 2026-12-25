@@ -57,7 +57,8 @@ printers, mice and watches. You paid for the device, and the app is what makes i
 ## What is measured and what is a judgement
 
 **Measured,** from the repositories, on the date in `data/facts.json`: licence, age, commits,
-stars, contributors, archived or not.
+stars, contributors, archived or not. A program reads each project again every week: see
+[upkeep.md](upkeep.md).
 
 **Judged,** by reading project pages and not by using the software: whether a project does the
 whole job (`full`), aims to (`coming`) or does part of it (`part`), how much a paid tool costs
@@ -94,7 +95,8 @@ Those are left out.
 ## Changing it
 
 ```sh
-# 1. Add the project to data/projects.toml and use it in data/tools.toml
+# 1. Add the project to data/projects.toml and use it in data/tools.toml.
+#    A new paid tool needs its maker's page in data/pages.toml too, and python3 scripts/pages.py <tool-id>
 python3 scripts/fetch.py <project-id>     # needs the gh command, signed in
 python3 scripts/vet/vet.py root@machine <project-id>     # security check, see safety.md
 python3 scripts/catalogue.py build        # writes the pages and data/openclone.db

@@ -19,6 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 import licences
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+TARGET = ROOT / "data/facts.json"
 TODAY = datetime.date.today()
 YEAR_AGO = TODAY - datetime.timedelta(days=365)
 
@@ -52,6 +53,16 @@ class FetchError(Exception):
     pass
 
 
+def pause():
+    """Seconds to wait when GitHub says we asked too much. Some limits last a minute and some an hour."""
+    run = subprocess.run(["gh", "api", "rate_limit"], capture_output=True, text=True, errors="replace")
+    try:
+        ends = [limit["reset"] for limit in json.loads(run.stdout)["resources"].values() if not limit["remaining"]]
+    except (ValueError, KeyError, TypeError):
+        ends = []
+    return max([65, *(min(3600, end - time.time()) + 5 for end in ends)])
+
+
 def gh(*args, tries=4):
     for attempt in range(tries):
         run = subprocess.run(["gh", "api", *args], capture_output=True, text=True, errors="replace")
@@ -59,7 +70,7 @@ def gh(*args, tries=4):
             return run.stdout
         if "Not Found" in run.stderr or "NOT_FOUND" in run.stdout + run.stderr:
             raise FetchError("not found")
-        time.sleep(3 * (attempt + 1))
+        time.sleep(pause() if "rate limit" in run.stderr else 3 * (attempt + 1))
     raise FetchError(run.stderr.strip()[:200] or "gh failed")
 
 
@@ -196,7 +207,12 @@ def from_gitlab(address):
 
 
 def from_codeberg(path):
-    api = f"https://codeberg.org/api/v1/repos/{path}"
+    return from_gitea(f"codeberg.org/{path}")
+
+
+def from_gitea(address):
+    host, path = address.split("/", 1)
+    api = f"https://{host}/api/v1/repos/{path}"
     data = json.loads(get(api))
     branch = data["default_branch"]
     paths = [i["path"] for i in json.loads(get(f"{api}/contents?ref={branch}")) if i["type"] == "file"]
@@ -204,7 +220,7 @@ def from_codeberg(path):
     commits = json.loads(get(f"{api}/commits?limit=50&stat=false&verification=false&files=false"))
     dates = [c["commit"]["committer"]["date"][:10] for c in commits]
     return {
-        "repo": f"codeberg.org/{path}", "url": data["html_url"], "description": data["description"],
+        "repo": address, "url": data["html_url"], "description": data["description"],
         "stars": data["stars_count"], "archived": data["archived"], "language": data["language"],
         "created": data["created_at"][:10], "people": None,
         "homepage": data["website"] or None, "last_commit": dates[0],
@@ -219,21 +235,17 @@ def fetch(address):
         facts = from_gitlab(address.removeprefix("gitlab:"))
     elif address.startswith("codeberg:"):
         facts = from_codeberg(address.removeprefix("codeberg:"))
+    elif address.startswith("gitea:"):
+        facts = from_gitea(address.removeprefix("gitea:"))
     else:
         facts = from_github(address)
     facts["fetched"] = str(TODAY)
     return facts
 
 
-def main(wanted):
-    projects = tomllib.loads((ROOT / "data/projects.toml").read_text())["projects"]
-    target = ROOT / "data/facts.json"
-    facts = json.loads(target.read_text()) if target.exists() else {}
-    unknown = set(wanted) - set(projects)
-    if unknown:
-        sys.exit(f"not in data/projects.toml: {', '.join(sorted(unknown))}")
-    ids = wanted or list(projects)
-    failed = {}
+def collect(projects, ids):
+    """Read these projects. Returns the facts, and what went wrong for the ones that failed."""
+    found, failed = {}, {}
 
     def one(key):
         try:
@@ -246,12 +258,28 @@ def main(wanted):
             if error:
                 failed[key] = error
             else:
-                facts[key] = result
+                found[key] = result
             if count % 50 == 0:
                 print(f"{count}/{len(ids)}", flush=True)
-    facts = {key: facts[key] for key in sorted(facts) if key in projects}
-    target.write_text(json.dumps(facts, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
-    print(f"{len(ids) - len(failed)} fetched, {len(failed)} failed, {len(facts)} in {target.name}")
+    return found, failed
+
+
+def write(facts, projects):
+    """Keep only projects that are still listed."""
+    kept = {key: facts[key] for key in sorted(facts) if key in projects}
+    TARGET.write_text(json.dumps(kept, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    return kept
+
+
+def main(wanted):
+    projects = tomllib.loads((ROOT / "data/projects.toml").read_text())["projects"]
+    facts = json.loads(TARGET.read_text()) if TARGET.exists() else {}
+    unknown = set(wanted) - set(projects)
+    if unknown:
+        sys.exit(f"not in data/projects.toml: {', '.join(sorted(unknown))}")
+    found, failed = collect(projects, wanted or list(projects))
+    kept = write(facts | found, projects)
+    print(f"{len(found)} fetched, {len(failed)} failed, {len(kept)} in {TARGET.name}")
     for key, error in sorted(failed.items()):
         print(f"  {key} ({projects[key][1]}): {error}")
     return 1 if failed else 0

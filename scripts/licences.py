@@ -29,6 +29,9 @@ RESTRICTED = [
 # (identifier, pattern, how far into the text to look). The GPL family quote each other further
 # down, so those are matched on the title only.
 OPEN = [
+    ("CERN-OHL-S-2.0", r"cern open hardware licen[sc]e version 2 - strongly reciprocal", 1500),
+    ("CERN-OHL-W-2.0", r"cern open hardware licen[sc]e version 2 - weakly reciprocal", 1500),
+    ("CERN-OHL-P-2.0", r"cern open hardware licen[sc]e version 2 - permissive", 1500),
     ("EUPL-1.2", r"european union public licen[sc]e", 1500),
     ("AGPL-3.0", r"gnu affero general public licen[sc]e", 400),
     ("LGPL", r"gnu (lesser|library) general public licen[sc]e", 400),
