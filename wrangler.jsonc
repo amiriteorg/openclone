@@ -1,14 +1,17 @@
 {
   "name": "openclone",
-  // Static files only: no script runs, Cloudflare serves ./public.
+  // Static files only: no script runs, Cloudflare serves ./site/public. This file is in the top folder because
+  // Wrangler finds it from there and from site/, so it doesn't matter in which of the two Cloudflare starts a build.
   "compatibility_date": "2026-11-20",
   "assets": {
-    "directory": "./public",
+    "directory": "./site/public",
     "html_handling": "auto-trailing-slash",
     // Unknown paths get 404.html with a 404 status.
     "not_found_handling": "404-page"
   },
   "observability": { "enabled": false },
+  // Cloudflare builds each pull request as a preview, and refuses to without this. Previews need no settings of their own.
+  "previews": {},
   // Cloudflare creates the DNS records and certificates for these on the first deploy.
   "routes": [
     { "pattern": "openclone.sh", "custom_domain": true },
