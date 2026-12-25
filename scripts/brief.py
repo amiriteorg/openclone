@@ -1,6 +1,7 @@
 """Turn a build spec and the catalogue into the text an engine builds from.
 
-    python3 scripts/brief.py expensify     print the brief. How to start goes to stderr
+    python3 scripts/brief.py expensify             print the brief. How to start goes to stderr
+    python3 scripts/brief.py ai-mesh-cleanup 3     only its third job, for a project we help
 
 builds/<tool id>.toml says what the alternative has to do. docs/engines.md explains it.
 """
@@ -34,7 +35,7 @@ HELP_DONE = [
 ]
 
 
-def problems(key, spec, tool):
+def problems(key, spec, tool, only=None):
     """Everything to fix before an engine may start."""
     if tool is None:
         return [f"{key}: not in the catalogue"]
@@ -49,6 +50,10 @@ def problems(key, spec, tool):
     if tool["action"] == "help":
         if not jobs or any(job.get("base") == "yes" for job in jobs):
             found.append(f"{key}: we help this project, so list only the jobs it doesn't do yet")
+        if only and not 1 <= only <= len(jobs):
+            found.append(f"{key}: there is no job {only}")
+    elif only:
+        found.append(f"{key}: one job at a time is only for a project we help")
     elif spec.get("engine") == "craft-anything" and len(jobs) != JOBS:
         found.append(f"{key}: list the paid tool's {JOBS} main jobs, not {len(jobs)}")
     for number, job in enumerate(jobs, 1):
@@ -63,7 +68,7 @@ def named(projects):
     return ", ".join(f"{p['name']} ({p['licence']}, {p['url']})" for p in projects)
 
 
-def software(spec, tool, projects):
+def software(spec, tool, projects, only=None):
     helping = tool["action"] == "help"
     base = projects[tool["base"][0]] if tool["base"] else None
     others = [projects[p] for p, _ in tool["matches"]
@@ -92,8 +97,9 @@ def software(spec, tool, projects):
             "- Everything is open source, the server included. No paid parts and no tracking.",
             "- Finish one job before you start the next, with tests that fail without it.",
             "- Say plainly which jobs are unfinished or untested.",
-            *([f"- {base['name']} is looked after. Do only the first job above that it doesn't do yet, "
-               "then stop, and keep the change small enough to offer to its owners."] if helping else []),
+            *([f"- {base['name']} is looked after. Do only "
+               + (f"job {only} above, " if only else "the first job above that it doesn't do yet, ")
+               + "then stop, and keep the change small enough to offer to its owners."] if helping else []),
             "- Never commit agent-session.jsonl, build-activity.log, feed.json, usage.json, craft.json, "
             "capture/, checks/, inbox/ or investigation.cany/.", "",
             "## It is finished when", ""]
@@ -106,8 +112,8 @@ def physical(spec):
     return " ".join([" ".join(spec["goal"].split()), *(job["does"] for job in spec["jobs"])])
 
 
-def start(key, spec, tool, projects):
-    brief = f'"$(python3 scripts/brief.py {key})"'
+def start(key, spec, tool, projects, only=None):
+    brief = f'"$(python3 scripts/brief.py {key}{f" {only}" if only else ""})"'
     if spec["engine"] == "bonkbuild":
         return [f'uvx --from "{BONKBUILD}" bonkbuild build {brief} --model claude-code -o ../{key}']
     command = f"craft-anything-cli rebuild - {brief} --clean-room"
@@ -118,7 +124,7 @@ def start(key, spec, tool, projects):
             f'{command} --project-folder "$(cd ../{key} && pwd)" --existing edit']
 
 
-def main(key):
+def main(key, only=None):
     path = BUILDS / f"{key}.toml"
     if path.parent != BUILDS or not path.exists():
         ready = ", ".join(sorted(p.stem for p in BUILDS.glob("*.toml")))
@@ -126,14 +132,14 @@ def main(key):
     projects, _, rows = catalogue.catalogue()
     spec = tomllib.loads(path.read_text())
     tool = next((t for t in rows if t["id"] == key), None)
-    issues = problems(key, spec, tool)
+    issues = problems(key, spec, tool, only)
     if issues:
         sys.exit("\n".join(issues))
-    print(physical(spec) if spec["engine"] == "bonkbuild" else software(spec, tool, projects))
-    print("\nTo start:", *start(key, spec, tool, projects), sep="\n  ", file=sys.stderr)
+    print(physical(spec) if spec["engine"] == "bonkbuild" else software(spec, tool, projects, only))
+    print("\nTo start:", *start(key, spec, tool, projects, only), sep="\n  ", file=sys.stderr)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3) or not all(a.isdigit() for a in sys.argv[2:]):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], *map(int, sys.argv[2:]))

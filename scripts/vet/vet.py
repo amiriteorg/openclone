@@ -27,7 +27,9 @@ import tomllib
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 HERE = "/opt/openclone-vet"
 OUT = ROOT / ".vet"
-ADDRESS = re.compile(r"https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9._/-]+")
+# guest.sh has the same line. Add a host by name, so that a list can't send the VM just anywhere.
+ADDRESS = re.compile(r"https://(github\.com|gitlab\.com|codeberg\.org|gitlab\.gnome\.org|gitlab\.freedesktop\.org|"
+                     r"gitlab\.nura\.eco|gitea\.wildfiregames\.com|git\.deuxfleurs\.fr|source\.mnt\.re)/[A-Za-z0-9._/-]+")
 TOOLS = {"alchemi": {0, 1}, "gitleaks": {0, 1}, "osv": {0, 1, 128}, "semgrep": {0, 1}, "signals": {0},
          "settings": {0}}
 CRITICAL = 9.0

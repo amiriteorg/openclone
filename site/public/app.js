@@ -35,13 +35,13 @@ let matches = tools; // in the order the arrow buttons step through
 let picked = tools.find((tool) => tool.name === $("h2", pick).textContent) ?? tools[0];
 
 /* The chart: one dot for each tool. A dot that isn't asked for comes loose and turns to dust. */
-const ACROSS = 3;
 const css = getComputedStyle(document.documentElement);
 const [PAGE, LINE, INK, QUIET, LAMP] = ["page", "line", "ink", "quiet", "lamp"].map((name) => css.getPropertyValue(`--${name}`).trim());
 const pen = canvas.getContext("2d");
 let width = 0;
 let height = 0;
 let pitch = 0;
+let across = 4; // dots side by side in one stack
 let bands = [];
 let lampX = 0;
 let swept = Infinity; // while the page opens: how far the lamp has come
@@ -59,23 +59,24 @@ for (const tool of tools) {
 
 function layout() {
   width = canvas.clientWidth;
-  const count = width < 1150 ? 2 : 1;
+  const count = width < 1000 ? 3 : 2; // rows of stacks
   const each = Math.ceil(groups.length / count);
-  pitch = Math.min(15, width / (each * (ACROSS + 1) - 1));
-  const gap = (width - pitch * ACROSS * each) / (each - 1);
-  const slot = pitch * ACROSS + gap;
+  across = width < 600 ? 3 : 4;
+  pitch = Math.min(13, width / (each * (across + 1) - 1));
+  const gap = (width - pitch * across * each) / (each - 1);
+  const slot = pitch * across + gap;
   const names = slot > 50 ? Math.min(11.5, slot * 0.195) : 0; // their size, or none where they would touch
   bands = [];
   let top = 24; // of the lamp, with the tool's name above it
   for (let start = 0; start < groups.length; start += each) {
     const inside = groups.slice(start, start + each);
-    const base = top + 10 + Math.ceil(Math.max(...inside.map((group) => group.tools.length)) / ACROSS) * pitch + 6;
+    const base = top + 10 + Math.ceil(Math.max(...inside.map((group) => group.tools.length)) / across) * pitch + 6;
     inside.forEach((group, column) => {
       group.x = column * slot;
       group.base = base;
       group.tools.forEach((tool, place) => {
-        tool.x = group.x + ((place % ACROSS) + 0.5) * pitch;
-        tool.y = base - (Math.floor(place / ACROSS) + 0.5) * pitch - 5;
+        tool.x = group.x + ((place % across) + 0.5) * pitch;
+        tool.y = base - (Math.floor(place / across) + 0.5) * pitch - 5;
       });
     });
     bands.push({ top, base, names });
@@ -163,27 +164,35 @@ function draw() {
       if (group.base !== ground) continue;
       pen.fillStyle = group === picked.group ? LAMP : "#85858c";
       const half = pen.measureText(group.short).width / 2;
-      pen.fillText(group.short, Math.min(width - half, Math.max(half, group.x + (pitch * ACROSS) / 2)), ground + 20);
+      pen.fillText(group.short, Math.min(width - half, Math.max(half, group.x + (pitch * across) / 2)), ground + 20);
     }
   }
-  for (const tool of tools) dot(tool, Math.max(0, 1 - Math.abs(tool.x - x) / 70));
+  for (const tool of tools) {
+    const inLight = opening || tool.group.base === base; // the other rows of stacks stay dark
+    dot(tool, inLight ? Math.max(0, 1 - Math.abs(tool.x - x) / 70) : 0);
+  }
 
   if (opening) return;
   pen.globalAlpha = 1;
-  pen.font = '600 15px "Host Grotesk", sans-serif';
-  const name = pen.measureText(picked.name).width;
   pen.font = '15px "Host Grotesk", sans-serif';
   const said = picked.said.split(":")[0];
-  const whole = name + 8 + pen.measureText(said).width;
+  const rest = 8 + pen.measureText(said).width;
+  pen.font = '600 15px "Host Grotesk", sans-serif';
+  let shown = picked.name; // the full name is under the chart, so a phone may shorten it here
+  for (let cut = shown.length; pen.measureText(shown).width + rest > width && cut > 1; cut--) {
+    shown = picked.name.slice(0, cut).trimEnd() + "…";
+  }
+  const name = pen.measureText(shown).width;
+  const whole = name + rest;
   const from = Math.min(Math.max(0, x - whole / 2), width - whole);
   pen.textAlign = "left";
   pen.fillStyle = PAGE;
   pen.fillRect(from - 6, top - 24, whole + 12, 22);
+  pen.fillStyle = INK;
+  pen.fillText(shown, from, top - 8);
+  pen.font = '15px "Host Grotesk", sans-serif';
   pen.fillStyle = QUIET;
   pen.fillText(said, from + name + 8, top - 8);
-  pen.font = '600 15px "Host Grotesk", sans-serif';
-  pen.fillStyle = INK;
-  pen.fillText(picked.name, from, top - 8);
 }
 
 function step(now) {

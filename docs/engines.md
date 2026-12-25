@@ -46,7 +46,8 @@ its history and licence stay.
 - **"Ready" is not finished.** Craft Anything says "Ready" even when no test ran. A build is finished
   when it meets the five points in the [README](../README.md#when-a-release-counts), and a person says so.
 - **Helping is one job at a time.** The brief asks for the first job the project doesn't do yet, tested and
-  described in its own guides. Run it again for the next one. Ask before you contact its owners.
+  described in its own guides. Name another job by its number: `brief.py ai-mesh-cleanup 3`. Ask before you
+  contact its owners.
 - **Try it on real material.** The engine tests with examples it made up, and those miss things. Use the
   files a real person would open, and look at the result in the program itself.
 - **A design is not a device.** Nothing Bonkbuild designed has been built yet, by its own account. A
@@ -59,15 +60,24 @@ its history and licence stay.
 
 ## What was tried
 
-On 24 December 2026, on one Mac:
+On 24 and 25 December 2026, on one Mac and a Linux machine inside it:
 
 - Craft Anything 0.7.0 added a smoothing step to Meshwright from
   [our brief](../builds/ai-mesh-cleanup.toml), with Claude Code. It took 36 minutes, in a macOS sandbox
   that could write to that copy, temporary files and its own session files. The change was small, fitted the project and had tests and guides.
   It called itself failed, because two of Meshwright's tests fail on a Mac without the change too.
 - On a real AI-made model, that step threw one corner far out of place and folded 17 triangles over. Its
-  own tests had missed both. We fixed them by hand. It has not been offered to Meshwright yet.
-- Meshwright runs on a Mac with Apple silicon once the library it uses to rebuild in quads, pyQuadriFlow,
-  is compiled for it. That took two lines of code. It has not been offered to its owner yet.
+  own tests had missed both. We fixed them by hand.
+- Craft Anything built the other two features of that brief the same way, both at once, in about 45
+  minutes: smoothing only a painted area, and a normal map from the detailed shape when a model is made
+  lighter. Trying them on the AI-made model and in the window found two more faults its tests had
+  missed. The map was read from the wrong side where the model is thin, and a line of text was squeezed
+  into a narrow column.
+- The Mac and Linux versions of Meshwright are written by hand. They have their own menus, keys, folders and
+  packages. Rebuilding in quads works there because we compile the library for it, pyQuadriFlow.
+- Alchemi reviewed all of it. Of its five notes, two led to fixes: a failure that was never shown, and a
+  script without tests. Using the program on both systems found what it can't see: files that other accounts could
+  read, and an old page shown after an update.
+- None of this has been offered to the owners of Meshwright or pyQuadriFlow yet.
 - Bonkbuild at `b59debe` designed a CO2 monitor from one sentence, with parts, wiring, case and firmware.
   No language model was used and nothing was built.

@@ -6,7 +6,7 @@
 - Mission: a free, open, good alternative to every paid tool, software and hardware. openclone is the
   catalogue that says what exists and what is missing, plus the skills and systems for building the
   missing ones with AI.
-- Focus: software first. The catalogue lists no hardware yet.
+- Focus: software first. The catalogue lists both, and what openclone builds first is all software.
 - Engines: Craft Anything for software, Bonkbuild for hardware. Never build a third. See
   `docs/engines.md`.
 - What to build, fork, maintain or help: `docs/build-list.md`. Never start a tool that isn't on it.
@@ -15,10 +15,12 @@
 
 ## Repository map
 
-- `data/` holds the catalogue. People edit `projects.toml`, `tools.toml` and `overrides.toml`.
-  `facts.json` is written by `scripts/fetch.py`.
+- `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml` and `pages.toml`.
+  `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions.
+  `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly
+  reading list. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
@@ -26,11 +28,12 @@
   files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
-- `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/safety.md`,
-  `docs/engines.md` and `docs/plan.md` are written by hand.
+- `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/upkeep.md`,
+  `docs/safety.md`, `docs/engines.md` and `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
 - CI: `.github/workflows/alchemi.yml` reviews the code in each pull request into `main`. The tests
-  and the catalogue check run on your machine only, so run them before you push.
+  and the catalogue check don't run on pull requests, so run them before you push.
+- `.github/workflows/daily.yml` commits fresh facts to `main` every day. Pull before you start.
 
 ## Work tracking
 
@@ -43,12 +46,13 @@
 - Targeted test: `python3 -m unittest tests/test_catalogue.py`
 - Rebuild the pages: `python3 scripts/catalogue.py build`
 - Refresh the facts (a few minutes): `python3 scripts/fetch.py`
+- Try the daily check (rewrites `data/` and the pages): `python3 scripts/refresh.py`
 - Check new projects before listing them: `python3 scripts/vet/vet.py root@machine --since origin/main`
 - Security: `./.agents/bin/eng security`
 
 ## Rules a change must not break
 
-- "Open" means every part of a repository is under an open source licence. `docs/method.md` has the
+- "Open" means every part of a repository is under an open source licence, or CC BY or BY-SA. `docs/method.md` has the
   definition. Loosening it is a product decision, not a fix.
 - Measured facts come from `fetch.py`. Never type a licence, star count or date by hand. A
   correction goes in `data/overrides.toml` with a reason and a source link.
@@ -69,13 +73,16 @@
 ## Security constraints
 
 - Threat model, data ownership and trust boundaries: TBD. The catalogue holds public data only.
-- Fetched licence texts and descriptions are untrusted input. They are matched and printed, never run.
+- Fetched licence texts, descriptions and web pages are untrusted input. They are matched and printed, never run.
+- Only the daily check publishes without a person, and only measured facts. Never let it add a project, change a
+  judgement or take over a new licence. `.leads/` can name malware, so it stays out of the repository.
 - Never commit credentials.
 
 ## Release and operations
 
-- Website: openclone.sh, live on Cloudflare since 24 December 2026. Run `wrangler deploy` in `site/`
-  from an up-to-date `main`. Merging doesn't deploy it. Who approves a deploy: TBD, so ask.
+- Website: openclone.sh, live on Cloudflare since 24 December 2026. Cloudflare publishes `site/` whenever `main`
+  changes, so **merging a change to `site/` deploys it**. Say so when you ask for a merge. The settings are in
+  `docs/upkeep.md`.
 
 <!-- eng:begin -->
 ## Engineering controls

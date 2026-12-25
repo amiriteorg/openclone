@@ -63,7 +63,7 @@ def load():
         return tomllib.loads((DATA / name).read_text())
 
     return (read("projects.toml")["projects"], read("tools.toml"), read("overrides.toml"),
-            json.loads((DATA / "facts.json").read_text()))
+            json.loads((DATA / "facts.json").read_text()), read("pages.toml")["pages"])
 
 
 def grade(facts, override=None):
@@ -188,7 +188,7 @@ def sort_queue(tools):
                   key=lambda t: (-t["score"], -t["pain"], -t["stars"], t["name"]))
 
 
-def problems(projects, tools, overrides, facts):
+def problems(projects, tools, overrides, facts, makers):
     """Everything a person has to fix before the catalogue can be trusted."""
     found, seen = [], set()
     for key in projects:
@@ -221,6 +221,8 @@ def problems(projects, tools, overrides, facts):
                 found.append(f"{key}: {tool['do']} needs a base")
             if bool(tool.get("first")) != bool(tool.get("why")):
                 found.append(f"{key}: first and why go together")
+            if not makers.get(key) or not all(url.startswith("https://") for url in makers[key]):
+                found.append(f"{key}: needs its maker's page in data/pages.toml, as an https address")
             if tool.get("short", True) is not True:
                 found.append(f"{key}: short is true or left out")
             if "short" in tool and not (tool.get("note") and tool.get("source")):
@@ -238,8 +240,8 @@ def problems(projects, tools, overrides, facts):
 
 
 def catalogue():
-    projects, tools, overrides, facts = load()
-    issues = problems(projects, tools, overrides, facts)
+    projects, tools, overrides, facts, makers = load()
+    issues = problems(projects, tools, overrides, facts, makers)
     if issues:
         sys.exit("\n".join(issues))
     described = describe(projects, overrides, facts)

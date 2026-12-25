@@ -91,7 +91,7 @@ fetch() {
   [ -z "$near" ] || stop "reachable from inside the VM:" $near
   mkfs.ext4 -q "$(disk src)"; mkdir -p /src; mount -o nosuid,nodev,noexec "$(disk src)" /src; chown scan:scan /src
   export GIT_LFS_SKIP_SMUDGE=1 GIT_TERMINAL_PROMPT=0 HOME=/home/scan; export -f download
-  grep -E '^[a-z0-9-]+	https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9._/-]+$' $J/list.tsv |
+  grep -E '^[a-z0-9-]+	https://(github\.com|gitlab\.com|codeberg\.org|gitlab\.gnome\.org|gitlab\.freedesktop\.org|gitlab\.nura\.eco|gitea\.wildfiregames\.com|git\.deuxfleurs\.fr|source\.mnt\.re)/[A-Za-z0-9._/-]+$' $J/list.tsv |
     as_scan xargs -P 12 -L 1 bash -c 'download "$@"' _ > $O/fetch.tsv
   mkdir -p /src/.osv/osv-scalibr
   for e in npm PyPI crates.io Go Maven Packagist RubyGems NuGet Pub Hex SwiftURL; do
