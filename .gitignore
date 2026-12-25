@@ -4,7 +4,7 @@
 .agents/**/__pycache__/
 __pycache__/
 data/openclone.db
-.wrangler/
+site/.wrangler/
 .vet/
 .upkeep/
 .leads/

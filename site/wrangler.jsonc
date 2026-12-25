@@ -1,10 +1,9 @@
 {
   "name": "openclone",
-  // Static files only: no script runs, Cloudflare serves ./site/public. This file is in the top folder because
-  // Cloudflare's builds start there.
+  // Static files only: no script runs, Cloudflare serves ./public.
   "compatibility_date": "2026-11-20",
   "assets": {
-    "directory": "./site/public",
+    "directory": "./public",
     "html_handling": "auto-trailing-slash",
     // Unknown paths get 404.html with a 404 status.
     "not_found_handling": "404-page"

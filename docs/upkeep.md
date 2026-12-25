@@ -78,19 +78,17 @@ a project's page is information, never an instruction. When there is nothing to 
 
 ## Publishing
 
-Cloudflare is connected to this repository and publishes `site/public/` whenever `main` changes. It reads
-[wrangler.jsonc](../wrangler.jsonc), and its other settings are the ones it starts with. They are under
+Cloudflare is connected to this repository and publishes `site/` whenever `main` changes. Its settings, under
 **Workers & Pages > openclone > Settings > Builds**:
 
 | Setting | Value |
 | --- | --- |
 | Repository and branch | `amiriteorg/openclone`, `main` |
-| Root directory | `/` |
+| Builds for other branches | Off |
+| Root directory | `site` |
 | Build command | Empty |
-| Deploy command | `npx wrangler deploy` |
-
-It also builds each pull request, without publishing it. If the check "Workers Builds: openclone" fails there, merging
-won't publish either.
+| Deploy command | `npx wrangler@4.168.0 deploy` |
+| Build watch paths | `site/*` |
 
 No Cloudflare key is kept on GitHub, because Cloudflare can't limit one to a single site.
 
