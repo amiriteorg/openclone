@@ -25,6 +25,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* For screen readers only. */
+.spoken { position: absolute; inline-size: 1px; block-size: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 body {
   max-inline-size: 90rem;
