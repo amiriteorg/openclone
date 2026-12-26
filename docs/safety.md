@@ -28,13 +28,18 @@ network card. Only programs that passed this check are tried.
 The machine underneath never mounts a disk that a virtual machine wrote. The virtual machines run as an account
 that exists only while they do, and can touch only their own folder.
 
+They come last on that machine. Each one waits until it fits into memory with 40 GB to spare, which `LEAVE` in
+`scripts/vet/host.sh` changes, and until all of them together need no more processors than there are. If memory runs
+out all the same, Linux ends a virtual machine and none of the other programs.
+
 Before the second one scans anything, it scans a sample with planted problems, plus settings that try to hide
 them. If a scanner misses one, the check stops. Otherwise a broken scanner would look like good news.
 
 ## Running it
 
 You need a Linux machine with KVM, QEMU, systemd, and UEFI files in `/usr/share/OVMF`, which you can reach as
-root over SSH. Nothing else is installed there.
+root over SSH. A check takes 36 GB of memory, a desktop 16, and 40 more have to be free. The memory should have error correction:
+on one machine without it, a faulty module changed files and nothing said so. Nothing else is installed there.
 
 ```sh
 python3 scripts/vet/vet.py root@machine setup                  # once: builds the image, a few minutes

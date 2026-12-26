@@ -74,7 +74,9 @@ def send(machine, folder, files):
             entry = tarfile.TarInfo(name)
             entry.size, entry.mode = len(body), 0o644
             tar.addfile(entry, io.BytesIO(body))
-    ssh(machine, f"mkdir -p {folder} && tar xf - --no-same-owner -C {folder}", input=packed.getvalue())
+    # Beside it first, and then each file in one move: somebody else can be sending, reading or running the same ones.
+    ssh(machine, f"mkdir -p {folder} && new=$(mktemp -d {folder}/.new-XXXXXX) && tar xf - --no-same-owner -C $new && "
+                 f"mv -f $new/* {folder}/ && rmdir $new", input=packed.getvalue())
 
 
 def scripts():

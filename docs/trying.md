@@ -41,15 +41,38 @@ You need the machine from [safety.md](safety.md), set up once.
 ```sh
 python3 scripts/try/desk.py root@machine photoshop gimp fetch       # downloads, once
 python3 scripts/try/desk.py root@machine photoshop gimp open        # a clean desktop, for at most 12 hours
-python3 scripts/try/desk.py root@machine photoshop gimp put tried/photoshop/gimp.sh /home/person/steps.sh
-python3 scripts/try/desk.py root@machine photoshop gimp run '. ~/steps.sh; web' --seconds 600
+python3 scripts/try/desk.py root@machine photoshop gimp run '. /opt/gimp.sh; web' --seconds 600
 python3 scripts/try/desk.py root@machine photoshop gimp see screen.jpg
 python3 scripts/try/desk.py root@machine photoshop gimp close
 ```
 
+`open` takes the steps in `tried/photoshop/gimp.sh` along to `/opt`. While you write them, `put` a newer copy there
+without starting again. `--desk 2` is a second desktop with the same program, so two people can work at once.
+
+## Doing the jobs again
+
+Rule 6 asks for a second run, and each new version of a program gets one too:
+
+```sh
+python3 scripts/try/desk.py root@machine photoshop gimp repeat          # all ten
+python3 scripts/try/desk.py root@machine photoshop gimp repeat light    # only the desktop with that job
+```
+
+`desks` in `tried/photoshop.toml` says which jobs share a desktop. A job that needs another one's file comes after it.
+All others get a desktop of their own, and they work side by side, as many as the machine has memory and processors for.
+The rest wait their turn. Too many at once draw so slowly that clicks get lost. The files, the output and the time of
+each job land in `.vet/repeats`. The command ends when the last job does, and fails if one of them did.
+
+It only knows whether the steps ran and the files are there. Measure the files, and look at them, before you believe a
+result. Two helpers in `scripts/try/hand.sh` keep the steps honest:
+
+- `steady 30` waits until the screen stops changing and the program stops calculating, for at most 30 seconds. A program that
+  never stops calculating needs `RESTLESS=1` at the top of its steps.
+- `made ~/work/out/web.jpg` ends a job when a file that begins like that isn't there. Put it at the end of each job.
+
 | File | Has |
 | --- | --- |
-| `tried/photoshop.toml` | The jobs, the programs and the test pictures, with checksums |
+| `tried/photoshop.toml` | The jobs, the programs and the test pictures, with checksums, and which jobs share a desktop |
 | `tried/photoshop/prepare.sh` | What is made from the test pictures before anything starts |
 | `tried/photoshop/gimp.sh` | The steps in GIMP, one function for each job. The others have one too |
 | `tried/photoshop/check.py` | The measurements |

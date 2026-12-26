@@ -80,6 +80,14 @@ version = "0.7.4"
 start = "texturecraft-0.7.4-linux-x86_64.AppImage"
 files = [{ name = "texturecraft-0.7.4-linux-x86_64.AppImage", sha256 = "260330595dbf3204d17035d1efd7781b2bd4e6eb23ab5e2383205cc974fdf128", url = "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-linux-x86_64.AppImage" }]
 packages = ["blender"]
+desks = [
+  ["start; bake", "start; material", "start; wear", "start; export_"],
+  ["start; paint", "start; later"],
+  ["start; open_"],
+  ["start; sign"],
+  ["start; line"],
+  ["start; mend"],
+]
 
 [programs.armorpaint]
 name = "ArmorPaint"
@@ -88,5 +96,12 @@ start = "armorpaint"
 files = [{ name = "armory", commit = "c592c21da588054d8c99e048add7541536c133dc", url = "https://github.com/armory3d/armory" }]
 packages = ["blender", "make", "clang", "libvulkan-dev", "libssl-dev", "libxi-dev", "libxrandr-dev", "libxcursor-dev", "libasound2-dev"]
 build = "cd paint && ../base/make --compile"  # its own readme. In the VM without a network
+desks = [
+  ["bake", "material", "wear", "export_", "paint", "later"],
+  ["open_"],
+  [". /opt/armorpaint-more.sh; sign"],
+  [". /opt/armorpaint-more.sh; line"],
+  [". /opt/armorpaint-more.sh; mend"],
+]
 
 [material]

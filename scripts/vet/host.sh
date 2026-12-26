@@ -4,10 +4,11 @@
 #   host.sh build        make the VM image once (needs genisoimage or xorriso)
 #   host.sh fetch JOB    download the projects in jobs/JOB/list.tsv
 #   host.sh scan JOB     scan what was downloaded
-#   host.sh desk JOB     start what a desktop job downloaded, without a network, until somebody ends it
-#   host.sh ready JOB    wait until somebody sits at that desk, for at most 5 minutes
-#   host.sh talk JOB     pass one message to that desktop, and its answer back
+#   host.sh desk JOB N   start clean desktop N of what a job downloaded, without a network. It runs until it is closed
+#   host.sh talk JOB N   pass one message to that desktop, and its answer back
+#   host.sh close JOB N  end that desktop, or its place in the queue
 #   host.sh clean JOB    delete what a job left behind
+# A VM waits until there is room for it, so any number can be started.
 # This machine never mounts a disk that a VM wrote.
 set -euo pipefail
 
@@ -18,11 +19,15 @@ DEBIAN=https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-gene
 DEBIAN_SHA512=95353a3ba8480eb3560ccbb6cff82738d9d0fb066cc30fff9ce8d6978468f8cb82d5b935b8f150d3f481f33dba62be6b2236e7a79111e33569762269867a2e42
 PRIVATE="0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 224.0.0.0/4 240.0.0.0/4 ::/0"
 
-[[ ${2:-build} =~ ^[a-z0-9-]{1,60}$ ]] || { echo "Bad job name." >&2; exit 2; }
+LEAVE=40  # GB of memory that stay free for everything else on this machine
+DESKS=$HOME_DIR/desks
 
-# Runs as an account that exists only while the VM does, and can touch its own folder and /dev/kvm.
-vm() { # vm STAGE JOB MINUTES
-  local stage=$1 job=$2 minutes=$3 net
+[[ ${2-build} =~ ^[a-z0-9-]{1,60}$ ]] || { echo "Bad job name." >&2; exit 2; }
+
+# Runs as an account that exists only while the VM does, and can touch its own folder and /dev/kvm. Whatever else runs here
+# goes first: if memory runs out, which Linux allows while files still fill most of it, a VM is ended and nothing else.
+vm() { # vm STAGE JOB MINUTES [N]
+  local stage=$1 job=$2 minutes=$3 name=$1${4:+-$4} net
   if [ "$stage" = scan ] || [ "$stage" = desk ]; then
     net=(-p PrivateNetwork=yes -p RestrictAddressFamilies=AF_UNIX)
   else
@@ -31,7 +36,17 @@ vm() { # vm STAGE JOB MINUTES
     net=(-p "RestrictNetworkInterfaces=$card" -p "IPAddressDeny=$PRIVATE"
          -p "RestrictAddressFamilies=AF_UNIX AF_INET")
   fi
-  systemd-run --quiet --wait --pipe --collect --unit="openclone-vet-$job-$stage" \
+  # One at a time looks for room, and keeps its turn until its VM is there and counts. Whoever doesn't fit lets the next one look.
+  exec 9> "$HOME_DIR/turn.lock"
+  while :; do
+    [ ! -e "$DESKS/$job.$name.stop" ] || exit 0
+    if flock -n 9; then
+      if room $(($(memory "$stage") + 4)) "$(cores "$stage")"; then break; fi
+      flock -u 9
+    fi
+    sleep 2
+  done
+  systemd-run --quiet --wait --pipe --collect --unit="openclone-vet-$job-$name" \
     -p DynamicUser=yes -p User=openclone-vet -p SupplementaryGroups=kvm \
     -p StateDirectory="openclone-vet/$job" -p StateDirectoryMode=0700 -p UMask=0077 \
     -p DevicePolicy=closed -p "DeviceAllow=/dev/kvm rw" \
@@ -41,47 +56,71 @@ vm() { # vm STAGE JOB MINUTES
     -p NoNewPrivileges=yes -p CapabilityBoundingSet= -p RestrictNamespaces=yes -p RestrictSUIDSGID=yes \
     -p LockPersonality=yes -p ProtectKernelTunables=yes -p ProtectKernelModules=yes -p ProtectKernelLogs=yes \
     -p ProtectControlGroups=yes -p ProtectClock=yes -p ProtectHostname=yes -p SystemCallArchitectures=native \
-    -p MemoryMax=36G -p MemorySwapMax=0 -p TasksMax=512 -p LimitCORE=0 -p LimitFSIZE=250G \
-    -p Nice=10 -p CPUWeight=20 -p IOWeight=20 -p "RuntimeMaxSec=${minutes}min" \
-    "${net[@]}" /bin/bash "$HOME_DIR/host.sh" _inside "$job" "$stage"
+    -p "MemoryMax=$(($(memory "$stage") + 4))G" -p MemorySwapMax=0 -p TasksMax=512 -p LimitCORE=0 -p LimitFSIZE=250G \
+    -p "CPUQuota=$(cores "$stage")00%" -p OOMScoreAdjust=1000 -p Nice=10 -p CPUWeight=20 -p IOWeight=20 -p "RuntimeMaxSec=${minutes}min" \
+    "${net[@]}" /bin/bash "$HOME_DIR/host.sh" _inside "$job" "$stage" "$name" 9>&- &
+  until systemctl -q is-active "openclone-vet-$job-$name" || ! kill -0 $! 2>/dev/null; do sleep 0.2; done
+  exec 9>&-
+  [ ! -e "$DESKS/$job.$name.stop" ] || systemctl stop "openclone-vet-$job-$name"
+  wait $!
+}
+
+# One program at a desk used 4 to 11 GB. The scanners and the downloads get more.
+memory() { if [ "$1" = desk ]; then echo 12; else echo 32; fi; }
+cores() { local all want=16; all=$(nproc); [ "$1" != desk ] || want=8; echo $((want < all ? want : all)); }
+
+room() { # room GB PROCESSORS: is there as much left, after what the VMs that already run may still take?
+  # Six desks on 32 processors once shared them, and a program that draws slowly lost clicks. So nothing is shared.
+  local left group most taken busy=0 quota period
+  left=$(awk '/^MemAvailable:/ { printf "%d", $2 * 1024 }' /proc/meminfo)
+  for group in /sys/fs/cgroup/system.slice/openclone-vet-*.service; do
+    most=$(cat "$group/memory.max" 2>/dev/null) || continue
+    # Only "anon" is really taken. Files that it has read count as free above.
+    taken=$(awk '$1 == "anon" { print $2 }' "$group/memory.stat" 2>/dev/null) || continue
+    left=$((left - most + taken))
+    read -r quota period < "$group/cpu.max" || continue
+    busy=$((busy + quota / period))
+  done
+  [ $((busy + $2)) -le "$(nproc)" ] || return 1
+  [ "$left" -ge $((($1 + LEAVE) << 30)) ]
 }
 
 inside() { # already confined by vm()
-  local job=$1 stage=$2 dir net base=$HOME_DIR/base.qcow2 disks=() talk=()
+  local job=$1 stage=$2 name=$3 dir net base=$HOME_DIR/base.qcow2 disks=() talk=()
   dir=$STATE/$job; cd "$dir"
-  mkdir -p "tar-$stage"; cp "$HOME_DIR"/{guest.sh,signals.py} "$HOME_DIR/jobs/$job"/* "tar-$stage/"
+  rm -rf "tar-$name"; mkdir "tar-$name"; cp "$HOME_DIR"/{guest.sh,signals.py} "$HOME_DIR/jobs/$job"/* "tar-$name/"
   [ "$stage" != desk ] || base=$dir/root-fetch.qcow2
-  echo "$stage" > "tar-$stage/stage"; tar cf "job-$stage.tar" -C "tar-$stage" .; rm -r "tar-$stage"
+  echo "$stage" > "tar-$name/stage"; tar cf "job-$name.tar" -C "tar-$name" .; rm -r "tar-$name"
   disk() { disks+=(-drive "if=none,id=$1,$2" -device "virtio-blk-pci,drive=$1,serial=$1"); }
-  rm -f "root-$stage.qcow2" "out-$stage.raw"
+  rm -f "root-$name.qcow2" "out-$name.raw"
   if [ "$stage" = build ]; then
-    qemu-img create -q -f qcow2 -F qcow2 -b "$HOME_DIR/debian.qcow2" "root-$stage.qcow2" 30G
-    disk root "file=root-$stage.qcow2,format=qcow2"
+    qemu-img create -q -f qcow2 -F qcow2 -b "$HOME_DIR/debian.qcow2" "root-$name.qcow2" 30G
+    disk root "file=root-$name.qcow2,format=qcow2"
     disk seed "file=$HOME_DIR/jobs/$job/seed.iso,format=raw,readonly=on"
   else
-    qemu-img create -q -f qcow2 -F qcow2 -b "$base" "root-$stage.qcow2" 120G
-    disk root "file=root-$stage.qcow2,format=qcow2"
+    qemu-img create -q -f qcow2 -F qcow2 -b "$base" "root-$name.qcow2" 120G
+    disk root "file=root-$name.qcow2,format=qcow2"
   fi
-  cp "$UEFI/OVMF_VARS_4M.fd" "vars-$stage.fd"  # this image resets once under the old BIOS
-  truncate -s 4G "out-$stage.raw"
-  disk job "file=job-$stage.tar,format=raw,readonly=on"
-  disk out "file=out-$stage.raw,format=raw"
+  cp "$UEFI/OVMF_VARS_4M.fd" "vars-$name.fd"  # this image resets once under the old BIOS
+  truncate -s 4G "out-$name.raw"
+  disk job "file=job-$name.tar,format=raw,readonly=on"
+  disk out "file=out-$name.raw,format=raw"
   if [ "$stage" = fetch ]; then
     rm -f src.qcow2; qemu-img create -q -f qcow2 src.qcow2 200G; disk src "file=src.qcow2,format=qcow2"
   fi
   [ "$stage" != scan ] || disk src "file=src.qcow2,format=qcow2,readonly=on"
   if [ "$stage" = desk ]; then # one line to the outside: a socket in this folder, for host.sh talk
-    rm -f desk.sock console-desk.log
-    talk=(-device virtio-serial-pci -chardev socket,id=desk,path=desk.sock,server=on,wait=off
+    rm -f "$name.sock" "console-$name.log"
+    talk=(-device virtio-serial-pci -chardev "socket,id=desk,path=$name.sock,server=on,wait=off"
           -device virtserialport,chardev=desk,name=desk)
   fi
   net=(-nic none)
   [ "$stage" = scan ] || [ "$stage" = desk ] || net=(-netdev user,id=n,ipv6=off -device virtio-net-pci,netdev=n,romfile=)
-  exec qemu-system-x86_64 -name "openclone-vet-$job-$stage" -nodefaults -no-user-config \
+  exec qemu-system-x86_64 -name "openclone-vet-$job-$name" -nodefaults -no-user-config \
     -drive "if=pflash,format=raw,readonly=on,file=$UEFI/OVMF_CODE_4M.fd" \
-    -drive "if=pflash,format=raw,file=vars-$stage.fd" \
-    -machine q35,accel=kvm -cpu host -smp 16 -m 32G -display none -vga none -monitor none \
-    -serial "file:console-$stage.log" -no-reboot -device virtio-rng-pci "${disks[@]}" \
+    -drive "if=pflash,format=raw,file=vars-$name.fd" \
+    -machine q35,accel=kvm -cpu host -smp "$(cores "$stage")" -m "$(memory "$stage")G" -display none -vga none -monitor none \
+    -serial "file:console-$name.log" -no-reboot -device virtio-rng-pci "${disks[@]}" \
     "${net[@]}" "${talk[@]}" \
     -sandbox on,obsolete=deny,elevateprivileges=deny,spawn=deny,resourcecontrol=deny
 }
@@ -90,6 +129,9 @@ finished() { # a VM writes its results in one go at the end, and they start with
   [ "$(tar xOf "$STATE/$1/out-$2.raw" ./ok 2>/dev/null | head -c 20)" = "$2" ] ||
     { echo "The $2 VM did not finish. See $STATE/$1/console-$2.log" >&2; exit 1; }
 }
+
+seat=${3:-1}
+[[ ${1:-} == _inside || $seat =~ ^[1-9][0-9]?$ ]] || { echo "Bad desk number." >&2; exit 2; }
 
 case ${1:-} in
   build)
@@ -110,10 +152,39 @@ case ${1:-} in
     ip -4 -o addr | awk '{ split($4, a, "/"); if (a[1] != "127.0.0.1") print a[1] }' > "$HOME_DIR/jobs/$2/near.txt"
     vm fetch "$2" 180; finished "$2" fetch ;;
   scan) vm scan "$2" 480; finished "$2" scan ;;
-  desk) vm desk "$2" 720 ;;
-  ready) timeout 300 sh -c "until grep -qs 'desk is ready' '$STATE/$2/console-desk.log'; do sleep 1; done" ;;
+  desk)
+    mkdir -p "$DESKS"
+    exec 8> "$DESKS/$2.desk-$seat.lock" # the desk keeps this lock for as long as it is there
+    flock -n 8 || { echo "Desk $seat is open. Close it first." >&2; exit 1; }
+    screen=$STATE/$2/console-desk-$seat.log log=$DESKS/$2.desk-$seat.log
+    rm -f "$screen" "$DESKS/$2.desk-$seat.stop"
+    setsid nohup bash "$HOME_DIR/host.sh" _desk "$2" "$seat" > "$log" 2>&1 < /dev/null &
+    exec 8>&-
+    # Whoever asked for it may be gone before it is ready. Then nobody would close it, so it ends here.
+    trap 'touch "$DESKS/$2.desk-$seat.stop"; systemctl stop "openclone-vet-$2-desk-$seat" 2>/dev/null || true' EXIT
+    trap '' PIPE; trap 'exit 1' HUP INT TERM
+    waited=0
+    until [ ! -L "$screen" ] && timeout 10 grep -qs 'desk is ready' "$screen"; do
+      kill -0 $! 2>/dev/null || { echo "Desk $seat ended before it was ready." >&2; tail -n 5 "$log" >&2; exit 1; }
+      [ ! -e "$screen" ] || waited=$((waited + 1))
+      [ $waited -lt 900 ] || { echo "Desk $seat wasn't ready after 15 minutes, so it is closed. See $screen" >&2; exit 1; }
+      sleep 1; echo . 2>/dev/null || exit 1 # nobody listens any more
+    done
+    trap - EXIT ;;
+  _desk)
+    trap 'rm -f "$STATE/$2/"{root,out,vars,job}-"desk-$seat".* "$STATE/$2/desk-$seat.sock"' EXIT
+    vm desk "$2" 720 "$seat" ;;
+  close)
+    mkdir -p "$DESKS"
+    for _ in $(seq 30); do
+      touch "$DESKS/$2.desk-$seat.stop"
+      systemctl stop "openclone-vet-$2-desk-$seat" 2>/dev/null || true
+      flock -w 2 "$DESKS/$2.desk-$seat.lock" true && exit 0
+    done
+    echo "Desk $seat is still there." >&2; exit 1 ;;
   talk) # a length, a message, and the same back. Nothing here reads what is in it.
-    exec flock "$HOME_DIR/jobs/$2/talk.lock" python3 -I -c '
+    [ ! -L "$STATE/$2/desk-$seat.sock" ] || exit 1
+    exec flock "$DESKS/$2.desk-$seat.talk" python3 -I -c '
 import socket, sys
 line = socket.socket(socket.AF_UNIX); line.connect(sys.argv[1])
 def pull(count):
@@ -125,8 +196,12 @@ def pull(count):
     return data
 line.sendall(sys.stdin.buffer.read())
 size = pull(8); sys.stdout.buffer.write(size + pull(min(int.from_bytes(size, "big"), 1 << 28)))
-' "$STATE/$2/desk.sock" ;;
-  clean) rm -rf "${STATE:?}/$2" "/var/lib/openclone-vet/$2" "${HOME_DIR:?}/jobs/$2" ;;
-  _inside) inside "$2" "$3" ;;
-  *) sed -n 2,12p "$0"; exit 2 ;;
+' "$STATE/$2/desk-$seat.sock" ;;
+  clean)
+    for lock in "$DESKS/$2."*.lock; do
+      [ ! -e "$lock" ] || flock -n "$lock" true || { echo "A desk is open. Close it first: $lock" >&2; exit 1; }
+    done
+    rm -rf "${STATE:?}/$2" "/var/lib/openclone-vet/$2" "${HOME_DIR:?}/jobs/$2" "${DESKS:?}/$2."* ;;
+  _inside) inside "$2" "$3" "$4" ;;
+  *) sed -n 2,13p "$0"; exit 2 ;;
 esac

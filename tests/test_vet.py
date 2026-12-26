@@ -1,12 +1,17 @@
 """The list sent to the machine is clean, and a report can't look better than what was checked."""
 
+import concurrent.futures
 import json
+import os
 import pathlib
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
+import unittest.mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
@@ -42,6 +47,158 @@ class Jobs(unittest.TestCase):
         for close in ("https://gitlab.gnome.org.example.org/a/b", "https://gitlabxgnome.org/a/b"):
             with self.assertRaises(SystemExit, msg=close):
                 vet.job_list([f"x={close}"], {})
+
+
+GB = 1 << 30
+SYSTEMD_RUN = """#!/bin/bash
+# Stands in for systemd-run: a VM is a file in units, and runs until somebody takes the file away.
+for word in "$@"; do case $word in --unit=*) unit=${word#--unit=} ;; MemoryMax=*G) most=${word//[^0-9]/} ;; CPUQuota=*) quota=${word//[^0-9]/}; esac; done
+echo "$*" >> "$TOP/started"; mkdir -p "$TOP/cgroup/$unit.service"
+echo $((most << 30)) > "$TOP/cgroup/$unit.service/memory.max"; echo "anon $((100 << 20))" > "$TOP/cgroup/$unit.service/memory.stat"
+echo "$((quota * 1000)) 100000" > "$TOP/cgroup/$unit.service/cpu.max"
+touch "$TOP/units/$unit"; job=${unit#openclone-vet-}; mkdir -p "$TOP/state/${job%-desk-*}"
+echo "desk is ready" > "$TOP/state/${job%-desk-*}/console-desk-${job##*-}.log"
+while [ -e "$TOP/units/$unit" ]; do sleep 0.1; done; rm -r "$TOP/cgroup/$unit.service"
+"""
+SYSTEMCTL = """#!/bin/bash
+case $* in "-q is-active "*) [ -e "$TOP/units/$3" ] ;; "stop "*) rm -f "$TOP/units/$2" ;; esac
+"""
+
+
+@unittest.skipUnless(shutil.which("tar") and shutil.which("mktemp") and os.name == "posix", "this is for the machine's side")
+class Sending(unittest.TestCase):
+    def test_two_people_can_send_the_same_files_at_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            there, files = f"{folder}/there", {f"{n}.sh": bytes([65 + n]) * 200_000 for n in range(8)}
+            with (unittest.mock.patch.object(vet, "ssh", lambda _, command, **more: subprocess.run(["sh", "-c", command], check=True, **more)),
+                  concurrent.futures.ThreadPoolExecutor(6) as pool):
+                for done in [pool.submit(vet.send, "machine", there, files) for _ in range(60)]:
+                    done.result()
+            self.assertEqual({file.name: file.read_bytes() for file in pathlib.Path(there).iterdir()}, files)
+
+
+@unittest.skipUnless(shutil.which("flock") and shutil.which("setsid"), "host.sh only runs on Linux")
+class Host(unittest.TestCase):
+    """The queue on the machine. What is on it besides our VMs must never notice them."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.top = pathlib.Path(folder.name)
+        for name in ("home/jobs/x", "state", "units", "cgroup", "bin"):
+            (self.top / name).mkdir(parents=True)
+        for name, text in (("systemd-run", SYSTEMD_RUN), ("systemctl", SYSTEMCTL), ("nproc", "#!/bin/bash\necho 32\n")):
+            (self.top / "bin" / name).write_text(text)
+            (self.top / "bin" / name).chmod(0o755)
+        script = (VET / "host.sh").read_text()
+        for was, now in (("HOME_DIR=/opt/openclone-vet", f"HOME_DIR={self.top}/home"), ("STATE=/var/lib/private/openclone-vet", f"STATE={self.top}/state"),
+                         ("/proc/meminfo", f"{self.top}/meminfo"), ("/sys/fs/cgroup/system.slice", f"{self.top}/cgroup")):
+            self.assertIn(was, script)
+            script = script.replace(was, now)
+        (self.top / "home/host.sh").write_text(script)
+        self.free(1000 * GB)
+        self.addCleanup(lambda: [self.code("close", "x", str(number)) for number in range(1, 5)])
+
+    def free(self, size):
+        (self.top / "meminfo").write_text(f"MemTotal: 1 kB\nMemAvailable: {size // 1024} kB\n")
+
+    def host(self, *words, **more):
+        running = subprocess.Popen(["bash", str(self.top / "home/host.sh"), *words], stdout=more.pop("stdout", subprocess.DEVNULL), stderr=subprocess.DEVNULL,
+                                   env={**os.environ, "TOP": str(self.top), "PATH": f"{self.top}/bin:{os.environ['PATH']}"}, **more)
+        watch = threading.Timer(40, running.kill)  # so that a mistake fails a test and doesn't hang it
+        watch.daemon = True
+        watch.start()
+        self.addCleanup(watch.cancel)
+        return running
+
+    def code(self, *words):
+        running = self.host(*words)
+        try:
+            return running.wait(30)
+        except subprocess.TimeoutExpired:
+            self.fail(f"host.sh {' '.join(words)} never ends")
+        finally:
+            running.kill()
+            running.wait()
+
+    def running(self):
+        return sorted(int(file.name.rpartition("-")[2]) for file in (self.top / "units").iterdir())
+
+    def soon(self, desks):
+        for _ in range(100):
+            if self.running() == desks:
+                return
+            time.sleep(0.1)
+        self.assertEqual(self.running(), desks)
+
+    def test_a_desk_waits_for_room_and_starts_when_there_is_some(self):
+        self.free(40 * GB + 16 * GB + GB)
+        self.assertEqual(self.code("desk", "x", "1"), 0)
+        with self.host("desk", "x", "2") as second:
+            time.sleep(3)
+            self.assertEqual((self.running(), second.poll()), ([1], None))
+            self.assertEqual(self.code("close", "x", "1"), 0)
+            self.assertEqual(second.wait(20), 0)
+        self.assertEqual(self.running(), [2])
+        started = (self.top / "started").read_text()
+        self.assertEqual(started.count("OOMScoreAdjust=1000"), 2)
+        self.assertEqual(started.count("MemoryMax=16G"), 2)
+
+    def test_no_processor_is_promised_twice(self):
+        for number in "1234":  # 8 each, of 32
+            self.assertEqual(self.code("desk", "x", number), 0)
+        with self.host("desk", "x", "5") as fifth:
+            time.sleep(3)
+            self.assertEqual((self.running(), fifth.poll()), ([1, 2, 3, 4], None))
+            self.assertEqual(self.code("close", "x", "2"), 0)
+            self.soon([1, 3, 4, 5])
+            self.assertEqual(self.code("close", "x", "5"), 0)
+            fifth.wait(20)
+
+    def test_what_a_running_vm_may_still_take_is_not_rounded_down(self):
+        self.assertEqual(self.code("desk", "x", "1"), 0)  # it has taken 0.1 GB of its 16
+        self.free(int(71.5 * GB))  # so 15.6 are left beside the 40
+        with self.host("desk", "x", "2"):
+            time.sleep(3)
+            self.assertEqual(self.running(), [1])
+            self.assertEqual(self.code("close", "x", "2"), 0)
+
+    def test_any_waiting_desk_can_be_closed(self):
+        self.free(41 * GB)
+        with self.host("desk", "x", "1") as first, self.host("desk", "x", "2") as second:
+            time.sleep(1)
+            for number, waiting in (("2", second), ("1", first)):
+                began = time.monotonic()
+                self.assertEqual(self.code("close", "x", number), 0)
+                self.assertLess(time.monotonic() - began, 10)
+                self.assertEqual(waiting.wait(10), 1)
+        self.free(1000 * GB)
+        time.sleep(3)
+        self.assertFalse((self.top / "started").exists())
+
+    def test_an_open_desk_is_not_opened_again_or_deleted(self):
+        self.assertEqual(self.code("desk", "x", "1"), 0)
+        self.assertEqual(self.code("desk", "x", "1"), 1)
+        self.assertEqual(self.code("clean", "x"), 1)
+        self.assertEqual(self.running(), [1])
+        self.assertEqual(self.code("close", "x", "1"), 0)
+        self.assertEqual(self.code("clean", "x"), 0)
+        self.assertFalse((self.top / "home/jobs/x").exists())
+
+    def test_a_desk_ends_when_nobody_waits_for_it_any_more(self):
+        self.free(41 * GB)
+        with self.host("desk", "x", "1", stdout=subprocess.PIPE) as asked:
+            time.sleep(1.5)
+            asked.stdout.close()  # the connection is gone
+            self.assertEqual(asked.wait(10), 1)
+        self.free(1000 * GB)
+        time.sleep(3)
+        self.assertEqual(self.running(), [])
+
+    def test_bad_names_and_numbers_do_nothing(self):
+        for words in (("clean", ""), ("clean", "../x"), ("desk", "x", "0"), ("desk", "x", "1;id"), ("close", "x", "100"), ()):
+            self.assertEqual(self.code(*words), 2, words)
+        self.assertTrue((self.top / "home/jobs/x").exists())
 
 
 class Reports(unittest.TestCase):

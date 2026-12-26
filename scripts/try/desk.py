@@ -7,19 +7,31 @@
     python3 scripts/try/desk.py root@machine photoshop gimp put here there
     python3 scripts/try/desk.py root@machine photoshop gimp get there here
     python3 scripts/try/desk.py root@machine photoshop gimp close           end the desktop
+    python3 scripts/try/desk.py root@machine photoshop gimp repeat          do all written jobs again, side by side
+    python3 scripts/try/desk.py root@machine photoshop gimp repeat light    only the desktop with that job
     python3 scripts/try/desk.py root@machine photoshop gimp clean           delete the downloads too
 
 The jobs are in tried/photoshop.toml. The machine is one that vet.py has set up. The programs run without a
-network. See docs/trying.md.
+network. --desk 2 is a second desktop with the same program. See docs/trying.md.
 """
 
 import argparse
 import base64
+import concurrent.futures
+import datetime
+import filecmp
 import hashlib
 import json
+import os
 import pathlib
+import re
+import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
+import threading
+import time
 import tomllib
 import urllib.request
 
@@ -28,7 +40,10 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "scripts/vet"))
 import vet  # noqa: E402
 
-LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", f"ControlPath={ROOT}/.vet/%C", "-o", "ControlPersist=300"]
+LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", f"ControlPath={ROOT}/.vet/%C", "-o", "ControlPersist=300",
+        "-o", "ServerAliveInterval=30"]
+UNPACKING = threading.Lock()
+MOST = 20_000_000_000  # bytes from one desk. A program in there could send back an archive that never ends
 
 
 def material(plan):
@@ -48,15 +63,16 @@ def material(plan):
     return files
 
 
-def job_files(plan, program):
-    program = plan["programs"][program]
+def job_files(plan, name):
+    program = plan["programs"][name]
     # A file is pinned by its checksum, a repository by its commit.
     downloads = [(file["name"], file.get("sha256") or file["commit"], file["url"]) for file in program["files"]]
     for row in downloads:
         if any(set(value) & set("\t\n") for value in row) or not row[2].startswith("https://") or "/" in row[0]:
             raise SystemExit(f"Can't download {row}")
     files = {name: (HERE / name).read_bytes() for name in ("desk.sh", "ears.py", "pen.py", "hand.sh")}
-    files.update({file.name: file.read_bytes() for file in (ROOT / "tried" / plan["tool"]).glob("*.py")})
+    for own in ("*.py", f"{name}*.sh"):
+        files.update({file.name: file.read_bytes() for file in (ROOT / "tried" / plan["tool"]).glob(own)})
     files["prepare.sh"] = (ROOT / "tried" / plan["tool"] / "prepare.sh").read_bytes()
     files["build.sh"] = (program.get("build", "") + "\n").encode()
     files["downloads.tsv"] = "".join("\t".join(row) + "\n" for row in downloads).encode()
@@ -64,9 +80,13 @@ def job_files(plan, program):
     return files
 
 
-def talk(machine, job, message):
+def host(machine, what, job, desk):
+    subprocess.run(["ssh", *LINK, machine, f"bash {vet.HERE}/host.sh {what} {job} {desk}"], check=True, capture_output=True)
+
+
+def talk(machine, job, desk, message):
     body = json.dumps(message).encode()
-    done = subprocess.run(["ssh", *LINK, machine, f"bash {vet.HERE}/host.sh talk {job}"], check=True,
+    done = subprocess.run(["ssh", *LINK, machine, f"bash {vet.HERE}/host.sh talk {job} {desk}"], check=True,
                           input=len(body).to_bytes(8, "big") + body, capture_output=True).stdout
     return json.loads(done[8:])
 
@@ -78,46 +98,139 @@ def whole(data, reply):
     return data
 
 
+def bring_back(machine, job, desk, folder):
+    """Everything in ~/work/out, in pieces that fit through the line. Whatever runs in the VM could have written the answer."""
+    listed = talk(machine, job, desk, {"seconds": 1800, "run":
+        "rm -rf ~/pieces; mkdir -p ~/pieces ~/work/out; set -o pipefail; tar c -C ~/work/out . | gzip -1 | split -b 150M - ~/pieces/ && ls ~/pieces/*"})
+    said = base64.b64decode(listed.get("out", "")).decode(errors="replace")
+    if listed["code"]:
+        raise SystemExit(f"Can't pack its files: {said!r:.300}")
+    with tempfile.TemporaryFile() as packed:
+        for piece in said.split():
+            reply = talk(machine, job, desk, {"get": piece})
+            if "data" not in reply or packed.tell() > MOST:
+                raise SystemExit(f"Can't get {piece!r:.100}")
+            packed.write(whole(base64.b64decode(reply["data"]), reply))
+        packed.seek(0)
+        with UNPACKING, tarfile.open(fileobj=packed, mode="r:gz") as tar:
+            unpack(tar, desk, folder)
+
+
+def unpack(tar, desk, folder):
+    """Plain files only, inside the folder, and no more than fits."""
+    size = 0
+    for entry in tar:
+        size += entry.size
+        if size > MOST:
+            raise SystemExit("Its files are too large.")
+        if not entry.isfile():
+            continue
+        there = pathlib.Path(folder, *(part for part in entry.name.split("/") if part not in ("", ".")))
+        if ".." in there.relative_to(folder).parts:
+            raise SystemExit(f"A file wants to leave the folder: {entry.name!r:.100}")
+        there.parent.mkdir(parents=True, exist_ok=True)
+        with tar.extractfile(entry) as inside, tempfile.NamedTemporaryFile(dir=folder, delete=False) as copy:
+            shutil.copyfileobj(inside, copy)
+        if there.is_file() and not filecmp.cmp(copy.name, there, shallow=False):
+            print(f"Two desks made {str(there.relative_to(folder))!r}. The one of desk {desk} is kept.", flush=True)
+        pathlib.Path(copy.name).chmod(0o644)
+        os.replace(copy.name, there)
+
+
+def sit(machine, job, desk, program, runs, folder):
+    """One desk: its jobs in their order, and then what they made. Returns the jobs that worked, with their seconds."""
+    did, ours = {}, False
+    try:
+        host(machine, "desk", job, desk)  # if this fails, host.sh ends what it began, and the desk can be somebody else's
+        ours = True
+        for run in runs:
+            began = time.monotonic()
+            reply = talk(machine, job, desk, {"run": f". /opt/{program}.sh; {run}", "seconds": 7200})
+            seconds = time.monotonic() - began
+            with (folder / f"desk-{desk}.log").open("ab") as log:
+                log.write(f"\n== {run}: {seconds:.0f} s, code {reply['code']}\n".encode() + base64.b64decode(reply["out"]))
+            print(f"{datetime.datetime.now():%H:%M:%S}  desk {desk}  {seconds:5.0f} s  {'FAILED  ' if reply['code'] else ''}{run}", flush=True)
+            if reply["code"]:
+                break  # the next ones need what this one makes
+            did[run] = seconds
+        bring_back(machine, job, desk, folder / "out")
+    except (Exception, SystemExit) as error:  # the other desks go on, whatever it is
+        did.clear()  # without its files a job is worth nothing
+        why = (getattr(error, "stderr", None) or b"").decode(errors="replace").strip() or f"{type(error).__name__}: {error}"
+        print(f"Desk {desk}: {why}", flush=True)
+    finally:
+        try:
+            if ours:
+                host(machine, "close", job, desk)
+        except subprocess.CalledProcessError:
+            print(f"Desk {desk} may still be open. Close it with --desk {desk} close.", flush=True)
+    return did
+
+
+def repeat(machine, job, program, desks, only, folder):
+    """Do the written jobs again. Every list in "desks" gets a clean desktop of its own, and they all work at once."""
+    only = {name.replace("-", "_").strip("_") for name in only}
+    named = {number: {name.strip("_") for name in re.findall(r"\w+", " ".join(runs))} for number, runs in enumerate(desks, 1)}
+    if only - set().union(*named.values()):
+        raise SystemExit(f"There is no {', '.join(sorted(only - set().union(*named.values())))} in the steps.")
+    desks = {number: runs for number, runs in enumerate(desks, 1) if not only or only & named[number]}
+    (folder / "out").mkdir(parents=True, exist_ok=True)
+    began = time.monotonic()
+    with concurrent.futures.ThreadPoolExecutor(len(desks)) as pool:
+        work = {number: pool.submit(sit, machine, job, number, program, runs, folder) for number, runs in desks.items()}
+    did, missing = {}, []
+    for number, runs in desks.items():
+        did[number] = work[number].result()
+        missing += [run for run in runs if run not in did[number]]
+    alone = sum(seconds for done in did.values() for seconds in done.values())
+    print(f"{(time.monotonic() - began) / 60:.1f} minutes. One after the other, the jobs alone take {alone / 60:.1f}. Everything is in {folder}")
+    if missing:
+        print("Not done: " + ", ".join(missing))
+    return int(bool(missing))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("machine")
     parser.add_argument("tool")
     parser.add_argument("program")
-    parser.add_argument("what", choices=["fetch", "open", "run", "see", "put", "get", "close", "clean"])
+    parser.add_argument("what", choices=["fetch", "open", "run", "see", "put", "get", "close", "repeat", "clean"])
     parser.add_argument("rest", nargs="*")
     parser.add_argument("--seconds", type=int, default=120)
+    parser.add_argument("--desk", type=int, default=1, choices=range(1, 100), metavar="N")
     args = parser.parse_args()
     if args.machine.startswith("-"):
         parser.error("that isn't a machine")
     job = f"desk-{args.tool}-{args.program}"
-    if args.what in ("fetch", "open"):
+    if args.what in ("fetch", "open", "repeat"):
         plan = tomllib.loads((ROOT / f"tried/{args.tool}.toml").read_text())
         vet.send(args.machine, vet.HERE, vet.scripts())
         files = job_files(plan, args.program) | (material(plan) if args.what == "fetch" else {})
         vet.send(args.machine, f"{vet.HERE}/jobs/{job}", files)
         if args.what == "fetch":
             vet.ssh(args.machine, f"bash {vet.HERE}/host.sh fetch {job}")
-        else:  # it keeps running after this command, and for at most 12 hours
-            vet.ssh(args.machine, f"rm -f /var/lib/private/openclone-vet/{job}/console-desk.log; "
-                                  f"setsid nohup bash {vet.HERE}/host.sh desk {job} > {vet.HERE}/jobs/{job}/desk.log 2>&1 < /dev/null &")
-            vet.ssh(args.machine, f"bash {vet.HERE}/host.sh ready {job}")
+        elif args.what == "open":  # it keeps running after this command, and for at most 12 hours
+            host(args.machine, "desk", job, args.desk)
+        else:
+            folder = vet.OUT / "repeats" / f"{args.tool}-{args.program}-{datetime.datetime.now():%Y%m%d-%H%M%S}"
+            return repeat(args.machine, job, args.program, plan["programs"][args.program]["desks"], args.rest, folder)
     elif args.what == "clean":
         vet.ssh(args.machine, f"bash {vet.HERE}/host.sh clean {job}")
     elif args.what == "close":
-        talk(args.machine, job, {"stop": True})
+        host(args.machine, "close", job, args.desk)
     elif args.what == "put":
         data = pathlib.Path(args.rest[0]).read_bytes()
-        whole(data, talk(args.machine, job, {"put": args.rest[1], "data": base64.b64encode(data).decode()}))
+        whole(data, talk(args.machine, job, args.desk, {"put": args.rest[1], "data": base64.b64encode(data).decode()}))
     else:
         if args.what == "see":
-            shown = talk(args.machine, job, {"run": "import -window root -quality 85 /run/desk/see.jpg"})
+            shown = talk(args.machine, job, args.desk, {"run": "import -window root -quality 85 /run/desk/see.jpg"})
             args.rest = ["/run/desk/see.jpg", *args.rest]
         if args.what in ("see", "get"):
-            shown = talk(args.machine, job, {"get": args.rest[0]})
+            shown = talk(args.machine, job, args.desk, {"get": args.rest[0]})
             if "data" in shown:
                 pathlib.Path(args.rest[1]).write_bytes(whole(base64.b64decode(shown["data"]), shown))
         else:
-            shown = talk(args.machine, job, {"run": " ".join(args.rest), "seconds": args.seconds})
+            shown = talk(args.machine, job, args.desk, {"run": " ".join(args.rest), "seconds": args.seconds})
         sys.stdout.write(base64.b64decode(shown.get("out", "")).decode(errors="replace"))
         return shown["code"]
 

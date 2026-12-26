@@ -1,12 +1,17 @@
 """What is tried is pinned and free to use, and the page says what the results say."""
 
 import base64
+import contextlib
 import copy
 import hashlib
+import io
 import pathlib
 import re
+import subprocess
 import sys
+import tarfile
 import tempfile
+import threading
 import tomllib
 import unittest
 import unittest.mock
@@ -84,6 +89,171 @@ class Plans(unittest.TestCase):
                             self.assertRaisesRegex(SystemExit, "changed on the way", desk.main)
                         else:
                             self.assertFalse(desk.main())
+
+
+class Machine:
+    """Stands in for host.sh and the desks, and remembers what was asked of them."""
+
+    def __init__(self, made, broken=(), refused=()):
+        self.made, self.broken, self.refused, self.asked, self.pieces = made, broken, refused, [], {}
+
+    def host(self, machine, what, job, desk):
+        self.asked.append((what, desk))
+        if (what, desk) in self.refused:
+            raise subprocess.CalledProcessError(255, ["ssh", f"host.sh {what}"], stderr=b"Desk is open.")
+
+    def talk(self, machine, job, desk, message):
+        if "get" in message:
+            data = self.pieces[desk][message["get"]]
+            return {"code": 0, "sha256": hashlib.sha256(data).hexdigest(), "data": base64.b64encode(data).decode()}
+        if "split" in message["run"]:
+            packed = io.BytesIO()
+            with tarfile.open(fileobj=packed, mode="w:gz") as tar:
+                for name, body in self.made.get(desk, {}).items():
+                    entry = tarfile.TarInfo(name)
+                    if isinstance(body, str):
+                        entry.type, entry.linkname = tarfile.SYMTYPE, body
+                    else:
+                        entry.size = len(body)
+                    tar.addfile(entry, io.BytesIO(body) if entry.size else None)
+            whole, middle = packed.getvalue(), len(packed.getvalue()) // 2
+            self.pieces[desk] = {"/p/aa": whole[:middle], "/p/ab": whole[middle:]}
+            return {"code": 0, "out": base64.b64encode(b"/p/aa\n/p/ab\n").decode()}
+        self.asked.append((message["run"], desk))
+        return {"code": int(any(word in message["run"] for word in self.broken)), "out": base64.b64encode(b"said").decode()}
+
+
+class Repeats(unittest.TestCase):
+    DESKS = [["start; bake", "start; wear"], ["start; sign"]]
+
+    def repeat(self, machine, only=()):
+        with (tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as said,
+              unittest.mock.patch.multiple(desk, host=machine.host, talk=machine.talk)):
+            code = desk.repeat("root@machine", "job", "a", self.DESKS, only, pathlib.Path(folder))
+            files = {file.relative_to(folder).as_posix(): file.read_bytes() for file in pathlib.Path(folder).rglob("*") if file.is_file()}
+        return code, files, said.getvalue()
+
+    def test_every_job_has_a_desk_and_steps(self):
+        for plan in PLANS:
+            for name, program in plan["programs"].items():
+                steps = "".join(file.read_text() for file in (ROOT / "tried" / plan["tool"]).glob(f"{name}*.sh"))
+                words = set(re.findall(r"\w+", " ".join(run for runs in program["desks"] for run in runs)))
+                for job in plan["jobs"]:
+                    step = job["id"].replace("-", "_")
+                    step = step if f"\n{step}()" in steps else step + "_"  # open, export and print are commands already
+                    self.assertIn(f"\n{step}()", steps, name)
+                    self.assertIn(step, words, name)
+
+    def test_the_steps_go_along_to_the_desk(self):
+        plan = next(plan for plan in PLANS if plan["tool"] == "substance-painter")
+        self.assertLessEqual({"armorpaint.sh", "armorpaint-more.sh"}, set(desk.job_files(plan, "armorpaint")))
+
+    def test_jobs_run_in_order_and_everything_comes_back(self):
+        machine = Machine({1: {"wear.png": b"w" * 999}, 2: {"shots/sign.jpg": b"s"}})
+        code, files, said = self.repeat(machine)
+        self.assertEqual(code, 0)
+        self.assertEqual((files["out/wear.png"], files["out/shots/sign.jpg"]), (b"w" * 999, b"s"))
+        self.assertEqual([what for what, number in machine.asked if number == 1],
+                         ["desk", ". /opt/a.sh; start; bake", ". /opt/a.sh; start; wear", "close"])
+        self.assertIn(b"said", files["desk-1.log"])
+
+    def test_a_failed_job_stops_its_own_desk_and_is_told(self):
+        machine = Machine({1: {"bake.png": b"b"}}, broken=["bake"])
+        code, files, said = self.repeat(machine)
+        self.assertEqual(code, 1)
+        self.assertNotIn((". /opt/a.sh; start; wear", 1), machine.asked)
+        self.assertIn((". /opt/a.sh; start; sign", 2), machine.asked)
+        self.assertEqual(files["out/bake.png"], b"b")  # to see how far it came
+        self.assertIn(("close", 1), machine.asked)
+        self.assertIn("FAILED  start; bake", said)
+        self.assertIn("Not done: start; bake, start; wear", said)
+
+    def test_jobs_without_their_files_are_not_done(self):
+        machine = Machine({1: {"wear.png": b"w"}})
+        talk = machine.talk
+        machine.talk = lambda *about: talk(*about) | ({"sha256": "0"} if "get" in about[3] and about[2] == 1 else {})
+        code, _, said = self.repeat(machine)
+        self.assertEqual(code, 1)
+        self.assertIn("changed on the way", said)
+        self.assertIn("Not done: start; bake, start; wear", said)
+        self.assertIn(("close", 1), machine.asked)
+
+    def test_a_desk_that_we_did_not_get_is_left_alone(self):
+        machine = Machine({}, refused=[("desk", 2)])  # it can be somebody else's, whatever the reason was
+        code, _, said = self.repeat(machine)
+        self.assertEqual(code, 1)
+        self.assertNotIn(("close", 2), machine.asked)
+        self.assertIn("Not done: start; sign", said)
+
+    def test_a_desk_that_does_not_close_is_told_and_hides_nothing(self):
+        code, files, said = self.repeat(Machine({1: {"a.png": b"a"}}, refused=[("close", 1)]))
+        self.assertEqual((code, files["out/a.png"]), (0, b"a"))
+        self.assertIn("Desk 1 may still be open", said)
+
+    def test_the_desks_work_at_the_same_time(self):
+        machine, together = Machine({}), threading.Barrier(2, timeout=10)
+        host = machine.host
+        machine.host = lambda *about: (host(*about), together.wait() if about[1] == "desk" else None)
+        self.assertEqual(self.repeat(machine)[0], 0)  # one after the other, the first would wait for ever
+
+    def test_an_archive_from_a_hostile_program_stays_in_the_folder(self):
+        with tempfile.TemporaryDirectory() as outside:
+            secret = pathlib.Path(outside) / "secret"
+            secret.write_bytes(b"mine")
+            made = {1: {"../../up.png": b"x"}, 2: {str(secret): b"x", "link": str(secret), "./b.png": b"b"}}
+            code, files, said = self.repeat(Machine(made))
+            self.assertEqual(secret.read_bytes(), b"mine")
+        self.assertEqual(code, 1)
+        self.assertIn("wants to leave the folder", said)
+        self.assertNotIn("up.png", " ".join(files))
+        self.assertFalse([name for name in files if name.endswith("link")])
+        self.assertNotIn("Two desks made", said)  # that would mean it had looked at the file outside
+
+    def test_an_archive_without_an_end_is_refused(self):
+        with unittest.mock.patch.object(desk, "MOST", 1000):
+            code, files, said = self.repeat(Machine({1: {"a": b"0" * 600, "b": b"0" * 600}}))
+        self.assertEqual(code, 1)
+        self.assertIn("too large", said)
+        self.assertNotIn("out/b", files)
+
+    def test_an_answer_that_makes_no_sense_stops_only_its_desk(self):
+        for answer in ({"code": 1, "out": base64.b64encode(b"There is no such file.").decode()}, {}, []):
+            machine = Machine({2: {"sign.png": b"s"}})
+            talk = machine.talk
+            machine.talk = lambda *about, talk=talk, answer=answer: answer if "get" in about[3] and about[2] == 1 else talk(*about)
+            code, files, said = self.repeat(machine)
+            self.assertEqual((code, files["out/sign.png"]), (1, b"s"))
+            self.assertIn("Not done: start; bake, start; wear", said)
+            self.assertIn(("close", 1), machine.asked)
+
+    def test_the_command_line_reaches_the_right_desk(self):
+        with (unittest.mock.patch.object(desk, "host") as host, unittest.mock.patch.object(desk, "repeat", return_value=1) as repeat,
+              unittest.mock.patch.object(desk.vet, "send")):
+            def call(*words):
+                with unittest.mock.patch.object(sys, "argv", ["desk.py", "root@machine", "photoshop", "gimp", *words]):
+                    return desk.main()
+            call("open", "--desk", "2")
+            call("close")
+            self.assertEqual([c.args[1:] for c in host.call_args_list], [("desk", "desk-photoshop-gimp", 2), ("close", "desk-photoshop-gimp", 1)])
+            self.assertEqual(call("repeat", "cut-out"), 1)
+            self.assertEqual(repeat.call_args.args[4], ["cut-out"])
+
+    def test_only_the_desks_with_the_named_jobs(self):
+        machine = Machine({})
+        self.assertEqual(self.repeat(machine, ["wear"])[0], 0)
+        self.assertEqual({run for run, _ in machine.asked}, {"desk", "close", ". /opt/a.sh; start; bake", ". /opt/a.sh; start; wear"})
+        with unittest.mock.patch.object(self, "DESKS", [["cut_out"], ["print_"]]):  # the names in the plan work too
+            machine = Machine({})
+            self.assertEqual(self.repeat(machine, ["print"])[0], 0)
+            self.assertEqual({number for _, number in machine.asked}, {2})
+            self.assertEqual(self.repeat(machine, ["cut-out"])[0], 0)
+        with self.assertRaisesRegex(SystemExit, "nose"):
+            self.repeat(machine, ["wear", "nose"])
+
+    def test_two_desks_that_make_the_same_file_are_told(self):
+        for other, told in ((b"same", False), (b"other", True)):
+            said = self.repeat(Machine({1: {"a.png": b"same"}, 2: {"a.png": other}}))[2]
+            self.assertEqual("Two desks made 'a.png'" in said, told)
 
 
 class Page(unittest.TestCase):
