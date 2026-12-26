@@ -398,11 +398,11 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,914 | Synology and QNAP storage |
 | [Ice](https://github.com/jordanbaird/Ice) | 2025-09-20 | 0 |  | 30,279 | Bartender |
 | [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,259 | Topaz Video |
-| [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) | 2026-11-22 | 11 |  | 16,606 | Keyboard Maestro and BetterTouchTool |
+| [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) | 2026-12-24 | 6 |  | 16,617 | Keyboard Maestro and BetterTouchTool |
 | [APITable](https://github.com/apitable/apitable) | 2026-09-06 | 6 |  | 15,694 | Notion, Coda, Airtable, monday.com |
 | [OpenHaystack](https://github.com/seemoo-lab/openhaystack) | 2026-08-17 | 1 |  | 15,336 | AirTag and Tile |
 | [PyBullet](https://github.com/bulletphysics/bullet3) | 2026-10-09 | 3 |  | 15,017 | CoppeliaSim and Isaac Sim |
-| [Gophish](https://github.com/gophish/gophish) | 2024-09-23 | 0 |  | 14,528 | KnowBe4 |
+| [Gophish](https://github.com/gophish/gophish) | 2024-09-23 | 0 |  | 14,534 | KnowBe4 |
 | [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 2026-06-05 | 5 |  | 13,927 | Meshy, Tripo and Rodin |
 | [NebulaGraph](https://github.com/vesoft-inc/nebula) | 2026-09-08 | 4 |  | 12,508 | Neo4j Enterprise |
 | [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio) | 2025-07-29 | 0 |  | 12,393 | Polycam and Luma AI |
@@ -422,10 +422,10 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) | 2026-01-31 | 3 |  | 4,940 | Figure, Optimus and Unitree G1 |
 | [libpostal](https://github.com/openvenues/libpostal) | 2025-12-06 | 0 |  | 4,939 | Loqate and Smarty |
 | [7-Zip](https://github.com/ip7z/7zip) | 2026-11-07 | 10 |  | 4,878 | WinRAR |
-| [Direct File](https://github.com/IRS-Public/direct-file) | 2026-06-11 | 1 |  | 4,803 | TurboTax |
+| [Direct File](https://github.com/IRS-Public/direct-file) | 2026-06-11 | 1 |  | 4,804 | TurboTax |
 | [Voron 2](https://github.com/VoronDesign/Voron-2) | 2026-10-22 | 1 |  | 4,655 | Bambu Lab and Prusa 3D printers |
 | [Ueli](https://github.com/oliverschwendener/ueli) | 2026-12-03 | 119 | yes | 4,616 | Raycast Pro and Alfred |
-| [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) | 2026-10-13 | 4 |  | 4,500 | Manhattan and Blue Yonder |
+| [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) | 2026-12-25 | 5 |  | 4,502 | Manhattan and Blue Yonder |
 | [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,401 | AlphaFold 3 |
 | [Open Location Code](https://github.com/google/open-location-code) | 2026-12-07 | 1 |  | 4,380 | what3words |
 | [ODrive](https://github.com/odriverobotics/ODrive) | 2026-01-20 | 1 |  | 3,897 | maxon and Elmo motor drives |
@@ -461,7 +461,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,056 | OBDeleven and VCDS |
 | [PyMeshLab](https://github.com/cnr-isti-vclab/PyMeshLab) | 2026-02-03 | 8 |  | 1,023 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [OpenBCI](https://github.com/OpenBCI/OpenBCI_GUI) | 2026-04-10 | 2 |  | 993 | Emotiv and other brainwave headsets |
-| [Faze4](https://github.com/Source-Robotics/Faze4-Robotic-arm) | 2026-11-04 | 6 |  | 946 | Universal Robots and FANUC arms |
+| [Faze4](https://github.com/Source-Robotics/Faze4-Robotic-arm) | 2026-11-04 | 6 |  | 947 | Universal Robots and FANUC arms |
 | [QuadriFlow](https://github.com/hjwdzh/QuadriFlow) | 2019-12-07 | 0 |  | 914 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Geant4](https://github.com/Geant4/geant4) | 2026-12-04 | 4 |  | 897 | MCNP |
 | [PulseView](https://github.com/sigrokproject/pulseview) | 2025-11-10 | 0 |  | 836 | Saleae Logic |
@@ -469,7 +469,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Captable](https://github.com/captableinc/captable) | 2024-09-19 | 0 | yes | 827 | Carta |
 | [ToddlerBot](https://github.com/hshi74/toddlerbot) | 2026-11-16 | 8 |  | 824 | Figure, Optimus and Unitree G1 |
 | [Kaleidoscope](https://github.com/keyboardio/Kaleidoscope) | 2025-09-26 | 0 |  | 823 | ZSA and Kinesis keyboards |
-| [focus-stack](https://github.com/PetteriAimonen/focus-stack) | 2026-01-11 | 9 |  | 687 | Helicon Focus |
+| [focus-stack](https://github.com/PetteriAimonen/focus-stack) | 2026-01-11 | 9 |  | 688 | Helicon Focus |
 | [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) | 2025-12-25 | 3 |  | 675 | Oura Ring |
 | [Moon Rider](https://github.com/supermedium/moonrider) | 2024-03-05 | 0 |  | 668 | Beat Saber |
 | [Adapt Authoring](https://github.com/adaptlearning/adapt_authoring) | 2026-08-04 | 2 |  | 564 | Articulate 360 |
@@ -497,7 +497,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Mini Pupper](https://github.com/mangdangroboticsclub/mini-pupper-ros) | 2026-10-23 | 9 |  | 199 | Boston Dynamics Spot and Unitree Go2 |
 | [un0rick](https://github.com/kelu124/un0rick) | 2026-12-16 | 1 |  | 180 | Butterfly iQ |
 | [HydraMeter](https://github.com/jduffy105/HydraMeter_0.4) | 2026-07-13 | 1 |  | 178 | Fluke multimeters |
-| [GMAT](https://github.com/nasa/GMAT) | 2026-11-10 | 8 |  | 169 | Ansys STK and FreeFlyer |
+| [GMAT](https://github.com/nasa/GMAT) | 2026-11-10 | 8 |  | 170 | Ansys STK and FreeFlyer |
 | [openInjMoldSim](https://github.com/krebeljk/openInjMoldSim) | 2021-01-29 | 0 |  | 139 | Moldflow |
 | [iBackep](https://github.com/redromnon/iBackep) | 2026-12-07 | 6 |  | 135 | iMazing |
 | [CinePi](https://github.com/cinepi/cinepi-raw) | 2024-02-12 | 0 |  | 120 | RED and Blackmagic cameras |
