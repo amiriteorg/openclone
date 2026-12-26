@@ -1,0 +1,60 @@
+name: Tests
+
+# The same two commands as `eng verify`, on every system the scripts should run on. main only takes a commit that
+# has the check "Tests", see docs/upkeep.md.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  run:
+    name: ${{ matrix.system }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: ubuntu-24.04, python: '3.11' } # the oldest one we promise
+          - { system: ubuntu-24.04, python: '3.15' }
+          - { system: macos-26, python: '3.15' }
+          - { system: windows-2025, python: '3.15' }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
+      - run: python scripts/catalogue.py check
+
+  # One name for main to wait for, so the list of systems above can change freely.
+  all:
+    name: Tests
+    needs: run
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every system passed
+        env:
+          RESULT: ${{ needs.run.result }}
+        run: |
+          echo "The tests: $RESULT"
+          [ "$RESULT" = success ]

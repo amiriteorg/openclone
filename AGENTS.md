@@ -31,8 +31,8 @@
 - `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/upkeep.md`,
   `docs/safety.md`, `docs/engines.md` and `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
-- CI: `.github/workflows/alchemi.yml` reviews the code in each pull request into `main`. The tests
-  and the catalogue check don't run on pull requests, so run them before you push.
+- CI: `.github/workflows/tests.yml` runs the tests and the catalogue check on each pull request, on Linux, macOS and
+  Windows. `main` takes nothing without them. `alchemi.yml` reviews the code.
 - `.github/workflows/daily.yml` commits fresh facts to `main` every day. Pull before you start.
 
 ## Work tracking
