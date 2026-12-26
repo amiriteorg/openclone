@@ -5,6 +5,8 @@ import contextlib
 import copy
 import hashlib
 import io
+import json
+import os
 import pathlib
 import re
 import subprocess
@@ -189,8 +191,9 @@ class Repeats(unittest.TestCase):
 
     def test_a_desk_that_does_not_close_is_told_and_hides_nothing(self):
         code, files, said = self.repeat(Machine({1: {"a.png": b"a"}}, refused=[("close", 1)]))
-        self.assertEqual((code, files["out/a.png"]), (0, b"a"))
+        self.assertEqual((code, files["out/a.png"]), (1, b"a"))
         self.assertIn("Desk 1 may still be open", said)
+        self.assertNotIn("Not done", said)
 
     def test_the_desks_work_at_the_same_time(self):
         machine, together = Machine({}), threading.Barrier(2, timeout=10)
@@ -217,6 +220,45 @@ class Repeats(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("too large", said)
         self.assertNotIn("out/b", files)
+        with unittest.mock.patch.object(desk, "MANY", 100):
+            code, files, said = self.repeat(Machine({1: {f"{number}": b"" for number in range(200)}}))
+        self.assertEqual(code, 1)
+        self.assertIn("too many", said)
+
+    def test_a_name_that_never_ends_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            packed = io.BytesIO()
+            with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT) as tar:
+                entry = tarfile.TarInfo("a")
+                entry.pax_headers = {"comment": "x" * 5_000_000}
+                tar.addfile(entry)
+            packed.seek(0)
+            self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
+            self.assertEqual(list(pathlib.Path(folder).iterdir()), [])
+
+    def test_nothing_is_left_of_a_file_that_cannot_be_kept(self):
+        for made in ({".": b"x"}, {"a/b": b"x", "a": b"x"}):
+            code, files, _ = self.repeat(Machine({1: made}))
+            self.assertEqual((code, set(files) - {"desk-1.log", "desk-2.log", "out/a/b"}), (1, set()))
+
+    def test_a_warning_while_packing_is_not_a_file(self):
+        with tempfile.TemporaryDirectory() as home:
+            home = pathlib.Path(home)
+            (home / "work/out").mkdir(parents=True)
+            (home / "tar").write_text("#!/bin/sh\necho 'tar: ./x.sock: socket ignored' >&2; echo packed; exit $WORSE\n")
+            (home / "tar").chmod(0o755)
+            def pack(worse):
+                return subprocess.run(["bash", "-c", desk.PACK], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                      env={**os.environ, "HOME": str(home), "PATH": f"{home}:{os.environ['PATH']}", "WORSE": worse})
+            self.assertEqual((pack("0").stdout, pack("0").returncode), (f"{home}/pieces/aa\n", 0))
+            self.assertEqual((pack("2").stdout, pack("2").returncode), ("tar: ./x.sock: socket ignored\n", 1))
+
+    def test_an_answer_without_a_number_is_not_a_success(self):
+        for code in (None, False, "", "0"):
+            body = json.dumps({"code": code, "out": ""}).encode()
+            with unittest.mock.patch.object(desk.subprocess, "run") as run:
+                run.return_value.stdout = len(body).to_bytes(8, "big") + body
+                self.assertRaisesRegex(SystemExit, "makes no sense", desk.talk, "root@machine", "job", 1, {"run": "true"})
 
     def test_an_answer_that_makes_no_sense_stops_only_its_desk(self):
         for answer in ({"code": 1, "out": base64.b64encode(b"There is no such file.").decode()}, {}, []):
@@ -249,8 +291,9 @@ class Repeats(unittest.TestCase):
             self.assertEqual(self.repeat(machine, ["print"])[0], 0)
             self.assertEqual({number for _, number in machine.asked}, {2})
             self.assertEqual(self.repeat(machine, ["cut-out"])[0], 0)
-        with self.assertRaisesRegex(SystemExit, "nose"):
-            self.repeat(machine, ["wear", "nose"])
+        for name in ("nose", "start", "opt"):
+            with self.assertRaisesRegex(SystemExit, f"no {name} in the steps"):
+                self.repeat(machine, ["wear", name])
 
     def test_two_desks_that_make_the_same_file_are_told(self):
         for other, told in ((b"same", False), (b"other", True)):

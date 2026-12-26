@@ -1,6 +1,8 @@
 # Three more Substance Painter jobs in ArmorPaint, built from its source of 22 December 2026: sign, line and mend. The points are screen points on a desk
 # of 1600 by 1000, docs/trying.md explains it.
 
+RESTLESS=1    # it draws its window all the time
+
 # The hands. The program takes one letter and one click for each picture that it draws, and drops the others, so everything goes slowly.
 type_() { xdotool type --clearmodifiers --delay 130 -- "$1"; sleep 0.5; }
 slow() { at "$1" "$2"; sleep 0.2; xdotool mousedown "${3:-1}"; sleep 0.25; xdotool mouseup "${3:-1}"; sleep 0.4; }   # a slow click

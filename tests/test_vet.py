@@ -62,7 +62,7 @@ echo "desk is ready" > "$TOP/state/${job%-desk-*}/console-desk-${job##*-}.log"
 while [ -e "$TOP/units/$unit" ]; do sleep 0.1; done; rm -r "$TOP/cgroup/$unit.service"
 """
 SYSTEMCTL = """#!/bin/bash
-case $* in "-q is-active "*) [ -e "$TOP/units/$3" ] ;; "stop "*) rm -f "$TOP/units/$2" ;; esac
+case $* in "-q is-active "*) [ -e "$TOP/units/$3" ] ;; "stop "*) rm "$TOP/units/$2" 2>/dev/null || exit 5 ;; esac
 """
 
 
@@ -76,6 +76,14 @@ class Sending(unittest.TestCase):
                 for done in [pool.submit(vet.send, "machine", there, files) for _ in range(60)]:
                     done.result()
             self.assertEqual({file.name: file.read_bytes() for file in pathlib.Path(there).iterdir()}, files)
+
+    def test_a_broken_line_leaves_nothing_behind(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def half(_, command, input):
+                subprocess.run(["sh", "-c", command], input=input[:700], check=True, stderr=subprocess.DEVNULL)
+            with unittest.mock.patch.object(vet, "ssh", half), self.assertRaises(subprocess.CalledProcessError):
+                vet.send("machine", f"{folder}/there", {"host.sh": b"x" * 5000})
+            self.assertEqual(list(pathlib.Path(f"{folder}/there").iterdir()), [])
 
 
 @unittest.skipUnless(shutil.which("flock") and shutil.which("setsid"), "host.sh only runs on Linux")

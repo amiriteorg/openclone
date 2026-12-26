@@ -20,6 +20,7 @@ import base64
 import concurrent.futures
 import datetime
 import filecmp
+import gzip
 import hashlib
 import json
 import os
@@ -44,7 +45,10 @@ LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", f"ControlPath={
         "-o", "ServerAliveInterval=30"]
 UNPACKING = threading.Lock()
 APART = 1  # second
-MOST = 20_000_000_000  # bytes from one desk. A program in there could send back an archive that never ends
+MOST, MANY = 20_000_000_000, 10_000  # bytes and files from one desk. A program in there could send back an archive that never ends
+NAMES = 4_000_000  # bytes for the names between two files
+PACK = ("rm -rf ~/pieces; mkdir -p ~/pieces ~/work/out; set -o pipefail; "
+        "{ tar c -C ~/work/out . | gzip -1 | split -b 150M - ~/pieces/; } 2> ~/pieces.txt || { cat ~/pieces.txt; exit 1; }; ls ~/pieces/*")
 
 
 def material(plan):
@@ -89,7 +93,10 @@ def talk(machine, job, desk, message):
     body = json.dumps(message).encode()
     done = subprocess.run(["ssh", *LINK, machine, f"bash {vet.HERE}/host.sh talk {job} {desk}"], check=True,
                           input=len(body).to_bytes(8, "big") + body, capture_output=True).stdout
-    return json.loads(done[8:])
+    reply = json.loads(done[8:])
+    if not isinstance(reply, dict) or type(reply.get("code")) is not int:
+        raise SystemExit(f"The answer of desk {desk} makes no sense.")
+    return reply
 
 
 def whole(data, reply):
@@ -101,46 +108,64 @@ def whole(data, reply):
 
 def bring_back(machine, job, desk, folder):
     """Everything in ~/work/out, in pieces that fit through the line. Whatever runs in the VM could have written the answer."""
-    listed = talk(machine, job, desk, {"seconds": 1800, "run":
-        "rm -rf ~/pieces; mkdir -p ~/pieces ~/work/out; set -o pipefail; tar c -C ~/work/out . | gzip -1 | split -b 150M - ~/pieces/ && ls ~/pieces/*"})
+    listed = talk(machine, job, desk, {"seconds": 1800, "run": PACK})
     said = base64.b64decode(listed.get("out", "")).decode(errors="replace")
     if listed["code"]:
         raise SystemExit(f"Can't pack its files: {said!r:.300}")
     with tempfile.TemporaryFile() as packed:
         for piece in said.split():
             reply = talk(machine, job, desk, {"get": piece})
-            if "data" not in reply or packed.tell() > MOST:
+            if "data" not in reply:
                 raise SystemExit(f"Can't get {piece!r:.100}")
             packed.write(whole(base64.b64decode(reply["data"]), reply))
+            if packed.tell() > MOST:
+                raise SystemExit("Its files are too large.")
         packed.seek(0)
-        with UNPACKING, tarfile.open(fileobj=packed, mode="r:gz") as tar:
-            unpack(tar, desk, folder)
+        with UNPACKING:
+            unpack(packed, desk, folder)
 
 
-def unpack(tar, desk, folder):
+class Careful(gzip.GzipFile):
+    """Between two files there are only names. tarfile reads them into memory before anybody can look at them, so they have an end."""
+    left = NAMES
+
+    def read(self, size=-1):
+        data = super().read(self.left + 1 if size < 0 else min(size, self.left + 1))
+        self.left -= len(data)
+        if self.left < 0:
+            raise SystemExit("Its archive makes no sense.")
+        return data
+
+
+def unpack(packed, desk, folder):
     """Plain files only, inside the folder, and no more than fits."""
     size = 0
-    for entry in tar:
-        size += entry.size
-        if size > MOST:
-            raise SystemExit("Its files are too large.")
-        if not entry.isfile():
-            continue
-        there = pathlib.Path(folder, *(part for part in entry.name.split("/") if part not in ("", ".")))
-        if ".." in there.relative_to(folder).parts:
-            raise SystemExit(f"A file wants to leave the folder: {entry.name!r:.100}")
-        there.parent.mkdir(parents=True, exist_ok=True)
-        with tar.extractfile(entry) as inside, tempfile.NamedTemporaryFile(dir=folder, delete=False) as copy:
-            shutil.copyfileobj(inside, copy)
-        if there.is_file() and not filecmp.cmp(copy.name, there, shallow=False):
-            print(f"Two desks made {str(there.relative_to(folder))!r}. The one of desk {desk} is kept.", flush=True)
-        pathlib.Path(copy.name).chmod(0o644)
-        os.replace(copy.name, there)
+    with (Careful(fileobj=packed, mode="rb") as plain, tarfile.open(fileobj=plain, mode="r:") as tar,
+          tempfile.TemporaryDirectory(dir=folder) as beside):
+        for number, entry in enumerate(tar):
+            plain.left = NAMES
+            size += entry.size
+            if size > MOST or number >= MANY:
+                raise SystemExit("Its files are too large, or too many.")
+            if not entry.isfile():
+                continue
+            there = pathlib.Path(folder, *(part for part in entry.name.split("/") if part not in ("", ".")))
+            if ".." in there.relative_to(folder).parts or there == pathlib.Path(folder):
+                raise SystemExit(f"A file wants to leave the folder: {entry.name!r:.100}")
+            there.parent.mkdir(parents=True, exist_ok=True)
+            copy = pathlib.Path(beside, "copy")
+            plain.left += entry.size
+            with tar.extractfile(entry) as inside, copy.open("wb") as outside:
+                shutil.copyfileobj(inside, outside)
+            plain.left = NAMES
+            if there.is_file() and not filecmp.cmp(copy, there, shallow=False):
+                print(f"Two desks made {str(there.relative_to(folder))!r}. The one of desk {desk} is kept.", flush=True)
+            os.replace(copy, there)
 
 
 def sit(machine, job, desk, program, processors, runs, folder):
-    """One desk: its jobs in their order, and then what they made. Returns the jobs that worked, with their seconds."""
-    did, ours = {}, False
+    """One desk: its jobs in their order, and then what they made. Returns the jobs that worked, with their seconds, and whether it is closed."""
+    did, ours, closed = {}, False, True
     try:
         host(machine, "desk", job, desk, processors)  # if this fails, host.sh ends what it began, and the desk can be somebody else's
         ours = True
@@ -164,14 +189,15 @@ def sit(machine, job, desk, program, processors, runs, folder):
             if ours:
                 host(machine, "close", job, desk)
         except subprocess.CalledProcessError:
+            closed = False
             print(f"Desk {desk} may still be open. Close it with --desk {desk} close.", flush=True)
-    return did
+    return did, closed
 
 
 def repeat(machine, job, program, processors, desks, only, folder):
     """Do the written jobs again. Every list in "desks" gets a clean desktop of its own, and they all work at once."""
     only = {name.replace("-", "_").strip("_") for name in only}
-    named = {number: {name.strip("_") for name in re.findall(r"\w+", " ".join(runs))} for number, runs in enumerate(desks, 1)}
+    named = {number: {run.split()[-1].strip("_") for run in runs} for number, runs in enumerate(desks, 1)}
     if only - set().union(*named.values()):
         raise SystemExit(f"There is no {', '.join(sorted(only - set().union(*named.values())))} in the steps.")
     desks = {number: runs for number, runs in enumerate(desks, 1) if not only or only & named[number]}
@@ -182,15 +208,16 @@ def repeat(machine, job, program, processors, desks, only, folder):
         for number, runs in desks.items():
             work[number] = pool.submit(sit, machine, job, number, program, processors, runs, folder)
             time.sleep(APART)  # the first lists are the longest, so they get the first places
-    did, missing = {}, []
+    did, missing, all_closed = {}, [], True
     for number, runs in desks.items():
-        did[number] = work[number].result()
+        did[number], closed = work[number].result()
         missing += [run for run in runs if run not in did[number]]
+        all_closed = all_closed and closed
     alone = sum(seconds for done in did.values() for seconds in done.values())
     print(f"{(time.monotonic() - began) / 60:.1f} minutes. One after the other, the jobs alone take {alone / 60:.1f}. Everything is in {folder}")
     if missing:
         print("Not done: " + ", ".join(missing))
-    return int(bool(missing))
+    return int(bool(missing) or not all_closed)
 
 
 def main():

@@ -62,7 +62,7 @@ vm() { # vm STAGE JOB MINUTES [N]
     "${net[@]}" /bin/bash "$HOME_DIR/host.sh" _inside "$job" "$stage" "$name" "$cores" 9>&- &
   until systemctl -q is-active "openclone-vet-$job-$name" || ! kill -0 $! 2>/dev/null; do sleep 0.2; done
   exec 9>&-
-  [ ! -e "$DESKS/$job.$name.stop" ] || systemctl stop "openclone-vet-$job-$name"
+  [ ! -e "$DESKS/$job.$name.stop" ] || systemctl stop "openclone-vet-$job-$name" 2>/dev/null || true # it can be gone already
   wait $!
 }
 
@@ -160,11 +160,11 @@ case ${1:-} in
     flock -n 8 || { echo "Desk $seat is open. Close it first." >&2; exit 1; }
     screen=$STATE/$2/console-desk-$seat.log log=$DESKS/$2.desk-$seat.log
     rm -f "$screen" "$DESKS/$2.desk-$seat.stop"
-    setsid nohup bash "$HOME_DIR/host.sh" _desk "$2" "$seat" "$share" > "$log" 2>&1 < /dev/null &
-    exec 8>&-
     # Whoever asked for it may be gone before it is ready. Then nobody would close it, so it ends here.
     trap 'touch "$DESKS/$2.desk-$seat.stop"; systemctl stop "openclone-vet-$2-desk-$seat" 2>/dev/null || true' EXIT
-    trap '' PIPE; trap 'exit 1' HUP INT TERM
+    trap 'exit 1' HUP INT TERM
+    setsid nohup bash "$HOME_DIR/host.sh" _desk "$2" "$seat" "$share" > "$log" 2>&1 < /dev/null &
+    exec 8>&-; trap '' PIPE
     waited=0
     until [ ! -L "$screen" ] && timeout 10 grep -qs 'desk is ready' "$screen"; do
       kill -0 $! 2>/dev/null || { echo "Desk $seat ended before it was ready." >&2; tail -n 5 "$log" >&2; exit 1; }
