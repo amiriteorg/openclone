@@ -15,9 +15,10 @@ class Page(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.projects, categories, cls.rows = catalogue.catalogue()
-        cls.html = webpage.render(cls.projects, categories, cls.rows,
-                                  catalogue.sort_queue(cls.rows), catalogue.tag,
-                                  catalogue.creative, catalogue.PLACES)
+        cls.categories = categories
+        cls.site = webpage.site(cls.projects, categories, cls.rows, catalogue.sort_queue(cls.rows), catalogue.tag,
+                                catalogue.creative, catalogue.PLACES)
+        cls.html = cls.site[webpage.PUBLIC / "index.html"]
 
     def test_project_names_are_escaped(self):
         project = {"id": "x", "name": "<script>x</script>", "url": 'https://a.example/"><b>'}
@@ -34,6 +35,27 @@ class Page(unittest.TestCase):
         filters = re.search(r'<div class="filters".*?</div>', self.html, re.DOTALL).group()
         total, *parts = [int(n) for n in re.findall(r"<span>(\d+)</span>", filters)]
         self.assertEqual((total, sum(parts)), (len(self.rows), len(self.rows)))
+
+    def test_every_tool_is_on_the_page_of_its_field(self):
+        for key in self.categories:
+            page = self.site[webpage.PUBLIC / webpage.path(key).strip("/") / "index.html"]
+            self.assertEqual(re.findall(r'<li id="([^"]+)" data-state=', page),
+                             [t["id"] for t in self.rows if t["category"] == key])
+
+    def test_a_field_says_how_far_it_is_covered(self):
+        tools = [{"status": status} for status in ("exists", "young", "partial", "none")]
+        self.assertEqual(webpage.summary(tools), "1 of these 4 paid tools has an open source alternative that does the job. 1 more "
+                         "has one that is new, falls short or is hardly looked after, and 2 have nothing open that does it all.")
+        self.assertEqual(webpage.summary(tools[:1] * 2), "2 of these 2 paid tools have an open source alternative that does the job.")
+
+    def test_search_engines_get_every_page_and_no_link_inside_the_site_is_dead(self):
+        listed = re.findall(r"<loc>https://openclone\.sh/(.*?)</loc>", self.site[webpage.PUBLIC / "sitemap.xml"])
+        self.assertEqual({webpage.PUBLIC / page / "index.html" for page in listed},
+                         {file for file in self.site if file.suffix == ".html"})
+        for file, page in self.site.items():
+            for link in re.findall(r'(?:href|src)="/([^"#]*)[^"]*"', page):
+                target = webpage.PUBLIC / link
+                self.assertTrue(target.is_file() or target / "index.html" in self.site, f"{file}: /{link}")
 
     def test_where_a_project_runs_reads_as_a_sentence(self):
         for places, text in (("mac", "Runs on Mac"), ("mac windows linux", "Runs on Mac, Windows and Linux"),
@@ -76,9 +98,10 @@ class Page(unittest.TestCase):
         self.assertEqual(webpage.said({"status": "partial"}), "Missing")
 
     def test_every_id_is_used_once_and_every_shape_is_drawn(self):
-        ids = re.findall(r'\sid="([^"]+)"', self.html)
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertLessEqual(set(re.findall(r'<use href="#([^"]+)"', self.html)), set(ids))
+        for file, page in self.site.items():
+            ids = re.findall(r'\sid="([^"]+)"', page)
+            self.assertEqual(len(ids), len(set(ids)), file)
+            self.assertLessEqual(set(re.findall(r'href="#([^"]+)"', page)), set(ids), file)
 
     def test_the_site_uses_the_logos_from_the_brand_kit(self):
         for name in ("icon.svg", "logo.svg", "social.png"):
@@ -86,7 +109,8 @@ class Page(unittest.TestCase):
                              (webpage.ROOT / "brand" / name).read_bytes(), name)
 
     def test_nothing_inline_that_the_security_policy_would_block(self):
-        self.assertNotRegex(self.html, r"<style|<script(?! src=)|\sstyle=|\son[a-z]+=")
+        for file, page in self.site.items():
+            self.assertNotRegex(page, r"<style|<script(?! src=)|\sstyle=|\son[a-z]+=", file)
 
 
 if __name__ == "__main__":

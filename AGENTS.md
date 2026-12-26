@@ -24,17 +24,18 @@
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
-  the jobs, the steps and the results. `page.py` writes `site/public/photoshop/`. See `docs/trying.md`.
+  the jobs, the steps and the results. `page.py` writes a page for each tool. See `docs/trying.md`.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
-- `site/` is openclone.sh: `template.html`, `tried.html` and `public/`. The `index.html` files in `public/` are
+- `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
+  `tried.html` (ten jobs of one tool) and `public/`. The `index.html` files and `sitemap.xml` in `public/` are
   generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
 - `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/upkeep.md`,
   `docs/safety.md`, `docs/trying.md`, `docs/engines.md` and `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
-- CI: `.github/workflows/alchemi.yml` reviews the code in each pull request into `main`. The tests
-  and the catalogue check don't run on pull requests, so run them before you push.
+- CI: `.github/workflows/tests.yml` runs the tests and the catalogue check on each pull request, on Linux, macOS and
+  Windows. `main` takes nothing without them. `alchemi.yml` reviews the code.
 - `.github/workflows/daily.yml` commits fresh facts to `main` every day. Pull before you start.
 
 ## Work tracking

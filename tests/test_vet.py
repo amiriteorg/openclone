@@ -2,6 +2,7 @@
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -93,7 +94,7 @@ class Isolation(unittest.TestCase):
 
     def test_the_scripts_are_valid(self):
         for name in ("host.sh", "guest.sh"):
-            subprocess.run(["bash", "-n", VET / name], check=True)
+            subprocess.run([shutil.which("bash"), "-n", VET / name], check=True)  # plain "bash" is another one on Windows
 
     def test_the_vms_are_confined(self):
         host = (VET / "host.sh").read_text()

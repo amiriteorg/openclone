@@ -186,6 +186,20 @@ dt span { font: 500 1rem var(--mono); letter-spacing: 0; color: var(--quiet); }
 .method { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding: clamp(3rem, 7vw, 6rem) var(--side); }
 .method h2 { grid-column: 1 / 5; padding-inline-end: 2rem; }
 .method div { grid-column: 5 / 11; display: grid; gap: 1rem; font-size: 1.125rem; }
+.facts { padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem); }
+.facts .method { padding-block: 0 clamp(2rem, 4vw, 3rem); }
+.facts .method h2 { font-size: 1.6rem; letter-spacing: -.03em; line-height: 1.2; }
+[aria-current="page"] { color: var(--ink) !important; }
+
+/* A field on a page of its own. */
+.offer > .drawing { max-inline-size: 15.5rem; justify-self: end; }
+.rows { border-block: 1px solid var(--line); }
+.alone { display: block; padding: .95rem var(--side); border-block-start: 1px solid var(--line); }
+.fields { padding: 1.75rem var(--side) clamp(3rem, 7vw, 5rem); border-block-start: 1px solid var(--line); }
+.fields h2 { font-size: 1.6rem; }
+.fields ul { columns: 17rem; column-gap: 3rem; margin-block-start: 1.1rem; }
+.fields li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .3rem; break-inside: avoid; }
+.fields span { flex: none; color: var(--quiet); font: 500 .875rem/1.7 var(--mono); }
 footer { display: flex; justify-content: space-between; gap: .6rem 3rem; padding: 1.35rem var(--side) 2rem; border-block-start: 1px solid var(--line); font-size: .95rem; }
 .lost { padding: clamp(4rem, 14vh, 9rem) var(--side); display: grid; gap: 1.25rem; justify-items: start; }
 
@@ -200,6 +214,7 @@ footer { display: flex; justify-content: space-between; gap: .6rem 3rem; padding
 }
 @media (max-width: 48rem) {
   .offer { grid-template-columns: 1fr; }
+  .offer > .drawing { max-inline-size: 11rem; justify-self: start; }
   .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pick { grid-template-columns: 1fr; min-block-size: 0; }
   .figure { padding: 1.25rem var(--side) 0; place-items: start; }
@@ -218,7 +233,8 @@ footer { display: flex; justify-content: space-between; gap: .6rem 3rem; padding
   footer { display: grid; }
 }
 @media (max-width: 34rem) {
-  nav div a:not(.pill) { display: none; }
+  nav div { gap: 1.1rem; }
+  nav div a:not(.pill):first-child { display: none; }
   .filters { gap: .35rem; }
   .filters button { padding: .28rem .6rem .28rem .45rem; font-size: .9rem; }
   .plan ol, .plan dl, .intro { grid-template-columns: 1fr; }
