@@ -5,6 +5,7 @@ A message is its length in 8 bytes, then JSON. {"run": "command"} runs it as the
 """
 
 import base64
+import hashlib
 import json
 import os
 import pathlib
@@ -29,14 +30,15 @@ def answer(message):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(base64.b64decode(message["data"]))
         os.chown(path, WHO, WHO)
-        return {"code": 0}
+        return {"code": 0, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     if "get" in message:
         path = pathlib.Path(message["get"])
         if not path.is_file():
             return {"code": 1, "out": base64.b64encode(b"There is no such file.").decode()}
         if path.stat().st_size > LARGEST:
             return {"code": 1, "out": base64.b64encode(b"That is too large for one piece. Use split.").decode()}
-        return {"code": 0, "data": base64.b64encode(path.read_bytes()).decode()}
+        data = path.read_bytes()
+        return {"code": 0, "sha256": hashlib.sha256(data).hexdigest(), "data": base64.b64encode(data).decode()}
     # The output goes to a file, so that a program left running in the background doesn't hold the answer up.
     with open("/run/desk/out", "wb") as out:
         try:

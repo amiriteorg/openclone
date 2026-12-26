@@ -71,6 +71,13 @@ def talk(machine, job, message):
     return json.loads(done[8:])
 
 
+def whole(data, reply):
+    """A bad memory chip once changed a file on its way, and nothing said so."""
+    if hashlib.sha256(data).hexdigest() != reply["sha256"]:
+        raise SystemExit("The file changed on the way. Test the machine's memory.")
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("machine")
@@ -99,7 +106,8 @@ def main():
     elif args.what == "close":
         talk(args.machine, job, {"stop": True})
     elif args.what == "put":
-        talk(args.machine, job, {"put": args.rest[1], "data": base64.b64encode(pathlib.Path(args.rest[0]).read_bytes()).decode()})
+        data = pathlib.Path(args.rest[0]).read_bytes()
+        whole(data, talk(args.machine, job, {"put": args.rest[1], "data": base64.b64encode(data).decode()}))
     else:
         if args.what == "see":
             shown = talk(args.machine, job, {"run": "import -window root -quality 85 /run/desk/see.jpg"})
@@ -107,7 +115,7 @@ def main():
         if args.what in ("see", "get"):
             shown = talk(args.machine, job, {"get": args.rest[0]})
             if "data" in shown:
-                pathlib.Path(args.rest[1]).write_bytes(base64.b64decode(shown["data"]))
+                pathlib.Path(args.rest[1]).write_bytes(whole(base64.b64decode(shown["data"]), shown))
         else:
             shown = talk(args.machine, job, {"run": " ".join(args.rest), "seconds": args.seconds})
         sys.stdout.write(base64.b64decode(shown.get("out", "")).decode(errors="replace"))

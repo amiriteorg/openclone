@@ -1,12 +1,15 @@
 """What is tried is pinned and free to use, and the page says what the results say."""
 
+import base64
 import copy
+import hashlib
 import pathlib
 import re
 import sys
 import tempfile
 import tomllib
 import unittest
+import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts/try"))
@@ -67,6 +70,20 @@ class Plans(unittest.TestCase):
         largest = int(re.search(r"^LARGEST = ([\d_]+)", (ROOT / "scripts/try/ears.py").read_text(), re.M)[1])
         self.assertIn("1 << 28", (ROOT / "scripts/vet/host.sh").read_text())
         self.assertLess(largest * 4 / 3 + 100, 1 << 28)
+
+    def test_a_file_that_changed_on_the_way_is_noticed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = pathlib.Path(folder) / "file"
+            file.write_bytes(b"whole")
+            for arrived, stops in ((b"whole", False), (b"whule", True)):
+                reply = {"code": 0, "sha256": hashlib.sha256(arrived).hexdigest(), "data": base64.b64encode(b"whole").decode()}
+                for what, rest in (("put", [str(file), "/there"]), ("get", ["/there", str(file)])):
+                    with (unittest.mock.patch.object(desk, "talk", return_value=reply),
+                          unittest.mock.patch.object(sys, "argv", ["desk.py", "root@machine", "photoshop", "gimp", what, *rest])):
+                        if stops:
+                            self.assertRaisesRegex(SystemExit, "changed on the way", desk.main)
+                        else:
+                            self.assertFalse(desk.main())
 
 
 class Page(unittest.TestCase):
