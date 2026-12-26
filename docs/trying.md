@@ -1,0 +1,61 @@
+# How programs are tried
+
+Reading about a program doesn't show whether it does the job. So for the tools people ask about most, we do ten
+of their jobs in the open programs and look at what comes out.
+
+## The rules
+
+1. **Pick ten jobs people pay the tool for.** Take them from the maker's own pages, and link each one.
+2. **Write down what has to come out, before any program is started.** It can be checked by looking at a file or a
+   screen. Afterwards it isn't changed to fit a result.
+3. **Use the program like a person.** Only its window, with mouse, keyboard and pen. No scripts and no command
+   line. Its official manual is allowed.
+4. **Use it as it is downloaded,** without plug-ins.
+5. **Measure with other software.** `check.py` reads the saved files. A program doesn't judge its own work.
+6. **Do it twice.** The steps are written down and run again from a fresh start. The pictures come from that run.
+7. **Look before you say no.** Try up to three ways, and link the page that confirms it.
+
+| Verdict | Means |
+| --- | --- |
+| Yes | All of what had to come out did |
+| Partly | A part is missing, or it took a second program |
+| No | The job can't be done |
+
+An AI does the work, and it isn't an expert in these programs. So a page says so, and shows the pictures for
+people to judge. Tell us when you know a better way, and we'll try it.
+
+## Where it runs
+
+In the same throwaway virtual machines as the [security check](safety.md), after the project passed it:
+
+1. **One downloads** the programs and the test pictures and compares their checksums. It starts none of them.
+2. **The next has a desktop and no network card.** The programs run there. Commands and pictures go through one
+   line to the outside. A program that is up to no good reaches nobody, and the machine is thrown away.
+
+There is no graphics card in it, so we don't say how fast a program is.
+
+## Trying a tool
+
+You need the machine from [safety.md](safety.md), set up once.
+
+```sh
+python3 scripts/try/desk.py root@machine photoshop gimp fetch       # downloads, once
+python3 scripts/try/desk.py root@machine photoshop gimp open        # a clean desktop, for at most 12 hours
+python3 scripts/try/desk.py root@machine photoshop gimp put tried/photoshop/gimp.sh /home/person/steps.sh
+python3 scripts/try/desk.py root@machine photoshop gimp run '. ~/steps.sh; web' --seconds 600
+python3 scripts/try/desk.py root@machine photoshop gimp see screen.jpg
+python3 scripts/try/desk.py root@machine photoshop gimp close
+```
+
+| File | Has |
+| --- | --- |
+| `tried/photoshop.toml` | The jobs, the programs and the test pictures, with checksums |
+| `tried/photoshop/prepare.sh` | What is made from the test pictures before anything starts |
+| `tried/photoshop/gimp.sh` | The steps in GIMP, one function for each job. The others have one too |
+| `tried/photoshop/check.py` | The measurements |
+| `tried/photoshop/results.toml` | The verdicts and notes |
+
+Then `python3 scripts/try/page.py` writes the page in `site/public/photoshop`.
+
+Test pictures must be free for everybody: CC0, or a licence that allows changes and business use. Use no
+pictures of people.

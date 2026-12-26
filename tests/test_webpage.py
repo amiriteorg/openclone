@@ -50,12 +50,13 @@ class Page(unittest.TestCase):
 
     def test_search_engines_get_every_page_and_no_link_inside_the_site_is_dead(self):
         listed = re.findall(r"<loc>https://openclone\.sh/(.*?)</loc>", self.site[webpage.PUBLIC / "sitemap.xml"])
+        tried = {webpage.PUBLIC / tool / "index.html" for tool in webpage.TRIED}  # scripts/try/page.py writes these
         self.assertEqual({webpage.PUBLIC / page / "index.html" for page in listed},
-                         {file for file in self.site if file.suffix == ".html"})
-        for file, page in self.site.items():
+                         {file for file in self.site if file.suffix == ".html"} | tried)
+        for file, page in [*self.site.items(), *((file, file.read_text()) for file in tried)]:
             for link in re.findall(r'(?:href|src)="/([^"#]*)[^"]*"', page):
                 target = webpage.PUBLIC / link
-                self.assertTrue(target.is_file() or target / "index.html" in self.site, f"{file}: /{link}")
+                self.assertTrue(target.is_file() or target / "index.html" in [*self.site, *tried], f"{file}: /{link}")
 
     def test_where_a_project_runs_reads_as_a_sentence(self):
         for places, text in (("mac", "Runs on Mac"), ("mac windows linux", "Runs on Mac, Windows and Linux"),
@@ -75,6 +76,14 @@ class Page(unittest.TestCase):
     def test_every_asterisk_leads_to_the_explanation(self):
         self.assertIn('class="star" href="#creative-commons"', self.html)
         self.assertIn('<p id="creative-commons">* ', self.html)
+
+    def test_a_tool_that_was_tried_leads_to_its_page(self):
+        links = set(re.findall(r'<a href="/([a-z-]+)/">See ten of its jobs', self.html))
+        self.assertEqual(links, webpage.TRIED)
+        names = webpage.tried(self.rows)
+        self.assertEqual(set(re.findall(r'<a href="/([a-z-]+)/">', names)), webpage.TRIED)
+        self.assertIn(names, self.html)
+        self.assertIn(names, self.site[webpage.PUBLIC / "about" / "index.html"])
 
     def test_a_drawing_is_solid_as_far_as_its_category_is_covered(self):
         groups = re.findall(r'<details.*?<span class="count">(\d+) of (\d+)</span>.*?data-edge="(\d+)".*?'

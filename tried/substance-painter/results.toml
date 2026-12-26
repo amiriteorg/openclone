@@ -1,0 +1,46 @@
+# What came out of the ten jobs. A person or an AI looked at every result. docs/trying.md has the words.
+day = 2026-12-26
+said = "TextureCraft did nine of the ten jobs as well as we asked, and ArmorPaint did five. The others worked in part. Neither of them loads the texture that is inside a GLB file."
+
+# What the pictures show. The files are in site/public/substance-painter, and pictures.sh makes them.
+[views]
+open = { result = "The light robot", window = "In the program", bare = "Without a UV map" }
+bake = { result = "In Blender", window = "In the program" }
+material = { result = "In Blender", window = "In the program" }
+wear = { result = "In Blender", near = "Enlarged", more = "With more wear", window = "In the program" }
+paint = { result = "In Blender", stroke = "One stroke, pressed harder and harder", seam = "Across the seam", window = "In the program" }
+sign = { result = "In Blender", near = "Enlarged", window = "In the program" }
+line = { result = "In Blender", window = "In the program" }
+mend = { result = "In Blender", opened = "When it was opened", window = "In the program" }
+later = { result = "In Blender", window = "In the program" }
+export = { result = "In Blender", window = "In the program" }
+
+# What the program started from.
+[before]
+open = { note = "The light robot, made for this test." }
+bake = { name = "The fine robot", note = "Its details have to show on the light one, which has flat sides." }
+mend = { note = "The finished texture, with a scratch." }
+
+[programs.texturecraft]
+open = { verdict = "yes", note = "Both files come in upright and in the same size, with three sets of textures. It made the missing UV map without being asked. On Linux it needs a desktop with a window for choosing files, which most have." }
+bake = { verdict = "yes", note = "Rivets, slits and edges are clear. The rivets failed until we allowed a larger distance between the two models." }
+material = { verdict = "yes", note = "Car paint, brushed steel and textured plastic come with it. The red became teal afterwards, and the grain got finer." }
+wear = { verdict = "yes", note = "It finds edges and hollows by itself, and the amounts were changed later. Some of the wear runs in long straight streaks." }
+paint = { verdict = "yes", note = "The pressure of the pen works without any setting. One stroke has colour, roughness and height. Enlarged, there is a tiny notch at the seam." }
+sign = { verdict = "yes", note = "It looks round on the belly, and it was moved, turned and made smaller. With two other ways of laying it on, the clear background turned black." }
+line = { verdict = "yes", note = "The stripe follows its points. When it was closed, it had a gap on each side of the head. A click on the line at each gap closed it." }
+mend = { verdict = "partly", note = "It doesn't load the texture inside a GLB file, which its makers know. We took the pictures out with other software. After that, the Clone tool removed the scratch." }
+later = { verdict = "yes", note = "The lowest layer went from blue to red after opening the project again. With 4096 points the strokes are drawn anew, and their edges are clean." }
+export = { verdict = "yes", note = "It packs the pictures as Unreal and glTF want them. In Blender the robot looks as it did in the program. We had no Unreal Engine to try them in." }
+
+[programs.armorpaint]
+open = { verdict = "partly", note = "Both files come in upright and in the same size. The FBX file gets three sets of textures, but the GLB file gets one for the whole robot. It offers to make the missing UV map." }
+bake = { verdict = "partly", note = "Rivets, slits and edges are clear, but small dark dashes stay under the head and along the rings. We had to bake each part by itself. ArmorPaint crashed each time we deleted the other parts." }
+material = { verdict = "partly", note = "It comes without ready-made materials. We built the paint, the steel and the rubber from its nodes, and could change the colour and the grain afterwards." }
+wear = { verdict = "yes", note = "It finds edges and hollows in the maps it baked, but we had to build the effect ourselves. Enlarged, there are fine stripes around the slits." }
+paint = { verdict = "yes", note = "One stroke has colour, roughness and height, and crosses the seam without a gap. The height is saved in a picture of its own, so it doesn't show in Blender." }
+sign = { verdict = "yes", note = "It looks round on the belly, and it was moved, turned and made smaller. With 1024 points, its edge has small steps." }
+line = { verdict = "yes", note = "The stripe has the same width all the way around the head. When a point moves, the stripe follows." }
+mend = { verdict = "partly", note = "It doesn't load the texture inside a GLB file. We took the pictures out with other software. After that, the Clone tool removed the scratch." }
+later = { verdict = "partly", note = "The lowest layer went from teal to yellow after opening the project again. With 4096 points, the strokes painted by hand are only blown up. Materials do get sharper." }
+export = { verdict = "yes", note = "It has a setting for Unreal, and we made one for glTF. In Blender the robot looks as it did in the program, with darker steel. We had no Unreal Engine to try them in." }

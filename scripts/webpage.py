@@ -44,6 +44,7 @@ WHERE = {"mac": "on Mac", "windows": "on Windows", "linux": "on Linux", "ios": "
          "vr": "in VR", "web": "in the browser", "device": "as a device or system of its own"}
 LINES = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"'
 START = "photoshop"  # the tool that is open when the page loads
+TRIED = {file.parent.name for file in (ROOT / "tried").glob("*/results.toml")}  # scripts/try/page.py writes their pages
 
 
 def link(project, more=""):
@@ -68,6 +69,11 @@ def runs(places, names):
     if "device" in places:
         return "Its own device or system" + (f", with software for {listing(where)}" if where else "")
     return "Runs " + (f"on {listing(where)}" if systems else "in the browser")
+
+
+def tried(tools):
+    """The tools whose jobs were done in open programs, each with a link to what came out."""
+    return listing([f'<a href="/{t["id"]}/">{escape(t["name"])}</a>' for t in tools if t["id"] in TRIED])
 
 
 def shapes(names):
@@ -139,6 +145,8 @@ def answer(tool, projects, tag):
         text.append("Also " + ", ".join(others))
     if plan(tool, projects):
         text.append("Our plan: " + plan(tool, projects))
+    if tool["id"] in TRIED:
+        text.append(f'<a href="/{tool["id"]}/">See ten of its jobs done in open programs</a>')
     lines = "".join(f"<p>{line}</p>" for line in text)
     proof = f' <a href="{escape(tool["source"])}">Source</a>' if tool["source"] else ""
     note = f'<p class="note">{escape(tool["note"])}{proof}</p>' if tool["note"] else ""
@@ -227,7 +235,7 @@ def field(key, categories, inside, projects, tag):
 
 
 def sitemap(categories, changed):
-    pages = ["/", "/about/", *map(path, categories)]
+    pages = ["/", "/about/", *(f"/{tool}/" for tool in sorted(TRIED)), *map(path, categories)]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{ADDRESS.rstrip('/')}{page}</loc><lastmod>{changed}</lastmod></url>\n" for page in pages)
             + "</urlset>\n")
@@ -241,7 +249,8 @@ def site(projects, categories, rows, queue, tag, creative, names):
     inside = {key: [t for t in rows if t["category"] == key] for key in categories}
     changed = max(p["fetched"] for p in projects.values())
     made = {PUBLIC / "index.html": render(projects, categories, rows, queue, tag, names),
-            PUBLIC / "about" / "index.html": fill("about.html", projects=f"{len(projects):,}", checked=day(changed)),
+            PUBLIC / "about" / "index.html": fill("about.html", projects=f"{len(projects):,}", checked=day(changed),
+                                                    tried=tried(rows)),
             PUBLIC / "sitemap.xml": sitemap(categories, changed)}
     for key in categories:
         made[PUBLIC / path(key).strip("/") / "index.html"] = field(key, categories, inside, projects, tag)
@@ -269,7 +278,7 @@ def render(projects, categories, rows, queue, tag, names):
     places = [f'<option value="{place}" data-about="{WHERE[place]}">{name}</option>' for place, name in names.items()]
     start = next(t for t in rows if t["id"] == START)
     return fill(
-        "template.html", tools=len(rows), projects=f"{len(projects):,}", covered=counts["covered"],
+        "template.html", tried=tried(rows), tools=len(rows), projects=f"{len(projects):,}", covered=counts["covered"],
         checked=day(max(p["fetched"] for p in projects.values())), shapes=shapes(dict.fromkeys([*categories, *map(picture, starts)])),
         filters="\n".join(filters), places="\n".join(places),
         pick=picked(start, categories[start["category"]], inside[start["category"]], projects, tag),

@@ -1,0 +1,177 @@
+# Ten jobs people do in Photoshop, done in open alternatives. docs/trying.md explains how, and what the words mean.
+# "done" was written on 25 December 2026, before any of the programs was started.
+tool = "photoshop"
+title = "Ten Photoshop jobs"
+
+[[jobs]]
+id = "psd"
+does = "Work with a Photoshop file"
+done = "Adobe's sample file opens with its layers, text, masks and effects, and looks like the picture Photoshop saved inside it. The text can be changed. Saved as PSD again, another program still finds the text, the layers and their settings."
+source = "https://www.adobe.com/creativecloud/file-types/image/raster/psd-file.html"
+uses = ["layer-types", "layer-comps"]
+
+[[jobs]]
+id = "cut-out"
+does = "Cut out an animal with fur"
+done = "The whole fox stands on an empty background. Its fur has soft edges without a rim of the old background, and the cut can still be corrected with a mask."
+source = "https://www.adobe.com/learn/photoshop/web/pro-masking-composite-composition"
+uses = ["fox"]
+
+[[jobs]]
+id = "combine"
+does = "Put two pictures together"
+done = "The cut-out fox stands in another landscape, smaller and turned the other way, with a shadow on a layer of its own that darkens the ground. Each piece can still be moved."
+source = "https://www.adobe.com/products/photoshop.html"
+uses = ["fox", "plain"]
+
+[[jobs]]
+id = "remove"
+does = "Remove something from a photo"
+done = "The fox in the snow is gone. Seen at full size, nobody would say where it was: no smear, no copied patch, and the edge of the snow goes on."
+source = "https://www.adobe.com/learn/photoshop/web/remove-people-photoshop-remove-tool"
+uses = ["snow-fox"]
+
+[[jobs]]
+id = "light"
+does = "Correct light and colour, and change your mind later"
+done = "A dark photo gets brighter and warmer without touching the photo itself. After saving, closing and opening it again, the correction can still be changed, and hiding it gives back the exact photo."
+source = "https://www.adobe.com/products/photoshop/adjustment-layers.html"
+uses = ["three-horses"]
+
+[[jobs]]
+id = "raw"
+does = "Develop a raw photo"
+done = "Raw files from five common cameras open. In Canon's, exposure and white balance can be set before it becomes a picture, with 16 bits for each colour, and the grey squares of the colour chart come out grey."
+source = "https://www.adobe.com/creativecloud/file-types/image/raw.html"
+uses = ["canon", "canon-new", "nikon", "sony", "fuji"]
+
+[[jobs]]
+id = "paint"
+does = "Paint with a pen"
+done = "With a drawing tablet, a harder press makes a wider stroke. A brush with a texture, a soft one and one that mixes colours are there, and the picture can be painted on several layers."
+source = "https://www.adobe.com/products/photoshop/brushes.html"
+uses = []
+
+[[jobs]]
+id = "text"
+does = "Set text with effects"
+done = "A headline has an outline and a shadow, and a paragraph runs in a box. After saving, closing and opening the file, the words can be changed, and outline and shadow follow by themselves."
+source = "https://www.adobe.com/products/photoshop/drop-shadow.html"
+uses = ["plain"]
+
+[[jobs]]
+id = "web"
+does = "Straighten, crop and save for the web"
+done = "A photo that hangs 3 degrees to one side is level to within half a degree. It is cut to 3:2, 1600 points wide, and saved as a JPEG under 300 KB whose size is shown before saving."
+source = "https://www.adobe.com/learn/photoshop/web/photo-editor"
+uses = ["horse"]
+
+[[jobs]]
+id = "print"
+does = "Prepare a picture for printing"
+done = "The photo is turned into the four printing inks with the profile of a print shop, and the screen shows how it will look. The amounts of ink can be read. The saved TIFF has four inks and carries the profile."
+source = "https://www.adobe.com/products/photoshop/color-picker.html"
+uses = ["fox"]
+
+[programs.gimp]
+name = "GIMP"
+version = "3.2.8"
+start = "GIMP-3.2.8-x86_64.AppImage"
+files = [{ name = "GIMP-3.2.8-x86_64.AppImage", sha256 = "8b43dc23e58a1b66ace9dd6d4d5f7e8532f3398e6109f95a1ec0b6ad036aa250", url = "https://mirrors.dotsrc.org/gimp/pub/gimp/v3.2/linux/GIMP-3.2.8-x86_64.AppImage" }]  # a mirror of download.gimp.org, with its checksum
+packages = ["darktable"]
+
+[programs.krita]
+name = "Krita"
+version = "5.3.5"
+start = "krita-5.3.5-x86_64.AppImage"
+files = [{ name = "krita-5.3.5-x86_64.AppImage", sha256 = "05bfa8e17d61c5f626842892f48c9074503708d1ddd1d87ad841dd2d2af19fa8", url = "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-x86_64.AppImage" }]
+
+[programs.photocraft]
+name = "PhotoCraft"
+version = "0.24.6"
+start = "photocraft-0.24.6-linux-x86_64.AppImage"
+files = [{ name = "photocraft-0.24.6-linux-x86_64.AppImage", sha256 = "997155e6c0eeec84b90011f5d2e409414d730b9e62dc17b203ffb18edcb899fa", url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.AppImage" }]
+
+[material.layer-types]
+file = "layer-types.psd"
+by = "Adobe, MIT licence"
+page = "https://github.com/adobe-photoshop/generator-assets/blob/c6873deebc995e91fa1df180337feabce0c09845/test/resources/all-layer-types.psd"
+url = "https://raw.githubusercontent.com/adobe-photoshop/generator-assets/c6873deebc995e91fa1df180337feabce0c09845/test/resources/all-layer-types.psd"
+sha256 = "f3e988900c1b1b35239f4b8d265bfa56941bb1ef4c7d38c4fbc55d08612b5a86"
+
+[material.layer-comps]
+file = "layer-comps.psd"
+by = "Adobe, MIT licence"
+page = "https://github.com/AdobeDocs/photoshop-api-docs/blob/e2db743319404d2ffa7b25f9c0b6eb96a8aaa109/sample_files/Layer%20Comps.psd"
+url = "https://raw.githubusercontent.com/AdobeDocs/photoshop-api-docs/e2db743319404d2ffa7b25f9c0b6eb96a8aaa109/sample_files/Layer%20Comps.psd"
+sha256 = "32ae096f868f4fb3f48fb32ff5aff3a0cbaeb733955e663cc43638b619c6fb01"
+
+[material.fox]
+file = "fox.jpg"
+by = "Ray Hennessy, CC0"
+page = "https://commons.wikimedia.org/wiki/File:Red_fox_gazing_in_the_direction_of_the_setting_sun.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/5/5b/Red_fox_gazing_in_the_direction_of_the_setting_sun.jpg"
+sha256 = "5753f72a6fe8a919f8f92fc0dbf758a05a98fdb2c83847eaf0e431b845410760"
+
+[material.snow-fox]
+file = "snow-fox.jpg"
+by = "Peter Cooper Jr., CC0"
+page = "https://commons.wikimedia.org/wiki/File:Red_fox_in_yard,_Charlton_MA_2025-12-26.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/3/37/Red_fox_in_yard%2C_Charlton_MA_2025-12-26.jpg"
+sha256 = "74f376dbf8ccb387711e4093ac445518d99029f05d972b9f9bdfe88a60d1f3bd"
+
+[material.plain]
+file = "plain.jpg"
+by = "Christal Yuen, CC0"
+page = "https://commons.wikimedia.org/wiki/File:Ponies_grazing_on_an_Icelandic_plain_(Unsplash).jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/3/3f/Ponies_grazing_on_an_Icelandic_plain_%28Unsplash%29.jpg"
+sha256 = "8d6cf3236c43737260aff682d0732da3fb972314eb29478b56c2f0897698ddf1"
+
+[material.three-horses]
+file = "three-horses.jpg"
+by = "Fabian Burghardt, CC0"
+page = "https://commons.wikimedia.org/wiki/File:Three_graceful_horses_(Unsplash).jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/e/ed/Three_graceful_horses_%28Unsplash%29.jpg"
+sha256 = "56b07a58ef6d9854eb43d5ed2af34fe85c9577fbd833a20046f75ac4e1fca77d"
+
+[material.horse]
+file = "horse.jpg"
+by = "Benny Jackson, CC0. Turned by 3 degrees for the test"
+page = "https://commons.wikimedia.org/wiki/File:Horse_in_a_snowy_field_in_close-up_(Unsplash).jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/7/75/Horse_in_a_snowy_field_in_close-up_%28Unsplash%29.jpg"
+sha256 = "40fbb7308f36860069a77e657c9290a41b8cdd9967e75ba54f92c2573fb39b7e"
+
+[material.canon]
+file = "canon-5d-mark-4.cr2"
+by = "raw.pixls.us, CC0"
+page = "https://raw.pixls.us/"
+url = "https://raw.pixls.us/getfile.php/980/nice/Canon%20-%20EOS%205D%20Mark%20IV%20-%20RAW%20%283:2%29.CR2"
+sha256 = "85bfec149261ffbae90797e45caae5e204e1e61ac62b92783925b5ee0f267d76"
+
+[material.canon-new]
+file = "canon-r6-mark-2.cr3"
+by = "raw.pixls.us, CC0"
+page = "https://raw.pixls.us/"
+url = "https://raw.pixls.us/getfile.php/6409/nice/Canon%20-%20EOS%20R6%20Mark%20II%20-%203:2.cr3"
+sha256 = "409eb724212abde94e18fbd3170abf3264951fab13384c36cbf6fb4f22ea4201"
+
+[material.nikon]
+file = "nikon-z6-2.nef"
+by = "raw.pixls.us, CC0"
+page = "https://raw.pixls.us/"
+url = "https://raw.pixls.us/getfile.php/4160/nice/Nikon%20-%20Z%206_2%20-%2014bit%2014bit%20compressed%20%28Lossless%29%20%283:2%29.NEF"
+sha256 = "1b67d15817dbd4143a1f1089e2f09e319a2a2327c124e2643284509dd7621030"
+
+[material.sony]
+file = "sony-a7-3.arw"
+by = "raw.pixls.us, CC0"
+page = "https://raw.pixls.us/"
+url = "https://raw.pixls.us/getfile.php/2414/nice/Sony%20-%20ILCE-7M3%20-%2014bit%2014bit%20compressed%20%283:2%29.ARW"
+sha256 = "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+
+[material.fuji]
+file = "fuji-x-t4.raf"
+by = "raw.pixls.us, CC0"
+page = "https://raw.pixls.us/"
+url = "https://raw.pixls.us/getfile.php/3914/nice/Fujifilm%20-%20X-T4%20-%2014bit%2014bit%20lossless%20compressed%20%283:2%29.RAF"
+sha256 = "07ea642656074834ffe5c661870a612ffa2e80fc1218a05166ee966bbe5f6fae"
