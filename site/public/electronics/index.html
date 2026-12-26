@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Written by scripts/catalogue.py. Edit site/field.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source alternatives to Cadence, Altium Designer, Vivado and more | openclone</title>
+<meta name="description" content="13 of these 26 paid tools have an open source alternative that does the job. 2 more have one that is new, falls short or is hardly looked after, and 11 have nothing open that does it all.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/electronics/">
+<meta property="og:title" content="Open source alternatives to Cadence, Altium Designer, Vivado and more">
+<meta property="og:description" content="13 of these 26 paid tools have an open source alternative that does the job. 2 more have one that is new, falls short or is hardly looked after, and 11 have nothing open that does it all.">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/electronics/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="d-electronics" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="heavy" d="M78 46h44a2 2 0 0 1 2 2v44a2 2 0 0 1 -2 2h-44a2 2 0 0 1 -2 -2v-44a2 2 0 0 1 2 -2ZM81 53a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM70 52L76 52M124 52L130 52M82 40L82 46M82 94L82 100M70 59.2L76 59.2M124 59.2L130 59.2M89.2 40L89.2 46M89.2 94L89.2 100M70 66.4L76 66.4M124 66.4L130 66.4M96.4 40L96.4 46M96.4 94L96.4 100M70 73.6L76 73.6M124 73.6L130 73.6M103.6 40L103.6 46M103.6 94L103.6 100M70 80.8L76 80.8M124 80.8L130 80.8M110.8 40L110.8 46M110.8 94L110.8 100M70 88L76 88M124 88L130 88M118 40L118 46M118 94L118 100M70 52L59.5 52L32.5 25L24 25M130 59.2L143.5 59.2L159.7 43L176 43M70 66.4L53.5 66.4L48.1 61L24 61M130 73.6L146.5 73.6L151.9 79L176 79M70 80.8L56.5 80.8L40.3 97L24 97M130 88L140.5 88L167.5 115L176 115M21 25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM173 25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM21 43a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM173 43a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM21 61a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM173 61a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM21 79a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM173 79a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM21 97a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM173 97a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM21 115a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM173 115a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM82 100L82 110L67.5 116L67.5 125M89.2 40L89.2 30L80.5 24L80.5 15M96.4 100L96.4 110L93.5 116L93.5 125M103.6 40L103.6 30L106.5 24L106.5 15M110.8 100L110.8 110L119.5 116L119.5 125M118 40L118 30L132.5 24L132.5 15"/><path class="fine" d="M89 58h22a1 1 0 0 1 1 1v22a1 1 0 0 1 -1 1h-22a1 1 0 0 1 -1 -1v-22a1 1 0 0 1 1 -1ZM130 52L140.5 52L167.5 25L176 25M70 59.2L56.5 59.2L40.3 43L24 43M130 66.4L146.5 66.4L151.9 61L176 61M70 73.6L53.5 73.6L48.1 79L24 79M130 80.8L143.5 80.8L159.7 97L176 97M70 88L59.5 88L32.5 115L24 115M82 40L82 30L67.5 24L67.5 15M65.1 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM65.1 128a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM78.1 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM89.2 100L89.2 110L80.5 116L80.5 125M78.1 128a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM96.4 40L96.4 30L93.5 24L93.5 15M91.1 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM91.1 128a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM104.1 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM103.6 100L103.6 110L106.5 116L106.5 125M104.1 128a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM110.8 40L110.8 30L119.5 24L119.5 15M117.1 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM117.1 128a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM130.1 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0ZM118 100L118 110L132.5 116L132.5 125M130.1 128a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/></g>
+</defs></svg>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+<div class="offer">
+<div>
+<h1>Electronics and power</h1>
+<p>13 of these 26 paid tools have an open source alternative that does the job. 2 more have one that is new, falls short or is hardly looked after, and 11 have nothing open that does it all.</p>
+</div>
+<svg class="drawing" viewBox="0 0 200 140" data-edge="100" aria-hidden="true"><g class="dots"><use href="#d-electronics"/></g><svg width="100" height="140" viewBox="0 0 100 140"><use href="#d-electronics"/></svg><path class="lamp" d="M100 4V136"/></svg>
+</div>
+</header>
+<main>
+<ul class="rows">
+<li id="altium" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Altium Designer</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/KiCad/kicad-source-mirror" data-on="mac windows linux">KiCad</a>, GPL-3.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/tangency-labs/pcbcraft" data-on="mac windows linux web">PCBCraft</a> (new), <a href="https://github.com/fritzing/fritzing-app" data-on="mac windows linux">Fritzing</a></p></div></li>
+<li id="pspice" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>OrCAD PSpice and Multisim</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/ra3xdh/qucs_s" data-on="mac windows linux">Qucs-S</a>, GPL-2.0. Runs on Mac, Windows and Linux</p></div></li>
+<li id="hfss" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>HFSS and CST</h3><span class="state">Missing</span><div><p class="note">The solvers exist. Drawing an antenna and reading the result in one app is missing.</p><p>Closest: <a href="https://github.com/NanoComp/meep" data-on="mac linux">Meep</a>, GPL-2.0. Runs on Mac and Linux</p><p>Also <a href="https://github.com/thliebig/openEMS" data-on="mac windows linux">openEMS</a>, <a href="https://github.com/awslabs/palace" data-on="mac linux">Palace</a></p><p>Our plan: Build it</p></div></li>
+<li id="eplan" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>EPLAN Electric</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/qelectrotech/qelectrotech-source-mirror" data-on="mac windows linux">QElectroTech</a>, GPL-2.0. Runs on Mac, Windows and Linux</p></div></li>
+<li id="cadence" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Cadence and Synopsys</h3><span class="state">Missing</span><div><p class="note">A digital chip can be made with these on older processes. The newest ones, and one app for it all, are out of reach.</p><p>Closest: <a href="https://github.com/YosysHQ/yosys" data-on="mac windows linux">Yosys</a>, ISC. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/The-OpenROAD-Project/OpenROAD" data-on="linux">OpenROAD</a>, <a href="https://github.com/KLayout/klayout" data-on="mac windows linux">KLayout</a>, <a href="https://github.com/RTimothyEdwards/magic" data-on="mac linux">Magic</a>, <a href="https://github.com/StefanSchippers/xschem" data-on="windows linux">Xschem</a></p><p>Our plan: Build it</p></div></li>
+<li id="vivado" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Vivado and Quartus</h3><span class="state">Missing</span><div><p class="note">It works for Lattice, Gowin and a few other chips. The large AMD and Intel ones need the maker&#x27;s own tool.</p><p>Closest: <a href="https://github.com/YosysHQ/yosys" data-on="mac windows linux">Yosys</a>, ISC. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/FPGAwars/icestudio" data-on="mac windows linux">Icestudio</a>, <a href="https://github.com/YosysHQ/nextpnr" data-on="mac windows linux">nextpnr</a></p><p>Our plan: Build it</p></div></li>
+<li id="labview" data-state="almost" data-on="windows linux"><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>LabVIEW</h3><span class="state">Almost covered: new or unfinished</span><div><p class="note">LabFlow opens files made in LabVIEW. It is made for the Mac, and nobody has tested its Windows version. Benchloom runs on Windows and calls itself early.</p><p>Try <a href="https://github.com/criscrafter/benchloom" data-on="windows linux">Benchloom</a> (new), AGPL-3.0. Runs on Windows and Linux</p><p>Also <a href="https://github.com/AKamaly/LabFlow" data-on="mac windows linux">LabFlow</a> (quiet, new), <a href="https://github.com/MyLibreLab/MyLibreLab" data-on="mac windows linux">MyLibreLab</a></p><p>Our plan: Help <a href="https://github.com/criscrafter/benchloom">Benchloom</a></p></div></li>
+<li id="canoe" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>CANoe and CANalyzer</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/ecubus/EcuBus-Pro" data-on="mac windows linux">EcuBus-Pro</a>, Apache-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/collin80/SavvyCAN" data-on="mac windows linux">SavvyCAN</a></p></div></li>
+<li id="keil" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Keil MDK and IAR</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/platformio/platformio-core" data-on="mac windows linux">PlatformIO</a>, Apache-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/github0null/eide" data-on="mac windows linux">Embedded IDE</a></p></div></li>
+<li id="flux" data-state="covered" data-on="mac windows linux web"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Flux</h3><span class="state">Covered</span><div><p class="note">tscircuit and atopile describe a board in code. Kelvin draws it.</p><p>Try <a href="https://github.com/atopile/atopile" data-on="mac windows linux">atopile</a>, MIT. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/tscircuit/tscircuit" data-on="mac windows linux web">tscircuit</a>, <a href="https://github.com/hridaya423/kelvin" data-on="mac windows linux">Kelvin</a> (new)</p></div></li>
+<li id="proteus" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Proteus and Wokwi</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/Arcachofo/SimulIDE-dev" data-on="mac windows linux">SimulIDE</a>, AGPL-3.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/pfalstad/circuitjs1" data-on="web">CircuitJS</a>, <a href="https://github.com/wokwi/avr8js" data-on="mac windows linux web">avr8js</a></p></div></li>
+<li id="keysight-ads" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Keysight ADS and AWR</h3><span class="state">Missing</span><div><p>Closest: <a href="https://github.com/ra3xdh/qucs_s" data-on="mac windows linux">Qucs-S</a>, GPL-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/scikit-rf/scikit-rf" data-on="mac windows linux">scikit-rf</a>, <a href="https://github.com/thliebig/openEMS" data-on="mac windows linux">openEMS</a></p><p>Our plan: Build it</p></div></li>
+<li id="lumerical" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Ansys Lumerical and RSoft</h3><span class="state">Missing</span><div><p class="note">The solvers exist, for programmers.</p><p>Closest: <a href="https://github.com/NanoComp/meep" data-on="mac linux">Meep</a>, GPL-2.0. Runs on Mac and Linux</p><p>Also <a href="https://github.com/gdsfactory/gdsfactory" data-on="mac windows linux">gdsfactory</a>, <a href="https://github.com/ymahlau/fdtdx" data-on="mac windows linux">FDTDX</a></p><p>Our plan: Build it</p></div></li>
+<li id="j-link" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>SEGGER J-Link and TRACE32</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/probe-rs/probe-rs" data-on="mac windows linux">probe-rs</a>, Apache-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/openocd-org/openocd" data-on="mac windows linux">OpenOCD</a>, <a href="https://github.com/blackmagic-debug/blackmagic" data-on="mac windows linux device">Black Magic Probe</a> (stopped)</p></div></li>
+<li id="saleae" data-state="almost" data-on="mac windows linux device"><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Saleae Logic</h3><span class="state">Almost covered: hardly looked after</span><div><p>Try <a href="https://github.com/gusmanb/logicanalyzer" data-on="mac windows linux device">LogicAnalyzer</a> (quiet), GPL-3.0. Its own device or system, with software for Mac, Windows and Linux</p><p>Also <a href="https://github.com/sigrokproject/pulseview" data-on="mac windows linux">PulseView</a> (stopped)</p><p>Our plan: Maintain <a href="https://github.com/gusmanb/logicanalyzer">LogicAnalyzer</a></p></div></li>
+<li id="oscilloscopes" data-state="covered" data-on="mac windows linux device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Tektronix and PicoScope</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/EEVengers/ThunderScope" data-on="device">ThunderScope</a>, MIT. Its own device or system</p><p>Also <a href="https://github.com/drandyhaas/HaasoscopePro" data-on="mac windows linux device">HaasoscopePro</a>, <a href="https://github.com/OpenHantek/OpenHantek6022" data-on="mac windows linux">OpenHantek</a>, <a href="https://github.com/ngscopeclient/scopehal-apps" data-on="mac windows linux">ngscopeclient</a>, <a href="https://github.com/bve/OpenOSC" data-on="device">OpenOSC</a> (new)</p></div></li>
+<li id="network-analysers" data-state="covered" data-on="mac windows linux device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Keysight and Rohde &amp; Schwarz network analysers</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/jankae/LibreVNA" data-on="mac windows linux device">LibreVNA</a>, GPL-3.0. Its own device or system, with software for Mac, Windows and Linux</p><p>Also <a href="https://github.com/ttrftech/NanoVNA" data-on="device">NanoVNA</a> (stopped)</p></div></li>
+<li id="usrp" data-state="covered" data-on="mac windows linux device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>USRP and other software radios</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/greatscottgadgets/hackrf" data-on="mac windows linux device">HackRF</a>, GPL-2.0. Its own device or system, with software for Mac, Windows and Linux</p><p>Also <a href="https://github.com/gnuradio/gnuradio" data-on="mac windows linux">GNU Radio</a>, <a href="https://github.com/AlexandreRouma/SDRPlusPlus" data-on="mac windows linux android">SDR++</a>, <a href="https://github.com/f4exb/sdrangel" data-on="mac windows linux android">SDRangel</a></p></div></li>
+<li id="multimeters" data-state="missing" data-on="device"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Fluke multimeters</h3><span class="state">Missing</span><div><p>Closest: <a href="https://github.com/jduffy105/HydraMeter_0.4" data-on="device">HydraMeter</a> (quiet), CERN-OHL-S-2.0. Its own device or system</p><p>Our plan: Build it</p></div></li>
+<li id="plecs" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>PLECS and PSIM</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/geckocircuits/GeckoCIRCUITS" data-on="mac windows linux">GeckoCIRCUITS</a>, GPL-3.0. Runs on Mac, Windows and Linux</p></div></li>
+<li id="motor-cad" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Ansys Motor-CAD and JMAG</h3><span class="state">Missing</span><div><p>Closest: <a href="https://github.com/Eomys/pyleecan" data-on="mac windows linux">Pyleecan</a>, Apache-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/crobarcro/xfemm" data-on="windows linux">xfemm</a></p><p>Our plan: Build it</p></div></li>
+<li id="autolion" data-state="covered" data-on="mac windows linux"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>GT-AutoLion and Battery Design Studio</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/pybamm-team/PyBaMM" data-on="mac windows linux">PyBaMM</a>, BSD-3-Clause. Runs on Mac, Windows and Linux</p></div></li>
+<li id="harnesses" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Capital and RapidHarness</h3><span class="state">Missing</span><div><p class="note">WireViz draws a cable from a text file.</p><p>Closest: <a href="https://github.com/HarnessDesigner/HarnessDesigner" data-on="mac windows linux">Harness Designer</a>, GPL-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/wireviz/WireViz" data-on="mac windows linux">WireViz</a> (quiet)</p><p>Our plan: Build it</p></div></li>
+<li id="etap" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>ETAP and PSS/E</h3><span class="state">Missing</span><div><p class="note">They do the sums. Drawing a network and clicking through a study is missing.</p><p>Closest: <a href="https://github.com/PyPSA/PyPSA" data-on="mac windows linux">PyPSA</a>, MIT. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/e2nIEE/pandapower" data-on="mac windows linux">pandapower</a>, <a href="https://github.com/powsybl/powsybl-core" data-on="mac windows linux">PowSyBl</a>, <a href="https://github.com/dss-extensions/DSS-Python" data-on="mac windows linux">OpenDSS</a></p><p>Our plan: Build it</p></div></li>
+<li id="pscad" data-state="missing" data-on="windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>PSCAD and EMTP</h3><span class="state">Missing</span><div><p>Closest: <a href="https://github.com/sogno-platform/dpsim" data-on="windows linux">DPsim</a>, MPL-2.0. Runs on Windows and Linux</p><p>Our plan: Build it</p></div></li>
+<li id="easypower" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>EasyPower and SKM PowerTools</h3><span class="state">Missing</span><div><p class="note">Short circuits are covered. Arc flash studies and their labels are missing.</p><p>Closest: <a href="https://github.com/e2nIEE/pandapower" data-on="mac windows linux">pandapower</a>, BSD. Runs on Mac, Windows and Linux</p><p>Our plan: Build it</p></div></li>
+</ul>
+<section class="method">
+<h2>How we know</h2>
+<div>
+<p>Licences and activity were read from the projects' own repositories between 24 December 2026 and 26 December 2026. Whether a project does the whole job is our judgement, made by reading about it. Unless a tool links to a test, we haven't tried it.</p>
+
+<p><a href="/about/">Who makes this list, and how</a> or <a href="https://github.com/amiriteorg/openclone/issues">report a mistake</a></p>
+</div>
+</section>
+<section class="fields">
+<h2>Other fields</h2>
+<p>With how many of their paid tools have an open alternative that does the job.</p>
+<ul>
+<li><a href="/office/">Office and documents</a> <span>20 of 23</span></li>
+<li><a href="/notes/">Notes, wikis and writing</a> <span>9 of 12</span></li>
+<li><a href="/communication/">Email, chat and calls</a> <span>12 of 13</span></li>
+<li><a href="/marketing/">Marketing, websites and publishing</a> <span>21 of 30</span></li>
+<li><a href="/projects/">Projects, tasks and time</a> <span>10 of 12</span></li>
+<li><a href="/design/">Images and design</a> <span>10 of 19</span></li>
+<li><a href="/3d/">3D and game making</a> <span>10 of 25</span></li>
+<li><a href="/cad/">CAD, engineering and making</a> <span>6 of 19</span></li>
+<li><a href="/factory/">Factories and quality</a> <span>11 of 22</span></li>
+<li><a href="/video/">Video</a> <span>17 of 30</span></li>
+<li><a href="/audio/">Music and audio</a> <span>13 of 23</span></li>
+<li><a href="/development/">Developer tools</a> <span>25 of 29</span></li>
+<li><a href="/hosting/">Hosting, data and operations</a> <span>46 of 50</span></li>
+<li><a href="/ai/">AI tools</a> <span>13 of 14</span></li>
+<li><a href="/business/">Sales, finance and running a business</a> <span>29 of 56</span></li>
+<li><a href="/clinics-and-trades/">Clinics, trades and local businesses</a> <span>10 of 26</span></li>
+<li><a href="/learning/">Schools and learning</a> <span>12 of 19</span></li>
+<li><a href="/science/">Science, statistics and maps</a> <span>18 of 26</span></li>
+<li><a href="/files/">Files, backup and virtual machines</a> <span>7 of 8</span></li>
+<li><a href="/security/">Security and remote access</a> <span>17 of 29</span></li>
+<li><a href="/desktop/">Desktop utilities</a> <span>18 of 23</span></li>
+<li><a href="/built-in-apps/">Apps that come with your hardware</a> <span>6 of 14</span></li>
+<li><a href="/personal/">Personal life and hobbies</a> <span>22 of 32</span></li>
+<li><a href="/games/">Games</a> <span>24 of 61</span></li>
+<li><a href="/simulation/">Simulators and physics</a> <span>14 of 30</span></li>
+<li><a href="/data/">Data, maps and media libraries</a> <span>11 of 33</span></li>
+<li><a href="/operating-systems/">Operating systems and platforms</a> <span>9 of 14</span></li>
+<li><a href="/smart-home/">Smart home and TV</a> <span>18 of 27</span></li>
+<li><a href="/vr/">VR, AR and smart glasses</a> <span>6 of 16</span></li>
+<li><a href="/robots/">Robots and drones</a> <span>9 of 19</span></li>
+<li><a href="/biology/">Biology and medicine</a> <span>22 of 34</span></li>
+<li><a href="/space/">Space and astronomy</a> <span>12 of 14</span></li>
+<li><a href="/gadgets/">Gadgets, machines and lab gear</a> <span>27 of 44</span></li>
+</ul>
+</section>
+</main>
+<footer>
+<p>openclone is free under the <a href="https://github.com/amiriteorg/openclone/blob/main/LICENSE">AGPL-3.0</a>. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

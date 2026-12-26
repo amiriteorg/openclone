@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Written by scripts/catalogue.py. Edit site/field.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title | openclone</title>
+<meta name="description" content="$summary">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="$address">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$summary">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="$address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg class="shapes" aria-hidden="true"><defs>
+$shapes
+</defs></svg>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+<div class="offer">
+<div>
+<h1>$heading</h1>
+<p>$summary</p>
+</div>
+$drawing
+</div>
+</header>
+<main>
+<ul class="rows">
+$rows
+</ul>
+<section class="method">
+<h2>How we know</h2>
+<div>
+<p>Licences and activity were read from the projects' own repositories between $since and $checked. Whether a project does the whole job is our judgement, made by reading about it. Unless a tool links to a test, we haven't tried it.</p>
+$creative
+<p><a href="/about/">Who makes this list, and how</a> or <a href="https://github.com/amiriteorg/openclone/issues">report a mistake</a></p>
+</div>
+</section>
+<section class="fields">
+<h2>Other fields</h2>
+<p>With how many of their paid tools have an open alternative that does the job.</p>
+<ul>
+$others
+</ul>
+</section>
+</main>
+<footer>
+<p>openclone is free under the <a href="https://github.com/amiriteorg/openclone/blob/main/LICENSE">AGPL-3.0</a>. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

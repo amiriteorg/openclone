@@ -1,4 +1,4 @@
-"""Write the openclone.sh page from the catalogue. catalogue.py calls this."""
+"""Write the pages of openclone.sh from the catalogue. catalogue.py calls this."""
 
 import datetime
 import pathlib
@@ -9,7 +9,8 @@ from html import escape
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DRAWINGS = ROOT / "brand" / "drawings"
-OUTPUT = SITE / "public" / "index.html"
+PUBLIC = SITE / "public"
+ADDRESS = "https://openclone.sh/"
 # The site shows three states, which is what a reader can take in. The catalogue page keeps all seven.
 STATES = {"covered": ("Covered", "open, looked after, over a year old"),
           "almost": ("Almost covered", "open, but new, short of a main part, or hardly looked after"),
@@ -32,6 +33,9 @@ SHORT = {"office": "Office", "notes": "Notes", "communication": "Email", "market
          "personal": "Personal", "games": "Games", "simulation": "Sims", "data": "Data",
          "platforms": "Systems", "smarthome": "Home", "vr": "VR", "robots": "Robots",
          "electronics": "Circuits", "biology": "Biology", "space": "Space", "gadgets": "Gadgets"}
+# The address of a field's page is its id, unless that says little. Search engines know these addresses, so keep them.
+SLUGS = {"threed": "3d", "bundled": "built-in-apps", "platforms": "operating-systems", "smarthome": "smart-home",
+         "trades": "clinics-and-trades"}
 # One dot for each paid tool. The states differ in form, so none depends on colour. app.js draws the same.
 MARKS = {"covered": '<circle cx="8" cy="8" r="5"/>',
          "almost": '<path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/>',
@@ -156,12 +160,17 @@ def gaps(tools):
     return "Missing: " + ", ".join(names[:2]) + more
 
 
+def path(key):
+    return f"/{SLUGS.get(key, key)}/"
+
+
 def group(key, title, tools, projects, tag):
     exist = sum(t["status"] == "exists" for t in tools)
     rows = "\n".join(row(t, projects, tag) for t in tools)
+    alone = f'<a class="alone" href="{path(key)}">Open this list on its own page</a>'
     return (f'<details data-short="{SHORT[key]}"><summary><span class="count">{exist} of {len(tools)}</span>'
             f"{drawing(key, share(tools))}<h2>{escape(title)}</h2>"
-            f'<span class="gaps">{gaps(tools)}</span></summary>\n<ul>\n{rows}\n</ul></details>')
+            f'<span class="gaps">{gaps(tools)}</span></summary>\n<ul>\n{rows}\n</ul>\n{alone}</details>')
 
 
 def picked(tool, title, tools, projects, tag):
@@ -176,10 +185,71 @@ def picked(tool, title, tools, projects, tag):
             '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></p></div>')
 
 
-def render(projects, categories, rows, queue, tag, creative, names):
-    """queue is every tool with work to do, best first. tag says what to know about a project, creative whether its
-    licence is a Creative Commons one, and names has the places a project can run."""
+def day(date):
+    date = datetime.date.fromisoformat(date)
+    return f"{date.day} {date:%B %Y}"
+
+
+def fill(name, **values):
+    return string.Template((SITE / name).read_text()).substitute(values)
+
+
+def summary(tools):
+    """How far a field is covered, in words."""
+    counts = {state: sum(STATE_OF[t["status"]] == state for t in tools) for state in STATES}
+    text = (f"{counts['covered']} of these {len(tools)} paid tools {'has' if counts['covered'] == 1 else 'have'} an open "
+            "source alternative that does the job.")
+    more = []
+    if counts["almost"]:
+        more.append(f"{counts['almost']} more {'has' if counts['almost'] == 1 else 'have'} one that is new, falls short "
+                    "or is hardly looked after")
+    if counts["missing"]:
+        more.append(f"{counts['missing']} {'has' if counts['missing'] == 1 else 'have'} nothing open that does it all")
+    return text + (f" {', and '.join(more)}." if more else "")
+
+
+def field(key, categories, inside, projects, tag):
+    """One category on a page of its own, which a search engine can find."""
+    tools = inside[key]
+    used = [projects[p] for t in tools for p, _ in t["matches"]]
+    read = [p["fetched"] for p in used]
+    star = "* A Creative Commons licence. Anyone may use, change and sell the work, but it isn't made for software."
+    others = [f'<li><a href="{path(k)}">{escape(title)}</a> <span>{sum(t["status"] == "exists" for t in inside[k])} of '
+              f"{len(inside[k])}</span></li>" for k, title in categories.items() if k != key]
+    # People search for one product, so a title takes the first of "SolidWorks and Fusion".
+    names = [re.split(", | and ", t["name"])[0] for t in sorted(tools, key=lambda t: -t["pain"]) if "(" not in t["name"]]
+    return fill("field.html", title=escape(f"Open source alternatives to {', '.join(names[:3])} and more"),
+                heading=escape(categories[key]), summary=summary(tools),
+                address=ADDRESS.rstrip("/") + path(key), shapes=shapes([key]), drawing=drawing(key, share(tools)),
+                rows="\n".join(row(t, projects, tag) for t in tools), since=day(min(read)), checked=day(max(read)),
+                creative=f'<p id="creative-commons">{star}</p>' if any(p["creative"] for p in used) else "",
+                others="\n".join(others))
+
+
+def sitemap(categories, changed):
+    pages = ["/", "/about/", *map(path, categories)]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{ADDRESS.rstrip('/')}{page}</loc><lastmod>{changed}</lastmod></url>\n" for page in pages)
+            + "</urlset>\n")
+
+
+def site(projects, categories, rows, queue, tag, creative, names):
+    """Every page that is made from the catalogue, by the file it goes in. queue is every tool with work to do, best
+    first. tag says what to know about a project, creative whether its licence is a Creative Commons one, and names has
+    the places a project can run."""
     projects = {key: p | {"creative": creative(p), "runs": runs(p["places"], names)} for key, p in projects.items()}
+    inside = {key: [t for t in rows if t["category"] == key] for key in categories}
+    changed = max(p["fetched"] for p in projects.values())
+    made = {PUBLIC / "index.html": render(projects, categories, rows, queue, tag, names),
+            PUBLIC / "about" / "index.html": fill("about.html", projects=f"{len(projects):,}", checked=day(changed)),
+            PUBLIC / "sitemap.xml": sitemap(categories, changed)}
+    for key in categories:
+        made[PUBLIC / path(key).strip("/") / "index.html"] = field(key, categories, inside, projects, tag)
+    return made
+
+
+def render(projects, categories, rows, queue, tag, names):
+    """The front page."""
     counts = {state: sum(STATE_OF[t["status"]] == state for t in rows) for state in STATES}
     inside = {key: [t for t in rows if t["category"] == key] for key in categories}
     order = sorted(categories, key=lambda key: -share(inside[key]))  # best covered first
@@ -198,11 +268,9 @@ def render(projects, categories, rows, queue, tag, creative, names):
                for state, (label, meaning) in STATES.items()]
     places = [f'<option value="{place}" data-about="{WHERE[place]}">{name}</option>' for place, name in names.items()]
     start = next(t for t in rows if t["id"] == START)
-    checked = datetime.date.fromisoformat(max(p["fetched"] for p in projects.values()))
-    template = string.Template((SITE / "template.html").read_text())
-    return template.substitute(
-        tools=len(rows), projects=f"{len(projects):,}", covered=counts["covered"],
-        checked=f"{checked.day} {checked:%B %Y}", shapes=shapes(dict.fromkeys([*categories, *map(picture, starts)])),
+    return fill(
+        "template.html", tools=len(rows), projects=f"{len(projects):,}", covered=counts["covered"],
+        checked=day(max(p["fetched"] for p in projects.values())), shapes=shapes(dict.fromkeys([*categories, *map(picture, starts)])),
         filters="\n".join(filters), places="\n".join(places),
         pick=picked(start, categories[start["category"]], inside[start["category"]], projects, tag),
         groups="\n".join(groups), first="\n".join(first), after="\n".join(after))
