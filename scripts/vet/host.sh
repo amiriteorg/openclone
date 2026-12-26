@@ -155,6 +155,9 @@ case ${1:-} in
     vm fetch "$2" 180; finished "$2" fetch ;;
   scan) vm scan "$2" 480; finished "$2" scan ;;
   desk)
+    # A program's disk lies on top of the base disk. After a new "build" the two don't fit any more, and Linux starts all the same, half broken.
+    [ ! "$HOME_DIR/base.qcow2" -nt "$STATE/$2/root-fetch.qcow2" ] ||
+      { echo "This program's disk is missing, or older than the base disk. Do \"fetch\" again." >&2; exit 1; }
     mkdir -p "$DESKS"
     exec 8> "$DESKS/$2.desk-$seat.lock" # the desk keeps this lock for as long as it is there
     flock -n 8 || { echo "Desk $seat is open. Close it first." >&2; exit 1; }

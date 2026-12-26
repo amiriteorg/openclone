@@ -39,7 +39,7 @@ There is no graphics card in it, so we don't say how fast a program is.
 You need the machine from [safety.md](safety.md), set up once.
 
 ```sh
-python3 scripts/try/desk.py root@machine photoshop gimp fetch       # downloads, once
+python3 scripts/try/desk.py root@machine photoshop gimp fetch       # downloads, once, and again after each `vet.py setup`
 python3 scripts/try/desk.py root@machine photoshop gimp open        # a clean desktop, for at most 12 hours
 python3 scripts/try/desk.py root@machine photoshop gimp run '. /opt/gimp.sh; web' --seconds 600
 python3 scripts/try/desk.py root@machine photoshop gimp see screen.jpg

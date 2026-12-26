@@ -172,6 +172,17 @@ class Host(unittest.TestCase):
         self.assertEqual(started.count("OOMScoreAdjust=1000"), 2)
         self.assertEqual(started.count("MemoryMax=16G"), 2)
 
+    def test_a_program_from_before_a_new_base_disk_is_refused(self):
+        base, disk = self.top / "home/base.qcow2", self.top / "state/x/root-fetch.qcow2"
+        disk.parent.mkdir(exist_ok=True)
+        for made, fits in ((None, False), (1000, False), (3000, True)):
+            with self.subTest(made=made):
+                for file, when in ((base, 2000), (disk, made)):
+                    if when:
+                        file.touch()
+                        os.utime(file, (when, when))
+                self.assertEqual((self.code("desk", "x", "1"), self.running()), (0, [1]) if fits else (1, []))
+
     def test_no_processor_is_promised_twice(self):
         for number in "1234":  # 8 each, of 32
             self.assertEqual(self.code("desk", "x", number), 0)
