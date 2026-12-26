@@ -157,10 +157,13 @@ class Hands(unittest.TestCase):
 
     def test_a_program_has_started_when_it_shows_a_new_window(self):
         with tempfile.TemporaryDirectory() as folder:
-            (pathlib.Path(folder) / "windows").write_text("0x1\n")
-            steps = (f". {ROOT}/scripts/try/hand.sh; opened() {{ cat windows; }}; setsid() {{ \"$@\"; }}; program() {{ command sleep 2; echo 0x12 >> windows; }}\n"
+            for name, text in (("windows", "0x1\n"), ("setsid", '#!/bin/bash\nexec "$@"\n'), ("program", "#!/bin/bash\nsleep 2; echo 0x12 >> windows\n")):
+                (pathlib.Path(folder) / name).write_text(text)
+                (pathlib.Path(folder) / name).chmod(0o755)
+            steps = (f". {ROOT}/scripts/try/hand.sh; opened() {{ cat windows; }}\n"
                      "app program; tail -1 windows; sleep() { :; }; app true; echo went on")
-            done = subprocess.run(["bash", "-c", steps], cwd=folder, capture_output=True, text=True, timeout=60)
+            done = subprocess.run(["bash", "-c", steps], cwd=folder, capture_output=True, text=True, timeout=60,
+                                  env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}"})
             self.assertEqual((done.returncode, done.stdout, done.stderr), (1, "0x12\nNo new window in two minutes.\n", ""))
 
 
