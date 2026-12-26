@@ -125,6 +125,43 @@ class Hands(unittest.TestCase):
             self.assertEqual((done.stdout, done.stderr), ("0x2\nNo new window in two minutes.\n", ""))
 
 
+class Pictures(unittest.TestCase):
+    PICTURE, OTHER, CLOSED = 90, 22, 17
+
+    def wait(self, events, *words):
+        """Runs drawn.py with a screen that tells of these events, and returns what happened in which order, and its exit code."""
+        events, happened, screen = list(events), [], unittest.mock.MagicMock()
+
+        def tell(display, event):
+            event[0] = events.pop(0)
+            happened.append(event[0])
+
+        def number(display, first, other):
+            first._obj.value = self.PICTURE
+
+        screen.XOpenDisplay.return_value, screen.XDamageCreate.return_value = 1, 2
+        screen.XPending.side_effect = lambda display: len(events)
+        screen.XNextEvent.side_effect, screen.XDamageQueryExtension.side_effect = tell, number
+        said = io.StringIO()
+        with (unittest.mock.patch("ctypes.CDLL", return_value=screen), unittest.mock.patch("select.select", return_value=([], [], [])),
+              unittest.mock.patch("subprocess.run", lambda command, check: happened.append(command[-1])), unittest.mock.patch("time.sleep"),
+              unittest.mock.patch.object(sys, "argv", ["drawn.py", *words]), contextlib.redirect_stdout(said)):
+            try:
+                runpy.run_path(str(ROOT / "scripts/try/drawn.py"))
+            except SystemExit as stopped:
+                return happened, stopped.code, said.getvalue()
+        return happened, 0, said.getvalue()
+
+    def test_each_letter_gets_its_pictures(self):
+        new, other = self.PICTURE, self.OTHER
+        self.assertEqual(self.wait([new, other, new, new], "2"), ([new, other, new], 0, ""))
+        self.assertEqual(self.wait([new, new, other, new, new], "2", "ab"), (["a", new, new, "b", other, new, new], 0, ""))
+
+    def test_a_window_that_closes_or_hangs_ends_the_wait(self):
+        self.assertEqual(self.wait([self.PICTURE, self.CLOSED, self.PICTURE], "4"), ([self.PICTURE, self.CLOSED], 1, "The window closed.\n"))
+        self.assertEqual(self.wait([self.PICTURE], "2", "ab"), (["a", self.PICTURE], 1, "It has drawn nothing for two minutes.\n"))
+
+
 class Machine:
     """Stands in for host.sh and the desks, and remembers what was asked of them."""
 
