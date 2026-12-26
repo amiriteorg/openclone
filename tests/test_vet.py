@@ -4,6 +4,7 @@ import concurrent.futures
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -155,6 +156,17 @@ class Host(unittest.TestCase):
             self.assertEqual(self.code("close", "x", "5"), 0)
             fifth.wait(20)
 
+    def test_a_desk_gets_the_processors_that_its_program_needs(self):
+        self.assertEqual(self.code("desk", "x", "1", "16"), 0)
+        self.assertEqual(self.code("desk", "x", "2"), 0)
+        self.assertEqual(re.findall(r"CPUQuota=(\d+)%.* _inside x desk desk-\d (\d+)", (self.top / "started").read_text()), [("1600", "16"), ("800", "8")])
+        with self.host("desk", "x", "3", "16"):
+            time.sleep(3)
+            self.assertEqual(self.running(), [1, 2])
+            self.assertEqual(self.code("desk", "x", "4"), 0)  # there is still room for a small one, and the large one doesn't hold it up
+            self.assertEqual(self.running(), [1, 2, 4])
+            self.assertEqual(self.code("close", "x", "3"), 0)
+
     def test_what_a_running_vm_may_still_take_is_not_rounded_down(self):
         self.assertEqual(self.code("desk", "x", "1"), 0)  # it has taken 0.1 GB of its 16
         self.free(int(71.5 * GB))  # so 15.6 are left beside the 40
@@ -196,7 +208,7 @@ class Host(unittest.TestCase):
         self.assertEqual(self.running(), [])
 
     def test_bad_names_and_numbers_do_nothing(self):
-        for words in (("clean", ""), ("clean", "../x"), ("desk", "x", "0"), ("desk", "x", "1;id"), ("close", "x", "100"), ()):
+        for words in (("clean", ""), ("clean", "../x"), ("desk", "x", "0"), ("desk", "x", "1;id"), ("close", "x", "100"), ("desk", "x", "1", "0"), ("desk", "x", "1", "8;id"), ()):
             self.assertEqual(self.code(*words), 2, words)
         self.assertTrue((self.top / "home/jobs/x").exists())
 

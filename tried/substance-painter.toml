@@ -96,6 +96,7 @@ start = "armorpaint"
 files = [{ name = "armory", commit = "c592c21da588054d8c99e048add7541536c133dc", url = "https://github.com/armory3d/armory" }]
 packages = ["blender", "make", "clang", "libvulkan-dev", "libssl-dev", "libxi-dev", "libxrandr-dev", "libxcursor-dev", "libasound2-dev"]
 build = "cd paint && ../base/make --compile"  # its own readme. In the VM without a network
+processors = 16  # it takes one letter for each picture that it draws. With other desks beside it, 8 were too slow and it lost some
 desks = [
   ["bake", "material", "wear", "export_", "paint", "later"],
   ["open_"],

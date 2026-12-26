@@ -68,6 +68,7 @@ open_() {
   nearer 0; click 1399 65; sleep 1.5; steady 5; slow 1076 65; sleep 0.5; slow 1092 85; sleep 0.5; key Escape; at 560 200; steady 5; shot open-bare   # 2D View, Edit, UV Map
   slow 23 33; sleep 0.7; slow 60 322; sleep 1; slow 293 378; sleep 1.5             # File, Export, Mesh
   choose 700 485 glb; slow 905 575; save_to $here/out/ open-bare
+  made $here/out/open-bare.glb
 }
 
 part() { # save one of the three parts by itself, by its row: part 266 tin

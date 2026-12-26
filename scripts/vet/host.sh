@@ -4,7 +4,8 @@
 #   host.sh build        make the VM image once (needs genisoimage or xorriso)
 #   host.sh fetch JOB    download the projects in jobs/JOB/list.tsv
 #   host.sh scan JOB     scan what was downloaded
-#   host.sh desk JOB N   start clean desktop N of what a job downloaded, without a network. It runs until it is closed
+#   host.sh desk JOB N   start clean desktop N of what a job downloaded, without a network. It runs until it is closed.
+#                        One more number gives it that many processors in place of 8
 #   host.sh talk JOB N   pass one message to that desktop, and its answer back
 #   host.sh close JOB N  end that desktop, or its place in the queue
 #   host.sh clean JOB    delete what a job left behind
@@ -27,7 +28,7 @@ DESKS=$HOME_DIR/desks
 # Runs as an account that exists only while the VM does, and can touch its own folder and /dev/kvm. Whatever else runs here
 # goes first: if memory runs out, which Linux allows while files still fill most of it, a VM is ended and nothing else.
 vm() { # vm STAGE JOB MINUTES [N]
-  local stage=$1 job=$2 minutes=$3 name=$1${4:+-$4} net
+  local stage=$1 job=$2 minutes=$3 name=$1${4:+-$4} net cores; cores=$(cores "$stage")
   if [ "$stage" = scan ] || [ "$stage" = desk ]; then
     net=(-p PrivateNetwork=yes -p RestrictAddressFamilies=AF_UNIX)
   else
@@ -41,7 +42,7 @@ vm() { # vm STAGE JOB MINUTES [N]
   while :; do
     [ ! -e "$DESKS/$job.$name.stop" ] || exit 0
     if flock -n 9; then
-      if room $(($(memory "$stage") + 4)) "$(cores "$stage")"; then break; fi
+      if room $(($(memory "$stage") + 4)) "$cores"; then break; fi
       flock -u 9
     fi
     sleep 2
@@ -57,8 +58,8 @@ vm() { # vm STAGE JOB MINUTES [N]
     -p LockPersonality=yes -p ProtectKernelTunables=yes -p ProtectKernelModules=yes -p ProtectKernelLogs=yes \
     -p ProtectControlGroups=yes -p ProtectClock=yes -p ProtectHostname=yes -p SystemCallArchitectures=native \
     -p "MemoryMax=$(($(memory "$stage") + 4))G" -p MemorySwapMax=0 -p TasksMax=512 -p LimitCORE=0 -p LimitFSIZE=250G \
-    -p "CPUQuota=$(cores "$stage")00%" -p OOMScoreAdjust=1000 -p Nice=10 -p CPUWeight=20 -p IOWeight=20 -p "RuntimeMaxSec=${minutes}min" \
-    "${net[@]}" /bin/bash "$HOME_DIR/host.sh" _inside "$job" "$stage" "$name" 9>&- &
+    -p "CPUQuota=${cores}00%" -p OOMScoreAdjust=1000 -p Nice=10 -p CPUWeight=20 -p IOWeight=20 -p "RuntimeMaxSec=${minutes}min" \
+    "${net[@]}" /bin/bash "$HOME_DIR/host.sh" _inside "$job" "$stage" "$name" "$cores" 9>&- &
   until systemctl -q is-active "openclone-vet-$job-$name" || ! kill -0 $! 2>/dev/null; do sleep 0.2; done
   exec 9>&-
   [ ! -e "$DESKS/$job.$name.stop" ] || systemctl stop "openclone-vet-$job-$name"
@@ -67,7 +68,7 @@ vm() { # vm STAGE JOB MINUTES [N]
 
 # One program at a desk used 4 to 11 GB. The scanners and the downloads get more.
 memory() { if [ "$1" = desk ]; then echo 12; else echo 32; fi; }
-cores() { local all want=16; all=$(nproc); [ "$1" != desk ] || want=8; echo $((want < all ? want : all)); }
+cores() { local all want=16; all=$(nproc); [ "$1" != desk ] || want=$share; echo $((want < all ? want : all)); }
 
 room() { # room GB PROCESSORS: is there as much left, after what the VMs that already run may still take?
   # Six desks on 32 processors once shared them, and a program that draws slowly lost clicks. So nothing is shared.
@@ -86,7 +87,7 @@ room() { # room GB PROCESSORS: is there as much left, after what the VMs that al
 }
 
 inside() { # already confined by vm()
-  local job=$1 stage=$2 name=$3 dir net base=$HOME_DIR/base.qcow2 disks=() talk=()
+  local job=$1 stage=$2 name=$3 cores=$4 dir net base=$HOME_DIR/base.qcow2 disks=() talk=()
   dir=$STATE/$job; cd "$dir"
   rm -rf "tar-$name"; mkdir "tar-$name"; cp "$HOME_DIR"/{guest.sh,signals.py} "$HOME_DIR/jobs/$job"/* "tar-$name/"
   [ "$stage" != desk ] || base=$dir/root-fetch.qcow2
@@ -119,7 +120,7 @@ inside() { # already confined by vm()
   exec qemu-system-x86_64 -name "openclone-vet-$job-$name" -nodefaults -no-user-config \
     -drive "if=pflash,format=raw,readonly=on,file=$UEFI/OVMF_CODE_4M.fd" \
     -drive "if=pflash,format=raw,file=vars-$name.fd" \
-    -machine q35,accel=kvm -cpu host -smp "$(cores "$stage")" -m "$(memory "$stage")G" -display none -vga none -monitor none \
+    -machine q35,accel=kvm -cpu host -smp "$cores" -m "$(memory "$stage")G" -display none -vga none -monitor none \
     -serial "file:console-$name.log" -no-reboot -device virtio-rng-pci "${disks[@]}" \
     "${net[@]}" "${talk[@]}" \
     -sandbox on,obsolete=deny,elevateprivileges=deny,spawn=deny,resourcecontrol=deny
@@ -130,8 +131,9 @@ finished() { # a VM writes its results in one go at the end, and they start with
     { echo "The $2 VM did not finish. See $STATE/$1/console-$2.log" >&2; exit 1; }
 }
 
-seat=${3:-1}
+seat=${3:-1} share=${4:-8}
 [[ ${1:-} == _inside || $seat =~ ^[1-9][0-9]?$ ]] || { echo "Bad desk number." >&2; exit 2; }
+[[ ${1:-} == _inside || $share =~ ^[1-9][0-9]?$ ]] || { echo "Bad number of processors." >&2; exit 2; }
 
 case ${1:-} in
   build)
@@ -158,7 +160,7 @@ case ${1:-} in
     flock -n 8 || { echo "Desk $seat is open. Close it first." >&2; exit 1; }
     screen=$STATE/$2/console-desk-$seat.log log=$DESKS/$2.desk-$seat.log
     rm -f "$screen" "$DESKS/$2.desk-$seat.stop"
-    setsid nohup bash "$HOME_DIR/host.sh" _desk "$2" "$seat" > "$log" 2>&1 < /dev/null &
+    setsid nohup bash "$HOME_DIR/host.sh" _desk "$2" "$seat" "$share" > "$log" 2>&1 < /dev/null &
     exec 8>&-
     # Whoever asked for it may be gone before it is ready. Then nobody would close it, so it ends here.
     trap 'touch "$DESKS/$2.desk-$seat.stop"; systemctl stop "openclone-vet-$2-desk-$seat" 2>/dev/null || true' EXIT
@@ -202,6 +204,6 @@ size = pull(8); sys.stdout.buffer.write(size + pull(min(int.from_bytes(size, "bi
       [ ! -e "$lock" ] || flock -n "$lock" true || { echo "A desk is open. Close it first: $lock" >&2; exit 1; }
     done
     rm -rf "${STATE:?}/$2" "/var/lib/openclone-vet/$2" "${HOME_DIR:?}/jobs/$2" "${DESKS:?}/$2."* ;;
-  _inside) inside "$2" "$3" "$4" ;;
-  *) sed -n 2,13p "$0"; exit 2 ;;
+  _inside) inside "$2" "$3" "$4" "$5" ;;
+  *) sed -n 2,14p "$0"; exit 2 ;;
 esac

@@ -97,8 +97,10 @@ class Machine:
     def __init__(self, made, broken=(), refused=()):
         self.made, self.broken, self.refused, self.asked, self.pieces = made, broken, refused, [], {}
 
-    def host(self, machine, what, job, desk):
+    def host(self, machine, what, job, desk, *processors):
         self.asked.append((what, desk))
+        if what == "desk" and processors != (16,):
+            raise AssertionError(f"{processors} processors")
         if (what, desk) in self.refused:
             raise subprocess.CalledProcessError(255, ["ssh", f"host.sh {what}"], stderr=b"Desk is open.")
 
@@ -128,8 +130,8 @@ class Repeats(unittest.TestCase):
 
     def repeat(self, machine, only=()):
         with (tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as said,
-              unittest.mock.patch.multiple(desk, host=machine.host, talk=machine.talk)):
-            code = desk.repeat("root@machine", "job", "a", self.DESKS, only, pathlib.Path(folder))
+              unittest.mock.patch.multiple(desk, host=machine.host, talk=machine.talk, APART=0)):
+            code = desk.repeat("root@machine", "job", "a", 16, self.DESKS, only, pathlib.Path(folder))
             files = {file.relative_to(folder).as_posix(): file.read_bytes() for file in pathlib.Path(folder).rglob("*") if file.is_file()}
         return code, files, said.getvalue()
 
@@ -234,9 +236,9 @@ class Repeats(unittest.TestCase):
                     return desk.main()
             call("open", "--desk", "2")
             call("close")
-            self.assertEqual([c.args[1:] for c in host.call_args_list], [("desk", "desk-photoshop-gimp", 2), ("close", "desk-photoshop-gimp", 1)])
+            self.assertEqual([c.args[1:] for c in host.call_args_list], [("desk", "desk-photoshop-gimp", 2, 8), ("close", "desk-photoshop-gimp", 1)])
             self.assertEqual(call("repeat", "cut-out"), 1)
-            self.assertEqual(repeat.call_args.args[4], ["cut-out"])
+            self.assertEqual((repeat.call_args.args[3], repeat.call_args.args[5]), (8, ["cut-out"]))
 
     def test_only_the_desks_with_the_named_jobs(self):
         machine = Machine({})

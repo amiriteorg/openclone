@@ -43,6 +43,7 @@ import vet  # noqa: E402
 LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", f"ControlPath={ROOT}/.vet/%C", "-o", "ControlPersist=300",
         "-o", "ServerAliveInterval=30"]
 UNPACKING = threading.Lock()
+APART = 1  # second
 MOST = 20_000_000_000  # bytes from one desk. A program in there could send back an archive that never ends
 
 
@@ -80,8 +81,8 @@ def job_files(plan, name):
     return files
 
 
-def host(machine, what, job, desk):
-    subprocess.run(["ssh", *LINK, machine, f"bash {vet.HERE}/host.sh {what} {job} {desk}"], check=True, capture_output=True)
+def host(machine, *words):
+    subprocess.run(["ssh", *LINK, machine, " ".join(["bash", f"{vet.HERE}/host.sh", *map(str, words)])], check=True, capture_output=True)
 
 
 def talk(machine, job, desk, message):
@@ -137,11 +138,11 @@ def unpack(tar, desk, folder):
         os.replace(copy.name, there)
 
 
-def sit(machine, job, desk, program, runs, folder):
+def sit(machine, job, desk, program, processors, runs, folder):
     """One desk: its jobs in their order, and then what they made. Returns the jobs that worked, with their seconds."""
     did, ours = {}, False
     try:
-        host(machine, "desk", job, desk)  # if this fails, host.sh ends what it began, and the desk can be somebody else's
+        host(machine, "desk", job, desk, processors)  # if this fails, host.sh ends what it began, and the desk can be somebody else's
         ours = True
         for run in runs:
             began = time.monotonic()
@@ -167,7 +168,7 @@ def sit(machine, job, desk, program, runs, folder):
     return did
 
 
-def repeat(machine, job, program, desks, only, folder):
+def repeat(machine, job, program, processors, desks, only, folder):
     """Do the written jobs again. Every list in "desks" gets a clean desktop of its own, and they all work at once."""
     only = {name.replace("-", "_").strip("_") for name in only}
     named = {number: {name.strip("_") for name in re.findall(r"\w+", " ".join(runs))} for number, runs in enumerate(desks, 1)}
@@ -177,7 +178,10 @@ def repeat(machine, job, program, desks, only, folder):
     (folder / "out").mkdir(parents=True, exist_ok=True)
     began = time.monotonic()
     with concurrent.futures.ThreadPoolExecutor(len(desks)) as pool:
-        work = {number: pool.submit(sit, machine, job, number, program, runs, folder) for number, runs in desks.items()}
+        work = {}
+        for number, runs in desks.items():
+            work[number] = pool.submit(sit, machine, job, number, program, processors, runs, folder)
+            time.sleep(APART)  # the first lists are the longest, so they get the first places
     did, missing = {}, []
     for number, runs in desks.items():
         did[number] = work[number].result()
@@ -204,16 +208,17 @@ def main():
     job = f"desk-{args.tool}-{args.program}"
     if args.what in ("fetch", "open", "repeat"):
         plan = tomllib.loads((ROOT / f"tried/{args.tool}.toml").read_text())
+        processors = int(plan["programs"][args.program].get("processors", 8))
         vet.send(args.machine, vet.HERE, vet.scripts())
         files = job_files(plan, args.program) | (material(plan) if args.what == "fetch" else {})
         vet.send(args.machine, f"{vet.HERE}/jobs/{job}", files)
         if args.what == "fetch":
             vet.ssh(args.machine, f"bash {vet.HERE}/host.sh fetch {job}")
         elif args.what == "open":  # it keeps running after this command, and for at most 12 hours
-            host(args.machine, "desk", job, args.desk)
+            host(args.machine, "desk", job, args.desk, processors)
         else:
             folder = vet.OUT / "repeats" / f"{args.tool}-{args.program}-{datetime.datetime.now():%Y%m%d-%H%M%S}"
-            return repeat(args.machine, job, args.program, plan["programs"][args.program]["desks"], args.rest, folder)
+            return repeat(args.machine, job, args.program, processors, plan["programs"][args.program]["desks"], args.rest, folder)
     elif args.what == "clean":
         vet.ssh(args.machine, f"bash {vet.HERE}/host.sh clean {job}")
     elif args.what == "close":
