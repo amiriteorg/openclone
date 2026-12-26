@@ -400,16 +400,16 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,259 | Topaz Video |
 | [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) | 2026-12-24 | 6 |  | 16,617 | Keyboard Maestro and BetterTouchTool |
 | [APITable](https://github.com/apitable/apitable) | 2026-09-06 | 6 |  | 15,694 | Notion, Coda, Airtable, monday.com |
-| [OpenHaystack](https://github.com/seemoo-lab/openhaystack) | 2026-08-17 | 1 |  | 15,336 | AirTag and Tile |
+| [OpenHaystack](https://github.com/seemoo-lab/openhaystack) | 2026-08-17 | 1 |  | 15,341 | AirTag and Tile |
 | [PyBullet](https://github.com/bulletphysics/bullet3) | 2026-10-09 | 3 |  | 15,017 | CoppeliaSim and Isaac Sim |
 | [Gophish](https://github.com/gophish/gophish) | 2024-09-23 | 0 |  | 14,534 | KnowBe4 |
 | [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 2026-06-05 | 5 |  | 13,927 | Meshy, Tripo and Rodin |
 | [NebulaGraph](https://github.com/vesoft-inc/nebula) | 2026-09-08 | 4 |  | 12,508 | Neo4j Enterprise |
-| [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio) | 2025-07-29 | 0 |  | 12,393 | Polycam and Luma AI |
+| [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio) | 2025-07-29 | 0 |  | 12,399 | Polycam and Luma AI |
 | [FerretDB](https://github.com/FerretDB/FerretDB) | 2026-02-07 | 2 |  | 11,119 | MongoDB Atlas |
-| [NoiseTorch](https://github.com/noisetorch/NoiseTorch) | 2025-01-13 | 0 |  | 10,364 | Krisp |
-| [Olive](https://github.com/olive-editor/olive) | 2024-12-05 | 0 |  | 9,175 | Adobe Premiere Pro |
-| [Open Book](https://github.com/joeycastillo/The-Open-Book) | 2023-08-30 | 0 |  | 8,113 | Kindle and Kobo software |
+| [NoiseTorch](https://github.com/noisetorch/NoiseTorch) | 2025-01-13 | 0 |  | 10,365 | Krisp |
+| [Olive](https://github.com/olive-editor/olive) | 2024-12-05 | 0 |  | 9,179 | Adobe Premiere Pro |
+| [Open Book](https://github.com/joeycastillo/The-Open-Book) | 2023-08-30 | 0 |  | 8,114 | Kindle and Kobo software |
 | [Relativty](https://github.com/relativty/Relativty) | 2024-02-06 | 0 |  | 7,278 | Meta Quest and Steam Frame |
 | [shapez](https://github.com/tobspr-games/shapez.io) | 2026-09-05 | 5 |  | 7,031 | Factorio and Satisfactory |
 | [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,367 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
@@ -419,7 +419,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | 2026-11-06 | 1 |  | 5,284 | iZotope RX, Krisp |
 | [LogicAnalyzer](https://github.com/gusmanb/logicanalyzer) | 2026-08-23 | 3 |  | 5,136 | Saleae Logic |
 | [Frappe Books](https://github.com/frappe/books) | 2026-10-02 | 118 | yes | 5,018 | QuickBooks and Xero |
-| [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) | 2026-01-31 | 3 |  | 4,940 | Figure, Optimus and Unitree G1 |
+| [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) | 2026-01-31 | 3 |  | 4,948 | Figure, Optimus and Unitree G1 |
 | [libpostal](https://github.com/openvenues/libpostal) | 2025-12-06 | 0 |  | 4,939 | Loqate and Smarty |
 | [7-Zip](https://github.com/ip7z/7zip) | 2026-11-07 | 10 |  | 4,878 | WinRAR |
 | [Direct File](https://github.com/IRS-Public/direct-file) | 2026-06-11 | 1 |  | 4,804 | TurboTax |
@@ -427,12 +427,12 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Ueli](https://github.com/oliverschwendener/ueli) | 2026-12-03 | 119 | yes | 4,616 | Raycast Pro and Alfred |
 | [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) | 2026-12-25 | 5 |  | 4,502 | Manhattan and Blue Yonder |
 | [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,401 | AlphaFold 3 |
-| [Open Location Code](https://github.com/google/open-location-code) | 2026-12-07 | 1 |  | 4,380 | what3words |
-| [ODrive](https://github.com/odriverobotics/ODrive) | 2026-01-20 | 1 |  | 3,897 | maxon and Elmo motor drives |
+| [Open Location Code](https://github.com/google/open-location-code) | 2026-12-07 | 1 |  | 4,382 | what3words |
+| [ODrive](https://github.com/odriverobotics/ODrive) | 2026-01-20 | 1 |  | 3,899 | maxon and Elmo motor drives |
 | [Black Magic Probe](https://github.com/blackmagic-debug/blackmagic) | 2026-03-07 | 26 | yes | 3,718 | SEGGER J-Link and TRACE32 |
 | [Google Research Football](https://github.com/google-research/football) | 2025-06-17 | 0 | yes | 3,672 | EA Sports FC and NBA 2K |
 | [Pelias](https://github.com/pelias/pelias) | 2026-07-24 | 7 |  | 3,614 | Loqate and Smarty |
-| [Mutable Instruments](https://github.com/pichenettes/eurorack) | 2026-10-12 | 2 |  | 3,410 | Moog and other synthesizers |
+| [Mutable Instruments](https://github.com/pichenettes/eurorack) | 2026-10-12 | 2 |  | 3,412 | Moog and other synthesizers |
 | [OpenRPA](https://github.com/open-rpa/openrpa) | 2026-12-15 | 6 |  | 3,147 | UiPath and Power Automate |
 | [MindAR](https://github.com/hiukim/mind-ar-js) | 2024-01-16 | 0 |  | 2,778 | Vuforia and Wikitude |
 | [MicroMDM](https://github.com/micromdm/micromdm) | 2026-11-16 | 2 |  | 2,718 | Jamf and Intune |
@@ -450,15 +450,15 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Pupil](https://github.com/pupil-labs/pupil) | 2026-12-21 | 2 |  | 1,761 | Tobii Pro and EyeLink |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) | 2024-06-26 | 0 |  | 1,730 | Character Creator |
 | [Thor](https://github.com/AngelLM/Thor) | 2025-05-09 | 0 |  | 1,697 | Universal Robots and FANUC arms |
-| [Open Dynamic Robot](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) | 2022-09-06 | 0 |  | 1,567 | Boston Dynamics Spot and Unitree Go2 |
+| [Open Dynamic Robot](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) | 2022-09-06 | 0 |  | 1,568 | Boston Dynamics Spot and Unitree Go2 |
 | [Klaro](https://github.com/kiprotect/klaro) | 2025-03-27 | 0 |  | 1,537 | Cookiebot, OneTrust |
 | [AITrack](https://github.com/AIRLegend/aitrack) | 2022-09-15 | 0 |  | 1,515 | TrackIR and Tobii Eye Tracker 5 |
-| [NanoVNA](https://github.com/ttrftech/NanoVNA) | 2020-11-11 | 0 |  | 1,458 | Keysight and Rohde & Schwarz network analysers |
+| [NanoVNA](https://github.com/ttrftech/NanoVNA) | 2020-11-11 | 0 |  | 1,460 | Keysight and Rohde & Schwarz network analysers |
 | [QRemeshify](https://github.com/ksami/QRemeshify) | 2024-10-08 | 0 |  | 1,318 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Inochi Creator](https://github.com/Inochi2D/inochi-creator) | 2025-03-12 | 0 |  | 1,297 | Live2D Cubism |
 | [Voron Trident](https://github.com/VoronDesign/Voron-Trident) | 2026-10-22 | 7 |  | 1,188 | Bambu Lab and Prusa 3D printers |
 | [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) | 2026-12-09 | 11 |  | 1,131 | Schrödinger and MOE |
-| [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,056 | OBDeleven and VCDS |
+| [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,060 | OBDeleven and VCDS |
 | [PyMeshLab](https://github.com/cnr-isti-vclab/PyMeshLab) | 2026-02-03 | 8 |  | 1,023 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [OpenBCI](https://github.com/OpenBCI/OpenBCI_GUI) | 2026-04-10 | 2 |  | 993 | Emotiv and other brainwave headsets |
 | [Faze4](https://github.com/Source-Robotics/Faze4-Robotic-arm) | 2026-11-04 | 6 |  | 947 | Universal Robots and FANUC arms |
@@ -476,8 +476,8 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [RefRef](https://github.com/amicalhq/refref) | 2026-12-09 | 8 |  | 560 | Smile.io and LoyaltyLion, PartnerStack and Rewardful |
 | [Frame](https://github.com/brilliantlabsAR/frame-codebase) | 2025-10-05 | 0 |  | 536 | Ray-Ban Meta and Even Realities |
 | [HadesVR](https://github.com/HadesVR/HadesVR) | 2025-09-07 | 0 |  | 499 | Meta Quest and Steam Frame |
-| [OpenDsh](https://github.com/openDsh/dash) | 2024-10-25 | 0 |  | 476 | CarPlay and Android Auto screens |
 | [Open-RMF](https://github.com/open-rmf/rmf) | 2026-11-12 | 8 |  | 476 | Formant and MiR Fleet |
+| [OpenDsh](https://github.com/openDsh/dash) | 2024-10-25 | 0 |  | 475 | CarPlay and Android Auto screens |
 | [Ploopy Mouse](https://github.com/ploopyco/mouse) | 2025-06-17 | 0 |  | 458 | Kensington and Logitech mice and trackballs |
 | [salabim](https://github.com/salabim/salabim) | 2026-05-29 | 9 |  | 416 | AnyLogic and FlexSim |
 | [SWMM](https://github.com/USEPA/Stormwater-Management-Model) | 2025-02-23 | 0 |  | 400 | WaterGEMS and InfoWorks |
@@ -501,7 +501,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [openInjMoldSim](https://github.com/krebeljk/openInjMoldSim) | 2021-01-29 | 0 |  | 139 | Moldflow |
 | [iBackep](https://github.com/redromnon/iBackep) | 2026-12-07 | 6 |  | 135 | iMazing |
 | [CinePi](https://github.com/cinepi/cinepi-raw) | 2024-02-12 | 0 |  | 120 | RED and Blackmagic cameras |
-| [Noplag Engine](https://github.com/NoplagLabs/noplag-engine) | 2026-07-20 | 6 |  | 104 | Turnitin |
+| [Noplag Engine](https://github.com/NoplagLabs/noplag-engine) | 2026-07-20 | 6 |  | 105 | Turnitin |
 | [Taguette](https://github.com/remram44/taguette) | 2026-12-16 | 10 |  | 94 | NVivo and MAXQDA |
 | [TexAu](https://github.com/texauhq/texau) | 2026-12-22 | 9 |  | 89 | Clay |
 | [ADSB.lol](https://github.com/adsblol/api) | 2026-06-03 | 11 | yes | 86 | Flightradar24 and FlightAware |

@@ -26018,7 +26018,7 @@
   "commits_year": 2,
   "created": "2013-08-26",
   "description": "Eurorack modules",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": "C++",
@@ -26028,21 +26028,21 @@
   "people": 12,
   "release": null,
   "repo": "pichenettes/eurorack",
-  "stars": 3410,
+  "stars": 3412,
   "tree_truncated": false,
   "url": "https://github.com/pichenettes/eurorack"
  },
  "mvt": {
   "archived": false,
   "branch": null,
-  "commits_year": 323,
+  "commits_year": 511,
   "created": "2021-07-16",
   "description": "MVT (Mobile Verification Toolkit) helps with conducting forensics of mobile devices in order to find signs of a potential compromise.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mvt.re",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26051,27 +26051,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 75,
+  "people": 84,
   "release": {
    "date": "2026-12-17",
    "tag": "v2026.12.17"
   },
   "repo": "mvt-project/mvt",
-  "stars": 16506,
+  "stars": 16532,
   "tree_truncated": false,
   "url": "https://github.com/mvt-project/mvt"
  },
  "mycodo": {
   "archived": false,
   "branch": null,
-  "commits_year": 393,
+  "commits_year": 424,
   "created": "2015-02-05",
   "description": "An environmental monitoring and regulation system",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://kylegabriel.com/projects/",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-20",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26082,8 +26082,8 @@
   "paid_licences": [],
   "people": 59,
   "release": {
-   "date": "2026-12-18",
-   "tag": "v8.20.3"
+   "date": "2026-12-25",
+   "tag": "v8.20.4"
   },
   "repo": "kizniche/Mycodo",
   "stars": 3316,
@@ -26093,14 +26093,14 @@
  "mylibrelab": {
   "archived": false,
   "branch": null,
-  "commits_year": 80,
+  "commits_year": 100,
   "created": "2020-04-17",
   "description": "MyLibreLab is a desktop visual programming environment for controlling and communicating with microcontrollers and microprocessors.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://discord.gg/RcvVUxt",
   "host_licence": "GPL-3.0",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26125,7 +26125,7 @@
   "commits_year": 2297,
   "created": "2019-11-20",
   "description": "mzmine source code repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mzio.io/mzmine-news/",
   "host_licence": "MIT",
   "language": "Java",
@@ -26160,14 +26160,15 @@
  },
  "n8n": {
   "archived": false,
-  "commits_year": 13325,
+  "branch": null,
+  "commits_year": 13351,
   "created": "2019-06-22",
   "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://n8n.io",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "unknown",
@@ -26189,25 +26190,25 @@
   ],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "n8n@3.7.5"
+   "date": "2026-12-24",
+   "tag": "n8n@3.7.6"
   },
   "repo": "n8n-io/n8n",
-  "stars": 215255,
+  "stars": 215597,
   "tree_truncated": false,
   "url": "https://github.com/n8n-io/n8n"
  },
  "naev": {
   "archived": false,
   "branch": null,
-  "commits_year": 2996,
+  "commits_year": 2969,
   "created": "2009-02-15",
   "description": "Naev has moved to codeberg! This is just a mirror.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://codeberg.org/naev/naev",
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26232,7 +26233,7 @@
   "commits_year": 80,
   "created": "2025-08-27",
   "description": "Remap Razer Naga side buttons on macOS. Free, open-source alternative to Razer Synapse.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Swift",
@@ -26261,7 +26262,7 @@
   "commits_year": 125,
   "created": "2017-01-13",
   "description": "Scalable open-source game backend server: multiplayer, matchmaking, leaderboards, chat, and social features for games.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://heroiclabs.com",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -26280,7 +26281,7 @@
    "tag": "v3.43.1"
   },
   "repo": "heroiclabs/nakama",
-  "stars": 13941,
+  "stars": 13951,
   "tree_truncated": false,
   "url": "https://github.com/heroiclabs/nakama"
  },
@@ -26290,7 +26291,7 @@
   "commits_year": 0,
   "created": "2017-01-18",
   "description": "Very Tiny Palmtop Vector Network Analyzer",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": "C",
@@ -26303,7 +26304,7 @@
    "tag": "0.8.0"
   },
   "repo": "ttrftech/NanoVNA",
-  "stars": 1458,
+  "stars": 1460,
   "tree_truncated": false,
   "url": "https://github.com/ttrftech/NanoVNA"
  },
@@ -26313,7 +26314,7 @@
   "commits_year": 821,
   "created": "2018-08-13",
   "description": "napari: a fast, interactive, multi-dimensional image viewer for python",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://napari.org",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -26332,7 +26333,7 @@
    "tag": "v0.10.1"
   },
   "repo": "napari/napari",
-  "stars": 2838,
+  "stars": 2839,
   "tree_truncated": false,
   "url": "https://github.com/napari/napari"
  },
@@ -26342,7 +26343,7 @@
   "commits_year": 648,
   "created": "2015-07-19",
   "description": "Scan documents to PDF and more, as simply as possible.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.naps2.com",
   "host_licence": "NOASSERTION",
   "language": "C#",
@@ -26361,20 +26362,21 @@
    "tag": "v8.6.1"
   },
   "repo": "cyanfish/naps2",
-  "stars": 4964,
+  "stars": 4972,
   "tree_truncated": false,
   "url": "https://github.com/cyanfish/naps2"
  },
  "natron": {
   "archived": false,
-  "commits_year": 3372,
+  "branch": null,
+  "commits_year": 3633,
   "created": "2018-01-10",
   "description": "Open-source video compositing software. Node-graph based. Similar in functionalities to Adobe After Effects and Nuke by The Foundry.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://NatronGitHub.github.io",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26388,23 +26390,23 @@
    }
   ],
   "paid_licences": [],
-  "people": 59,
+  "people": 60,
   "release": {
    "date": "2022-11-26",
    "tag": "v2.5.0"
   },
   "repo": "NatronGitHub/Natron",
-  "stars": 5871,
+  "stars": 5878,
   "tree_truncated": false,
   "url": "https://github.com/NatronGitHub/Natron"
  },
  "nav2": {
   "archived": false,
   "branch": null,
-  "commits_year": 452,
+  "commits_year": 450,
   "created": "2018-05-29",
   "description": "ROS 2 Navigation Framework and System",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nav2.org/",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -26423,20 +26425,21 @@
    "tag": "1.5.4"
   },
   "repo": "ros-navigation/navigation2",
-  "stars": 5254,
+  "stars": 5264,
   "tree_truncated": false,
   "url": "https://github.com/ros-navigation/navigation2"
  },
  "navidrome": {
   "archived": false,
-  "commits_year": 989,
+  "branch": null,
+  "commits_year": 996,
   "created": "2016-02-24",
   "description": "🎧 Your Personal Streaming Service ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.navidrome.org",
   "host_licence": "GPL-3.0",
   "language": "Go",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26451,7 +26454,7 @@
    "tag": "v0.66.0"
   },
   "repo": "navidrome/navidrome",
-  "stars": 25531,
+  "stars": 25563,
   "tree_truncated": false,
   "url": "https://github.com/navidrome/navidrome"
  },
@@ -26461,7 +26464,7 @@
   "commits_year": 4,
   "created": "2018-08-28",
   "description": "  A distributed, fast open-source graph database featuring horizontal scalability and high availability",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nebula-graph.io",
   "host_licence": "Apache-2.0",
   "language": "C++",
@@ -26487,10 +26490,10 @@
  "neo4j": {
   "archived": false,
   "branch": null,
-  "commits_year": 2487,
+  "commits_year": 2484,
   "created": "2012-11-12",
   "description": "Graphs for Everyone",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://neo4j.com",
   "host_licence": "GPL-3.0",
   "language": "Java",
@@ -26509,21 +26512,21 @@
    "tag": "3.2.0-alpha08"
   },
   "repo": "neo4j/neo4j",
-  "stars": 17622,
+  "stars": 17624,
   "tree_truncated": false,
   "url": "https://github.com/neo4j/neo4j"
  },
  "neocalculator": {
   "archived": false,
   "branch": null,
-  "commits_year": 524,
+  "commits_year": 641,
   "created": "2026-02-15",
   "description": "This project is a Graphing Scientific Calculator based on the ESP32 microcontroller, designed to compete with commercial models (Casio fx-991EX, TI-84) by means of a color TFT screen, natural display (correctly rendered mathematical formulas) and a modular application architecture.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://neocalculator.tech/",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-11-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26545,7 +26548,7 @@
   "people": 4,
   "release": null,
   "repo": "El-EnderJ/NeoCalculator",
-  "stars": 397,
+  "stars": 396,
   "tree_truncated": false,
   "url": "https://github.com/El-EnderJ/NeoCalculator"
  },
@@ -26555,7 +26558,7 @@
   "commits_year": 1427,
   "created": "2026-09-27",
   "description": "The original 3D floor plan for Home Assistant: draw your home in the built-in editor and see and control lights, covers, climate, media, sensors and cameras live in neon 3D – panel and dashboard card, runs on old wall tablets too.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -26574,7 +26577,7 @@
    "tag": "v4.3.1"
   },
   "repo": "Mastershort/neonplan3d",
-  "stars": 1525,
+  "stars": 1535,
   "tree_truncated": false,
   "url": "https://github.com/Mastershort/neonplan3d"
  },
@@ -26584,7 +26587,7 @@
   "commits_year": 0,
   "created": "2022-05-31",
   "description": "A collaboration friendly studio for NeRFs",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.nerf.studio",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -26603,21 +26606,21 @@
    "tag": "v1.1.5"
   },
   "repo": "nerfstudio-project/nerfstudio",
-  "stars": 12393,
+  "stars": 12399,
   "tree_truncated": false,
   "url": "https://github.com/nerfstudio-project/nerfstudio"
  },
  "nestbolt": {
   "archived": false,
   "branch": null,
-  "commits_year": 804,
+  "commits_year": 820,
   "created": "2026-10-11",
   "description": "Free, open-source 2D nesting for fixed sheets: laser, CNC, plasma, waterjet and fabric. SVG/DXF in and out, part-in-part, several sheets. Runs in your browser (nothing uploaded), on the command line and as an MCP server. Built on sparrow and jagua-rs.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://skulitom.github.io/Nestbolt/",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26632,20 +26635,21 @@
    "tag": "v0.5.0"
   },
   "repo": "skulitom/Nestbolt",
-  "stars": 46,
+  "stars": 49,
   "tree_truncated": false,
   "url": "https://github.com/skulitom/Nestbolt"
  },
  "netbird": {
   "archived": false,
-  "commits_year": 1288,
+  "branch": null,
+  "commits_year": 1287,
   "created": "2021-04-14",
   "description": "NetBird securely connects people, machines and AI agents across any network with one identity-based Zero Trust platform. Powered by peer-to-peer WireGuard®",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://netbird.io",
   "host_licence": "NOASSERTION",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "unknown",
@@ -26661,20 +26665,21 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-17",
-   "tag": "v0.85.2"
+   "date": "2026-12-24",
+   "tag": "v0.86.0"
   },
   "repo": "netbirdio/netbird",
-  "stars": 32044,
+  "stars": 32109,
   "tree_truncated": false,
   "url": "https://github.com/netbirdio/netbird"
  },
  "netbox": {
   "archived": false,
+  "branch": null,
   "commits_year": 1628,
   "created": "2016-02-29",
   "description": "The premier source of truth powering network automation. Open source under Apache 2. Try NetBox Cloud free: https://netboxlabs.com/products/free-netbox-cloud/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://netboxlabs.com/products/netbox/",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -26693,20 +26698,21 @@
    "tag": "v4.7.8"
   },
   "repo": "netbox-community/netbox",
-  "stars": 22189,
+  "stars": 22214,
   "tree_truncated": false,
   "url": "https://github.com/netbox-community/netbox"
  },
  "netdata": {
   "archived": false,
-  "commits_year": 3647,
+  "branch": null,
+  "commits_year": 3753,
   "created": "2013-06-17",
   "description": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.netdata.cloud",
   "host_licence": "GPL-3.0",
   "language": "Go",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26721,7 +26727,7 @@
    "tag": "v2.13.1"
   },
   "repo": "netdata/netdata",
-  "stars": 82029,
+  "stars": 82043,
   "tree_truncated": false,
   "url": "https://github.com/netdata/netdata"
  },
@@ -26731,7 +26737,7 @@
   "commits_year": 849,
   "created": "2011-10-17",
   "description": "turtles, patches, and links for kids, teachers, and scientists",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://netlogo.org",
   "host_licence": "GPL-2.0",
   "language": "Scala",
@@ -26760,7 +26766,7 @@
   "commits_year": 30,
   "created": "2022-12-13",
   "description": "Plugin for Neural Amp Modeler",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C++",
@@ -26779,21 +26785,21 @@
    "tag": "v0.8.2"
   },
   "repo": "sdatkinson/NeuralAmpModelerPlugin",
-  "stars": 3134,
+  "stars": 3135,
   "tree_truncated": false,
   "url": "https://github.com/sdatkinson/NeuralAmpModelerPlugin"
  },
  "newton": {
   "archived": false,
   "branch": null,
-  "commits_year": 2658,
+  "commits_year": 2660,
   "created": "2025-04-22",
   "description": "An open-source, GPU-accelerated physics simulation engine built upon NVIDIA Warp, specifically targeting roboticists and simulation researchers.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://newton-physics.github.io/newton/stable/",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -26808,20 +26814,21 @@
    "tag": "v1.9.0"
   },
   "repo": "newton-physics/newton",
-  "stars": 6247,
+  "stars": 6260,
   "tree_truncated": false,
   "url": "https://github.com/newton-physics/newton"
  },
  "nextcloud": {
   "archived": false,
-  "commits_year": 9285,
+  "branch": null,
+  "commits_year": 9294,
   "created": "2016-06-02",
   "description": "☁️ Nextcloud server, a safe home for all your data",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nextcloud.com",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26841,20 +26848,21 @@
    "tag": "v35.0.4"
   },
   "repo": "nextcloud/server",
-  "stars": 38015,
+  "stars": 38034,
   "tree_truncated": false,
   "url": "https://github.com/nextcloud/server"
  },
  "nextcloud-talk": {
   "archived": false,
-  "commits_year": 4658,
+  "branch": null,
+  "commits_year": 4700,
   "created": "2016-09-01",
   "description": "🗨️ Nextcloud Talk – chat, video & audio calls for Nextcloud",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nextcloud.com/talk",
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26869,20 +26877,21 @@
    "tag": "v24.0.11"
   },
   "repo": "nextcloud/spreed",
-  "stars": 2249,
+  "stars": 2250,
   "tree_truncated": false,
   "url": "https://github.com/nextcloud/spreed"
  },
  "nextcloud-whiteboard": {
   "archived": false,
-  "commits_year": 1300,
+  "branch": null,
+  "commits_year": 1289,
   "created": "2024-04-17",
   "description": "Create & collaborate on an infinite canvas!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://apps.nextcloud.com/apps/whiteboard",
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26907,7 +26916,7 @@
   "commits_year": 972,
   "created": "2013-03-27",
   "description": "A workflow language for data-driven computational pipelines",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://nextflow.io",
   "host_licence": "Apache-2.0",
   "language": "Groovy",
@@ -26926,21 +26935,21 @@
    "tag": "v26.10.9"
   },
   "repo": "nextflow-io/nextflow",
-  "stars": 3557,
+  "stars": 3558,
   "tree_truncated": false,
   "url": "https://github.com/nextflow-io/nextflow"
  },
  "nextpnr": {
   "archived": false,
   "branch": null,
-  "commits_year": 407,
+  "commits_year": 419,
   "created": "2018-08-01",
   "description": "nextpnr portable FPGA place and route tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "ISC",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26955,21 +26964,21 @@
    "tag": "nextpnr-0.11.1"
   },
   "repo": "YosysHQ/nextpnr",
-  "stars": 1862,
+  "stars": 1863,
   "tree_truncated": false,
   "url": "https://github.com/YosysHQ/nextpnr"
  },
  "ngscopeclient": {
   "archived": false,
   "branch": null,
-  "commits_year": 886,
+  "commits_year": 887,
   "created": "2018-07-04",
   "description": "ngscopeclient and other client applications for libscopehal.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.ngscopeclient.org/",
   "host_licence": "BSD-3-Clause",
   "language": "C++",
-  "last_commit": "2026-12-20",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -26984,7 +26993,7 @@
    "tag": "v0.3"
   },
   "repo": "ngscopeclient/scopehal-apps",
-  "stars": 948,
+  "stars": 949,
   "tree_truncated": false,
   "url": "https://github.com/ngscopeclient/scopehal-apps"
  },
@@ -26994,7 +27003,7 @@
   "commits_year": 1019,
   "created": "2014-05-22",
   "description": "nightscout web monitor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
@@ -27018,7 +27027,7 @@
    "tag": "v15.0.9"
   },
   "repo": "nightscout/cgm-remote-monitor",
-  "stars": 2875,
+  "stars": 2876,
   "tree_truncated": false,
   "url": "https://github.com/nightscout/cgm-remote-monitor"
  },
@@ -27028,7 +27037,7 @@
   "commits_year": 264,
   "created": "2024-06-30",
   "description": "🖨 NIIMBOT custom web client/app. Design and print labels with NIIMBOT printers directly from your PC or mobile web browser!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://niim.blue",
   "host_licence": "MIT",
   "language": "Svelte",
@@ -27047,7 +27056,7 @@
    "tag": "v2026.10.1"
   },
   "repo": "MultiMote/niimblue",
-  "stars": 907,
+  "stars": 911,
   "tree_truncated": false,
   "url": "https://github.com/MultiMote/niimblue"
  },
@@ -27057,7 +27066,7 @@
   "commits_year": 452,
   "created": "2025-06-04",
   "description": "N.I.N.A. (Nighttime Imaging 'N' Astronomy) - Advanced astrophotography sequencing software for Windows, supporting full automation of imaging sessions.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nighttime-imaging.eu/",
   "host_licence": "MPL-2.0",
   "language": "C#",
@@ -27081,7 +27090,7 @@
    "tag": "Version-3.2"
   },
   "repo": "isbeorn/nina",
-  "stars": 275,
+  "stars": 277,
   "tree_truncated": false,
   "url": "https://github.com/isbeorn/nina"
  },
@@ -27091,7 +27100,7 @@
   "commits_year": 109,
   "created": "2021-05-11",
   "description": "Nitrokey 3 firmware",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -27125,7 +27134,7 @@
   "commits_year": 411,
   "created": "2026-08-09",
   "description": "A Rocket League-style rocket-car soccer game for the PlayStation 1",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://bonnie-studios.itch.io/nitroxide",
   "host_licence": "GPL-2.0",
   "language": "Rust",
@@ -27154,7 +27163,7 @@
   "commits_year": 342,
   "created": "2019-06-15",
   "description": "React component to display and process nuclear magnetic resonance (NMR) spectra.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.nmrium.org",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -27173,20 +27182,21 @@
    "tag": "v3.2.0"
   },
   "repo": "cheminfo/nmrium",
-  "stars": 88,
+  "stars": 89,
   "tree_truncated": false,
   "url": "https://github.com/cheminfo/nmrium"
  },
  "nocodb": {
   "archived": false,
-  "commits_year": 8173,
+  "branch": null,
+  "commits_year": 8181,
   "created": "2017-10-29",
   "description": "🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nocodb.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "restricted",
@@ -27201,20 +27211,21 @@
    "tag": "2026.12.0"
   },
   "repo": "nocodb/nocodb",
-  "stars": 65814,
+  "stars": 65837,
   "tree_truncated": false,
   "url": "https://github.com/nocodb/nocodb"
  },
  "nodebb": {
   "archived": false,
-  "commits_year": 3827,
+  "branch": null,
+  "commits_year": 3831,
   "created": "2013-04-22",
   "description": "Node.js based forum software built for the modern web",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nodebb.org",
   "host_licence": "GPL-3.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -27225,20 +27236,21 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-18",
-   "tag": "v4.17.1"
+   "date": "2026-12-24",
+   "tag": "v4.17.3"
   },
   "repo": "NodeBB/NodeBB",
-  "stars": 15267,
+  "stars": 15268,
   "tree_truncated": false,
   "url": "https://github.com/NodeBB/NodeBB"
  },
  "nodered": {
   "archived": false,
-  "commits_year": 1061,
+  "branch": null,
+  "commits_year": 1060,
   "created": "2013-09-05",
   "description": "Low-code programming for event-driven applications",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://nodered.org",
   "host_licence": "Apache-2.0",
   "language": "JavaScript",
@@ -27257,7 +27269,7 @@
    "tag": "5.0.12"
   },
   "repo": "node-red/node-red",
-  "stars": 24020,
+  "stars": 24030,
   "tree_truncated": false,
   "url": "https://github.com/node-red/node-red"
  },
@@ -27267,7 +27279,7 @@
   "commits_year": 44,
   "created": "2018-01-21",
   "description": "Noise suppression plugin based on Xiph's RNNoise",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -27286,7 +27298,7 @@
    "tag": "v1.22"
   },
   "repo": "werman/noise-suppression-for-voice",
-  "stars": 7053,
+  "stars": 7052,
   "tree_truncated": false,
   "url": "https://github.com/werman/noise-suppression-for-voice"
  },
@@ -27296,7 +27308,7 @@
   "commits_year": 0,
   "created": "2020-07-04",
   "description": "Real-time microphone noise suppression on Linux.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "Go",
@@ -27315,16 +27327,17 @@
    "tag": "v0.12.2"
   },
   "repo": "noisetorch/NoiseTorch",
-  "stars": 10364,
+  "stars": 10365,
   "tree_truncated": false,
   "url": "https://github.com/noisetorch/NoiseTorch"
  },
  "nominatim": {
   "archived": false,
-  "commits_year": 637,
+  "branch": null,
+  "commits_year": 636,
   "created": "2012-03-03",
   "description": "Open Source search based on OpenStreetMap data",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nominatim.org",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -27343,7 +27356,7 @@
    "tag": "v5.3.3"
   },
   "repo": "osm-search/Nominatim",
-  "stars": 4598,
+  "stars": 4603,
   "tree_truncated": false,
   "url": "https://github.com/osm-search/Nominatim"
  },
@@ -27353,7 +27366,7 @@
   "commits_year": 229,
   "created": "2026-06-14",
   "description": "Real-time, 100% on-device AI noise cancellation for macOS Silicon. Menu-bar app + CLI. (Free Krisp alternatice)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Swift",
@@ -27382,7 +27395,7 @@
   "commits_year": 6,
   "created": "2026-06-04",
   "description": "Open-source plagiarism detection engine — verbatim & near-verbatim matching you can read, fork, and run on your own hardware. Apache-2.0.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://noplag.com",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -27398,7 +27411,7 @@
   "people": 1,
   "release": null,
   "repo": "NoplagLabs/noplag-engine",
-  "stars": 104,
+  "stars": 105,
   "tree_truncated": false,
   "url": "https://github.com/NoplagLabs/noplag-engine"
  },
@@ -27408,7 +27421,7 @@
   "commits_year": 0,
   "created": "2018-06-05",
   "description": "The open-source files comprising Leap Motion's Project North Star AR Headset.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://leapmotion.github.io/ProjectNorthStar/",
   "host_licence": "GPL-3.0",
   "language": "C",
@@ -27430,14 +27443,15 @@
  },
  "nota": {
   "archived": false,
-  "commits_year": 786,
+  "branch": null,
+  "commits_year": 828,
   "created": "2026-08-25",
   "description": "A free, open-source digital audio workstation for macOS, Windows and Linux. Record a band, build beats, perform live and mix your tracks. No subscription, no account, no feature limits.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nota-daw.github.io/nota-site/",
   "host_licence": "AGPL-3.0",
   "language": "C#",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -27448,24 +27462,25 @@
   "paid_licences": [],
   "people": 13,
   "release": {
-   "date": "2026-12-17",
-   "tag": "v0.63.1"
+   "date": "2026-12-24",
+   "tag": "v0.64.1"
   },
   "repo": "nota-daw/nota",
-  "stars": 1092,
+  "stars": 1149,
   "tree_truncated": false,
   "url": "https://github.com/nota-daw/nota"
  },
  "notecraft": {
   "archived": false,
-  "commits_year": 2542,
+  "branch": null,
+  "commits_year": 2585,
   "created": "2026-10-17",
   "description": "Note taking and organization; an open-source, clean-room reimplementation of Microsoft OneNote, rebuilt in pure Rust.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://notecraft.cloud/",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -27479,22 +27494,23 @@
    }
   ],
   "paid_licences": [],
-  "people": 42,
+  "people": 44,
   "release": {
-   "date": "2026-12-22",
-   "tag": "v0.0.42"
+   "date": "2026-12-25",
+   "tag": "v0.0.43"
   },
   "repo": "AlienTechSoftware/notecraft",
-  "stars": 581,
+  "stars": 605,
   "tree_truncated": false,
   "url": "https://github.com/AlienTechSoftware/notecraft"
  },
  "notesnook": {
   "archived": false,
-  "commits_year": 1345,
+  "branch": null,
+  "commits_year": 1331,
   "created": "2021-04-01",
   "description": "A fully open source & end-to-end encrypted note taking alternative to Evernote.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://notesnook.com/",
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -27513,16 +27529,17 @@
    "tag": "v3.4.15"
   },
   "repo": "streetwriters/notesnook",
-  "stars": 15112,
+  "stars": 15121,
   "tree_truncated": false,
   "url": "https://github.com/streetwriters/notesnook"
  },
  "novelwriter": {
   "archived": false,
+  "branch": null,
   "commits_year": 1629,
   "created": "2018-09-22",
   "description": "novelWriter is an open source plain text editor designed for writing novels",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://novelwriter.io",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -27541,16 +27558,17 @@
    "tag": "v26.3"
   },
   "repo": "saga-soft/novelWriter",
-  "stars": 3294,
+  "stars": 3296,
   "tree_truncated": false,
   "url": "https://github.com/saga-soft/novelWriter"
  },
  "novu": {
   "archived": false,
+  "branch": null,
   "commits_year": 2913,
   "created": "2021-08-26",
   "description": "The open-source communication infrastructure for agents and products",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://go.novu.co/github",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -27580,7 +27598,7 @@
    "tag": "@novu/react-native@v3.22.0"
   },
   "repo": "novuhq/novu",
-  "stars": 40539,
+  "stars": 40543,
   "tree_truncated": false,
   "url": "https://github.com/novuhq/novu"
  },
@@ -27589,7 +27607,7 @@
   "commits_year": 100,
   "created": "2018-06-18",
   "description": "ns-3 development repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "gpl-2.0+",
   "language": null,
@@ -27615,7 +27633,7 @@
   "commits_year": 593,
   "created": "2026-11-13",
   "description": "Native NTFS read/write support for macOS 27+ (NTFS-3G on macFUSE FSKit)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "C",
@@ -27641,7 +27659,7 @@
   "commits_year": 120,
   "created": "2020-02-22",
   "description": "Free, open-source NTFS read-write for macOS, built on Apple FSKit. No kernel extension, no macFUSE, no admin password. Also on the Mac App Store.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://ntfstool.com",
   "host_licence": "MIT",
   "language": "Swift",
@@ -27665,7 +27683,7 @@
    "tag": "v5.0.7"
   },
   "repo": "ntfstool/ntfstool",
-  "stars": 4324,
+  "stars": 4332,
   "tree_truncated": false,
   "url": "https://github.com/ntfstool/ntfstool"
  },
@@ -27675,7 +27693,7 @@
   "commits_year": 189,
   "created": "2011-04-25",
   "description": "A completely browser-based e-assessment/e-learning system, with an emphasis on mathematics",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.numbas.org.uk",
   "host_licence": "Apache-2.0",
   "language": "JavaScript",
@@ -27701,10 +27719,10 @@
  "numworks": {
   "archived": false,
   "branch": null,
-  "commits_year": 2232,
+  "commits_year": 2222,
   "created": "2017-08-28",
   "description": "Modern graphing calculator operating system.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.numworks.com/resources/engineering/software/",
   "host_licence": null,
   "language": "C++",
@@ -27723,11 +27741,11 @@
   "commits_year": 100,
   "created": "2018-08-23",
   "description": "Nura package build recipes",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "gpl-3.0",
   "language": null,
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -27746,14 +27764,14 @@
  "nuttx": {
   "archived": false,
   "branch": null,
-  "commits_year": 11431,
+  "commits_year": 11422,
   "created": "2019-12-14",
   "description": "Apache NuttX is a mature, real-time embedded operating system (RTOS)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nuttx.apache.org/",
   "host_licence": "Apache-2.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -27765,7 +27783,7 @@
   "people": 100,
   "release": null,
   "repo": "apache/nuttx",
-  "stars": 4182,
+  "stars": 4184,
   "tree_truncated": false,
   "url": "https://github.com/apache/nuttx"
  },
@@ -27775,7 +27793,7 @@
   "commits_year": 954,
   "created": "2015-11-10",
   "description": "NVDA, the free and open source Screen Reader for Microsoft Windows",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.nvaccess.org/",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -27794,7 +27812,7 @@
    "tag": "release-2026.3.3"
   },
   "repo": "nvaccess/nvda",
-  "stars": 2718,
+  "stars": 2719,
   "tree_truncated": false,
   "url": "https://github.com/nvaccess/nvda"
  },
@@ -27804,7 +27822,7 @@
   "commits_year": 301,
   "created": "2017-11-19",
   "description": "NWChem: Open Source High-Performance Computational Chemistry",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://nwchemgit.github.io",
   "host_licence": "NOASSERTION",
   "language": "Fortran",
@@ -27830,14 +27848,14 @@
  "o3de": {
   "archived": false,
   "branch": null,
-  "commits_year": 604,
+  "commits_year": 612,
   "created": "2021-04-05",
   "description": "Open 3D Engine (O3DE) is an Apache 2.0-licensed multi-platform 3D engine that enables developers and content creators to build AAA games, cinema-quality 3D worlds, and high-fidelity simulations without any fees or commercial obligations.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://o3de.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -27862,16 +27880,17 @@
    "tag": "2610.0"
   },
   "repo": "o3de/o3de",
-  "stars": 10036,
+  "stars": 10042,
   "tree_truncated": false,
   "url": "https://github.com/o3de/o3de"
  },
  "obs": {
   "archived": false,
+  "branch": null,
   "commits_year": 631,
   "created": "2013-10-01",
   "description": "OBS Studio - Free and open source software for live streaming and screen recording",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://obsproject.com",
   "host_licence": "GPL-2.0",
   "language": "C",
@@ -27890,7 +27909,7 @@
    "tag": "33.0.3"
   },
   "repo": "obsproject/obs-studio",
-  "stars": 81560,
+  "stars": 81729,
   "tree_truncated": false,
   "url": "https://github.com/obsproject/obs-studio"
  },
@@ -27900,7 +27919,7 @@
   "commits_year": 1458,
   "created": "2022-08-11",
   "description": "Get Android app updates straight from the source.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://obtainium.imranr.dev",
   "host_licence": "GPL-3.0",
   "language": "Dart",
@@ -27919,7 +27938,7 @@
    "tag": "v1.7.6"
   },
   "repo": "ImranR98/Obtainium",
-  "stars": 23030,
+  "stars": 23098,
   "tree_truncated": false,
   "url": "https://github.com/ImranR98/Obtainium"
  },
@@ -27929,7 +27948,7 @@
   "commits_year": 2268,
   "created": "2018-06-06",
   "description": "Field Service Management",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://odoo-community.org/psc-teams/field-service-126",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -27952,14 +27971,14 @@
  "ocrmypdf": {
   "archived": false,
   "branch": null,
-  "commits_year": 562,
+  "commits_year": 591,
   "created": "2013-12-20",
   "description": "OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://ocrmypdf.readthedocs.io/",
   "host_licence": "MPL-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -27974,20 +27993,21 @@
    "tag": "v17.16.0"
   },
   "repo": "ocrmypdf/OCRmyPDF",
-  "stars": 35609,
+  "stars": 35617,
   "tree_truncated": false,
   "url": "https://github.com/ocrmypdf/OCRmyPDF"
  },
  "octave": {
   "archived": false,
-  "commits_year": 459,
+  "branch": null,
+  "commits_year": 460,
   "created": "2020-09-16",
   "description": "GNU Octave Mirror (https://www.octave.org/hg/octave).  Report bugs and submit pull requests (patches) at https://bugs.octave.org",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.octave.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -28007,7 +28027,7 @@
    "tag": "release-11-3-0"
   },
   "repo": "gnu-octave/octave",
-  "stars": 703,
+  "stars": 704,
   "tree_truncated": false,
   "url": "https://github.com/gnu-octave/octave"
  },
@@ -28017,7 +28037,7 @@
   "commits_year": 795,
   "created": "2012-12-31",
   "description": "OctoPrint is the snappy web interface for your 3D printer!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://octoprint.org",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -28036,7 +28056,7 @@
    "tag": "2.0.3"
   },
   "repo": "OctoPrint/OctoPrint",
-  "stars": 9272,
+  "stars": 9276,
   "tree_truncated": false,
   "url": "https://github.com/OctoPrint/OctoPrint"
  },
@@ -28045,7 +28065,7 @@
   "commits_year": 100,
   "created": "2025-12-01",
   "description": "",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "bsd-3-clause-open-mpi",
   "language": null,
@@ -28061,7 +28081,7 @@
   "people": 56,
   "release": null,
   "repo": "gitlab.com/ocudu/ocudu",
-  "stars": 110,
+  "stars": 111,
   "tree_truncated": false,
   "url": "https://gitlab.com/ocudu/ocudu"
  },
@@ -28071,7 +28091,7 @@
   "commits_year": 1705,
   "created": "2015-08-04",
   "description": "ODK Collect is an Android app for filling out forms. It's been used to collect billions of data points in challenging environments around the world. Contribute and make the world a better place! ✨📋✨",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.getodk.org/collect-intro",
   "host_licence": "NOASSERTION",
   "language": "Kotlin",
@@ -28090,20 +28110,21 @@
    "tag": "v2026.4.1"
   },
   "repo": "getodk/collect",
-  "stars": 810,
+  "stars": 812,
   "tree_truncated": false,
   "url": "https://github.com/getodk/collect"
  },
  "odoo": {
   "archived": false,
-  "commits_year": 17110,
+  "branch": null,
+  "commits_year": 17085,
   "created": "2014-05-13",
   "description": "Odoo. Open Source Apps To Grow Your Business.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.odoo.com",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "unknown",
@@ -28120,7 +28141,7 @@
   "people": 100,
   "release": null,
   "repo": "odoo/odoo",
-  "stars": 56651,
+  "stars": 56685,
   "tree_truncated": false,
   "url": "https://github.com/odoo/odoo"
  },
@@ -28130,7 +28151,7 @@
   "commits_year": 265,
   "created": "2017-10-07",
   "description": "Open source PLM/PDM for Odoo — CAD integration (SolidWorks, Inventor, Solidedge, Autocad, ...), BOM revisioning, engineering workflows, browser 3D viewer",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://odooplm.omniasolutions.website/",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -28159,7 +28180,7 @@
   "commits_year": 1,
   "created": "2016-04-25",
   "description": "High performance motor control",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://odriverobotics.com",
   "host_licence": "MIT",
   "language": "C++",
@@ -28178,16 +28199,17 @@
    "tag": "fw-v0.5.6"
   },
   "repo": "odriverobotics/ODrive",
-  "stars": 3897,
+  "stars": 3899,
   "tree_truncated": false,
   "url": "https://github.com/odriverobotics/ODrive"
  },
  "ohif": {
   "archived": false,
+  "branch": null,
   "commits_year": 661,
   "created": "2015-10-13",
   "description": "OHIF zero-footprint DICOM viewer and oncology specific Lesion Tracker, plus shared extension packages",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.ohif.org/",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -28206,7 +28228,7 @@
    "tag": "v3.14.0"
   },
   "repo": "OHIF/Viewers",
-  "stars": 4460,
+  "stars": 4463,
   "tree_truncated": false,
   "url": "https://github.com/OHIF/Viewers"
  },
@@ -28216,7 +28238,7 @@
   "commits_year": 1186,
   "created": "2009-11-16",
   "description": "Open Journal Systems is open source software to manage scholarly journals.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://pkp.sfu.ca/software/ojs",
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -28238,14 +28260,15 @@
  },
  "okular": {
   "archived": false,
-  "commits_year": 503,
+  "branch": null,
+  "commits_year": 502,
   "created": "2015-09-18",
   "description": "KDE document viewer",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/graphics/okular",
   "host_licence": null,
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -28292,7 +28315,7 @@
   "commits_year": 0,
   "created": "2017-12-25",
   "description": "Free open-source non-linear video editor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://olivevideoeditor.org/",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -28308,21 +28331,21 @@
   "people": 57,
   "release": null,
   "repo": "olive-editor/olive",
-  "stars": 9175,
+  "stars": 9179,
   "tree_truncated": false,
   "url": "https://github.com/olive-editor/olive"
  },
  "omarchy": {
   "archived": false,
   "branch": null,
-  "commits_year": 6701,
+  "commits_year": 6862,
   "created": "2025-06-01",
   "description": "Beautiful, Modern & Opinionated Linux",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://omarchy.org",
   "host_licence": "MIT",
   "language": "Shell",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -28337,7 +28360,7 @@
    "tag": "v4.6.3"
   },
   "repo": "omacom/omarchy",
-  "stars": 49003,
+  "stars": 49071,
   "tree_truncated": false,
   "url": "https://github.com/omacom/omarchy"
  },
@@ -28347,7 +28370,7 @@
   "commits_year": 186,
   "created": "2013-08-12",
   "description": "Omeka S is a web publication system for universities, galleries, libraries, archives, and museums. It consists of a local network of independently curated exhibits sharing a collaboratively built pool of items, media, and their metadata.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -28376,7 +28399,7 @@
   "commits_year": 105,
   "created": "2011-08-18",
   "description": "OME (Open Microscopy Environment) develops open-source software and data format standards for the storage and manipulation of biological light microscopy data. A joint project between universities, research establishments and industry in Europe and the USA, OME has over 20 active researchers with strong links to the microscopy community. Funded by private and public research grants, OME has been a major force on the international microscopy stage since 2000.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openmicroscopy.org/omero",
   "host_licence": "GPL-2.0",
   "language": "Java",
@@ -28402,14 +28425,14 @@
  "omi": {
   "archived": false,
   "branch": null,
-  "commits_year": 57160,
+  "commits_year": 59530,
   "created": "2024-03-22",
   "description": "AI that sees your screen, listens to your conversations and tells you what to do",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://omi.me",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -28420,11 +28443,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-24",
-   "tag": "v0.12.596+12596-macos"
+   "date": "2026-12-26",
+   "tag": "v0.12.602+12602-macos"
   },
   "repo": "BasedHardware/omi",
-  "stars": 14241,
+  "stars": 14246,
   "tree_truncated": false,
   "url": "https://github.com/BasedHardware/omi"
  },
@@ -28434,7 +28457,7 @@
   "commits_year": 542,
   "created": "2018-12-03",
   "description": "OMNeT++ Discrete Event Simulator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://omnetpp.org",
   "host_licence": null,
   "language": "C",
@@ -28454,14 +28477,14 @@
  "onebusaway": {
   "archived": false,
   "branch": null,
-  "commits_year": 69,
+  "commits_year": 86,
   "created": "2012-02-12",
   "description": "The core OneBusAway application suite.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://github.com/OneBusAway/onebusaway-application-modules/wiki",
   "host_licence": "NOASSERTION",
   "language": "Java",
-  "last_commit": "2026-11-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -28472,8 +28495,8 @@
   "paid_licences": [],
   "people": 42,
   "release": {
-   "date": "2026-11-18",
-   "tag": "v2.7.3"
+   "date": "2026-12-25",
+   "tag": "v2.7.4"
   },
   "repo": "OneBusAway/onebusaway-application-modules",
   "stars": 244,
@@ -28482,10 +28505,11 @@
  },
  "onlyoffice": {
   "archived": false,
+  "branch": null,
   "commits_year": 23,
   "created": "2014-07-05",
   "description": "ONLYOFFICE Docs is a free collaborative online office suite comprising viewers and editors for texts, spreadsheets and presentations, forms and PDF, fully compatible with Office Open XML formats: .docx, .xlsx, .pptx and enabling collaborative editing in real time.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.onlyoffice.com/see-it-in-action",
   "host_licence": "AGPL-3.0",
   "language": "Shell",
@@ -28504,21 +28528,21 @@
    "tag": "v10.0.0"
   },
   "repo": "ONLYOFFICE/DocumentServer",
-  "stars": 7231,
+  "stars": 7233,
   "tree_truncated": false,
   "url": "https://github.com/ONLYOFFICE/DocumentServer"
  },
  "onstepx": {
   "archived": false,
   "branch": null,
-  "commits_year": 470,
+  "commits_year": 454,
   "created": "2021-02-01",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -28543,7 +28567,7 @@
   "commits_year": 500,
   "created": "2021-03-24",
   "description": "Free, open-source time keeping for live events",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.getontime.no",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -28568,14 +28592,15 @@
  },
  "onyx": {
   "archived": false,
-  "commits_year": 7984,
+  "branch": null,
+  "commits_year": 7962,
   "created": "2023-04-27",
   "description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://onyx.app",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -28606,7 +28631,7 @@
    "tag": "v6.0.1"
   },
   "repo": "onyx-dot-app/onyx",
-  "stars": 33910,
+  "stars": 33936,
   "tree_truncated": false,
   "url": "https://github.com/onyx-dot-app/onyx"
  },
@@ -28616,7 +28641,7 @@
   "commits_year": 356,
   "created": "2020-06-25",
   "description": "Oobee (formerly known as Purple A11y) is a customisable, automated web accessibility testing tool that allows software development teams to find and fix accessibility problems to improve persons with disabilities (PWDs) access to digital services.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "EJS",
@@ -28655,7 +28680,7 @@
   "commits_year": 306,
   "created": "2013-05-11",
   "description": "The main Oolite repository.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.oolite.space",
   "host_licence": "NOASSERTION",
   "language": "Objective-C",
@@ -28684,7 +28709,7 @@
   "commits_year": 43,
   "created": "2025-07-10",
   "description": "An open-source platform for legally compliant email archiving.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openarchiver.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -28703,7 +28728,7 @@
    "tag": "v0.7.0"
   },
   "repo": "LogicLabs-OU/OpenArchiver",
-  "stars": 2533,
+  "stars": 2532,
   "tree_truncated": false,
   "url": "https://github.com/LogicLabs-OU/OpenArchiver"
  },
@@ -28713,7 +28738,7 @@
   "commits_year": 45,
   "created": "2024-06-26",
   "description": "Open Blocks is the open source, community led evolution of Google Blocks!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openblocks.app",
   "host_licence": "Apache-2.0",
   "language": "C#",
@@ -28742,7 +28767,7 @@
   "commits_year": 0,
   "created": "2019-08-13",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "CC-BY-SA-4.0",
   "language": null,
@@ -28758,7 +28783,7 @@
   "people": 9,
   "release": null,
   "repo": "joeycastillo/The-Open-Book",
-  "stars": 8113,
+  "stars": 8114,
   "tree_truncated": false,
   "url": "https://github.com/joeycastillo/The-Open-Book"
  },
@@ -28768,7 +28793,7 @@
   "commits_year": 219,
   "created": "2021-01-26",
   "description": "Open Brush is the open source, community led evolution of Tilt Brush! Forked from https://github.com/googlevr/tilt-brush",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openbrush.app",
   "host_licence": "Apache-2.0",
   "language": "C#",
@@ -28787,7 +28812,7 @@
    "tag": "2.35.0"
   },
   "repo": "icosa-foundation/open-brush",
-  "stars": 1154,
+  "stars": 1155,
   "tree_truncated": false,
   "url": "https://github.com/icosa-foundation/open-brush"
  },
@@ -28797,7 +28822,7 @@
   "commits_year": 1108,
   "created": "2016-12-12",
   "description": "Open Collective's Frontend. A React app powered by Next.js.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencollective.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -28823,10 +28848,10 @@
  "open-data-cube": {
   "archived": false,
   "branch": null,
-  "commits_year": 674,
+  "commits_year": 671,
   "created": "2015-05-13",
   "description": "Open Data Cube analyses continental scale Earth Observation data through time",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.opendatacube.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -28855,7 +28880,7 @@
    "tag": "1.9.23"
   },
   "repo": "opendatacube/datacube-core",
-  "stars": 599,
+  "stars": 600,
   "tree_truncated": false,
   "url": "https://github.com/opendatacube/datacube-core"
  },
@@ -28865,7 +28890,7 @@
   "commits_year": 3,
   "created": "2024-05-16",
   "description": "Making a mini version of the BDX droid. https://discord.gg/UtJZsgfQGe",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -28881,7 +28906,7 @@
   "people": 6,
   "release": null,
   "repo": "apirrone/Open_Duck_Mini",
-  "stars": 4940,
+  "stars": 4948,
   "tree_truncated": false,
   "url": "https://github.com/apirrone/Open_Duck_Mini"
  },
@@ -28891,7 +28916,7 @@
   "commits_year": 0,
   "created": "2019-08-20",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open-dynamic-robot-initiative.github.io",
   "host_licence": "BSD-3-Clause",
   "language": null,
@@ -28907,17 +28932,17 @@
   "people": 6,
   "release": null,
   "repo": "open-dynamic-robot-initiative/open_robot_actuator_hardware",
-  "stars": 1567,
+  "stars": 1568,
   "tree_truncated": false,
   "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware"
  },
  "open-ephys-gui": {
   "archived": false,
   "branch": null,
-  "commits_year": 119,
+  "commits_year": 117,
   "created": "2015-05-18",
   "description": "Software for processing, recording, and visualizing multichannel electrophysiology data",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open-ephys.org/gui",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -28943,14 +28968,14 @@
  "open-food-facts": {
   "archived": false,
   "branch": null,
-  "commits_year": 2128,
+  "commits_year": 2139,
   "created": "2013-11-04",
   "description": "Open Food Facts database, API server and web interface - 🐪🦋 Perl, CSS and JS coders welcome 😊 For helping in Python, see Robotoff or taxonomy-editor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/",
   "host_licence": "AGPL-3.0",
   "language": "HTML",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -28980,7 +29005,7 @@
   "commits_year": 717,
   "created": "2026-01-24",
   "description": "Open-source desktop garden planner for Windows: CAD-precise 2D plans, a live 3D view, sun and shade simulation, plant and harvest tracking. Works offline. GPLv3.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -29009,7 +29034,7 @@
   "commits_year": 37,
   "created": "2019-07-04",
   "description": "OH - Open Hospital is a free and open-source Electronic Health Record (EHR) software application. This repository is used to build its releases.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.open-hospital.org",
   "host_licence": "GPL-3.0",
   "language": "Makefile",
@@ -29035,14 +29060,14 @@
  "open-industry-project": {
   "archived": false,
   "branch": null,
-  "commits_year": 945,
+  "commits_year": 985,
   "created": "2026-10-19",
   "description": "Free and open-source 3D industrial simulation platform for designing, programming and testing automated systems. Includes real-time physics, a built-in PLC, custom components and virtual commissioning. Runs in your browser or on desktop.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openindustryproject.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -29051,10 +29076,10 @@
    }
   ],
   "paid_licences": [],
-  "people": 9,
+  "people": 10,
   "release": null,
   "repo": "Open-Industry-Project/Open-Industry-Project",
-  "stars": 327,
+  "stars": 330,
   "tree_truncated": false,
   "url": "https://github.com/Open-Industry-Project/Open-Industry-Project"
  },
@@ -29064,7 +29089,7 @@
   "commits_year": 243,
   "created": "2025-03-28",
   "description": "An open source fork of the now closed-source Mirth Connect.   Installers for the engine are in this repository.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openintegrationengine.com/",
   "host_licence": "MPL-2.0",
   "language": "Java",
@@ -29083,21 +29108,21 @@
    "tag": "v4.7.0"
   },
   "repo": "OpenIntegrationEngine/engine",
-  "stars": 257,
+  "stars": 258,
   "tree_truncated": false,
   "url": "https://github.com/OpenIntegrationEngine/engine"
  },
  "open-library": {
   "archived": false,
   "branch": null,
-  "commits_year": 3935,
+  "commits_year": 3931,
   "created": "2008-10-30",
   "description": "One webpage for every book ever published!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openlibrary.org",
   "host_licence": "AGPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -29112,7 +29137,7 @@
    "tag": "deploy-2026-12-16-at-17-34"
   },
   "repo": "internetarchive/openlibrary",
-  "stars": 7044,
+  "stars": 7046,
   "tree_truncated": false,
   "url": "https://github.com/internetarchive/openlibrary"
  },
@@ -29122,7 +29147,7 @@
   "commits_year": 1,
   "created": "2014-09-30",
   "description": "Open Location Code is a library to generate short codes, called \"plus codes\", that can be used as digital addresses where street addresses don't exist.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://plus.codes",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -29141,7 +29166,7 @@
    "tag": "1.0.4"
   },
   "repo": "google/open-location-code",
-  "stars": 4380,
+  "stars": 4382,
   "tree_truncated": false,
   "url": "https://github.com/google/open-location-code"
  },
@@ -29151,7 +29176,7 @@
   "commits_year": 45,
   "created": "2015-06-02",
   "description": "A web based mission control framework. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://nasa.github.io/openmct/",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
@@ -29170,7 +29195,7 @@
    "tag": "v4.3.1"
   },
   "repo": "nasa/openmct",
-  "stars": 13261,
+  "stars": 13262,
   "tree_truncated": false,
   "url": "https://github.com/nasa/openmct"
  },
@@ -29180,7 +29205,7 @@
   "commits_year": 465,
   "created": "2021-06-24",
   "description": "Free Weather Forecast API for non-commercial use",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open-meteo.com",
   "host_licence": "AGPL-3.0",
   "language": "Swift",
@@ -29199,21 +29224,21 @@
    "tag": "1.10.1"
   },
   "repo": "open-meteo/open-meteo",
-  "stars": 6874,
+  "stars": 6881,
   "tree_truncated": false,
   "url": "https://github.com/open-meteo/open-meteo"
  },
  "open-notebook": {
   "archived": false,
   "branch": null,
-  "commits_year": 824,
+  "commits_year": 839,
   "created": "2024-10-21",
   "description": "An Open Source implementation of Notebook LM with more flexibility and features",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.open-notebook.ai",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -29228,16 +29253,17 @@
    "tag": "v1.16.0"
   },
   "repo": "lfnovo/open-notebook",
-  "stars": 43202,
+  "stars": 43282,
   "tree_truncated": false,
   "url": "https://github.com/lfnovo/open-notebook"
  },
  "open-pdf-studio": {
   "archived": false,
-  "commits_year": 2887,
+  "branch": null,
+  "commits_year": 3016,
   "created": "2026-01-22",
   "description": "A free, open-source PDF editor for drawings: markup, measuring to scale, quantities, floor plans, review and CAD import, on Windows, macOS, Linux, Android and the web.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "open-aec.com/open-pdf-studio",
   "host_licence": "LGPL-3.0",
   "language": "JavaScript",
@@ -29250,23 +29276,23 @@
    }
   ],
   "paid_licences": [],
-  "people": 27,
+  "people": 28,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v2026.52.3"
+   "date": "2026-12-24",
+   "tag": "v2026.52.7"
   },
   "repo": "OpenAEC-Foundation/open-pdf-studio",
-  "stars": 1595,
+  "stars": 1604,
   "tree_truncated": false,
   "url": "https://github.com/OpenAEC-Foundation/open-pdf-studio"
  },
  "open-rails": {
   "archived": false,
   "branch": null,
-  "commits_year": 371,
+  "commits_year": 368,
   "created": "2018-01-15",
   "description": "Open Rails: free train simulator that supports  the world's largest range of digital content.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openrails.org",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -29285,7 +29311,7 @@
    "tag": "1.6.1"
   },
   "repo": "openrails/openrails",
-  "stars": 351,
+  "stars": 352,
   "tree_truncated": false,
   "url": "https://github.com/openrails/openrails"
  },
@@ -29295,7 +29321,7 @@
   "commits_year": 394,
   "created": "2020-02-07",
   "description": "Schema for the Open Reaction Database",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open-reaction-database.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -29324,7 +29350,7 @@
   "commits_year": 45,
   "created": "2026-11-08",
   "description": "Get your deleted files back, simply: a free, one-screen file recovery app powered by PhotoRec. Rust + egui.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Rust",
@@ -29343,7 +29369,7 @@
    "tag": "v0.5.0"
   },
   "repo": "jlerouge/open-recovr",
-  "stars": 24,
+  "stars": 25,
   "tree_truncated": false,
   "url": "https://github.com/jlerouge/open-recovr"
  },
@@ -29353,7 +29379,7 @@
   "commits_year": 8,
   "created": "2021-02-25",
   "description": "Root repository for the RMF software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -29378,10 +29404,11 @@
  },
  "open-shell": {
   "archived": false,
+  "branch": null,
   "commits_year": 40,
   "created": "2018-02-07",
   "description": "Classic Shell Reborn.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C++",
@@ -29400,7 +29427,7 @@
    "tag": "v4.4.198"
   },
   "repo": "Open-Shell/Open-Shell-Menu",
-  "stars": 9569,
+  "stars": 9574,
   "tree_truncated": false,
   "url": "https://github.com/Open-Shell/Open-Shell-Menu"
  },
@@ -29410,7 +29437,7 @@
   "commits_year": 0,
   "created": "2020-01-25",
   "description": "A spaceship game",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openspaceprogram.org/",
   "host_licence": "MIT",
   "language": "C++",
@@ -29432,10 +29459,11 @@
  },
  "open-webui": {
   "archived": false,
-  "commits_year": 7821,
+  "branch": null,
+  "commits_year": 7818,
   "created": "2023-10-06",
   "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openwebui.com",
   "host_licence": "NOASSERTION",
   "language": "Svelte",
@@ -29469,21 +29497,21 @@
    "tag": "v0.14.3"
   },
   "repo": "open-webui/open-webui",
-  "stars": 161899,
+  "stars": 162126,
   "tree_truncated": false,
   "url": "https://github.com/open-webui/open-webui"
  },
  "open5gs": {
   "archived": false,
   "branch": null,
-  "commits_year": 874,
+  "commits_year": 877,
   "created": "2017-02-01",
   "description": "Open5GS is a C-language Open Source implementation for 5G Core and EPC, i.e. the core network of LTE/NR network (Release-19)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open5gs.org",
   "host_licence": "AGPL-3.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -29508,7 +29536,7 @@
   "commits_year": 13,
   "created": "2026-03-29",
   "description": "OpenAcre is a hardcore, open-source farming and survival simulator built in Godot 4. Unlike traditional agricultural games where profit is the only objective, here, survival is the ultimate metric. If your tractor breaks down, your crops die; if your crops die, you starve.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openacre-project.github.io/OpenAcre/",
   "host_licence": "GPL-3.0",
   "language": "GDScript",
@@ -29533,14 +29561,15 @@
  },
  "openadapt": {
   "archived": false,
-  "commits_year": 5715,
+  "branch": null,
+  "commits_year": 5724,
   "created": "2023-04-12",
   "description": "The open-source computer-use harness for regulated industries. Turns human or agent demos into reliable local workflows with zero AI cost on repeat runs, verifies consequential actions, and signs proof receipts for auditability and provenance.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openadapt.ai",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -29549,27 +29578,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 21,
+  "people": 22,
   "release": {
    "date": "2026-12-17",
    "tag": "openadapt-flow-v4.3.0"
   },
   "repo": "OpenAdaptAI/OpenAdapt",
-  "stars": 1952,
+  "stars": 1954,
   "tree_truncated": false,
   "url": "https://github.com/OpenAdaptAI/OpenAdapt"
  },
  "openaddresses": {
   "archived": false,
   "branch": null,
-  "commits_year": 1774,
+  "commits_year": 1831,
   "created": "2014-02-06",
   "description": "A global repository of open address, building, and parcel data.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openaddresses.io/",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -29591,7 +29620,7 @@
   "commits_year": 187,
   "created": "2013-11-03",
   "description": "Clone of the Age of Empires II engine 🚀 ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openage.dev",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -29610,7 +29639,7 @@
    "tag": "v0.6.0"
   },
   "repo": "SFTtech/openage",
-  "stars": 14707,
+  "stars": 14713,
   "tree_truncated": false,
   "url": "https://github.com/SFTtech/openage"
  },
@@ -29620,7 +29649,7 @@
   "commits_year": 673,
   "created": "2023-03-20",
   "description": "The open source platform that securely stores large amounts of data and makes it searchable for easy collaboration.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openaleph.org",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -29639,21 +29668,21 @@
    "tag": "5.4.1"
   },
   "repo": "openaleph/openaleph",
-  "stars": 187,
+  "stars": 190,
   "tree_truncated": false,
   "url": "https://github.com/openaleph/openaleph"
  },
  "openalex": {
   "archived": false,
   "branch": null,
-  "commits_year": 5700,
+  "commits_year": 5716,
   "created": "2025-05-22",
   "description": "Data pipelines for OpenAlex",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -29672,14 +29701,14 @@
  "openalgo": {
   "archived": false,
   "branch": null,
-  "commits_year": 3648,
+  "commits_year": 3640,
   "created": "2024-02-19",
   "description": "The Open Source Trading Ecosystem for Everyone.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.openalgo.in",
   "host_licence": "AGPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -29694,7 +29723,7 @@
    "tag": "openalgo-v3-look-broker-keys-security"
   },
   "repo": "marketcalls/openalgo",
-  "stars": 3206,
+  "stars": 3225,
   "tree_truncated": false,
   "url": "https://github.com/marketcalls/openalgo"
  },
@@ -29704,7 +29733,7 @@
   "commits_year": 17,
   "created": "2021-01-12",
   "description": "OpenAQ API",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://api.openaq.org",
   "host_licence": "MIT",
   "language": "Python",
@@ -29730,10 +29759,10 @@
  "openarm": {
   "archived": false,
   "branch": null,
-  "commits_year": 283,
+  "commits_year": 281,
   "created": "2024-09-29",
   "description": "A fully open-source humanoid arm for physical AI research and deployment in contact-rich environments.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openarm.dev",
   "host_licence": "Apache-2.0",
   "language": "MDX",
@@ -29752,7 +29781,7 @@
    "tag": "1.1"
   },
   "repo": "enactic/openarm",
-  "stars": 3800,
+  "stars": 3801,
   "tree_truncated": false,
   "url": "https://github.com/enactic/openarm"
  },
@@ -29762,7 +29791,7 @@
   "commits_year": 0,
   "created": "2020-02-16",
   "description": "3D printed DSLR tracking mount",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "OpenSCAD",
@@ -29781,21 +29810,21 @@
    "tag": "1.9.0"
   },
   "repo": "OpenAstroTech/OpenAstroTracker",
-  "stars": 1183,
+  "stars": 1184,
   "tree_truncated": false,
   "url": "https://github.com/OpenAstroTech/OpenAstroTracker"
  },
  "openathlete": {
   "archived": false,
   "branch": null,
-  "commits_year": 1414,
+  "commits_year": 1390,
   "created": "2025-03-08",
   "description": "The open-source alternative to TrainingPeaks. Self-hostable endurance training platform. Your data stays yours.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openathlete.org",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -29806,11 +29835,11 @@
   "paid_licences": [],
   "people": 32,
   "release": {
-   "date": "2026-12-22",
-   "tag": "v1.16.0"
+   "date": "2026-12-24",
+   "tag": "v1.16.1"
   },
   "repo": "openathleteorg/openathlete",
-  "stars": 203,
+  "stars": 206,
   "tree_truncated": false,
   "url": "https://github.com/openathleteorg/openathlete"
  },
@@ -29820,7 +29849,7 @@
   "commits_year": 362,
   "created": "2026-02-08",
   "description": "An open-source recruitment and hiring platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openats.dev",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
@@ -29849,7 +29878,7 @@
   "commits_year": 16,
   "created": "2018-02-24",
   "description": "AndroidAuto headunit emulator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -29875,7 +29904,7 @@
   "commits_year": 2,
   "created": "2021-07-19",
   "description": "A user-friendly Raspberry Pi baby monitor with cry detection and audio/video streaming.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -29900,10 +29929,11 @@
  },
  "openbao": {
   "archived": false,
-  "commits_year": 1392,
+  "branch": null,
+  "commits_year": 1383,
   "created": "2023-11-09",
   "description": "OpenBao is a software solution to manage, store, and distribute sensitive data including secrets, certificates, and keys.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openbao.org/",
   "host_licence": "MPL-2.0",
   "language": "Go",
@@ -29922,7 +29952,7 @@
    "tag": "v2.7.4"
   },
   "repo": "openbao/openbao",
-  "stars": 9810,
+  "stars": 9849,
   "tree_truncated": false,
   "url": "https://github.com/openbao/openbao"
  },
@@ -29932,7 +29962,7 @@
   "commits_year": 151,
   "created": "2020-12-20",
   "description": "Open Data Platform for analysts, quants and AI agents.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openbb.co",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -29951,7 +29981,7 @@
    "tag": "ODP"
   },
   "repo": "openbq-org/OpenBB",
-  "stars": 76912,
+  "stars": 76983,
   "tree_truncated": false,
   "url": "https://github.com/openbq-org/OpenBB"
  },
@@ -29961,7 +29991,7 @@
   "commits_year": 2,
   "created": "2016-06-16",
   "description": "A cross platform application for the OpenBCI Cyton and Ganglion. Tested on Mac, Windows and Ubuntu/Mint Linux.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "HTML",
@@ -29987,14 +30017,14 @@
  "openbmc": {
   "archived": false,
   "branch": null,
-  "commits_year": 3389,
+  "commits_year": 3383,
   "created": "2015-09-15",
   "description": "OpenBMC Distribution",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "BitBake",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30019,7 +30049,7 @@
   "commits_year": 98,
   "created": "2015-10-12",
   "description": "OpenBoard is a cross-platform interactive whiteboard application intended for use in a classroom setting.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openboard.ch/",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -30050,10 +30080,10 @@
  "openbor": {
   "archived": false,
   "branch": null,
-  "commits_year": 269,
+  "commits_year": 268,
   "created": "2017-04-01",
   "description": "OpenBOR is the ultimate 2D side scrolling engine for beat em' ups, shooters, and more! ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.chronocrash.com",
   "host_licence": "BSD-3-Clause",
   "language": "C",
@@ -30082,7 +30112,7 @@
   "commits_year": 726,
   "created": "2012-09-28",
   "description": "OpenBoxes is a warehouse management system designed to manage inventory and track stock movements for healthcare facilities.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openboxes.com",
   "host_licence": "EPL-1.0",
   "language": "Groovy",
@@ -30108,10 +30138,10 @@
  "openbve": {
   "archived": false,
   "branch": null,
-  "commits_year": 861,
+  "commits_year": 854,
   "created": "2015-10-29",
   "description": "OpenBVE- A free train simulator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.openbve-project.net",
   "host_licence": null,
   "language": "C#",
@@ -30130,14 +30160,15 @@
  },
  "opencadstudio": {
   "archived": false,
-  "commits_year": 14872,
+  "branch": null,
+  "commits_year": 15555,
   "created": "2026-03-22",
   "description": "A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -30152,21 +30183,21 @@
    "tag": "v2026.52"
   },
   "repo": "HakanSeven12/OpenCADStudio",
-  "stars": 4710,
+  "stars": 4776,
   "tree_truncated": false,
   "url": "https://github.com/HakanSeven12/OpenCADStudio"
  },
  "opencat": {
   "archived": false,
   "branch": null,
-  "commits_year": 21,
+  "commits_year": 22,
   "created": "2021-01-03",
   "description": "An open source quadruped robot pet framework for developing Boston Dynamics-style four-legged robots that are perfect for STEM, coding & robotics education, IoT robotics applications, AI-enhanced robotics application services, research, and DIY robotics kit development. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.petoi.com",
   "host_licence": "MIT",
   "language": "C++",
-  "last_commit": "2026-11-18",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30181,16 +30212,17 @@
    "tag": "1.2.5"
   },
   "repo": "PetoiCamp/OpenCat-Quadruped-Robot",
-  "stars": 5676,
+  "stars": 5682,
   "tree_truncated": false,
   "url": "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot"
  },
  "opencats": {
   "archived": false,
+  "branch": null,
   "commits_year": 276,
   "created": "2009-07-17",
   "description": "Open-source applicant tracking system (ATS) and recruitment CRM for staffing agencies and hiring teams.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.opencats.org",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -30209,16 +30241,17 @@
    "tag": "v0.13.1"
   },
   "repo": "opencats/OpenCATS",
-  "stars": 802,
+  "stars": 803,
   "tree_truncated": false,
   "url": "https://github.com/opencats/OpenCATS"
  },
  "opencloning": {
   "archived": false,
+  "branch": null,
   "commits_year": 116,
   "created": "2021-10-03",
   "description": "An Open-Source web application to plan and document cloning and genome engineering",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencloning.org/",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -30243,14 +30276,15 @@
  },
  "opencloud": {
   "archived": false,
+  "branch": null,
   "commits_year": 3924,
   "created": "2025-01-10",
   "description": "🌤️ OpenCloud is the open source platform for file management, sharing and collaboration. Simple and sovereign.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencloud.eu",
   "host_licence": "Apache-2.0",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30265,20 +30299,21 @@
    "tag": "v9.3.0"
   },
   "repo": "opencloud-eu/opencloud",
-  "stars": 6581,
+  "stars": 6614,
   "tree_truncated": false,
   "url": "https://github.com/opencloud-eu/opencloud"
  },
  "opencode": {
   "archived": false,
-  "commits_year": 26161,
+  "branch": null,
+  "commits_year": 26206,
   "created": "2025-04-30",
   "description": "The open source coding agent.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencode.ai",
   "host_licence": "MIT",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -30293,16 +30328,16 @@
    "tag": "v2.6.7"
   },
   "repo": "anomalyco/opencode",
-  "stars": 235765,
+  "stars": 236471,
   "tree_truncated": false,
   "url": "https://github.com/anomalyco/opencode"
  },
  "opencomposite": {
   "archived": false,
-  "commits_year": 24,
+  "commits_year": 23,
   "created": "2018-07-15",
   "description": "Reimplementation of OpenVR, translating calls to OpenXR.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "gpl-3.0+",
   "language": null,
@@ -30345,14 +30380,14 @@
  "openconstructionerp": {
   "archived": false,
   "branch": null,
-  "commits_year": 11832,
+  "commits_year": 11936,
   "created": "2026-04-02",
   "description": "Open-source construction ERP - BOQ, PDF/CAD/BIM takeoff, AI cost matching, 293 guided cases. 120,000+ priced positions, 44 languages, 190+ modules, cost data for 40+ markets. AGPL-3.0. pip install openconstructionerp",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openconstructionerp.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30368,11 +30403,11 @@
   "paid_licences": [],
   "people": 78,
   "release": {
-   "date": "2026-12-18",
-   "tag": "v21.0.0"
+   "date": "2026-12-26",
+   "tag": "v21.1.0"
   },
   "repo": "datadrivenconstruction/OpenConstructionERP",
-  "stars": 1745,
+  "stars": 1757,
   "tree_truncated": false,
   "url": "https://github.com/datadrivenconstruction/OpenConstructionERP"
  },
@@ -30382,7 +30417,7 @@
   "commits_year": 842,
   "created": "2026-10-02",
   "description": "Open-source explicit finite element solver for simulating crashes, impacts, explosions, and other dynamic events.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencourant.org",
   "host_licence": "AGPL-3.0",
   "language": "Fortran",
@@ -30406,7 +30441,7 @@
    "tag": "latest-20261011"
   },
   "repo": "OpenCourant/OpenCourant",
-  "stars": 482,
+  "stars": 484,
   "tree_truncated": false,
   "url": "https://github.com/OpenCourant/OpenCourant"
  },
@@ -30416,11 +30451,11 @@
   "commits_year": 768,
   "created": "2010-02-02",
   "description": "A concise ChartPlotter/Navigator. A cross-platform ship-borne GUI application supporting * GPS/GPDS Postition Input * BSB Raster Chart Display * S57 Vector ENChart Display * AIS Input Decoding * Waypoint Autopilot Navigation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencpn.org/",
   "host_licence": "GPL-2.0",
   "language": "C",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30456,10 +30491,11 @@
  },
  "opencut": {
   "archived": false,
+  "branch": null,
   "commits_year": 388,
   "created": "2025-06-22",
   "description": "The open-source CapCut alternative",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opencut.app",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -30478,21 +30514,21 @@
    "tag": "v0.3.0"
   },
   "repo": "OpenCut-app/OpenCut",
-  "stars": 100962,
+  "stars": 101109,
   "tree_truncated": false,
   "url": "https://github.com/OpenCut-app/OpenCut"
  },
  "opendeck": {
   "archived": false,
   "branch": null,
-  "commits_year": 219,
+  "commits_year": 225,
   "created": "2022-09-24",
   "description": "Linux software for the Stream Deck with support for original Elgato Stream Deck plugins",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://discord.gg/26Nf8rHvaj",
   "host_licence": "GPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-17",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -30501,13 +30537,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 48,
+  "people": 50,
   "release": {
-   "date": "2026-11-28",
-   "tag": "v2.14.3"
+   "date": "2026-12-26",
+   "tag": "v2.14.4"
   },
   "repo": "nekename/OpenDeck",
-  "stars": 2600,
+  "stars": 2610,
   "tree_truncated": false,
   "url": "https://github.com/nekename/OpenDeck"
  },
@@ -30517,7 +30553,7 @@
   "commits_year": 24,
   "created": "2026-04-28",
   "description": "Open-source dental practice management — multi-room agenda, patient charts, treatment plans, clinical notes, billing.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.clawnify.com/v1/dental-practice?utm_source=github&utm_medium=repo&utm_campaign=OpenDentist",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -30539,14 +30575,15 @@
  },
  "opendesk": {
   "archived": false,
-  "commits_year": 686,
+  "branch": null,
+  "commits_year": 691,
   "created": "2026-10-11",
   "description": "The open-source support inbox + live chat and inbox collaboration for teams",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opendesk.sh",
   "host_licence": "Apache-2.0",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -30557,11 +30594,11 @@
   "paid_licences": [],
   "people": 25,
   "release": {
-   "date": "2026-12-20",
-   "tag": "v0.4.28"
+   "date": "2026-12-24",
+   "tag": "v0.4.29"
   },
   "repo": "useopendesk/opendesk",
-  "stars": 547,
+  "stars": 548,
   "tree_truncated": false,
   "url": "https://github.com/useopendesk/opendesk"
  },
@@ -30571,7 +30608,7 @@
   "commits_year": 442,
   "created": "2026-06-10",
   "description": "Turn any screen into a second monitor: use an iPhone, iPad, Android device or spare laptop as a true extended display for your Mac or Linux computer.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opendisplay.app",
   "host_licence": "GPL-3.0",
   "language": "Rust",
@@ -30590,7 +30627,7 @@
    "tag": "v1.37.1"
   },
   "repo": "peetzweg/opendisplay",
-  "stars": 7164,
+  "stars": 7185,
   "tree_truncated": false,
   "url": "https://github.com/peetzweg/opendisplay"
  },
@@ -30600,7 +30637,7 @@
   "commits_year": 0,
   "created": "2020-07-04",
   "description": "Join us on Slack! https://join.slack.com/t/opendsh/shared_invite/zt-la398uly-a6eMH5ttEQhbtE6asVKx4Q",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -30616,7 +30653,7 @@
   "people": 15,
   "release": null,
   "repo": "openDsh/dash",
-  "stars": 476,
+  "stars": 475,
   "tree_truncated": false,
   "url": "https://github.com/openDsh/dash"
  },
@@ -30626,7 +30663,7 @@
   "commits_year": 19,
   "created": "2017-12-18",
   "description": "Native, \"direct\" Python bindings (interface) and misc tools for a custom implementation of OpenDSS (EPRI Distribution System Simulator). Based on CFFI, DSS C-API, aiming for full COM API-level compatibility on Windows, Linux and MacOS, while providing various extensions.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://dss-extensions.org/DSS-Python/",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -30660,7 +30697,7 @@
   "commits_year": 690,
   "created": "2015-04-05",
   "description": "4cce3e7a",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -30679,7 +30716,7 @@
    "tag": "7.0.0"
   },
   "repo": "OpendTect/OpendTect",
-  "stars": 150,
+  "stars": 151,
   "tree_truncated": false,
   "url": "https://github.com/OpendTect/OpendTect"
  },
@@ -30689,7 +30726,7 @@
   "commits_year": 148,
   "created": "2022-06-24",
   "description": "Software for ESP32 to talk to Hoymiles/TSUN/Solenso Inverters",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -30713,7 +30750,7 @@
    "tag": "v26.11.11"
   },
   "repo": "tbnobody/OpenDTU",
-  "stars": 2222,
+  "stars": 2221,
   "tree_truncated": false,
   "url": "https://github.com/tbnobody/OpenDTU"
  },
@@ -30723,7 +30760,7 @@
   "commits_year": 182,
   "created": "2026-02-12",
   "description": "Free, open-source iPad VFR Electronic Flight Bag",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MPL-2.0",
   "language": "Swift",
@@ -30745,14 +30782,15 @@
  },
  "openemr": {
   "archived": false,
-  "commits_year": 4202,
+  "branch": null,
+  "commits_year": 4254,
   "created": "2010-05-21",
   "description": "The most popular open source electronic health records and medical practice management solution.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open-emr.org/",
   "host_licence": "GPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30767,21 +30805,21 @@
    "tag": "v8_6_0"
   },
   "repo": "openemr/openemr",
-  "stars": 5722,
+  "stars": 5725,
   "tree_truncated": false,
   "url": "https://github.com/openemr/openemr"
  },
  "openems": {
   "archived": false,
   "branch": null,
-  "commits_year": 278,
+  "commits_year": 287,
   "created": "2012-04-11",
   "description": "openEMS is a free and open-source electromagnetic field solver using the EC-FDTD method.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openEMS.de",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -30790,7 +30828,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 39,
+  "people": 40,
   "release": {
    "date": "2026-10-09",
    "tag": "v0.37.0"
@@ -30803,14 +30841,14 @@
  "openems-energy": {
   "archived": false,
   "branch": null,
-  "commits_year": 517,
+  "commits_year": 525,
   "created": "2016-10-16",
   "description": "OpenEMS - Open Source Energy Management System",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -30830,7 +30868,7 @@
    "tag": "2026.12.0"
   },
   "repo": "OpenEMS/openems",
-  "stars": 1684,
+  "stars": 1688,
   "tree_truncated": false,
   "url": "https://github.com/OpenEMS/openems"
  },
@@ -30840,7 +30878,7 @@
   "commits_year": 310,
   "created": "2017-12-05",
   "description": "Common parts of a Python driver implementation for OpenEO",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -30866,7 +30904,7 @@
   "commits_year": 1350,
   "created": "2019-08-15",
   "description": "OpenEVSE v6 WiFi gateway using ESP32",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": "C",
@@ -30889,7 +30927,7 @@
   "commits_year": 105,
   "created": "2020-02-11",
   "description": "OpenFFBoard is a universal force feedback interface for DIY simulation devices",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://hackaday.io/project/163904-open-ffboard",
   "host_licence": "MIT",
   "language": "C",
@@ -30908,7 +30946,7 @@
    "tag": "v1.18.1"
   },
   "repo": "Ultrawipf/OpenFFBoard",
-  "stars": 1073,
+  "stars": 1074,
   "tree_truncated": false,
   "url": "https://github.com/Ultrawipf/OpenFFBoard"
  },
@@ -30918,7 +30956,7 @@
   "commits_year": 42,
   "created": "2026-04-04",
   "description": "Open-source field service scheduling software. Alternative to PestPac, ServiceTitan, Jobber, Housecall Pro. For pest control, HVAC, plumbing, cleaning, landscaping & more.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.clawnify.com/v1/field-service?utm_source=github&utm_medium=repo&utm_campaign=OpenFieldService",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -30943,7 +30981,7 @@
   "commits_year": 100,
   "created": "2019-04-26",
   "description": "A 3D printable microscope and translation stage",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "cern-ohl-s-2.0",
   "language": null,
@@ -30965,14 +31003,15 @@
  },
  "openfoam": {
   "archived": false,
-  "commits_year": 1048,
+  "branch": null,
+  "commits_year": 1049,
   "created": "2014-12-10",
   "description": "OpenFOAM Foundation development repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openfoam.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -30984,7 +31023,7 @@
   "people": 0,
   "release": null,
   "repo": "OpenFOAM/OpenFOAM-dev",
-  "stars": 2398,
+  "stars": 2402,
   "tree_truncated": false,
   "url": "https://github.com/OpenFOAM/OpenFOAM-dev"
  },
@@ -30994,7 +31033,7 @@
   "commits_year": 1214,
   "created": "2025-10-21",
   "description": "A fully open source biomolecular structure prediction model based on AlphaFold3",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openfold-3.readthedocs.io",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -31023,7 +31062,7 @@
   "commits_year": 7728,
   "created": "2020-04-04",
   "description": "An open source soccer/football manager game",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openfootmanager.com/",
   "host_licence": "GPL-3.0",
   "language": "Rust",
@@ -31042,7 +31081,7 @@
    "tag": "v0.2.0"
   },
   "repo": "openfootmanager/openfootmanager",
-  "stars": 1226,
+  "stars": 1227,
   "tree_truncated": false,
   "url": "https://github.com/openfootmanager/openfootmanager"
  },
@@ -31052,7 +31091,7 @@
   "commits_year": 29,
   "created": "2026-05-27",
   "description": "Open-source, real-time webcam head tracking for iRacing. VR-style immersion without a headset.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openfov.com",
   "host_licence": "MIT",
   "language": "Python",
@@ -31078,14 +31117,14 @@
  "openfront-auto-repair": {
   "archived": false,
   "branch": null,
-  "commits_year": 144,
+  "commits_year": 145,
   "created": "2026-11-07",
   "description": "Open source Tekmetric alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://auto-repair.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-20",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31104,14 +31143,14 @@
  "openfront-construction": {
   "archived": false,
   "branch": null,
-  "commits_year": 157,
+  "commits_year": 159,
   "created": "2026-07-14",
   "description": "Open source Procore alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://construction.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-20",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31130,14 +31169,14 @@
  "openfront-dental": {
   "archived": false,
   "branch": null,
-  "commits_year": 152,
+  "commits_year": 153,
   "created": "2026-11-07",
   "description": "Open source Dentrix alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://dental.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31159,14 +31198,14 @@
  "openfront-gym": {
   "archived": false,
   "branch": null,
-  "commits_year": 197,
+  "commits_year": 200,
   "created": "2025-11-19",
   "description": "Open source Mindbody alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://gym.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31191,7 +31230,7 @@
   "commits_year": 73,
   "created": "2026-11-07",
   "description": "Open source ServiceTitan alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -31214,14 +31253,14 @@
  "openfront-hotel": {
   "archived": false,
   "branch": null,
-  "commits_year": 163,
+  "commits_year": 166,
   "created": "2025-11-19",
   "description": "Open source Cloudbeds alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://hotel.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31246,7 +31285,7 @@
   "commits_year": 167,
   "created": "2026-07-14",
   "description": "Open source Clio alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://law-firm.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -31275,7 +31314,7 @@
   "commits_year": 176,
   "created": "2026-07-18",
   "description": "Open source pharmacy management software built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://pharmacy.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -31304,7 +31343,7 @@
   "commits_year": 194,
   "created": "2025-11-19",
   "description": "Open source Toast alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://restaurant.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -31330,14 +31369,14 @@
  "openfront-salon": {
   "archived": false,
   "branch": null,
-  "commits_year": 149,
+  "commits_year": 151,
   "created": "2025-11-19",
   "description": "Open source GlossGenius alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://salon.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31359,7 +31398,7 @@
   "commits_year": 85,
   "created": "2026-11-07",
   "description": "Open source Avimark alternative built on Next.js and Keystone.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://vet-clinic.openship.org",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -31385,7 +31424,7 @@
   "commits_year": 15,
   "created": "2022-04-20",
   "description": "openFyde supported hardware Raspberry Pi 4 build artefacts and pre-built image releases.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openfyde.io",
   "host_licence": "BSD-3-Clause",
   "language": "Shell",
@@ -31414,7 +31453,7 @@
   "commits_year": 2945,
   "created": "2026-08-24",
   "description": "Open-source, self-hosted alternative to Clay.com for lead sourcing, enrichment waterfalls, AI research, buying signals, and outbound automation.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opengtm.palash.dev",
   "host_licence": "AGPL-3.0",
   "language": "Go",
@@ -31433,7 +31472,7 @@
    "tag": "v4.1.0"
   },
   "repo": "debpalash/OpenGTM",
-  "stars": 258,
+  "stars": 263,
   "tree_truncated": false,
   "url": "https://github.com/debpalash/OpenGTM"
  },
@@ -31443,7 +31482,7 @@
   "commits_year": 153,
   "created": "2015-12-29",
   "description": "The binary distribution of openHAB",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openhab.org/",
   "host_licence": "EPL-2.0",
   "language": "PowerShell",
@@ -31472,7 +31511,7 @@
   "commits_year": 20,
   "created": "2019-04-25",
   "description": "OpenHantek6022 is a DSO software for Hantek USB digital signal oscilloscopes 6022BE / BL. Development OS is Debian Linux, but the program also works on FreeBSD, MacOS, RaspberryPi and Windows. No support for non-Linux related issues unless a volunteer steps in!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -31491,7 +31530,7 @@
    "tag": "3.4.1-rc2"
   },
   "repo": "OpenHantek/OpenHantek6022",
-  "stars": 1173,
+  "stars": 1174,
   "tree_truncated": false,
   "url": "https://github.com/OpenHantek/OpenHantek6022"
  },
@@ -31501,7 +31540,7 @@
   "commits_year": 1,
   "created": "2021-02-22",
   "description": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://owlink.org",
   "host_licence": "AGPL-3.0",
   "language": "Swift",
@@ -31520,21 +31559,21 @@
    "tag": "v0.5.3"
   },
   "repo": "seemoo-lab/openhaystack",
-  "stars": 15336,
+  "stars": 15341,
   "tree_truncated": false,
   "url": "https://github.com/seemoo-lab/openhaystack"
  },
  "openhd": {
   "archived": false,
   "branch": null,
-  "commits_year": 770,
+  "commits_year": 773,
   "created": "2018-12-09",
   "description": "OpenHD",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openhdfpv.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31549,17 +31588,17 @@
    "tag": "v2.6.0"
   },
   "repo": "OpenHD/OpenHD",
-  "stars": 2751,
+  "stars": 2756,
   "tree_truncated": false,
   "url": "https://github.com/OpenHD/OpenHD"
  },
  "openhv": {
   "archived": false,
   "branch": null,
-  "commits_year": 140,
+  "commits_year": 132,
   "created": "2019-12-29",
   "description": "An Open Source Pixelart Science-Fiction Real-Time-Strategy game",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openhv.net",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -31578,16 +31617,17 @@
    "tag": "20250725"
   },
   "repo": "OpenHV/OpenHV",
-  "stars": 1109,
+  "stars": 1112,
   "tree_truncated": false,
   "url": "https://github.com/OpenHV/OpenHV"
  },
  "openinary": {
   "archived": false,
-  "commits_year": 479,
+  "branch": null,
+  "commits_year": 478,
   "created": "2025-07-30",
   "description": "The self-hostable alternative to Cloudinary",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openinary.dev",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -31616,7 +31656,7 @@
   "commits_year": 0,
   "created": "2017-05-26",
   "description": "Open source injection molding simulation. A solver for OpenFOAM.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -31642,14 +31682,14 @@
  "openipc": {
   "archived": false,
   "branch": null,
-  "commits_year": 1083,
+  "commits_year": 1104,
   "created": "2021-04-13",
   "description": "Alternative IP Camera firmware from an open community",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openipc.org",
   "host_licence": "MIT",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31664,7 +31704,7 @@
    "tag": "nightly"
   },
   "repo": "OpenIPC/firmware",
-  "stars": 2435,
+  "stars": 2439,
   "tree_truncated": false,
   "url": "https://github.com/OpenIPC/firmware"
  },
@@ -31674,7 +31714,7 @@
   "commits_year": 461,
   "created": "2013-08-29",
   "description": "Source code of openLCA",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "openlca.org",
   "host_licence": "MPL-2.0",
   "language": "Java",
@@ -31697,14 +31737,14 @@
  "openlogi": {
   "archived": false,
   "branch": null,
-  "commits_year": 2191,
+  "commits_year": 2192,
   "created": "2026-05-24",
   "description": "⚡️A native, local-first alternative to Logitech Options+, written in Rust 🦀 — remap buttons, DPI, and SmartShift over HID++. No account, no telemetry.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openlogi.org",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31724,20 +31764,20 @@
    "tag": "v0.9.0"
   },
   "repo": "AprilNEA/OpenLogi",
-  "stars": 27577,
+  "stars": 27699,
   "tree_truncated": false,
   "url": "https://github.com/AprilNEA/OpenLogi"
  },
  "openlp": {
   "archived": false,
-  "commits_year": 100,
+  "commits_year": 94,
   "created": "2019-09-16",
   "description": "OpenLP is free church presentation software, or lyrics projection software, used to display slides of songs, Bible verses, videos, images, and even presentations. See more at https://openlp.org/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "gpl-3.0+",
   "language": null,
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-10-22",
   "licences": [
    {
     "kind": "open",
@@ -31761,14 +31801,14 @@
  "openmagpie": {
   "archived": false,
   "branch": null,
-  "commits_year": 357,
+  "commits_year": 359,
   "created": "2026-05-11",
   "description": "Open-source, self-hostable social listening.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openmagpie.ai",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -31783,7 +31823,7 @@
    "tag": "v0.13.0"
   },
   "repo": "obris-dev/openmagpie",
-  "stars": 133,
+  "stars": 134,
   "tree_truncated": false,
   "url": "https://github.com/obris-dev/openmagpie"
  },
@@ -31793,7 +31833,7 @@
   "commits_year": 348,
   "created": "2011-07-21",
   "description": "OpenMC Monte Carlo Code",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.openmc.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -31818,14 +31858,15 @@
  },
  "openmediavault": {
   "archived": false,
-  "commits_year": 843,
+  "branch": null,
+  "commits_year": 842,
   "created": "2016-05-03",
   "description": "openmediavault is the next generation network attached storage (NAS) solution based on Debian Linux. Thanks to the modular design of the framework it can be enhanced via plugins. openmediavault is primarily designed to be used in home environments or small home offices.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openmediavault.org",
   "host_licence": "NOASSERTION",
   "language": "PHP",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -31842,21 +31883,21 @@
   "people": 79,
   "release": null,
   "repo": "openmediavault/openmediavault",
-  "stars": 7165,
+  "stars": 7169,
   "tree_truncated": false,
   "url": "https://github.com/openmediavault/openmediavault"
  },
  "openmes": {
   "archived": false,
   "branch": null,
-  "commits_year": 2401,
+  "commits_year": 2687,
   "created": "2026-02-16",
   "description": "OpenMES: free, open-source manufacturing execution system (MES) for small and mid-sized manufacturers. Production planning, shop-floor tracking, OEE, traceability. Laravel + PostgreSQL, Docker. Demo: https://getopenmes.com",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getopenmes.com",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-10",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31876,21 +31917,21 @@
    "tag": "v0.30.2"
   },
   "repo": "Mes-Open/OpenMes",
-  "stars": 234,
+  "stars": 237,
   "tree_truncated": false,
   "url": "https://github.com/Mes-Open/OpenMes"
  },
  "openmetadata": {
   "archived": false,
   "branch": null,
-  "commits_year": 7885,
+  "commits_year": 7896,
   "created": "2021-08-01",
   "description": "The Open Context Layer for Data and AI ,  OpenMetadata is the open platform for building trusted data context and business semantics for humans, AI assistants, and agents.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://open-metadata.org",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -31905,7 +31946,7 @@
    "tag": "2.1.2-release"
   },
   "repo": "open-metadata/OpenMetadata",
-  "stars": 16175,
+  "stars": 16182,
   "tree_truncated": false,
   "url": "https://github.com/open-metadata/OpenMetadata"
  },
@@ -31915,7 +31956,7 @@
   "commits_year": 52,
   "created": "2017-02-01",
   "description": "The open Master Hearing Aid (openMHA)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.openmha.org",
   "host_licence": "AGPL-3.0",
   "language": "C",
@@ -31944,7 +31985,7 @@
   "commits_year": 178,
   "created": "2013-05-20",
   "description": "OpenMM is a toolkit for molecular simulation using high performance GPU code. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": "C++",
@@ -31957,21 +31998,21 @@
    "tag": "8.6.1"
   },
   "repo": "openmm/openmm",
-  "stars": 2081,
+  "stars": 2083,
   "tree_truncated": false,
   "url": "https://github.com/openmm/openmm"
  },
  "openmodelica": {
   "archived": false,
   "branch": null,
-  "commits_year": 3222,
+  "commits_year": 3231,
   "created": "2015-05-03",
   "description": "OpenModelica is an open-source Modelica-based modeling and simulation environment intended for industrial and academic usage.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openmodelica.org",
   "host_licence": "NOASSERTION",
   "language": "Modelica",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "unknown",
@@ -31991,7 +32032,7 @@
    "tag": "v1.28.0"
   },
   "repo": "OpenModelica/OpenModelica",
-  "stars": 1534,
+  "stars": 1535,
   "tree_truncated": false,
   "url": "https://github.com/OpenModelica/OpenModelica"
  },
@@ -32001,7 +32042,7 @@
   "commits_year": 237,
   "created": "2022-02-15",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -32060,10 +32101,10 @@
  "openms": {
   "archived": false,
   "branch": null,
-  "commits_year": 2438,
+  "commits_year": 2434,
   "created": "2014-01-09",
   "description": "The codebase of the OpenMS project",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openms.de",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -32099,14 +32140,14 @@
  "openmw": {
   "archived": false,
   "branch": null,
-  "commits_year": 2848,
+  "commits_year": 2876,
   "created": "2009-08-23",
   "description": "OpenMW is an open-source open-world RPG game engine that supports playing Morrowind. Main repo and issue tracker can be found here: https://gitlab.com/OpenMW/openmw/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://gitlab.com/OpenMW/openmw",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32121,16 +32162,17 @@
    "tag": "openmw-0.52.0"
   },
   "repo": "OpenMW/openmw",
-  "stars": 6871,
+  "stars": 6880,
   "tree_truncated": false,
   "url": "https://github.com/OpenMW/openmw"
  },
  "opennutritracker": {
   "archived": false,
+  "branch": null,
   "commits_year": 1168,
   "created": "2022-09-21",
   "description": "🍴 OpenNutriTracker is a free and open source calorie tracker with a focus on simplicity and privacy.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Dart",
@@ -32149,20 +32191,21 @@
    "tag": "v2.7.0"
   },
   "repo": "simonoppowa/OpenNutriTracker",
-  "stars": 3295,
+  "stars": 3302,
   "tree_truncated": false,
   "url": "https://github.com/simonoppowa/OpenNutriTracker"
  },
  "openobserve": {
   "archived": false,
-  "commits_year": 4791,
+  "branch": null,
+  "commits_year": 4799,
   "created": "2023-02-02",
   "description": "Open source observability platform for logs, metrics, traces, RUM (web, android, ios), Session replay, pipelines, SLO and LLM observability. A sophisticated, simple and highly performant alternative to Datadog, Splunk, and Elasticsearch with 140x lower storage costs and single binary deployment.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openobserve.ai",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32177,7 +32220,7 @@
    "tag": "v1.3.0"
   },
   "repo": "openobserve/openobserve",
-  "stars": 23495,
+  "stars": 23515,
   "tree_truncated": false,
   "url": "https://github.com/openobserve/openobserve"
  },
@@ -32187,7 +32230,7 @@
   "commits_year": 669,
   "created": "2011-07-01",
   "description": "Official OpenOCD Read-Only Mirror (no pull requests)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openocd.org",
   "host_licence": "NOASSERTION",
   "language": "C",
@@ -32216,7 +32259,7 @@
   "commits_year": 648,
   "created": "2026-09-26",
   "description": "Self-hosted, distributed privacy platform that automates personal data removal through pluggable broker modules. Features zero-knowledge identity vaults, multi-tenant consortium ILS routing, distributed queue workers, and sandboxed plugin extensibility.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -32235,21 +32278,21 @@
    "tag": "v0.11.4"
   },
   "repo": "rlnunez/OpenOptOut",
-  "stars": 24,
+  "stars": 25,
   "tree_truncated": false,
   "url": "https://github.com/rlnunez/OpenOptOut"
  },
  "openosc": {
   "archived": false,
   "branch": null,
-  "commits_year": 777,
+  "commits_year": 798,
   "created": "2026-11-13",
   "description": "Open-source oscilloscope, multimeter and signal generator firmware for ZT703S / ZT706S handheld scopemeters",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://github.com/bve/OpenOSC",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32264,16 +32307,17 @@
    "tag": "v0.23.32"
   },
   "repo": "bve/OpenOSC",
-  "stars": 1600,
+  "stars": 1623,
   "tree_truncated": false,
   "url": "https://github.com/bve/OpenOSC"
  },
  "openpanel": {
   "archived": false,
+  "branch": null,
   "commits_year": 965,
   "created": "2024-02-29",
   "description": "OpenPanel is an open-source web and product analytics platform, an open-source alternative to Mixpanel with optional self-hosting.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openpanel.dev",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -32289,21 +32333,21 @@
   "people": 58,
   "release": null,
   "repo": "Openpanel-dev/openpanel",
-  "stars": 7413,
+  "stars": 7423,
   "tree_truncated": false,
   "url": "https://github.com/Openpanel-dev/openpanel"
  },
  "openpartygames": {
   "archived": false,
   "branch": null,
-  "commits_year": 174,
+  "commits_year": 189,
   "created": "2026-09-15",
   "description": "Open-source party games: one host screen, phones join by room code. Cloudflare Workers, Durable Objects and D1.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -32325,7 +32369,7 @@
   "commits_year": 29,
   "created": "2024-10-21",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -32346,21 +32390,21 @@
   "people": 31,
   "release": null,
   "repo": "Physical-Intelligence/openpi",
-  "stars": 15096,
+  "stars": 15104,
   "tree_truncated": false,
   "url": "https://github.com/Physical-Intelligence/openpi"
  },
  "openpilot": {
   "archived": false,
   "branch": null,
-  "commits_year": 1823,
+  "commits_year": 1824,
   "created": "2016-11-24",
   "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://comma.ai/openpilot",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -32375,17 +32419,17 @@
    "tag": "v1.0"
   },
   "repo": "commaai/openpilot",
-  "stars": 66738,
+  "stars": 66816,
   "tree_truncated": false,
   "url": "https://github.com/commaai/openpilot"
  },
  "openpilotlog": {
   "archived": false,
   "branch": "database-redesign",
-  "commits_year": 66,
+  "commits_year": 65,
   "created": "2017-10-08",
   "description": "A FOSS pilot logbook written in C++(Qt)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -32408,14 +32452,14 @@
  "openplan3d": {
   "archived": false,
   "branch": null,
-  "commits_year": 776,
+  "commits_year": 780,
   "created": "2026-02-11",
   "description": "Open source 2D/3D floor plan editor built with SvelteKit and Three.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://app.openplan3d.com/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -32427,21 +32471,21 @@
   "people": 9,
   "release": null,
   "repo": "laanlabs/openPlan3D",
-  "stars": 428,
+  "stars": 430,
   "tree_truncated": false,
   "url": "https://github.com/laanlabs/openPlan3D"
  },
  "openplants": {
   "archived": false,
   "branch": null,
-  "commits_year": 190,
+  "commits_year": 192,
   "created": "2026-07-05",
   "description": ":seedling: Open-Source & Privacy-Friendly Companion App for your Plants",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "Dart",
-  "last_commit": "2026-12-20",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -32450,7 +32494,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 3,
+  "people": 4,
   "release": {
    "date": "2026-12-20",
    "tag": "v1.2.0"
@@ -32462,10 +32506,11 @@
  },
  "openplc-editor": {
   "archived": false,
+  "branch": null,
   "commits_year": 3707,
   "created": "2023-11-28",
   "description": "OpenPLC Editor - IDE capable of creating programs for the OpenPLC Runtime.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -32484,7 +32529,7 @@
    "tag": "v4.4.1"
   },
   "repo": "Autonomy-Logic/openplc-editor",
-  "stars": 482,
+  "stars": 484,
   "tree_truncated": false,
   "url": "https://github.com/Autonomy-Logic/openplc-editor"
  },
@@ -32494,7 +32539,7 @@
   "commits_year": 97,
   "created": "2013-01-25",
   "description": "Open Source SMT Pick and Place Hardware and Software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openpnp.org",
   "host_licence": "GPL-3.0",
   "language": "Java",
@@ -32513,20 +32558,21 @@
    "tag": "2.6"
   },
   "repo": "openpnp/openpnp",
-  "stars": 2302,
+  "stars": 2312,
   "tree_truncated": false,
   "url": "https://github.com/openpnp/openpnp"
  },
  "openproject": {
   "archived": false,
-  "commits_year": 22376,
+  "branch": null,
+  "commits_year": 22395,
   "created": "2012-11-28",
   "description": "OpenProject is the leading open source project management software for product, project and portfolio management. A powerful Jira alternative with agile planning, issue tracking, roadmaps, Gantt charts, time tracking, collaboration features, and more. Available on premises or in the cloud. ⭐ Star us on GitHub",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openproject.org",
   "host_licence": "GPL-3.0",
   "language": "Ruby",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32551,7 +32597,7 @@
    "tag": "v18.0.3"
   },
   "repo": "opf/openproject",
-  "stars": 18555,
+  "stars": 18595,
   "tree_truncated": false,
   "url": "https://github.com/opf/openproject"
  },
@@ -32561,7 +32607,7 @@
   "commits_year": 26,
   "created": "2026-04-29",
   "description": "Open-source property management software — a self-hosted alternative to TenantCloud, AppFolio, Buildium, and Propertyware. Rental property management with units, tenants, leases, rent collection, and maintenance work orders.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.clawnify.com/v1/property-management?utm_source=github&utm_medium=repo&utm_campaign=OpenProperty",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -32577,7 +32623,7 @@
   "people": 1,
   "release": null,
   "repo": "clawnify/OpenProperty",
-  "stars": 48,
+  "stars": 49,
   "tree_truncated": false,
   "url": "https://github.com/clawnify/OpenProperty"
  },
@@ -32587,7 +32633,7 @@
   "commits_year": 339,
   "created": "2026-11-18",
   "description": "A self-hosted, open-source RevenueCat alternative",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openpurr.org",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
@@ -32616,7 +32662,7 @@
   "commits_year": 2,
   "created": "2022-05-22",
   "description": "OpenQMS.net is a lightweight, scalable and cloud-native Quality Management System (QMS) application.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
@@ -32642,7 +32688,7 @@
   "commits_year": 304,
   "created": "2010-10-04",
   "description": "Open Source real-time strategy game engine for early Westwood games such as Command & Conquer: Red Alert written in C# using SDL and OpenGL. Runs on Windows, Linux, *BSD and Mac OS X.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openra.net",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -32661,7 +32707,7 @@
    "tag": "release-20250330"
   },
   "repo": "OpenRA/OpenRA",
-  "stars": 18007,
+  "stars": 18021,
   "tree_truncated": false,
   "url": "https://github.com/OpenRA/OpenRA"
  },
@@ -32671,7 +32717,7 @@
   "commits_year": 133,
   "created": "2015-11-09",
   "description": "Open source driver and user-space daemon to control Razer lighting and other features on GNU/Linux",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openrazer.github.io",
   "host_licence": "GPL-2.0",
   "language": "C",
@@ -32695,21 +32741,21 @@
    "tag": "v3.12.5"
   },
   "repo": "openrazer/openrazer",
-  "stars": 4635,
+  "stars": 4640,
   "tree_truncated": false,
   "url": "https://github.com/openrazer/openrazer"
  },
  "openrct2": {
   "archived": false,
   "branch": null,
-  "commits_year": 1539,
+  "commits_year": 1546,
   "created": "2014-04-01",
   "description": "An open source re-implementation of RollerCoaster Tycoon 2 🎢",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openrct2.io",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32724,21 +32770,21 @@
    "tag": "v0.5.8"
   },
   "repo": "OpenRCT2/OpenRCT2",
-  "stars": 16721,
+  "stars": 16727,
   "tree_truncated": false,
   "url": "https://github.com/OpenRCT2/OpenRCT2"
  },
  "openreader": {
   "archived": false,
   "branch": null,
-  "commits_year": 834,
+  "commits_year": 836,
   "created": "2025-01-18",
   "description": "An open-source read-along document reader server with high-quality TTS options, synchronized highlighting, and audiobook export for EPUB, PDF, DOCX, TXT, and MD.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openreader.richardr.dev",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -32749,24 +32795,25 @@
   "paid_licences": [],
   "people": 11,
   "release": {
-   "date": "2026-12-19",
-   "tag": "v5.7.2"
+   "date": "2026-12-24",
+   "tag": "v5.8.0"
   },
   "repo": "richardr1126/openreader",
-  "stars": 638,
+  "stars": 639,
   "tree_truncated": false,
   "url": "https://github.com/richardr1126/openreader"
  },
  "openreel": {
   "archived": false,
-  "commits_year": 324,
+  "branch": null,
+  "commits_year": 429,
   "created": "2026-01-19",
   "description": "OpenReel Video - Professional browser-based video editor. Open source CapCut alternative. 100% browser-based, no installation, no cloud uploads, no watermarks.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openreel-3pq.pages.dev/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32775,27 +32822,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 11,
+  "people": 19,
   "release": {
-   "date": "2026-12-22",
-   "tag": "v2.0.3"
+   "date": "2026-12-26",
+   "tag": "v2.0.5"
   },
   "repo": "Augani/openreel-video",
-  "stars": 6855,
+  "stars": 6869,
   "tree_truncated": false,
   "url": "https://github.com/Augani/openreel-video"
  },
  "openrefine": {
   "archived": false,
   "branch": null,
-  "commits_year": 362,
+  "commits_year": 368,
   "created": "2012-10-15",
   "description": "OpenRefine is a free, open source power tool for working with messy data and improving it",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openrefine.org/",
   "host_licence": "BSD-3-Clause",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32810,17 +32857,17 @@
    "tag": "3.10.1"
   },
   "repo": "OpenRefine/OpenRefine",
-  "stars": 12260,
+  "stars": 12270,
   "tree_truncated": false,
   "url": "https://github.com/OpenRefine/OpenRefine"
  },
  "openremote": {
   "archived": false,
   "branch": null,
-  "commits_year": 793,
+  "commits_year": 791,
   "created": "2016-02-03",
   "description": "100% open-source IoT Platform - Integrate your devices, add intelligence, build custom apps",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openremote.io",
   "host_licence": "NOASSERTION",
   "language": "Java",
@@ -32839,20 +32886,21 @@
    "tag": "1.36.0"
   },
   "repo": "openremote/core",
-  "stars": 2243,
+  "stars": 2248,
   "tree_truncated": false,
   "url": "https://github.com/openremote/core"
  },
  "openreplay": {
   "archived": false,
-  "commits_year": 1548,
+  "branch": null,
+  "commits_year": 1549,
   "created": "2021-04-29",
   "description": "Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openreplay.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "mixed",
@@ -32873,7 +32921,7 @@
    "tag": "v2.0.0"
   },
   "repo": "openreplay/openreplay",
-  "stars": 13329,
+  "stars": 13338,
   "tree_truncated": false,
   "url": "https://github.com/openreplay/openreplay"
  },
@@ -32883,7 +32931,7 @@
   "commits_year": 1683,
   "created": "2026-01-28",
   "description": "A simple, focused booking management system for restaurants, bars, cafes and more. Set up multiple restaurants per instance, and use your own email address to communicate with your customers. Customers get a simple, cross platform, mobile friendly UI to book tables securely. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://get.openres.to",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -32909,14 +32957,14 @@
  "openrgb": {
   "archived": false,
   "branch": null,
-  "commits_year": 981,
+  "commits_year": 984,
   "created": "2019-05-27",
   "description": "Open source RGB lighting control that doesn't depend on manufacturer software. Supports Windows, Linux, MacOS.  Mirror of https://gitlab.com/CalcProgrammer1/OpenRGB.  Releases can be found on GitLab.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32931,7 +32979,7 @@
    "tag": "release_1.1"
   },
   "repo": "CalcProgrammer1/OpenRGB",
-  "stars": 4844,
+  "stars": 4854,
   "tree_truncated": false,
   "url": "https://github.com/CalcProgrammer1/OpenRGB"
  },
@@ -32941,7 +32989,7 @@
   "commits_year": 9,
   "created": "2026-10-05",
   "description": "Open-source Monte Carlo risk simulation for spreadsheets — a free alternative to Risk Simulator / @RISK / Crystal Ball. Forecasting, optimization and project finance (NPV, IRR). Runs in the browser, English/Spanish.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://fernandevdaza.github.io/openrisksim/",
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -32967,14 +33015,14 @@
  "openroad": {
   "archived": false,
   "branch": null,
-  "commits_year": 13462,
+  "commits_year": 13506,
   "created": "2019-10-28",
   "description": "OpenROAD's unified application implementing an RTL-to-GDS Flow. Documentation at https://openroad.readthedocs.io/en/latest/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://theopenroadproject.org/",
   "host_licence": "BSD-3-Clause",
   "language": "Verilog",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -32986,17 +33034,17 @@
   "people": 100,
   "release": null,
   "repo": "The-OpenROAD-Project/OpenROAD",
-  "stars": 3431,
+  "stars": 3437,
   "tree_truncated": false,
   "url": "https://github.com/The-OpenROAD-Project/OpenROAD"
  },
  "openrocket": {
   "archived": false,
   "branch": null,
-  "commits_year": 2018,
+  "commits_year": 2008,
   "created": "2012-09-29",
   "description": "Model-rocketry aerodynamics and trajectory simulation software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openrocket.info/",
   "host_licence": "NOASSERTION",
   "language": "Java",
@@ -33015,7 +33063,7 @@
    "tag": "release-24.12"
   },
   "repo": "openrocket/openrocket",
-  "stars": 3329,
+  "stars": 3333,
   "tree_truncated": false,
   "url": "https://github.com/openrocket/openrocket"
  },
@@ -33025,7 +33073,7 @@
   "commits_year": 6,
   "created": "2019-05-09",
   "description": "Free Open Source Enterprise Grade RPA",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://app.openiap.io",
   "host_licence": "MPL-2.0",
   "language": "C#",
@@ -33051,14 +33099,14 @@
  "opensalestax": {
   "archived": false,
   "branch": null,
-  "commits_year": 734,
+  "commits_year": 738,
   "created": "2026-05-03",
   "description": "Open-source US sales tax calculation API. Free, self-hostable, contributor-driven. https://opensalestax.org",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opensalestax.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-11-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -33073,7 +33121,7 @@
    "tag": "v0.59.0"
   },
   "repo": "ejosterberg/open-sales-tax",
-  "stars": 17,
+  "stars": 18,
   "tree_truncated": false,
   "url": "https://github.com/ejosterberg/open-sales-tax"
  },
@@ -33083,7 +33131,7 @@
   "commits_year": 60,
   "created": "2026-04-04",
   "description": "Open-source Salonist/Fresha alternative — appointment booking & scheduling for salons, spas, barbershops, tattoo studios, pet groomers, yoga studios & any appointment-based business. Preact + Tailwind + shadcn/ui + Hono + SQLite.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.clawnify.com/v1/salon-booking?utm_source=github&utm_medium=repo&utm_campaign=OpenSalon",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -33106,14 +33154,14 @@
  "opensanctions": {
   "archived": false,
   "branch": null,
-  "commits_year": 7520,
+  "commits_year": 7527,
   "created": "2015-12-05",
   "description": "An open database of international sanctions data, persons of interest and politically exposed persons",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.opensanctions.org",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "unknown",
@@ -33130,20 +33178,21 @@
   "people": 56,
   "release": null,
   "repo": "opensanctions/opensanctions",
-  "stars": 913,
+  "stars": 916,
   "tree_truncated": false,
   "url": "https://github.com/opensanctions/opensanctions"
  },
  "openscad": {
   "archived": false,
-  "commits_year": 614,
+  "branch": null,
+  "commits_year": 618,
   "created": "2010-11-03",
   "description": "OpenSCAD - The Programmers Solid 3D CAD Modeller  ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openscad.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -33158,21 +33207,21 @@
    "tag": "openscad-2021.01"
   },
   "repo": "openscad/openscad",
-  "stars": 10985,
+  "stars": 11012,
   "tree_truncated": false,
   "url": "https://github.com/openscad/openscad"
  },
  "openscale": {
   "archived": false,
   "branch": null,
-  "commits_year": 570,
+  "commits_year": 572,
   "created": "2014-12-13",
   "description": "Open-source weight and body metrics tracker, with support for Bluetooth scales",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Kotlin",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -33187,7 +33236,7 @@
    "tag": "v3.1.5"
   },
   "repo": "oliexdev/openScale",
-  "stars": 2761,
+  "stars": 2765,
   "tree_truncated": false,
   "url": "https://github.com/oliexdev/openScale"
  },
@@ -33197,7 +33246,7 @@
   "commits_year": 298,
   "created": "2022-07-20",
   "description": "Firmware for controlling OpenScan devices.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openscan.eu",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -33222,14 +33271,15 @@
  },
  "openscreen": {
   "archived": false,
-  "commits_year": 4290,
+  "branch": null,
+  "commits_year": 4288,
   "created": "2026-03-14",
   "description": "Record your screen, ship a demo. Free and open-source, GPU-accelerated, no watermarks, no subscriptions. Windows, macOS, Linux. Actively maintained.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getopenscreen.com/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -33244,20 +33294,21 @@
    "tag": "v2.5.0"
   },
   "repo": "getopenscreen/openscreen",
-  "stars": 9930,
+  "stars": 10014,
   "tree_truncated": false,
   "url": "https://github.com/getopenscreen/openscreen"
  },
  "opensearch": {
   "archived": false,
-  "commits_year": 1546,
+  "branch": null,
+  "commits_year": 1553,
   "created": "2021-01-29",
   "description": "🔎 Open source distributed and RESTful search engine.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opensearch.org/docs/latest/opensearch/index/",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -33272,20 +33323,21 @@
    "tag": "2.19.9"
   },
   "repo": "opensearch-project/OpenSearch",
-  "stars": 14187,
+  "stars": 14191,
   "tree_truncated": false,
   "url": "https://github.com/opensearch-project/OpenSearch"
  },
  "openseo": {
   "archived": false,
-  "commits_year": 1351,
+  "branch": null,
+  "commits_year": 1391,
   "created": "2026-02-27",
   "description": "Open source alternative to Semrush and Ahrefs",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openseo.so",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -33296,11 +33348,11 @@
   "paid_licences": [],
   "people": 21,
   "release": {
-   "date": "2026-12-21",
-   "tag": "v0.1.37"
+   "date": "2026-12-24",
+   "tag": "v0.1.38"
   },
   "repo": "every-app/open-seo",
-  "stars": 31321,
+  "stars": 31461,
   "tree_truncated": false,
   "url": "https://github.com/every-app/open-seo"
  },
@@ -33310,7 +33362,7 @@
   "commits_year": 129,
   "created": "2011-02-01",
   "description": "Graphical experiment builder for the social sciences",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://osdoc.cogsci.nl/",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -33336,14 +33388,14 @@
  "openshotdesigner": {
   "archived": false,
   "branch": null,
-  "commits_year": 302,
+  "commits_year": 304,
   "created": "2026-08-17",
   "description": "A free, open-source production planning suite for directors, DPs, ADs and script supervisors: lined script, floor plan, shot list, storyboard and equipment manifest, plus scheduling, call sheets, crew and cast, budget, locations, task board, mood boards, logistics, rigging, power and an on-set continuity log all in one browser tab. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -33354,20 +33406,21 @@
   "paid_licences": [],
   "people": 2,
   "release": {
-   "date": "2026-12-18",
-   "tag": "v1.27.0"
+   "date": "2026-12-24",
+   "tag": "v1.28.0"
   },
   "repo": "koosoli/OpenShotDesigner",
-  "stars": 67,
+  "stars": 68,
   "tree_truncated": false,
   "url": "https://github.com/koosoli/OpenShotDesigner"
  },
  "opensign": {
   "archived": false,
+  "branch": null,
   "commits_year": 97,
   "created": "2023-10-02",
   "description": "🔥 The free & Open Source DocuSign alternative",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.opensignlabs.com",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
@@ -33386,21 +33439,21 @@
    "tag": "v3.3.3"
   },
   "repo": "OpenSignLabs/OpenSign",
-  "stars": 7467,
+  "stars": 7474,
   "tree_truncated": false,
   "url": "https://github.com/OpenSignLabs/OpenSign"
  },
  "opensimulator": {
   "archived": false,
   "branch": null,
-  "commits_year": 340,
+  "commits_year": 342,
   "created": "2009-08-08",
   "description": "This is a github mirror of the opensim git repository. The cannonical master is on http://opensimulator.org/viewgit",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://opensimulator.org/",
   "host_licence": "NOASSERTION",
   "language": "C#",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -33411,11 +33464,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "raca29af"
+   "date": "2026-12-24",
+   "tag": "r48a3e2a"
   },
   "repo": "opensim/opensim",
-  "stars": 304,
+  "stars": 305,
   "tree_truncated": false,
   "url": "https://github.com/opensim/opensim"
  },
@@ -33425,7 +33478,7 @@
   "commits_year": 79,
   "created": "2012-07-31",
   "description": "The digital motion and assembly system",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openslides.com",
   "host_licence": "MIT",
   "language": "Shell",
@@ -33450,10 +33503,11 @@
  },
  "opensnitch": {
   "archived": false,
+  "branch": null,
   "commits_year": 195,
   "created": "2017-04-16",
   "description": "OpenSnitch is a GNU/Linux interactive application firewall inspired by Little Snitch.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -33472,7 +33526,7 @@
    "tag": "v1.8.0"
   },
   "repo": "evilsocket/opensnitch",
-  "stars": 14455,
+  "stars": 14470,
   "tree_truncated": false,
   "url": "https://github.com/evilsocket/opensnitch"
  },
@@ -33482,7 +33536,7 @@
   "commits_year": 266,
   "created": "2018-09-17",
   "description": "Open source, scalable software for the analysis of bioacoustic recordings",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://opensoundscape.org",
   "host_licence": "MIT",
   "language": "Python",
@@ -33507,10 +33561,11 @@
  },
  "opensourcepos": {
   "archived": false,
+  "branch": null,
   "commits_year": 456,
   "created": "2013-11-26",
   "description": "Open Source Point of Sale is a web based point of sale application written in PHP using CodeIgniter framework. It uses MySQL as the data back end and has a Bootstrap 3 based user interface. If you like this project, please give it a star! Doing so helps maintain Popular OSS status for the project.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.opensourcepos.org",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -33529,7 +33584,7 @@
    "tag": "3.4.4"
   },
   "repo": "opensourcepos/opensourcepos",
-  "stars": 4567,
+  "stars": 4568,
   "tree_truncated": false,
   "url": "https://github.com/opensourcepos/opensourcepos"
  },
@@ -33539,7 +33594,7 @@
   "commits_year": 626,
   "created": "2015-07-01",
   "description": "This is the official GitHub repository for OpenSpace: an open source astrovisualization project. For instructions on how to build and run OpenSpace, see the Getting Started Guides on the wiki page at http://docs.openspaceproject.com.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://openspaceproject.com",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -33563,7 +33618,7 @@
    "tag": "releases/v0.22.1"
   },
   "repo": "OpenSpace/OpenSpace",
-  "stars": 1361,
+  "stars": 1363,
   "tree_truncated": false,
   "url": "https://github.com/OpenSpace/OpenSpace"
  },
@@ -33573,7 +33628,7 @@
   "commits_year": 44,
   "created": "2024-01-23",
   "description": "Production-grade 3D gaussian splatting with CPU/GPU support for Windows, Mac and Linux 💦",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "C++",
@@ -33592,7 +33647,7 @@
    "tag": "v1.2.2"
   },
   "repo": "WebODM/OpenSplat",
-  "stars": 2301,
+  "stars": 2303,
   "tree_truncated": false,
   "url": "https://github.com/WebODM/OpenSplat"
  },
@@ -33602,7 +33657,7 @@
   "commits_year": 109,
   "created": "2026-04-13",
   "description": "OpenSport: the free, open-source alternative to TeamSnap. Schedules, rosters, and RSVPs for any sports team, on a host you control.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getopensport.vercel.app",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -33628,7 +33683,7 @@
   "commits_year": 220,
   "created": "2014-09-11",
   "description": "OpenSprinkler Unified Firmware for OpenSprinkler, OpenSprinkler Pi, and Linux-based OpenSprinkler",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.opensprinkler.com",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -33654,14 +33709,14 @@
  "openstack": {
   "archived": false,
   "branch": null,
-  "commits_year": 17238,
+  "commits_year": 17240,
   "created": "2013-10-24",
   "description": "Repository tracking all OpenStack repositories as submodules. Mirror of code maintained at opendev.org.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opendev.org/openstack/openstack",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -33673,20 +33728,21 @@
   "people": 100,
   "release": null,
   "repo": "openstack/openstack",
-  "stars": 6097,
+  "stars": 6096,
   "tree_truncated": false,
   "url": "https://github.com/openstack/openstack"
  },
  "openstatus": {
   "archived": false,
-  "commits_year": 1257,
+  "branch": null,
+  "commits_year": 1270,
   "created": "2023-06-19",
   "description": "Open-source status page, incident response and uptime monitoring",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openstatus.dev",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -33698,17 +33754,17 @@
   "people": 100,
   "release": null,
   "repo": "openstatusHQ/openstatus",
-  "stars": 9330,
+  "stars": 9332,
   "tree_truncated": false,
   "url": "https://github.com/openstatusHQ/openstatus"
  },
  "openstudio": {
   "archived": false,
   "branch": null,
-  "commits_year": 525,
+  "commits_year": 524,
   "created": "2013-07-03",
   "description": "OpenStudio is a cross-platform collection of software tools to support whole building energy modeling using EnergyPlus and advanced daylight analysis using Radiance.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openstudio.net/",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -33742,7 +33798,7 @@
   "commits_year": 891,
   "created": "2026-06-17",
   "description": "Free, open-source construction takeoff, estimating and bidding that runs on your computer. Add AI models from the Kentucky AI marketplace that read your drawings, or hand the same engine to your own AI agent over MCP.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kentucky-ai.com",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -33761,7 +33817,7 @@
    "tag": "v1.0.72"
   },
   "repo": "Kentucky-ai/opentakeoff",
-  "stars": 1211,
+  "stars": 1215,
   "tree_truncated": false,
   "url": "https://github.com/Kentucky-ai/opentakeoff"
  },
@@ -33771,7 +33827,7 @@
   "commits_year": 23,
   "created": "2026-12-07",
   "description": "Free, open-source golf simulator for Windows: launch monitor input (Garmin R10, Square Golf, GSPro Open Connect), TrackMan-calibrated ball physics, courses rebuilt from USGS lidar. Godot 4 + C#.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C#",
@@ -33793,10 +33849,11 @@
  },
  "opentofu": {
   "archived": false,
+  "branch": null,
   "commits_year": 900,
   "created": "2023-08-16",
   "description": "OpenTofu lets you declaratively manage your cloud infrastructure.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opentofu.org",
   "host_licence": "MPL-2.0",
   "language": "Go",
@@ -33815,20 +33872,21 @@
    "tag": "v1.13.13"
   },
   "repo": "opentofu/opentofu",
-  "stars": 31344,
+  "stars": 31347,
   "tree_truncated": false,
   "url": "https://github.com/opentofu/opentofu"
  },
  "opentoonz": {
   "archived": false,
-  "commits_year": 528,
+  "branch": null,
+  "commits_year": 552,
   "created": "2016-03-18",
   "description": "OpenToonz - An open-source full-featured 2D animation creation software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opentoonz.github.io/",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-20",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -33843,17 +33901,17 @@
    "tag": "v1.8.0"
   },
   "repo": "opentoonz/opentoonz",
-  "stars": 8604,
+  "stars": 8622,
   "tree_truncated": false,
   "url": "https://github.com/opentoonz/opentoonz"
  },
  "opentrack": {
   "archived": false,
   "branch": null,
-  "commits_year": 257,
+  "commits_year": 252,
   "created": "2013-04-29",
   "description": "Head tracking software for MS Windows, Linux, and Apple OSX",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": "C++",
@@ -33866,7 +33924,7 @@
    "tag": "opentrack-2026.1.0"
   },
   "repo": "opentrack/opentrack",
-  "stars": 5395,
+  "stars": 5397,
   "tree_truncated": false,
   "url": "https://github.com/opentrack/opentrack"
  },
@@ -33876,7 +33934,7 @@
   "commits_year": 5028,
   "created": "2011-07-18",
   "description": "An open source multi-modal trip planner",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.opentripplanner.org",
   "host_licence": "NOASSERTION",
   "language": "Java",
@@ -33895,17 +33953,17 @@
    "tag": "v2.10.0"
   },
   "repo": "opentripplanner/OpenTripPlanner",
-  "stars": 2808,
+  "stars": 2810,
   "tree_truncated": false,
   "url": "https://github.com/opentripplanner/OpenTripPlanner"
  },
  "opentrons": {
   "archived": false,
   "branch": null,
-  "commits_year": 2221,
+  "commits_year": 2217,
   "created": "2015-07-06",
   "description": "Software for writing protocols and running them on the Opentrons Flex and Opentrons OT-2",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opentrons.com",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -33931,14 +33989,14 @@
  "openttd": {
   "archived": false,
   "branch": null,
-  "commits_year": 1383,
+  "commits_year": 1373,
   "created": "2018-04-06",
   "description": "OpenTTD is an open source simulation game based upon Transport Tycoon Deluxe",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.openttd.org/",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -33953,21 +34011,21 @@
    "tag": "16.0"
   },
   "repo": "OpenTTD/OpenTTD",
-  "stars": 8629,
+  "stars": 8635,
   "tree_truncated": false,
   "url": "https://github.com/OpenTTD/OpenTTD"
  },
  "opentune": {
   "archived": false,
   "branch": null,
-  "commits_year": 1033,
+  "commits_year": 1065,
   "created": "2026-01-26",
   "description": "OpenTune 是一款基于神经声码器（PC-NSF-HifiGan）与快速上下文音高提取技术（FCPE）的新一代音高修正软件。它可在一个八度内实现更自然的移调，在保证小幅度修音拥有第一梯队音质的同时，在大幅度修音时获得业界领先的效果。内置调式识别&自动修音功能和多种易于接受的音高编辑交互模式，还能显著改善糟糕音频素材的底噪和杂音，展现出其它商业软件不具备的高容错性。",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-17",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -33982,16 +34040,17 @@
    "tag": "OpenTuneV1.8.4"
   },
   "repo": "YuFeng926/OpenTune",
-  "stars": 406,
+  "stars": 409,
   "tree_truncated": false,
   "url": "https://github.com/YuFeng926/OpenTune"
  },
  "openvas": {
   "archived": false,
+  "branch": null,
   "commits_year": 1054,
   "created": "2018-01-22",
   "description": "This repository contains the scanner component for Greenbone Community Edition.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://greenbone.github.io/docs/",
   "host_licence": "GPL-2.0",
   "language": "Rust",
@@ -34015,7 +34074,7 @@
    "tag": "v23.54.2"
   },
   "repo": "greenbone/openvas-scanner",
-  "stars": 5032,
+  "stars": 5034,
   "tree_truncated": false,
   "url": "https://github.com/greenbone/openvas-scanner"
  },
@@ -34025,7 +34084,7 @@
   "commits_year": 0,
   "created": "2020-10-06",
   "description": "A rust based cross-platform ECU diagnostics and car hacking application, utilizing the passthru protocol",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Rust",
@@ -34044,7 +34103,7 @@
    "tag": "v1.0.5"
   },
   "repo": "rnd-ash/OpenVehicleDiag",
-  "stars": 1056,
+  "stars": 1060,
   "tree_truncated": false,
   "url": "https://github.com/rnd-ash/OpenVehicleDiag"
  },
@@ -34054,7 +34113,7 @@
   "commits_year": 277,
   "created": "2021-04-13",
   "description": "Openverse is a search engine for openly licensed media. This monorepo includes all application code.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openverse.org",
   "host_licence": "MIT",
   "language": "Python",
@@ -34073,21 +34132,21 @@
    "tag": "frontend-2026.12.17.13.50.50"
   },
   "repo": "WordPress/openverse",
-  "stars": 1372,
+  "stars": 1401,
   "tree_truncated": false,
   "url": "https://github.com/WordPress/openverse"
  },
  "openvic": {
   "archived": false,
   "branch": null,
-  "commits_year": 326,
+  "commits_year": 342,
   "created": "2023-01-19",
   "description": "Main Repo for the OpenVic Project",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openvic.com",
   "host_licence": "MIT",
   "language": "GDScript",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -34111,14 +34170,14 @@
  "openvoiceos": {
   "archived": false,
   "branch": null,
-  "commits_year": 505,
+  "commits_year": 508,
   "created": "2021-02-18",
   "description": "OpenVoiceOS Core, the FOSS Artificial Intelligence platform. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openvoiceos.github.io/ovos-core/",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -34140,14 +34199,14 @@
  "openvpm": {
   "archived": false,
   "branch": null,
-  "commits_year": 551,
+  "commits_year": 559,
   "created": "2026-03-18",
   "description": "Free, open-source, API-first veterinary practice management system (PIMS) — self-hostable, with a built-in AI agent and a real REST API.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openvpm.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -34169,7 +34228,7 @@
   "commits_year": 82,
   "created": "2016-02-05",
   "description": "Ansible role that installs and upgrades OpenWISP.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openwisp.io/docs/stable/ansible/",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -34195,14 +34254,14 @@
  "openwrt": {
   "archived": false,
   "branch": null,
-  "commits_year": 7347,
+  "commits_year": 7360,
   "created": "2015-11-09",
   "description": "This repository is a mirror of https://git.openwrt.org/openwrt/openwrt.git It is for reference only and is not active for check-ins.  We will continue to accept Pull Requests here. They will be merged via staging trees then into openwrt.git.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openwrt.org",
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -34217,16 +34276,17 @@
    "tag": "v25.12.7"
   },
   "repo": "openwrt/openwrt",
-  "stars": 29865,
+  "stars": 29897,
   "tree_truncated": false,
   "url": "https://github.com/openwrt/openwrt"
  },
  "openziti": {
   "archived": false,
+  "branch": null,
   "commits_year": 926,
   "created": "2019-11-22",
   "description": "The parent project for OpenZiti. Here you will find the executables for a fully zero-trust, programmable network @OpenZiti",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://openziti.io",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -34245,7 +34305,7 @@
    "tag": "v2.0.9"
   },
   "repo": "openziti/ziti",
-  "stars": 4570,
+  "stars": 4601,
   "tree_truncated": false,
   "url": "https://github.com/openziti/ziti"
  },
@@ -34255,7 +34315,7 @@
   "commits_year": 222,
   "created": "2026-09-20",
   "description": "Open-source engine reimplementation of Zoo Tycoon 2",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "openzt2.org",
   "host_licence": "MIT",
   "language": "Rust",
@@ -34277,14 +34337,15 @@
  },
  "opik": {
   "archived": false,
-  "commits_year": 4785,
+  "branch": null,
+  "commits_year": 4810,
   "created": "2023-05-10",
   "description": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.comet.com/docs/opik/",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -34295,24 +34356,25 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "2.5.15"
+   "date": "2026-12-24",
+   "tag": "2.5.16"
   },
   "repo": "comet-ml/opik",
-  "stars": 23707,
+  "stars": 23723,
   "tree_truncated": false,
   "url": "https://github.com/comet-ml/opik"
  },
  "opnform": {
   "archived": false,
-  "commits_year": 429,
+  "branch": null,
+  "commits_year": 440,
   "created": "2022-09-20",
   "description": "Beautiful Open-Source Form Builder",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opnform.com",
   "host_licence": "NOASSERTION",
   "language": "PHP",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "mixed",
@@ -34333,20 +34395,21 @@
    "tag": "v2.9.0"
   },
   "repo": "OpnForm/OpnForm",
-  "stars": 4083,
+  "stars": 4085,
   "tree_truncated": false,
   "url": "https://github.com/OpnForm/OpnForm"
  },
  "opnsense": {
   "archived": false,
-  "commits_year": 2015,
+  "branch": null,
+  "commits_year": 2022,
   "created": "2014-12-13",
   "description": "OPNsense GUI, API and systems backend",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://opnsense.org/",
   "host_licence": "BSD-2-Clause",
   "language": "PHP",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -34358,7 +34421,7 @@
   "people": 100,
   "release": null,
   "repo": "opnsense/core",
-  "stars": 4937,
+  "stars": 4942,
   "tree_truncated": false,
   "url": "https://github.com/opnsense/core"
  },
@@ -34368,7 +34431,7 @@
   "commits_year": 87,
   "created": "2014-07-14",
   "description": "OptiKey - Full computer control and speech with your eyes",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.optikey.org",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -34387,21 +34450,21 @@
    "tag": "v4.1.1"
   },
   "repo": "OptiKey/OptiKey",
-  "stars": 4441,
+  "stars": 4442,
   "tree_truncated": false,
   "url": "https://github.com/OptiKey/OptiKey"
  },
  "optiland": {
   "archived": false,
   "branch": null,
-  "commits_year": 650,
+  "commits_year": 658,
   "created": "2017-08-15",
   "description": "Comprehensive optical design, optimization, and analysis in Python, including GPU-accelerated and differentiable ray tracing via PyTorch.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://optiland.readthedocs.io/",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -34416,17 +34479,17 @@
    "tag": "v0.7.1"
   },
   "repo": "optiland/optiland",
-  "stars": 1180,
+  "stars": 1208,
   "tree_truncated": false,
   "url": "https://github.com/optiland/optiland"
  },
  "or-tools": {
   "archived": false,
   "branch": null,
-  "commits_year": 1292,
+  "commits_year": 1290,
   "created": "2015-02-21",
   "description": "Google's Operations Research tools:",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://developers.google.com/optimization/",
   "host_licence": "Apache-2.0",
   "language": "C++",
@@ -34445,7 +34508,7 @@
    "tag": "v9.15"
   },
   "repo": "google/or-tools",
-  "stars": 14749,
+  "stars": 15002,
   "tree_truncated": false,
   "url": "https://github.com/google/or-tools"
  },
