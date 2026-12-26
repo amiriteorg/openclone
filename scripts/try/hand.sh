@@ -42,7 +42,13 @@ made() { # made ~/work/out/sign/tin_ …: end the job if no file begins like thi
   done
   echo "It is still writing."; exit 1
 }
-app() { # app /path/to/program file …: start it and leave it running
-  (setsid "$@" > /tmp/app.log 2>&1 &); sleep 1
+app() { # app /path/to/program file …: start it, wait at most two minutes for its first window, and leave it running
+  # A screen where nothing moves can also mean that the program is still being read from the disk.
+  local before i; before=$(opened)
+  (setsid "$@" > /tmp/app.log 2>&1 &)
+  for i in $(seq 240); do opened | grep -qvxF "${before:-none}" && { sleep 1; return; }; sleep 0.5; done
+  echo "No new window in two minutes."
 }
+opened() { xprop -root _NET_CLIENT_LIST | grep -o '0x[0-9a-f]*'; }             # the numbers of all windows. wmctrl crashes on ArmorPaint's
+drawn() { python3 -I /opt/drawn.py "$@"; }                                    # drawn 4: wait until the program has drawn four more pictures
 shot() { mkdir -p ~/work/out/shots; import -window root -quality 92 ~/work/out/shots/"$1".jpg; } # shot cut-out: a picture of the screen, to show

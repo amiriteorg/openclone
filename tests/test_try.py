@@ -9,6 +9,8 @@ import json
 import os
 import pathlib
 import re
+import runpy
+import socket
 import subprocess
 import sys
 import tarfile
@@ -114,6 +116,14 @@ class Hands(unittest.TestCase):
             self.assertEqual((code, (pathlib.Path(folder) / "late.png").read_text()), (0, "x\n" * 6))
             self.assertLess(seconds, 20)
 
+    def test_a_program_has_started_when_it_shows_a_new_window(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / "windows").write_text("0x1\n0x12\n")
+            steps = (f". {ROOT}/scripts/try/hand.sh; opened() {{ cat windows; }}; setsid() {{ \"$@\"; }}; program() {{ sleep 2; echo 0x2 >> windows; }}\n"
+                     "app program; tail -1 windows; sleep() { :; }; app true")
+            done = subprocess.run(["bash", "-c", steps], cwd=folder, capture_output=True, text=True, timeout=60)
+            self.assertEqual((done.stdout, done.stderr), ("0x2\nNo new window in two minutes.\n", ""))
+
 
 class Machine:
     """Stands in for host.sh and the desks, and remembers what was asked of them."""
@@ -191,6 +201,7 @@ class Repeats(unittest.TestCase):
         self.assertIn((". /opt/a.sh; start; sign", 2), machine.asked)
         self.assertEqual(files["out/bake.png"], b"b")  # to see how far it came
         self.assertIn(("close", 1), machine.asked)
+        self.assertIn(("shot stopped-1", 1), machine.asked)
         self.assertIn("FAILED  start; bake", said)
         self.assertIn("Not done: start; bake, start; wear", said)
 
@@ -290,6 +301,30 @@ class Repeats(unittest.TestCase):
             with unittest.mock.patch.object(desk.subprocess, "run") as run:
                 run.return_value.stdout = len(body).to_bytes(8, "big") + body
                 self.assertRaisesRegex(SystemExit, "makes no sense", desk.talk, "root@machine", "job", 1, {"run": "true"})
+
+    @unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
+    def test_an_answer_to_an_earlier_command_is_not_taken_for_this_one(self):
+        here, there = socket.socketpair()
+
+        def line(command, input, **more):  # what host.sh talk does: send, and wait for one answer
+            here.sendall(input)
+            size = here.recv(8, socket.MSG_WAITALL)
+            return unittest.mock.Mock(stdout=size + here.recv(int.from_bytes(size, "big"), socket.MSG_WAITALL))
+
+        with (here, there, unittest.mock.patch("pwd.getpwnam"), unittest.mock.patch.object(os, "open", return_value=there.fileno()),
+              unittest.mock.patch.object(desk.subprocess, "run", line), contextlib.redirect_stdout(io.StringIO())):
+            here.settimeout(10)
+            ears = threading.Thread(target=runpy.run_path, args=(str(ROOT / "scripts/try/ears.py"),), daemon=True)
+            ears.start()
+            ask = lambda message: desk.talk("root@machine", "job", 1, message)  # noqa: E731
+            self.assertEqual(ask({"get": "/not/there"})["code"], 1)
+            left = json.dumps({"get": "/not/there", "id": "0"}).encode()  # its sender is gone before the answer comes
+            here.sendall(len(left).to_bytes(8, "big") + left)
+            self.assertRaisesRegex(SystemExit, "an earlier command", ask, {"get": "/not/there"})
+            here.recv(1 << 16)
+            self.assertEqual(ask({"stop": True})["code"], 0)
+            ears.join(10)
+            self.assertFalse(ears.is_alive())
 
     def test_an_answer_that_makes_no_sense_stops_only_its_desk(self):
         for answer in ({"code": 1, "out": base64.b64encode(b"There is no such file.").decode()}, {}, []):

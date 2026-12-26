@@ -14,7 +14,7 @@ fetch() {
     xserver-xorg-input-libinput x11-xserver-utils x11-utils xinput xdotool openbox dbus dbus-x11 at-spi2-core imagemagick \
     mesa-vulkan-drivers libgl1-mesa-dri libegl1 libgles2 vulkan-tools fonts-dejavu fonts-open-sans fonts-liberation2 \
     colord-data libimage-exiftool-perl squashfs-tools python3-venv python3-evdev python3-numpy python3-pil python3-opencv libxcb-cursor0 \
-    libxkbcommon-x11-0 wmctrl libasound2t64 libpulse0 libfuse2t64 xclip procps zstd unzip
+    libxkbcommon-x11-0 libxdamage1 wmctrl libasound2t64 libpulse0 libfuse2t64 xclip procps zstd unzip
   mapfile -t extra < <(grep -E '^[a-z0-9][a-z0-9.+-]*$' $J/packages.txt || true)
   [ ${#extra[@]} = 0 ] || apt-get -qy install --no-install-recommends "${extra[@]}"
   rm -f /boot/*-cloud-*; update-grub 2>/dev/null
@@ -68,6 +68,8 @@ X
   export DISPLAY=:0
   for _ in $(seq 60); do xdpyinfo >/dev/null 2>&1 && break; sleep 1; done
   xhost +SI:localuser:person >/dev/null; xset s off
+  # The screen makes room for a pen when one comes near for the first time. A program that runs by then can take the first stroke for a mouse.
+  timeout 10 bash -c 'echo "800 500" > /run/desk/pen' || echo "the pen doesn't work"
   mkdir -p /home/person/{work,bin}; chmod -R a+rX /opt/programs /opt/material
   cp $J/*.sh $J/*.py /opt/; chmod a+r /opt/*.sh /opt/*.py
   chown -R person: /home/person

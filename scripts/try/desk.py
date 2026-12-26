@@ -26,6 +26,7 @@ import json
 import os
 import pathlib
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -75,7 +76,7 @@ def job_files(plan, name):
     for row in downloads:
         if any(set(value) & set("\t\n") for value in row) or not row[2].startswith("https://") or "/" in row[0]:
             raise SystemExit(f"Can't download {row}")
-    files = {name: (HERE / name).read_bytes() for name in ("desk.sh", "ears.py", "pen.py", "hand.sh")}
+    files = {name: (HERE / name).read_bytes() for name in ("desk.sh", "ears.py", "pen.py", "drawn.py", "hand.sh")}
     for own in ("*.py", f"{name}*.sh"):
         files.update({file.name: file.read_bytes() for file in (ROOT / "tried" / plan["tool"]).glob(own)})
     files["prepare.sh"] = (ROOT / "tried" / plan["tool"] / "prepare.sh").read_bytes()
@@ -90,12 +91,15 @@ def host(machine, *words):
 
 
 def talk(machine, job, desk, message):
-    body = json.dumps(message).encode()
+    number = secrets.token_hex(8)
+    body = json.dumps(message | {"id": number}).encode()
     done = subprocess.run(["ssh", *LINK, machine, f"bash {vet.HERE}/host.sh talk {job} {desk}"], check=True,
                           input=len(body).to_bytes(8, "big") + body, capture_output=True).stdout
     reply = json.loads(done[8:])
     if not isinstance(reply, dict) or type(reply.get("code")) is not int:
         raise SystemExit(f"The answer of desk {desk} makes no sense.")
+    if reply.get("id") != number:  # the one who sent that message was gone before the desk had done it
+        raise SystemExit(f"Desk {desk} answered an earlier command, not this one. Look what is on its screen.")
     return reply
 
 
@@ -179,6 +183,7 @@ def sit(machine, job, desk, program, processors, runs, folder):
                 log.write(f"\n== {run}: {seconds:.0f} s, code {reply['code']}\n".encode() + base64.b64decode(reply["out"]))
             print(f"{datetime.datetime.now():%H:%M:%S}  desk {desk}  {seconds:5.0f} s  {'FAILED  ' if reply['code'] else ''}{run}", flush=True)
             if reply["code"]:
+                talk(machine, job, desk, {"run": f"shot stopped-{desk}"})
                 break  # the next ones need what this one makes
             did[run] = seconds
         bring_back(machine, job, desk, folder / "out")

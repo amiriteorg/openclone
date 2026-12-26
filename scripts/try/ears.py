@@ -1,7 +1,7 @@
 """Inside the VM: do what comes in over the one line to the outside, and send the answer back.
 
 A message is its length in 8 bytes, then JSON. {"run": "command"} runs it as the person who sits at the desk,
-{"put": path, "data": base64} and {"get": path} move files, and {"stop": true} ends the VM.
+{"put": path, "data": base64} and {"get": path} move files, and {"stop": true} ends the VM. The answer has the "id" of its message.
 """
 
 import base64
@@ -62,7 +62,7 @@ print("desk is ready", flush=True)  # host.sh waits for this in the console. Wha
 while True:
     message = json.loads(pull(line, int.from_bytes(pull(line, 8), "big")))
     reply = {"code": 0} if "stop" in message else answer(message)
-    body = json.dumps(reply).encode()
+    body = json.dumps(reply | {"id": message.get("id")}).encode()
     body = memoryview(len(body).to_bytes(8, "big") + body)  # a view, because cutting a large answer up copies it each time
     while body:
         body = body[os.write(line, body[:1 << 16]):]

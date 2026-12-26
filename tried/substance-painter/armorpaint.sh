@@ -2,7 +2,14 @@
 # Each job starts with "start". They pass a project on: bake, material, wear, and from there paint, later and export_. sign, line and mend are in armorpaint-more.sh.
 
 here=/home/person/work RESTLESS=1    # it draws its window all the time
-type_() { xdotool type --clearmodifiers --delay 130 -- "$1"; sleep 0.5; }          # slowly: it takes one letter for each picture that it draws, and loses the others
+# It looks at the mouse and the keyboard once for each picture that it draws, and loses what was over before that. How long a picture takes depends on the
+# machine and on what else runs there. So every pause here lasts until it has drawn four more, and every key and button stays down as long. Four, because
+# three can be ready and waiting (GPU_FRAMEBUFFER_COUNT in its source). With one, it lost a letter in each of four long names on a busy machine.
+xset r off                           # a key that stays down longer must not repeat itself
+sleep() { command sleep "$1" & case $(xdotool getwindowfocus getwindowname 2>/dev/null) in *ArmorPaint*) drawn 4 ;; esac; wait $!; }
+key() { local k; for k in "$@"; do xdotool keydown "$k"; sleep 0.05; xdotool keyup "$k"; sleep 0.05; done; sleep 0.2; }
+type_() { drawn 4 "$1" || exit 1; sleep 0.4; }
+click() { slow "$@"; }
 slow() { at "$1" "$2"; sleep 0.2; xdotool mousedown "${3:-1}"; sleep 0.25; xdotool mouseup "${3:-1}"; sleep 0.4; }    # a click that is long enough for it
 link() { # a slow drag: from the output of a node to an input, or a border of the window
   at "$1" "$2"; sleep 0.2; xdotool mousedown 1; sleep 0.25
@@ -19,9 +26,8 @@ number() { slow "$1" "$2"; sleep 0.4; key ctrl+a; type_ "$3"; key Return; sleep 
 choose() { slow "$1" "$2"; sleep 0.5; type_ "$3"; key Return; sleep 0.7; steady 5; }                       # a list with a search field
 
 start() { # a fresh start, without its settings
-  pkill -x ArmorPaint; sleep 1; rm -rf ~/.local/share/ArmorPaint ~/program/paint/build/out/data/config.json
+  pkill -x ArmorPaint; command sleep 1; rm -rf ~/.local/share/ArmorPaint ~/program/paint/build/out/data/config.json
   cd ~/program/paint/build/out; app ./ArmorPaint; cd
-  local i; for i in $(seq 40); do xdotool search --name ArmorPaint > /dev/null && break; sleep 0.5; done
   sleep 3; steady 30; xdotool search --name ArmorPaint windowactivate; at 640 890; sleep 1; padding=
   key ctrl+k; sleep 1; steady 5                                                    # Preferences
   click 478 584; sleep 0.7; click 579 383; sleep 1                                 # Plugins: bake_maps, which comes with it and is off

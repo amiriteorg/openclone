@@ -7,7 +7,7 @@ IN=/home/person/work/in OUT=/home/person/work/out
 
 start() { # a GIMP that has never been used, with more room for the panels
   pkill -f org.gimp.GIMP; sleep 2; rm -rf ~/.config/GIMP ~/.cache/gimp ~/.local/share/gimp ~/.local/share/recently-used.xbel
-  app ~/squashfs-root/AppRun; steady 60
+  app ~/squashfs-root/AppRun; till "GNU Image" 120; steady 60
   click 670 673; steady 10                      # close the welcome window
   front "GNU Image"; big; steady 10
   drag 191 522 262 522                          # tool options wider
@@ -269,8 +269,9 @@ paint() { # takes about ten minutes, because every stroke is drawn as slowly as 
 
   blank; key y; sleep 1                         # the MyPaint brushes
   natural "wet round"; put 150 416 4.6          # two colours, pressed hard
-  colour f8a98a; sweep 288 1216 440 640 60 0.95 0.95
-  colour 2f56a0; sweep 288 1216 250 390 45 0.95 0.95
+  # These brushes lose about 2 of 100 strokes. So the first ones lie so close together that one missing stroke leaves no white
+  colour f8a98a; sweep 288 1216 440 640 36 0.95 0.95
+  colour 2f56a0; sweep 288 1216 250 390 34 0.95 0.95
   natural "Classic Paint"; put 150 416 4.5      # and mixed where they meet, with lighter strokes that take up the wet colour
   colour f8a98a; sweep 288 1216 330 450 24 0.3 0.6
   colour 2f56a0; sweep 288 1216 300 420 24 0.5 0.3

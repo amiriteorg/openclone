@@ -61,17 +61,19 @@ python3 scripts/try/desk.py root@machine photoshop gimp repeat light    # only t
 `desks` in `tried/photoshop.toml` says which jobs share a desktop. A job that needs another one's file comes after it.
 All others get a desktop of their own, and they work side by side, as many as the machine has memory and processors for.
 The rest wait until there is room, in no fixed order. On a quiet machine the first list starts first, so put the longest
-one there. A desktop has 8 processors, or as many as `processors` says there, because a program that draws too slowly
-loses clicks and letters. The files, the output and the time of each job land in `.vet/repeats`. The command ends when
-the last job does, and fails if one of them did or a desktop stayed open.
+one there. A desktop has 8 processors, or as many as `processors` says there. The files, the output and the time of each
+job land in `.vet/repeats`. The command ends when the last job does, and fails if one of them did or a desktop stayed
+open. A failed job leaves a picture of its screen, `shots/stopped-1.jpg`.
 
 It only knows whether the steps ran and the files are there. Measure the files, and look at them, before you believe a
-result. Two helpers in `scripts/try/hand.sh` keep the steps honest:
+result. Three helpers in `scripts/try/hand.sh` keep the steps honest:
 
 - `steady 30` waits until the screen stops changing and the program stops calculating, for at most 30 seconds. A program that
   never stops calculating needs `RESTLESS=1` at the top of its steps.
 - `made ~/work/out/web.jpg` waits until a file that begins like that is there and complete, and ends the job if it isn't
   after a minute. Put it at the end of each job.
+- `drawn 4` waits until the program has drawn four more pictures. Some programs look at the mouse and keyboard once for each
+  picture, and miss a key that was already up again. `tried/substance-painter/armorpaint.sh` shows how to use it.
 
 | File | Has |
 | --- | --- |
