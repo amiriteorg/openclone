@@ -19,6 +19,7 @@ import io
 import json
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 import tarfile
@@ -74,7 +75,10 @@ def send(machine, folder, files):
             entry = tarfile.TarInfo(name)
             entry.size, entry.mode = len(body), 0o644
             tar.addfile(entry, io.BytesIO(body))
-    ssh(machine, f"mkdir -p {folder} && tar xf - --no-same-owner -C {folder}", input=packed.getvalue())
+    # Beside it first, and then each file in one move: somebody else can be sending, reading or running the same ones.
+    there = shlex.quote(folder)
+    ssh(machine, f"mkdir -p {there} && new=$(mktemp -d {there}/.new-XXXXXX) && trap 'rm -rf \"$new\"' EXIT && "
+                 f"trap 'exit 1' HUP INT TERM && tar xf - --no-same-owner -C \"$new\" && mv -f \"$new\"/* {there}/", input=packed.getvalue())
 
 
 def scripts():

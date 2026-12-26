@@ -61,6 +61,7 @@ psd() {
   key ctrl+a; say "open clone"; click 1524 50; sleep 1
   save_as layer-types-changed.psd
   key v; at 1200 900; steady 10; shot psd
+  made ~/work/out/layer-comps-changed.psd ~/work/out/layer-comps.png ~/work/out/layer-types-changed.psd ~/work/out/layer-types-saved.psd ~/work/out/layer-types.png
 }
 
 cut_out() {
@@ -93,6 +94,7 @@ cut_out() {
   twice 1424 638; sleep 2; key Return; sleep 1; click 1467 974; sleep 2; steady 10
   png cut-out.png; save_as cut-out.pcraft
   at 1100 940; key v; steady 10; shot cut-out
+  made ~/work/out/cut-out.pcraft ~/work/out/cut-out.png
 }
 
 number() { twice "$1" 50; key ctrl+a; say "$2"; key Tab; sleep 0.7; } # a number in the bar at the top, by the place of its field
@@ -129,6 +131,7 @@ combine() { # needs cut-out.pcraft from the job before
   grass 108 835 206 832 13; grass 294 812 322 810 10; grass 340 804 366 803 9; sleep 2; steady 20    # blades of grass in front of its feet
   png combine.png; save_as combine.pcraft
   key v; at 1100 940; steady 10; shot combine
+  made ~/work/out/combine.pcraft ~/work/out/combine.png
 }
 
 source_at() { # where the Clone Stamp copies from. The desktop keeps Alt and a click for itself, so Alt is held in a small window of the program
@@ -150,6 +153,7 @@ remove() {
   source_at 560 432; brush 150 30; along 775 405 815 402 850 402; sleep 1; steady 20
   png remove.png
   at 1100 940; steady 10; shot remove-close; key ctrl+0; sleep 1; steady 10; shot remove
+  made ~/work/out/remove.png
 }
 
 light() {
@@ -169,6 +173,7 @@ light() {
   png light-2.png; at 1100 940; click 1368 879; sleep 1; steady 10; shot light
   click 1332 848; sleep 0.5; click 1332 879; sleep 1; steady 20    # both eyes off
   png light-hidden.png; shot light-hidden
+  made ~/work/out/light-1.png ~/work/out/light-2.png ~/work/out/light-hidden.png ~/work/out/light.pcraft
 }
 
 raw() {
@@ -187,6 +192,7 @@ raw() {
     big; sleep 1; click 1550 980; sleep 3; steady 90; shot "raw-${name%.*}-open"
     save_as "raw-${name%.*}.png"; key ctrl+w; sleep 2; steady 10
   done
+  made ~/work/out/raw-{canon-5d-mark-4,canon-r6-mark-2,nikon-z6-2,sony-a7-3,fuji-x-t4}.png
 }
 
 flyout() { at 20 "$1"; xdotool mousedown 1; sleep 1; xdotool mouseup 1; sleep 1; click 140 "$2"; sleep 1; } # hold a tool, and pick another from behind it
@@ -247,6 +253,7 @@ paint() {
   png paint.png; save_as paint.pcraft
   at 1100 940; steady 10; shot paint
   click 140 50; sleep 1; key ctrl+a BackSpace; sleep 1; wheel 342 700 down 4; sleep 1; shot paint-brushes; click 140 50
+  made ~/work/out/paint-pressure.png ~/work/out/paint.pcraft ~/work/out/paint.png
 }
 
 value() { twice "$1" "$2"; key ctrl+a; say "$3"; key Tab; sleep 0.5; } # a number in a window, by the place of its field
@@ -269,6 +276,7 @@ text() {
   key ctrl+o; file out/text.pcraft; key ctrl+0; steady 10
   twice 1368 638; sleep 1; steady 10; key ctrl+a; say "Wide open skies"; sleep 1; click 1524 50; sleep 1; steady 10    # only the words
   png text-2.png; save_as text-changed.pcraft; key v; at 1100 940; steady 10; shot text
+  made ~/work/out/text-1.png ~/work/out/text-2.png ~/work/out/text-changed.pcraft ~/work/out/text.pcraft
 }
 
 web() {
@@ -282,6 +290,7 @@ web() {
   value 560 504 1600; value 850 302 78; sleep 2; steady 10; at 1100 640; shot web-size    # it shows the size of the file
   click 1087 756; file out/web.jpg
   click 1574 905; key v; key ctrl+0; at 1100 960; steady 10; shot web    # a note warns of "lossy compression", close it
+  made ~/work/out/web.jpg
 }
 
 print_() {
@@ -292,4 +301,5 @@ print_() {
   click 131 17; sleep 1; click 160 46; sleep 1.5; click 385 167; sleep 3; steady 20    # Image, Mode, CMYK Color
   save_as print.tif 10; click 618 481; click 948 573; sleep 3; steady 60    # with LZW it gets smaller
   click 1410 517; sleep 1; at 420 320; sleep 1; steady 10; shot print    # the four inks among the channels
+  made ~/work/out/print.tif
 }

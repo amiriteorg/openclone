@@ -16,14 +16,40 @@ pen() { cat > /run/desk/pen; sleep 0.5; }                                     # 
 big() { wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz; sleep 0.8; } # fill the screen with the window in front
 windows() { wmctrl -l | cut -d' ' -f5-; }
 front() { wmctrl -a "$1"; sleep 0.4; }                                        # front "part of a title"
-steady() { # wait until the screen stops changing, for at most so many seconds
-  local a b end=$((SECONDS + ${1:-30})); a=$(import -window root rgb:- | md5sum)
+worked() { awk '/^cpu / { print $2 + $3 + $4 + $7 + $8 }' /proc/stat; }        # what all processors did until now, in hundredths of a second
+steady() { # wait until the screen stops changing and the program stops working, for at most so many seconds
+  # Only looking isn't enough: on a busy machine a progress bar can stand still for a while. A program that works all the time, even
+  # when nobody touches it, sets RESTLESS in its steps. Then only the screen counts.
+  local a b before after end=$((SECONDS + ${1:-30})); a=$(import -window root rgb:- | md5sum)
   while [ $SECONDS -lt $end ]; do
-    sleep 1; b=$(import -window root rgb:- | md5sum); [ "$a" != "$b" ] || return 0; a=$b
+    before=$(worked); sleep 1; after=$(worked); b=$(import -window root rgb:- | md5sum)
+    [ "$a" != "$b" ] || { [ -z "${RESTLESS:-}" ] && [ $((after - before)) -gt 50 ]; } || return 0
+    a=$b
   done
-  echo "The screen still changes."
+  echo "It still changes or works after ${1:-30} seconds."
 }
-app() { # app /path/to/program file …: start it and leave it running
-  (setsid "$@" > /tmp/app.log 2>&1 &); sleep 1
+made() { # made ~/work/out/sign/tin_ …: end the job if no file begins like this, after a minute. A click that got lost says nothing by itself
+  local start missing now before="" end=$((SECONDS + 60))
+  while :; do
+    missing="" now=""
+    for start in "$@"; do
+      now+=$(wc -c "$start"* 2>/dev/null)$'\n' || missing+="$start* " # it can't be read, or it isn't there
+    done
+    if [ -n "$missing" ]; then
+      [ $SECONDS -lt $end ] || { echo "${missing}wasn't made."; exit 1; }
+    elif [ "$now" = "$before" ] && ! grep -q '^ *0 ' <<< "$now"; then return 0 # nothing is empty, and nothing grows any more
+    elif [ $SECONDS -ge $((end + 240)) ]; then echo "It is still writing, or a file is empty."; exit 1
+    fi
+    before=$now; sleep 1
+  done
 }
+app() { # app /path/to/program file …: start it, wait for its first window, and leave it running. End the job if none comes in two minutes
+  # A screen where nothing moves can also mean that the program is still being read from the disk.
+  local before i; before=$(opened)
+  (setsid "$@" > /tmp/app.log 2>&1 &)
+  for i in $(seq 240); do opened | grep -qvxF "${before:-none}" && { sleep 1; return; }; sleep 0.5; done
+  echo "No new window in two minutes."; exit 1
+}
+opened() { xprop -root _NET_CLIENT_LIST | grep -o '0x[0-9a-f]*'; }             # the numbers of all windows. wmctrl crashes on ArmorPaint's
+drawn() { python3 -I /opt/drawn.py "$@"; }                                    # drawn 4: wait until the program has drawn four more pictures
 shot() { mkdir -p ~/work/out/shots; import -window root -quality 92 ~/work/out/shots/"$1".jpg; } # shot cut-out: a picture of the screen, to show

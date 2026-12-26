@@ -1,4 +1,4 @@
-# The ten jobs in GIMP 3.2.8, done with mouse, keyboard and pen. Run one after ". ~/steps.sh", for example "psd".
+# The ten jobs in GIMP 3.2.8, done with mouse, keyboard and pen. Run one after ". /opt/gimp.sh", for example "psd".
 # Points are places on the screen, 1600 by 1000. Every job starts a new GIMP with its own first settings.
 IN=/home/person/work/in OUT=/home/person/work/out
 
@@ -7,7 +7,7 @@ IN=/home/person/work/in OUT=/home/person/work/out
 
 start() { # a GIMP that has never been used, with more room for the panels
   pkill -f org.gimp.GIMP; sleep 2; rm -rf ~/.config/GIMP ~/.cache/gimp ~/.local/share/gimp ~/.local/share/recently-used.xbel
-  app ~/squashfs-root/AppRun; steady 60
+  app ~/squashfs-root/AppRun; till "GNU Image" 120; steady 60
   click 670 673; steady 10                      # close the welcome window
   front "GNU Image"; big; steady 10
   drag 191 522 262 522                          # tool options wider
@@ -94,6 +94,7 @@ psd() {
   put 890 504 2; put 890 532 2; put 920 560 2; put 920 672 0.8; click 935 788; steady 10
   export_ layer-comps-changed.psd; export_now
   shot psd-changed
+  made ~/work/out/layer-comps-changed.psd ~/work/out/layer-comps.png ~/work/out/layer-types-saved.psd ~/work/out/layer-types.png
 }
 
 # --- 2. Cut out the fox ---
@@ -126,6 +127,7 @@ cut_out() {
   export_ cut-out.png; export_now
   save cut-out.xcf
   click 1410 479; sleep 1; shot cut-out         # the mask is chosen, so it can be painted on
+  made ~/work/out/cut-out.png ~/work/out/cut-out.xcf
 }
 
 # --- 3. The fox in another landscape ---
@@ -156,6 +158,7 @@ combine() {
   export_ combine.png; export_now
   save combine.xcf
   shot combine
+  made ~/work/out/combine.png ~/work/out/combine.xcf
 }
 
 # --- 4. Take the fox out of the snow ---
@@ -182,6 +185,7 @@ remove() { # GIMP comes with a clone and a healing tool, not with one that remov
   export_ remove.png; export_now
   save remove.xcf
   shot remove
+  made ~/work/out/remove.png ~/work/out/remove.xcf
 }
 
 # --- 5. Brighter and warmer, and changeable afterwards ---
@@ -203,6 +207,7 @@ light() { # GIMP has no adjustment layers. A filter stays on the layer as an eff
   export_ light-2.png; click 511 470; export_now
   effect; click 1207 435; sleep 1; key Escape; idle        # hide all effects
   export_ light-hidden.png; click 511 470; export_now
+  made ~/work/out/light-1.png ~/work/out/light-2.png ~/work/out/light-hidden.png ~/work/out/light.xcf
 }
 
 # --- 6. Raw files ---
@@ -230,6 +235,7 @@ raw() { # GIMP can't open raw files itself and passes them to darktable. In this
     pick $f.tif ~/work/raw; fit; export_ raw-$f.png; click 511 470; export_now
   done
   shot raw
+  made ~/work/out/raw-{canon-5d-mark-4,canon-r6-mark-2,nikon-z6-2,sony-a7-3,fuji-x-t4}.png
 }
 
 # --- 7. Painting with a pen ---
@@ -263,8 +269,9 @@ paint() { # takes about ten minutes, because every stroke is drawn as slowly as 
 
   blank; key y; sleep 1                         # the MyPaint brushes
   natural "wet round"; put 150 416 4.6          # two colours, pressed hard
-  colour f8a98a; sweep 288 1216 440 640 60 0.95 0.95
-  colour 2f56a0; sweep 288 1216 250 390 45 0.95 0.95
+  # These brushes lose about 2 of 100 strokes. So the first ones lie so close together that one missing stroke leaves no white
+  colour f8a98a; sweep 288 1216 440 640 36 0.95 0.95
+  colour 2f56a0; sweep 288 1216 250 390 34 0.95 0.95
   natural "Classic Paint"; put 150 416 4.5      # and mixed where they meet, with lighter strokes that take up the wet colour
   colour f8a98a; sweep 288 1216 330 450 24 0.3 0.6
   colour 2f56a0; sweep 288 1216 300 420 24 0.5 0.3
@@ -292,6 +299,7 @@ paint() { # takes about ten minutes, because every stroke is drawn as slowly as 
   export_ paint.png; export_now
   save paint.xcf
   shot paint
+  made ~/work/out/paint-pressure.png ~/work/out/paint.png ~/work/out/paint.xcf
 }
 
 # --- 8. Text ---
@@ -317,6 +325,7 @@ text() {
   shot text
   key Escape; click 18 91; sleep 1
   export_ text-2.png; click 511 470; export_now
+  made ~/work/out/text-1.png ~/work/out/text-2.png ~/work/out/text.xcf
 }
 
 # --- 9. Level, cut and small enough for the web ---
@@ -332,6 +341,7 @@ web() {
   export_ web.jpg; click 457 335; idle; put 650 267 85; idle # "Show preview in image window" also shows the size of the file. Quality 85
   click 457 540; sleep 1; shot web              # with the colour profile
   export_now
+  made ~/work/out/web.jpg
 }
 
 # --- 10. Four inks ---
@@ -347,4 +357,5 @@ print_() { # GIMP keeps working in red, green and blue. It shows how the print w
   shot print
   export_ print.tif; click 617 511; click 633 619; at 1300 880; sleep 2; shot print-export # Export as CMYK, with the colour profile
   export_now
+  made ~/work/out/print.tif
 }

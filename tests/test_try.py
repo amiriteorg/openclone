@@ -1,12 +1,24 @@
 """What is tried is pinned and free to use, and the page says what the results say."""
 
 import base64
+import contextlib
 import copy
+import ctypes
+import gzip
 import hashlib
+import io
+import json
+import os
 import pathlib
 import re
+import runpy
+import socket
+import subprocess
 import sys
+import tarfile
 import tempfile
+import threading
+import time
 import tomllib
 import unittest
 import unittest.mock
@@ -84,6 +96,518 @@ class Plans(unittest.TestCase):
                             self.assertRaisesRegex(SystemExit, "changed on the way", desk.main)
                         else:
                             self.assertFalse(desk.main())
+
+    def test_a_file_that_does_not_arrive_is_noticed(self):
+        said = io.StringIO()
+        with (unittest.mock.patch.object(desk, "talk", return_value={"code": 1, "out": base64.b64encode(b"Permission denied").decode()}),
+              unittest.mock.patch.object(sys, "argv", ["desk.py", "root@machine", "photoshop", "gimp", "put", __file__, "/there"]),
+              contextlib.redirect_stdout(said)):
+            self.assertEqual((desk.main(), said.getvalue()), (1, "Permission denied"))
+
+
+@unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
+class Hands(unittest.TestCase):
+    def made(self, folder, before, names):
+        began = time.monotonic()
+        done = subprocess.run(["bash", "-c", f". {ROOT}/scripts/try/hand.sh; {before} made {names}; echo went on"], cwd=folder, capture_output=True, text=True)
+        return done.returncode, done.stdout, time.monotonic() - began
+
+    def test_a_job_ends_when_a_file_is_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / "tin_base.png").write_bytes(b"x")
+            self.assertEqual(self.made(folder, "", "tin_")[:2], (0, "went on\n"))
+            self.assertEqual(self.made(folder, "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };", "tin_ steel_")[:2], (1, "steel_* wasn't made.\n"))
+
+    def test_a_file_that_is_still_written_is_waited_for(self):
+        with tempfile.TemporaryDirectory() as folder:
+            late = pathlib.Path(folder) / "late.png"
+            slow = "(sleep 2; for i in 1 2 3 4 5 6; do echo x >> late.png; command sleep 0.5; done) > /dev/null 2>&1 &"
+            code, _, seconds = self.made(folder, slow, "late")
+            self.assertEqual((code, late.read_text()), (0, "x\n" * 6))
+            self.assertLess(seconds, 20)
+
+    def test_an_empty_file_or_one_that_goes_away_was_not_made(self):
+        quick = "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };"
+        for before, says in (("touch tin_base.png;", "It is still writing, or a file is empty.\n"),
+                             ("echo x > tin_base.png; wc() { command wc \"$@\" && rm -f tin_base.png; };", "tin_* wasn't made.\n")):
+            with self.subTest(before), tempfile.TemporaryDirectory() as folder:
+                self.assertEqual(self.made(folder, before + quick, "tin_")[:2], (1, says))
+
+    def test_a_file_that_cannot_be_read_was_not_made(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / "tin_base.png").symlink_to("/not/there")
+            self.assertEqual(self.made(folder, "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };", "tin_")[:2], (1, "tin_* wasn't made.\n"))
+
+    def armorpaint(self, front, code, steps):
+        """Its steps, with a window in front and with drawn.py ending like this. Prints every click and every wait."""
+        before = f"xset() {{ :; }}; xdotool() {{ case $1 in getwindowfocus) echo '{front}' ;; click) echo $1 $2 ;; esac; }}; . {ROOT}/scripts/try/hand.sh"
+        after = f". {ROOT}/tried/substance-painter/armorpaint.sh; drawn() {{ echo drawn >&2; return {code}; }}; sleep 0.01"
+        done = subprocess.run(["bash", "-c", f"{before}; {after}; {steps}"], capture_output=True, text=True, timeout=60)
+        return done.returncode, done.stdout.split("\n")[:-1], done.stderr.count("drawn")
+
+    def test_armorpaint_steps_end_when_it_hangs_but_not_when_it_was_closed(self):
+        for front, code, ends in (("x - ArmorPaint", 0, 0), ("x - ArmorPaint", 3, 0), ("x - ArmorPaint", 1, 1), ("Files", 1, 0)):
+            with self.subTest(front=front, code=code):
+                self.assertEqual(self.armorpaint(front, code, "echo went on")[:2], (ends, [] if ends else ["went on"]))
+
+    def test_armorpaint_sees_every_step_of_the_wheel(self):
+        code, said, waits = self.armorpaint("x - ArmorPaint", 0, "wheel 1 1 up 3; wheel 1 1 down 1")
+        self.assertEqual((code, said), (0, ["click 4", "click 4", "click 4", "click 5"]))
+        self.assertGreaterEqual(waits, 1 + 4 + 4)  # one for each step, and those before and after
+
+    def test_a_program_has_started_when_it_shows_a_new_window(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, text in (("windows", "0x1\n"), ("setsid", '#!/bin/bash\nexec "$@"\n'), ("program", "#!/bin/bash\nsleep 2; echo 0x12 >> windows\n")):
+                (pathlib.Path(folder) / name).write_text(text)
+                (pathlib.Path(folder) / name).chmod(0o755)
+            steps = (f". {ROOT}/scripts/try/hand.sh; opened() {{ cat windows; }}\n"
+                     "app program; tail -1 windows; sleep() { :; }; app true; echo went on")
+            done = subprocess.run(["bash", "-c", steps], cwd=folder, capture_output=True, text=True, timeout=60,
+                                  env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}"})
+            self.assertEqual((done.returncode, done.stdout, done.stderr), (1, "0x12\nNo new window in two minutes.\n", ""))
+
+
+class Error(ctypes.Structure):
+    """XErrorEvent, as libX11 describes it."""
+    _fields_ = [("type", ctypes.c_int), ("display", ctypes.c_void_p), ("resourceid", ctypes.c_ulong), ("serial", ctypes.c_ulong), ("code", ctypes.c_ubyte)]
+
+
+class Pictures(unittest.TestCase):
+    NEW, OTHER, CLOSED = 90, 22, 17
+
+    def wait(self, *words, early=(), later=(), each=0.0, error=None, able=1, fast=False):
+        """Runs drawn.py with a screen that tells of these events: some from before a letter was typed, which are still on their way, and some
+        after it. Every look at the clock takes a while. A fast program has drawn again whenever somebody takes note. Returns what happened in which order, and how it ended."""
+        waiting, way, later, happened, now, screen = [], [], [list(events) for events in later], [], [0.0], unittest.mock.MagicMock()
+        seen = [True]  # the screen tells of a new picture once, until somebody has taken note
+
+        def pending(display):
+            while waiting and waiting[0] == self.NEW and not seen[0]:
+                waiting.pop(0)
+            return len(waiting)
+
+        def tell(display, event):
+            if len(happened) > 20_000:
+                raise RuntimeError("it never ends")
+            event[0] = waiting.pop(0)
+            seen[0] = seen[0] and event[0] != self.NEW
+            happened.append(event[0])
+
+        def note(*_):
+            seen[0] = True
+            waiting.extend([self.NEW] * fast)
+
+        def sync(*_):  # after this, everything that was on its way is here
+            waiting.extend(way)
+            way.clear()
+
+        def typed(command, check):
+            happened.append(command[-1])
+            way.extend(early)
+
+        def number(display, first, errors):
+            first._obj.value, errors._obj.value = self.NEW, 150
+            return able
+
+        def watch(*_):
+            if error:  # libX11 calls the program back with it, and nothing can be raised through that
+                about = Error(code=error)
+                back = ctypes.cast(screen.XSetErrorHandler.call_args.args[0], ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p))
+                back(1, ctypes.addressof(about))
+                raise SystemExit(codes[0])
+            return 2
+
+        def look(*_):
+            if later:  # it can wake us up with nothing to tell: an empty list
+                waiting.extend(later.pop(0))
+                return [True] * 3
+            return [bool(waiting)] * 3
+
+        def clock():
+            now[0] += each
+            return now[0]
+
+        codes = []
+
+        def ended(code):
+            codes.append(code)
+            raise SystemExit(code)
+
+        screen.XOpenDisplay.return_value, screen.XDamageCreate.side_effect = 1, watch
+        screen.XPending.side_effect, screen.XNextEvent.side_effect = pending, tell
+        screen.XDamageQueryExtension.side_effect, screen.XDamageSubtract.side_effect, screen.XSync.side_effect = number, note, sync
+        with (unittest.mock.patch("ctypes.CDLL", return_value=screen), unittest.mock.patch("select.select", look), unittest.mock.patch("os._exit", ended),
+              unittest.mock.patch("subprocess.run", typed), unittest.mock.patch("time.sleep"),
+              unittest.mock.patch("time.monotonic", clock), unittest.mock.patch.object(sys, "argv", ["drawn.py", *words]),
+              unittest.mock.patch.object(sys, "unraisablehook"), contextlib.redirect_stdout(io.StringIO())):
+            try:
+                runpy.run_path(str(ROOT / "scripts/try/drawn.py"))
+            except SystemExit as stopped:
+                return happened, stopped.code
+        return happened, 0
+
+    def test_each_letter_gets_its_pictures(self):
+        new, other = self.NEW, self.OTHER
+        self.assertEqual(self.wait("2", later=[[new, other, new, new]]), ([new, other, new], 0))
+        self.assertEqual(self.wait("2", "ab", later=[[new, new], [other, new], [new]]), (["a", new, new, "b", other, new, new], 0))
+
+    def test_pictures_from_before_the_letter_do_not_count(self):
+        new = self.NEW
+        self.assertEqual(self.wait("2", "a", early=[new, new], later=[[new], [new]]), (["a", new, new, new, new], 0))
+
+    def test_a_window_that_closes_or_hangs_ends_the_wait(self):
+        self.assertEqual(self.wait("4", later=[[self.NEW, self.CLOSED, self.NEW]]), ([self.NEW, self.CLOSED], 3))
+        self.assertEqual(self.wait("2", "ab", later=[[self.NEW]]), (["a", self.NEW], "It has drawn nothing for 5 minutes."))
+        happened, how = self.wait("1", later=[[self.OTHER] * 9999], each=1.0)  # it still tells of other things
+        self.assertEqual((set(happened), how), ({self.OTHER}, "It has drawn nothing for 5 minutes."))
+        self.assertLess(len(happened), 400)
+
+    def test_a_wake_up_without_news_is_not_a_picture(self):
+        self.assertEqual(self.wait("1", later=[[], [self.NEW]]), ([self.NEW], 0))
+
+    def test_only_a_window_that_is_gone_counts_as_closed(self):
+        for error, code in ((3, 3), (9, 3), (150, 3), (11, 1), (1, 1)):
+            with self.subTest(error):
+                self.assertEqual(self.wait("4", error=error), ([], code))
+        self.assertEqual(self.wait("4", able=0), ([], "This screen can't tell what is drawn."))
+
+    def test_pictures_that_never_stop_do_not_hold_it_up(self):
+        happened, how = self.wait("2", "a", early=[self.OTHER, self.NEW], fast=True)
+        self.assertEqual((set(happened), how), ({"a", self.OTHER, self.NEW}, 0))
+        self.assertLess(len(happened), 9)
+
+
+class Pens(unittest.TestCase):
+    def strokes(self, rows):
+        """What the pen does: near, touches or not, how hard and where, at every report."""
+        names = ("EV_KEY", "EV_ABS", "BTN_TOOL_PEN", "BTN_TOUCH", "BTN_STYLUS", "ABS_X", "ABS_Y", "ABS_PRESSURE", "INPUT_PROP_DIRECT")
+        now, reports, evdev = dict.fromkeys(names, 0), [], unittest.mock.MagicMock()
+        for name in names:
+            setattr(evdev.ecodes, name, name)
+        evdev.UInput.return_value.write.side_effect = lambda kind, name, value: now.update({name: value})
+        evdev.UInput.return_value.syn.side_effect = lambda: reports.append(tuple(now[name] for name in ("BTN_TOOL_PEN", "BTN_TOUCH", "ABS_PRESSURE", "ABS_X")))
+        with (unittest.mock.patch.dict(sys.modules, {"evdev": evdev}), unittest.mock.patch("os.mkfifo", create=True), unittest.mock.patch("os.chmod"),
+              unittest.mock.patch("time.sleep"), unittest.mock.patch("builtins.open", side_effect=[io.StringIO(rows), KeyboardInterrupt])):
+            code = compile((ROOT / "scripts/try/pen.py").read_bytes(), "pen.py", "exec")
+            self.assertRaises(KeyboardInterrupt, exec, code, {})
+        return reports
+
+    def test_a_point_without_pressure_never_touches(self):
+        self.assertEqual(self.strokes("800 500\n"), [(1, 0, 0, 16000), (0, 0, 0, 16000)])
+        self.assertEqual(self.strokes("1 1 1\n2 2\n"), [(1, 0, 0, 20), (1, 1, 8191, 20), (1, 0, 0, 20), (1, 0, 0, 40), (0, 0, 0, 40)])
+
+    def test_an_empty_line_lifts_the_pen(self):
+        self.assertEqual([touches for _, touches, _, _ in self.strokes("1 1 1\n\n2 2 1\n")], [0, 1, 0, 0, 1, 0])
+
+
+class Machine:
+    """Stands in for host.sh and the desks, and remembers what was asked of them."""
+
+    def __init__(self, made, broken=(), refused=()):
+        self.made, self.broken, self.refused, self.asked, self.pieces = made, broken, refused, [], {}
+
+    def host(self, machine, what, job, desk, *processors):
+        self.asked.append((what, desk))
+        if what == "desk" and processors != (16,):
+            raise AssertionError(f"{processors} processors")
+        if (what, desk) in self.refused:
+            raise subprocess.CalledProcessError(255, ["ssh", f"host.sh {what}"], stderr=b"Desk is open.")
+
+    def talk(self, machine, job, desk, message):
+        if "get" in message:
+            data = self.pieces[desk][message["get"]]
+            return {"code": 0, "sha256": hashlib.sha256(data).hexdigest(), "data": base64.b64encode(data).decode()}
+        if "split" in message["run"]:
+            packed = io.BytesIO()
+            with tarfile.open(fileobj=packed, mode="w:gz") as tar:
+                for name, body in self.made.get(desk, {}).items():
+                    entry = tarfile.TarInfo(name)
+                    if isinstance(body, str):
+                        entry.type, entry.linkname = tarfile.SYMTYPE, body
+                    else:
+                        entry.size = len(body)
+                    tar.addfile(entry, io.BytesIO(body) if entry.size else None)
+            whole, middle = packed.getvalue(), len(packed.getvalue()) // 2
+            self.pieces[desk] = {"/p/aa": whole[:middle], "/p/ab": whole[middle:]}
+            return {"code": 0, "out": base64.b64encode(b"/p/aa\n/p/ab\n").decode()}
+        self.asked.append((message["run"], desk))
+        return {"code": int(any(word in message["run"] for word in self.broken)), "out": base64.b64encode(b"said").decode()}
+
+
+class Repeats(unittest.TestCase):
+    DESKS = [["start; bake", "start; wear"], ["start; sign"]]
+
+    def repeat(self, machine, only=()):
+        with (tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as said,
+              unittest.mock.patch.multiple(desk, host=machine.host, talk=machine.talk, APART=0)):
+            code = desk.repeat("root@machine", "job", "a", 16, self.DESKS, only, pathlib.Path(folder))
+            files = {file.relative_to(folder).as_posix(): file.read_bytes() for file in pathlib.Path(folder).rglob("*") if file.is_file()}
+        return code, files, said.getvalue()
+
+    def test_every_job_has_a_desk_and_steps(self):
+        for plan in PLANS:
+            for name, program in plan["programs"].items():
+                steps = "".join(file.read_text() for file in (ROOT / "tried" / plan["tool"]).glob(f"{name}*.sh"))
+                words = set(re.findall(r"\w+", " ".join(run for runs in program["desks"] for run in runs)))
+                for job in plan["jobs"]:
+                    step = job["id"].replace("-", "_")
+                    step = step if f"\n{step}()" in steps else step + "_"  # open, export and print are commands already
+                    self.assertIn(f"\n{step}()", steps, name)
+                    self.assertIn(step, words, name)
+
+    def test_the_steps_go_along_to_the_desk(self):
+        plan = next(plan for plan in PLANS if plan["tool"] == "substance-painter")
+        self.assertLessEqual({"armorpaint.sh", "armorpaint-more.sh"}, set(desk.job_files(plan, "armorpaint")))
+
+    def test_jobs_run_in_order_and_everything_comes_back(self):
+        machine = Machine({1: {"wear.png": b"w" * 999}, 2: {"shots/sign.jpg": b"s"}})
+        code, files, said = self.repeat(machine)
+        self.assertEqual(code, 0)
+        self.assertEqual((files["out/wear.png"], files["out/shots/sign.jpg"]), (b"w" * 999, b"s"))
+        self.assertEqual([what for what, number in machine.asked if number == 1],
+                         ["desk", ". /opt/a.sh; start; bake", ". /opt/a.sh; start; wear", "close"])
+        self.assertIn(b"said", files["desk-1.log"])
+
+    def test_a_failed_job_stops_its_own_desk_and_is_told(self):
+        machine = Machine({1: {"bake.png": b"b"}}, broken=["bake"])
+        code, files, said = self.repeat(machine)
+        self.assertEqual(code, 1)
+        self.assertNotIn((". /opt/a.sh; start; wear", 1), machine.asked)
+        self.assertIn((". /opt/a.sh; start; sign", 2), machine.asked)
+        self.assertEqual(files["out/bake.png"], b"b")  # to see how far it came
+        self.assertIn(("close", 1), machine.asked)
+        self.assertIn(("shot stopped-1", 1), machine.asked)
+        self.assertIn("FAILED  start; bake", said)
+        self.assertIn("Not done: start; bake, start; wear", said)
+
+    def test_jobs_without_their_files_are_not_done(self):
+        machine = Machine({1: {"wear.png": b"w"}})
+        talk = machine.talk
+        machine.talk = lambda *about: talk(*about) | ({"sha256": "0"} if "get" in about[3] and about[2] == 1 else {})
+        code, _, said = self.repeat(machine)
+        self.assertEqual(code, 1)
+        self.assertIn("changed on the way", said)
+        self.assertIn("Not done: start; bake, start; wear", said)
+        self.assertIn(("close", 1), machine.asked)
+
+    def test_a_desk_that_we_did_not_get_is_left_alone(self):
+        machine = Machine({}, refused=[("desk", 2)])  # it can be somebody else's, whatever the reason was
+        code, _, said = self.repeat(machine)
+        self.assertEqual(code, 1)
+        self.assertNotIn(("close", 2), machine.asked)
+        self.assertIn("Not done: start; sign", said)
+
+    def test_a_desk_that_does_not_close_is_told_and_hides_nothing(self):
+        code, files, said = self.repeat(Machine({1: {"a.png": b"a"}}, refused=[("close", 1)]))
+        self.assertEqual((code, files["out/a.png"]), (1, b"a"))
+        self.assertIn("Desk 1 may still be open", said)
+        self.assertNotIn("Not done", said)
+
+    def test_the_desks_work_at_the_same_time(self):
+        machine, together = Machine({}), threading.Barrier(2, timeout=10)
+        host = machine.host
+        machine.host = lambda *about: (host(*about), together.wait() if about[1] == "desk" else None)
+        self.assertEqual(self.repeat(machine)[0], 0)  # one after the other, the first would wait for ever
+
+    def test_an_archive_from_a_hostile_program_stays_in_the_folder(self):
+        with tempfile.TemporaryDirectory() as outside:
+            secret = pathlib.Path(outside) / "secret"
+            secret.write_bytes(b"mine")
+            made = {1: {"../../up.png": b"x"}, 2: {str(secret): b"x", "link": str(secret), "./b.png": b"b"}}
+            code, files, said = self.repeat(Machine(made))
+            self.assertEqual(secret.read_bytes(), b"mine")
+        self.assertEqual(code, 1)
+        self.assertIn("wants to leave the folder", said)
+        self.assertNotIn("up.png", " ".join(files))
+        self.assertFalse([name for name in files if name.endswith("link")])
+        self.assertNotIn("Two desks made", said)  # that would mean it had looked at the file outside
+
+    def test_an_archive_without_an_end_is_refused(self):
+        with unittest.mock.patch.object(desk, "MOST", 1000):
+            code, files, said = self.repeat(Machine({1: {"a": b"0" * 600, "b": b"0" * 600}}))
+        self.assertEqual(code, 1)
+        self.assertIn("too large", said)
+        self.assertNotIn("out/b", files)
+        with unittest.mock.patch.object(desk, "MANY", 100):
+            code, files, said = self.repeat(Machine({1: {f"{number}": b"" for number in range(200)}}))
+        self.assertEqual(code, 1)
+        self.assertIn("too many", said)
+
+    def test_names_that_never_end_are_refused(self):
+        for count, long, kind in ((1, 25_000_000, tarfile.REGTYPE), (30, 1_000_000, tarfile.DIRTYPE), (30, 1_000_000, tarfile.REGTYPE)):
+            with tempfile.TemporaryDirectory() as folder:
+                packed = io.BytesIO()
+                with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT) as tar:
+                    for number in range(count):
+                        entry = tarfile.TarInfo(f"{number}")
+                        entry.pax_headers, entry.type = {"comment": "x" * long}, kind
+                        tar.addfile(entry)
+                packed.seek(0)
+                self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
+
+    def test_an_archive_cannot_get_around_the_limits(self):
+        def less(tar):  # a folder that is smaller than nothing makes room for a file that is too large
+            entry = tarfile.TarInfo("less")
+            entry.type, entry.pax_headers = tarfile.DIRTYPE, {"size": "-1000000"}
+            tar.addfile(entry)
+            entry = tarfile.TarInfo("large")
+            entry.size = 5000
+            tar.addfile(entry, io.BytesIO(b"0" * 5000))
+
+        def jump(tar):  # a file with holes: it says that it has one byte, and makes tarfile jump over many
+            entry = tarfile.TarInfo("jump")
+            entry.size = 90_000
+            head = bytearray(entry.tobuf(tarfile.GNU_FORMAT))
+            head[156:157], head[483:495] = tarfile.GNUTYPE_SPARSE, b"%011o\0" % 1
+            head[148:156] = b"%06o\0 " % (sum(head[:148]) + 8 * ord(" ") + sum(head[156:]))
+            tar.fileobj.write(head + b"0" * 100_000)
+
+        for shared, fill in (({}, less), ({}, jump),
+                             ({"comment": "every file gets a copy of this"}, lambda tar: tar.addfile(tarfile.TarInfo("a")))):
+            with (self.subTest(shared or fill), tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(desk, "MOST", 1000),
+                  unittest.mock.patch.object(desk, "NAMES", 50_000)):
+                packed = io.BytesIO()
+                with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT, pax_headers=shared) as tar:
+                    fill(tar)
+                packed.seek(0)
+                self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
+                self.assertLess(sum(file.stat().st_size for file in pathlib.Path(folder).iterdir()), 1000)
+
+    def test_an_archive_is_read_once_from_start_to_end(self):
+        plain = desk.Careful(io.BytesIO(gzip.compress(b"0123456789" * 1000)))
+        plain.seek(5005)
+        self.assertEqual((plain.read(3), plain.tell()), (b"567", 5008))
+        self.assertRaisesRegex(SystemExit, "makes no sense", plain.seek, 5007)  # it would have to start again, and could do that for ever
+        plain.seek(20_000)
+        self.assertEqual((plain.read(1), plain.tell()), (b"", 10_000))
+
+    def test_a_long_jump_in_an_archive_takes_little_memory_and_has_an_end(self):
+        plain = desk.Careful(io.BytesIO(gzip.compress(bytes(3 << 20))))
+        with (unittest.mock.patch.object(desk, "MOST", 2 << 20), unittest.mock.patch.object(desk, "NAMES", 1000),
+              unittest.mock.patch.object(plain.plain, "read", wraps=plain.plain.read) as read):
+            plain.seek((2 << 20) + 1000)
+            self.assertLessEqual(max(call.args[0] for call in read.call_args_list), 1 << 20)
+            self.assertRaisesRegex(SystemExit, "makes no sense", plain.read, 1)
+
+    def test_an_archive_is_not_kept_in_memory(self):
+        packed, kept, start = io.BytesIO(), [], tarfile.open
+        with start(fileobj=packed, mode="w:gz") as tar:
+            for number in range(50):
+                entry = tarfile.TarInfo(f"{number}/" + "long" * 50)
+                entry.size = 512 * (number % 3)
+                tar.addfile(entry, io.BytesIO(b"0" * entry.size))
+        packed.seek(0)
+        with (tempfile.TemporaryDirectory() as folder,
+              unittest.mock.patch.object(desk.tarfile, "open", lambda **how: (kept.append(start(**how)), kept[0])[1])):
+            desk.unpack(packed, 1, pathlib.Path(folder))
+            self.assertEqual(len([file for file in pathlib.Path(folder).rglob("*") if file.is_file()]), 50)
+        self.assertLess(len(kept[0].members), 2)
+
+    def test_a_list_of_pieces_that_never_ends_is_refused(self):
+        with unittest.mock.patch.object(desk, "talk") as talk, tempfile.TemporaryDirectory() as folder:
+            talk.side_effect = lambda *about: ({"code": 0, "data": "", "sha256": hashlib.sha256(b"").hexdigest()} if "get" in about[3]
+                                               else {"code": 0, "out": base64.b64encode(b"a " * 10_000).decode()})
+            self.assertRaisesRegex(SystemExit, "too large", desk.bring_back, "root@machine", "job", 1, pathlib.Path(folder))
+            self.assertEqual(talk.call_count, 1)
+
+    def test_nothing_is_left_of_a_file_that_cannot_be_kept(self):
+        for made in ({".": b"x"}, {"a/b": b"x", "a": b"x"}):
+            code, files, _ = self.repeat(Machine({1: made}))
+            self.assertEqual((code, set(files) - {"desk-1.log", "desk-2.log", "out/a/b"}), (1, set()))
+
+    @unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
+    def test_a_warning_while_packing_is_not_a_file(self):
+        with tempfile.TemporaryDirectory() as home:
+            home = pathlib.Path(home)
+            (home / "work/out").mkdir(parents=True)
+            (home / "tar").write_text("#!/bin/sh\necho 'tar: ./x.sock: socket ignored' >&2; echo packed; exit $WORSE\n")
+            (home / "tar").chmod(0o755)
+            def pack(worse):
+                return subprocess.run(["bash", "-c", desk.PACK], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                      env={**os.environ, "HOME": str(home), "PATH": f"{home}:{os.environ['PATH']}", "WORSE": worse})
+            self.assertEqual((pack("0").stdout, pack("0").returncode), (f"{home}/pieces/aa\n", 0))
+            self.assertEqual((pack("2").stdout, pack("2").returncode), ("tar: ./x.sock: socket ignored\n", 1))
+
+    def test_an_answer_without_a_number_is_not_a_success(self):
+        for code in (None, False, "", "0"):
+            body = json.dumps({"code": code, "out": ""}).encode()
+            with unittest.mock.patch.object(desk.subprocess, "run") as run:
+                run.return_value.stdout = len(body).to_bytes(8, "big") + body
+                self.assertRaisesRegex(SystemExit, "makes no sense", desk.talk, "root@machine", "job", 1, {"run": "true"})
+
+    @unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
+    def test_an_answer_to_an_earlier_command_is_not_taken_for_this_one(self):
+        here, there = socket.socketpair()
+
+        def line(command, input, **more):  # what host.sh talk does: send, and wait for one answer
+            here.sendall(input)
+            size = here.recv(8, socket.MSG_WAITALL)
+            return unittest.mock.Mock(stdout=size + here.recv(int.from_bytes(size, "big"), socket.MSG_WAITALL))
+
+        read, nobody, naps, sleep = os.read, [b""] * 3, [], time.sleep  # the line says "nothing more" while nobody is on the other end
+
+        def rest(seconds):
+            naps.append(seconds)
+            sleep(seconds)
+
+        with (here, there, unittest.mock.patch("pwd.getpwnam"), unittest.mock.patch.object(os, "open", return_value=there.fileno()),
+              unittest.mock.patch.object(os, "read", lambda line, size: nobody.pop() if nobody else read(line, size)), unittest.mock.patch("time.sleep", rest),
+              unittest.mock.patch.object(desk.subprocess, "run", line), contextlib.redirect_stdout(io.StringIO())):
+            here.settimeout(10)
+            ears = threading.Thread(target=runpy.run_path, args=(str(ROOT / "scripts/try/ears.py"),), daemon=True)
+            ears.start()
+            ask = lambda message: desk.talk("root@machine", "job", 1, message)  # noqa: E731
+            self.assertEqual(ask({"get": "/not/there"})["code"], 1)
+            self.assertEqual(len(naps), 3)  # and not as often as the processor can
+            left = json.dumps({"get": "/not/there", "id": "0"}).encode()  # its sender is gone before the answer comes
+            here.sendall(len(left).to_bytes(8, "big") + left)
+            self.assertRaisesRegex(SystemExit, "an earlier command", ask, {"get": "/not/there"})
+            here.recv(1 << 16)
+            failed = ask({"put": str(ROOT), "data": ""})  # one file that can't be written once ended a desk, with everything that was done on it
+            self.assertEqual((failed["code"], b"directory" in base64.b64decode(failed["out"])), (1, True))
+            self.assertEqual(ask({"stop": True})["code"], 0)
+            ears.join(10)
+            self.assertFalse(ears.is_alive())
+
+    def test_an_answer_that_makes_no_sense_stops_only_its_desk(self):
+        for answer in ({"code": 1, "out": base64.b64encode(b"There is no such file.").decode()}, {}, []):
+            machine = Machine({2: {"sign.png": b"s"}})
+            talk = machine.talk
+            machine.talk = lambda *about, talk=talk, answer=answer: answer if "get" in about[3] and about[2] == 1 else talk(*about)
+            code, files, said = self.repeat(machine)
+            self.assertEqual((code, files["out/sign.png"]), (1, b"s"))
+            self.assertIn("Not done: start; bake, start; wear", said)
+            self.assertIn(("close", 1), machine.asked)
+
+    def test_the_command_line_reaches_the_right_desk(self):
+        with (unittest.mock.patch.object(desk, "host") as host, unittest.mock.patch.object(desk, "repeat", return_value=1) as repeat,
+              unittest.mock.patch.object(desk.vet, "send")):
+            def call(*words):
+                with unittest.mock.patch.object(sys, "argv", ["desk.py", "root@machine", "photoshop", "gimp", *words]):
+                    return desk.main()
+            call("open", "--desk", "2")
+            call("close")
+            self.assertEqual([c.args[1:] for c in host.call_args_list], [("desk", "desk-photoshop-gimp", 2, 8), ("close", "desk-photoshop-gimp", 1)])
+            self.assertEqual(call("repeat", "cut-out"), 1)
+            self.assertEqual((repeat.call_args.args[3], repeat.call_args.args[5]), (8, ["cut-out"]))
+
+    def test_only_the_desks_with_the_named_jobs(self):
+        machine = Machine({})
+        self.assertEqual(self.repeat(machine, ["wear"])[0], 0)
+        self.assertEqual({run for run, _ in machine.asked}, {"desk", "close", ". /opt/a.sh; start; bake", ". /opt/a.sh; start; wear"})
+        with unittest.mock.patch.object(self, "DESKS", [["cut_out"], ["print_"]]):  # the names in the plan work too
+            machine = Machine({})
+            self.assertEqual(self.repeat(machine, ["print"])[0], 0)
+            self.assertEqual({number for _, number in machine.asked}, {2})
+            self.assertEqual(self.repeat(machine, ["cut-out"])[0], 0)
+        for name in ("nose", "start", "opt"):
+            with self.assertRaisesRegex(SystemExit, f"no {name} in the steps"):
+                self.repeat(machine, ["wear", name])
+
+    def test_two_desks_that_make_the_same_file_are_told(self):
+        for other, told in ((b"same", False), (b"other", True)):
+            said = self.repeat(Machine({1: {"a.png": b"same"}, 2: {"a.png": other}}))[2]
+            self.assertEqual("Two desks made 'a.png'" in said, told)
 
 
 class Page(unittest.TestCase):

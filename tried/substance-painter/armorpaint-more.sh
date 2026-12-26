@@ -1,17 +1,11 @@
 # Three more Substance Painter jobs in ArmorPaint, built from its source of 22 December 2026: sign, line and mend. The points are screen points on a desk
 # of 1600 by 1000, docs/trying.md explains it.
 
-# The hands. The program takes one letter and one click for each picture that it draws, and drops the others, so everything goes slowly.
-type_() { xdotool type --clearmodifiers --delay 130 -- "$1"; sleep 0.5; }
-slow() { at "$1" "$2"; sleep 0.2; xdotool mousedown "${3:-1}"; sleep 0.25; xdotool mouseup "${3:-1}"; sleep 0.4; }   # a slow click
+. /opt/armorpaint.sh    # its keys, clicks and pauses, which wait for the program
+
 number() { slow "$1" "$2"; sleep 0.3; key ctrl+a; type_ "$3"; key Return; sleep 0.5; }                               # a number in a slider
 item() { slow "$1" "$2"; sleep 0.7; slow "$1" $(($2 + 26 + 26 * $3)); sleep 0.8; steady 8; }                         # item x y n: the nth line of a list
 node() { slow 1117 65; sleep 0.5; type_ "$1"; key Return; sleep 0.8; slow "$2" "$3"; sleep 0.5; steady 5; }            # a node from the search, with its corner here
-link() { # from the output of one node to the input of another
-  at "$1" "$2"; sleep 0.2; xdotool mousedown 1; sleep 0.25
-  local i; for i in 1 2 3 4 5; do xdotool mousemove $(($1 + ($3 - $1) * i / 5)) $(($2 + ($4 - $2) * i / 5)); sleep 0.08; done
-  sleep 0.25; xdotool mouseup 1; sleep 0.4
-}
 pull() { # pull x1 y1 x2 y2: drag a handle, and wait at each step until the program has drawn it
   at "$1" "$2"; sleep 0.3; xdotool mousedown 1; sleep 0.4
   local i; for i in 1 2 3 4 5 6 7 8 9 10; do xdotool mousemove $(($1 + ($3 - $1) * i / 10)) $(($2 + ($4 - $2) * i / 10)); sleep 0.15; done
@@ -28,9 +22,9 @@ pan() { # move the view: Shift and the middle button
 
 # The program
 start() { # a fresh start
-  pkill -x ArmorPaint; sleep 1; rm -rf ~/.local/share/ArmorPaint ~/program/paint/build/out/data/config.json
+  pkill -x ArmorPaint; command sleep 1; rm -rf ~/.local/share/ArmorPaint ~/program/paint/build/out/data/config.json
   cd ~/program/paint/build/out; app ./ArmorPaint; cd
-  local i; for i in $(seq 40); do windows | grep -q ArmorPaint && break; sleep 0.5; done; sleep 3; steady 30; front ArmorPaint; at 640 890; sleep 1
+  sleep 3; steady 30; xdotool search --name ArmorPaint windowactivate; at 640 890; sleep 1
 }
 settings() { # the keys of Blender, because this desktop keeps Alt and the mouse for itself
   key ctrl+k; sleep 1; steady 5; click 478 584; sleep 0.7; click 579 383; sleep 1; click 478 487; sleep 0.7; click 636 293; sleep 0.7; click 593 371; sleep 0.7
@@ -62,8 +56,9 @@ export_to() { # File, Export, Textures: one set of pictures for each part. Witho
   local up=${2:-0}                                 # at 2048 points the window has no lines for width and height, so everything is 30 points higher
   mkdir -p "$1"; slow 23 33; sleep 0.8; slow 40 322; sleep 0.8; slow 240 322; sleep 1.5; steady 5
   item 560 $((505 - up)) 3; slow 950 $((565 - up)); save_to "$1" robot
+  made "$1"robot_{rubber,steel,tin}_
 }
-look() { blender -b --factory-startup -P ~/look.py -- ~/work/out/"$1".png ~/work/in/robot.glb ~/work/out/"$1" near 2>&1 | grep "{"; }
+look() { blender -b --factory-startup -P /opt/look.py -- ~/work/out/"$1".png ~/work/in/robot.glb ~/work/out/"$1" near 2>&1 | grep "{"; }
 dressed() { start; settings; robot; size 1024; clothes; }   # the size first: changed after the layers were made, it often ended the program
 
 sign() {
