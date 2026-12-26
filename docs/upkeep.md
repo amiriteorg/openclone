@@ -96,6 +96,9 @@ command is empty, and the root directory can be the top folder or `site`.
 
 To publish by hand, run `npx wrangler@4.168.0 deploy` in the top folder.
 
+Search engines read `sitemap.xml`, which lists every page with the day the facts were last read. Keep a page's address
+when you rename its category: `SLUGS` in `scripts/webpage.py` has the ones that differ from the category's id.
+
 No Cloudflare key is kept on GitHub, because Cloudflare can't limit one to a single site.
 
 To go back to an earlier page, pick an older version under **Deployments** in Cloudflare, or revert the commit. To

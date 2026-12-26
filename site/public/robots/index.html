@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Written by scripts/catalogue.py. Edit site/field.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source alternatives to Universal Robots, DJI drones, CoppeliaSim and more | openclone</title>
+<meta name="description" content="9 of these 19 paid tools have an open source alternative that does the job. 1 more has one that is new, falls short or is hardly looked after, and 9 have nothing open that does it all.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/robots/">
+<meta property="og:title" content="Open source alternatives to Universal Robots, DJI drones, CoppeliaSim and more">
+<meta property="og:description" content="9 of these 19 paid tools have an open source alternative that does the job. 1 more has one that is new, falls short or is hardly looked after, and 9 have nothing open that does it all.">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/robots/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="d-robots" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="heavy" d="M50.4 109.5L69.4 55.8M65.6 114.5L82.6 60.2M73.6 51.4L124.3 35.3M78.4 64.6L127.7 44.7M129.4 36.3L154.7 61.1M122.6 43.7L149.3 66.9M47 112a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM67 58a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM119 40a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM147 64a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM154.9 66.7L160.4 62.2L168.5 69.7M154.9 66.7L150.9 72.5L159 80M40 128L44 116L72 116L76 128M20 128L180 128M150 112h16v16h-16Z"/><path class="fine" d="M69.9 101L55.1 96M74.1 87.4L59.9 82.6M78.4 73.8L64.6 69.2M90.7 59.6L86.3 47.4M103 54.6L99 43.4M115.4 49.7L111.6 39.3M129.3 49.5L135.7 42.5M135.9 55.3L142.1 48.7M142.6 61.1L148.4 54.9M53 112a5 5 0 1 0 9.9 0a5 5 0 1 0 -9.9 0ZM72 58a4 4 0 1 0 8.1 0a4 4 0 1 0 -8.1 0ZM122.8 40a3.1 3.1 0 1 0 6.3 0a3.1 3.1 0 1 0 -6.3 0ZM149.8 64a2.2 2.2 0 1 0 4.5 0a2.2 2.2 0 1 0 -4.5 0ZM65.9 0.3L69.5 0.6L73.2 1L76.8 1.6L80.3 2.3L83.9 3L87.4 3.9L90.9 4.9L94.4 6.1L97.8 7.3L101.2 8.7L104.5 10.1L107.8 11.7L111 13.4L114.2 15.1L117.3 17L120.4 19L123.4 21.1L126.3 23.2L129.1 25.5L131.9 27.9L134.6 30.3L137.2 32.8L139.8 35.5L142.2 38.1L144.6 40.9L146.8 43.8L149 46.7L151.1 49.7L153 52.7L154.9 55.9L156.7 59L158.4 62.3L159.9 65.6L161.4 68.9L162.7 72.3L164 75.7L165.1 79.2L166.1 82.7L167 86.2L167.8 89.7M69.6 16.7L72.5 17.1L75.5 17.6L78.4 18.2L81.4 18.9L84.3 19.7L87.1 20.5L90 21.5L92.8 22.5L95.6 23.7L98.3 24.9L101 26.2L103.7 27.6L106.3 29L108.9 30.6L111.4 32.2L113.8 33.9L116.3 35.7L118.6 37.6L120.9 39.5L123.1 41.5L125.3 43.6L127.4 45.7L129.5 47.9L131.4 50.2L133.3 52.5L135.1 54.9L136.9 57.3L138.6 59.8L140.2 62.3L141.7 64.9L143.1 67.6L144.4 70.2L145.7 73L146.9 75.7L148 78.5L149 81.3L149.9 84.2L150.7 87.1L151.4 90L152.1 92.9M59.5 35.4L61.1 34.3L62.7 33.4L64.4 32.5L66.2 31.8L67.9 31.2L69.8 30.7L71.6 30.3L73.5 30.1L75.4 30L77.3 30L79.2 30.2L81 30.5L82.9 30.9L84.7 31.4L86.5 32L88.2 32.8L89.9 33.7L91.5 34.7L93 35.8L94.5 37L95.9 38.3L97.1 39.6L98.3 41.1L99.4 42.7L100.4 44.3L101.3 45.9L102 47.7L102.7 49.5L103.2 51.3L103.6 53.1L103.8 55L104 56.9L104 58.8L103.9 60.7L103.6 62.5L103.3 64.4L102.8 66.2L102.2 68L101.4 69.7L100.6 71.4M128.9 23.2L130.1 23.5L131.4 23.9L132.6 24.3L133.7 24.8L134.8 25.5L135.9 26.2L136.9 27L137.8 27.8L138.7 28.7L139.5 29.7L140.3 30.8L140.9 31.8L141.5 33L142 34.2L142.4 35.4L142.7 36.6L142.9 37.9L143 39.2L143 40.4L142.9 41.7L142.7 43L142.5 44.2L142.1 45.4L141.7 46.6L141.1 47.8L140.5 48.9L139.8 49.9L139 51L138.1 51.9L137.2 52.8L136.2 53.6L135.2 54.3L134.1 55L132.9 55.5L131.8 56L130.5 56.4L129.3 56.7L128 56.9L126.8 57L125.5 57M65.9 0.3L66.4 -6.7M77 1.6L77.7 -2.3M88 4.1L89 0.2M98.6 7.6L100 3.9M108.8 12.2L110.6 8.6M118.5 17.8L122.3 11.9M127.6 24.3L130.1 21.1M136 31.7L138.8 28.8M143.7 39.8L146.7 37.3M150.4 48.8L153.7 46.5M156.3 58.3L162.4 54.9M161.2 68.4L164.8 66.8M165 78.9L168.8 77.7M167.8 89.7L171.7 89M150 120L166 120M158 112L158 128"/></g>
+</defs></svg>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+<div class="offer">
+<div>
+<h1>Robots and drones</h1>
+<p>9 of these 19 paid tools have an open source alternative that does the job. 1 more has one that is new, falls short or is hardly looked after, and 9 have nothing open that does it all.</p>
+</div>
+<svg class="drawing" viewBox="0 0 200 140" data-edge="96" aria-hidden="true"><g class="dots"><use href="#d-robots"/></g><svg width="96" height="140" viewBox="0 0 96 140"><use href="#d-robots"/></svg><path class="lamp" d="M96 4V136"/></svg>
+</div>
+</header>
+<main>
+<ul class="rows">
+<li id="robodk" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>RoboDK</h3><span class="state">Missing</span><div><p class="note">Simulating a robot works. Writing programs for real factory arms does not.</p><p>Closest: <a href="https://github.com/cyberbotics/webots" data-on="mac windows linux">Webots</a>, Apache-2.0. Runs on Mac, Windows and Linux</p><p>Our plan: Build it</p></div></li>
+<li id="coppeliasim" data-state="covered" data-on="mac windows linux web"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>CoppeliaSim and Isaac Sim</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/google-deepmind/mujoco" data-on="mac windows linux web">MuJoCo</a>, Apache-2.0. Runs on Mac, Windows, Linux and the browser</p><p>Also <a href="https://github.com/cyberbotics/webots" data-on="mac windows linux">Webots</a>, <a href="https://github.com/gazebosim/gz-sim" data-on="mac windows linux">Gazebo</a>, <a href="https://github.com/Genesis-Embodied-AI/genesis-world" data-on="mac windows linux">Genesis</a>, <a href="https://github.com/newton-physics/newton" data-on="mac windows linux">Newton</a>, <a href="https://github.com/RobotLocomotion/drake" data-on="mac linux">Drake</a>, <a href="https://github.com/bulletphysics/bullet3" data-on="mac windows linux">PyBullet</a> (quiet)</p></div></li>
+<li id="moveit-pro" data-state="missing" data-on="windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>MoveIt Pro and Intrinsic Flowstate</h3><span class="state">Missing</span><div><p class="note">The parts for moving arms and vehicles are there, for programmers. Building a task by hand on the screen is missing.</p><p>Closest: <a href="https://github.com/ros2/ros2" data-on="windows linux">ROS 2</a>, Apache-2.0. Runs on Windows and Linux</p><p>Also <a href="https://github.com/ros-navigation/navigation2" data-on="linux">Nav2</a>, <a href="https://github.com/moveit/moveit2" data-on="linux">MoveIt 2</a></p><p>Our plan: Build it</p></div></li>
+<li id="foxglove" data-state="covered" data-on="mac windows linux web"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Foxglove</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/PlotJuggler/PlotJuggler" data-on="mac windows linux web">PlotJuggler</a>, MPL-2.0. Runs on Mac, Windows, Linux and the browser</p><p>Also <a href="https://github.com/lichtblick-suite/lichtblick" data-on="mac windows linux web">Lichtblick</a>, <a href="https://github.com/rerun-io/rerun" data-on="mac windows linux web">Rerun</a></p></div></li>
+<li id="formant" data-state="missing" data-on="mac windows linux web"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Formant and MiR Fleet</h3><span class="state">Missing</span><div><p>Closest: <a href="https://github.com/viamrobotics/rdk" data-on="mac windows linux">Viam</a>, AGPL-3.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/transitiverobotics/transitive" data-on="web">Transitive</a>, <a href="https://github.com/open-rmf/rmf" data-on="linux">Open-RMF</a> (quiet)</p><p>Our plan: Build it</p></div></li>
+<li id="skild" data-state="missing" data-on="mac windows linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Skild AI and other robot brains</h3><span class="state">Missing</span><div><p class="note">They teach one robot one job. A model that works on any robot is still research.</p><p>Closest: <a href="https://github.com/huggingface/lerobot" data-on="mac windows linux">LeRobot</a>, Apache-2.0. Runs on Mac, Windows and Linux</p><p>Also <a href="https://github.com/Physical-Intelligence/openpi" data-on="linux">openpi</a></p><p>Our plan: Build it</p></div></li>
+<li id="universal-robots" data-state="missing" data-on="device"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Universal Robots and FANUC arms</h3><span class="state">Missing</span><div><p class="note">These are small arms you print and build. A strong one that&#x27;s safe beside people is missing.</p><p>Closest: <a href="https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm" data-on="device">PAROL6</a>, CERN-OHL-S-2.0. Its own device or system</p><p>Also <a href="https://github.com/Source-Robotics/Faze4-Robotic-arm" data-on="device">Faze4</a> (quiet), <a href="https://github.com/AngelLM/Thor" data-on="device">Thor</a><a class="star" href="#creative-commons" aria-label="About this licence" title="A Creative Commons licence">*</a> (stopped)</p><p>Our plan: Build it</p></div></li>
+<li id="franka" data-state="covered" data-on="device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Franka and Kinova arms</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/TheRobotStudio/SO-ARM100" data-on="device">SO-101</a>, Apache-2.0. Its own device or system</p><p>Also <a href="https://github.com/enactic/openarm" data-on="device">OpenArm</a>, <a href="https://github.com/tonyzhaozh/aloha" data-on="linux device">ALOHA</a> (stopped)</p></div></li>
+<li id="spot" data-state="missing" data-on="mac windows ios android device"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Boston Dynamics Spot and Unitree Go2</h3><span class="state">Missing</span><div><p class="note">These are small robots for learning. One that carries things outdoors is missing.</p><p>Closest: <a href="https://github.com/PetoiCamp/OpenCat-Quadruped-Robot" data-on="mac windows ios android device">OpenCat</a>, MIT. Its own device or system, with software for Mac, Windows, iOS and Android</p><p>Also <a href="https://github.com/mangdangroboticsclub/mini-pupper-ros" data-on="device">Mini Pupper</a> (quiet), <a href="https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware" data-on="device">Open Dynamic Robot</a> (stopped)</p><p>Our plan: Build it</p></div></li>
+<li id="humanoids" data-state="almost" data-on="device"><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Figure, Optimus and Unitree G1</h3><span class="state">Almost covered: new or unfinished</span><div><p>Try <a href="https://github.com/Roboparty/roboto_origin" data-on="device">Roboto Origin</a> (new), GPL-3.0. Its own device or system</p><p>Also <a href="https://github.com/asimovinc/asimov-1" data-on="device">Asimov</a> (new), <a href="https://github.com/pollen-robotics/reachy_mini" data-on="mac windows linux web device">Reachy Mini</a>, <a href="https://github.com/apirrone/Open_Duck_Mini" data-on="device">Open Duck Mini</a> (quiet), <a href="https://github.com/HybridRobotics/berkeley-humanoid-lite" data-on="device">Berkeley Humanoid Lite</a> (quiet), <a href="https://github.com/hshi74/toddlerbot" data-on="device">ToddlerBot</a> (quiet)</p><p>Our plan: Help <a href="https://github.com/Roboparty/roboto_origin">Roboto Origin</a></p></div></li>
+<li id="motor-drives" data-state="covered" data-on="device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>maxon and Elmo motor drives</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/mjbots/moteus" data-on="device">moteus</a>, Apache-2.0. Its own device or system</p><p>Also <a href="https://github.com/vedderb/bldc" data-on="device">VESC</a>, <a href="https://github.com/simplefoc/Arduino-FOC" data-on="device">SimpleFOC</a>, <a href="https://github.com/odriverobotics/ODrive" data-on="device">ODrive</a> (quiet)</p></div></li>
+<li id="dji" data-state="missing" data-on="mac windows linux web device"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>DJI drones</h3><span class="state">Missing</span><div><p class="note">They fly drones you put together yourself. One that&#x27;s as easy as a DJI is missing.</p><p>Closest: <a href="https://github.com/ArduPilot/ardupilot" data-on="device">ArduPilot</a>, GPL-3.0. Its own device or system</p><p>Also <a href="https://github.com/PX4/PX4-Autopilot" data-on="device">PX4</a>, <a href="https://github.com/betaflight/betaflight" data-on="web device">Betaflight</a>, <a href="https://github.com/ExpressLRS/ExpressLRS" data-on="device">ExpressLRS</a>, <a href="https://github.com/iNavFlight/inav" data-on="mac windows linux device">INAV</a></p><p>Our plan: Build it</p></div></li>
+<li id="ugcs" data-state="covered" data-on="mac windows linux ios android"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>UgCS and DJI Pilot</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/mavlink/qgroundcontrol" data-on="mac windows linux ios android">QGroundControl</a>, Apache-2.0. Runs on Mac, Windows, Linux, iOS and Android</p><p>Also <a href="https://github.com/ArduPilot/MissionPlanner" data-on="windows linux android">Mission Planner</a>, <a href="https://github.com/rubenCodeforges/ardudeck" data-on="mac windows linux">ArduDeck</a> (new)</p></div></li>
+<li id="dronedeploy" data-state="covered" data-on="mac windows linux web"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>DroneDeploy and Pix4D</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/WebODM/WebODM" data-on="mac windows linux web">WebODM</a>, AGPL-3.0. Runs on Mac, Windows, Linux and the browser</p><p>Also <a href="https://github.com/mavlink/qgroundcontrol" data-on="mac windows linux ios android">QGroundControl</a></p></div></li>
+<li id="dji-fpv" data-state="covered" data-on="device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>DJI and HDZero video for drones</h3><span class="state">Covered</span><div><p>Try <a href="https://github.com/OpenHD/OpenHD" data-on="device">OpenHD</a>, GPL-3.0. Its own device or system</p><p>Also <a href="https://github.com/OpenIPC/firmware" data-on="device">OpenIPC</a></p></div></li>
+<li id="lego-spike" data-state="covered" data-on="web device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>LEGO SPIKE and Mindstorms</h3><span class="state">Covered</span><div><p class="note">LEGO Education has retired SPIKE. Pybricks runs on its hubs. <a href="https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678/">Source</a></p><p>Try <a href="https://github.com/pybricks/pybricks-micropython" data-on="web device">Pybricks</a>, MIT. Its own device or system, with software for the browser</p></div></li>
+<li id="autopilot" data-state="covered" data-on="device"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Tesla Autopilot and Super Cruise</h3><span class="state">Covered</span><div><p class="note">It steers and brakes in supported cars. You have to watch the road. <a href="https://github.com/commaai/openpilot">Source</a></p><p>Try <a href="https://github.com/commaai/openpilot" data-on="device">openpilot</a>, MIT. Its own device or system</p></div></li>
+<li id="waymo" data-state="missing" data-on="linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>Waymo and Mobileye</h3><span class="state">Missing</span><div><p>Closest: <a href="https://github.com/ApolloAuto/apollo" data-on="linux">Apollo</a>, Apache-2.0. Runs on Linux</p><p>Also <a href="https://github.com/autowarefoundation/autoware" data-on="linux">Autoware</a></p><p>Our plan: Build it</p></div></li>
+<li id="da-vinci" data-state="missing" data-on="linux"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg><h3>da Vinci surgical robot</h3><span class="state">Missing</span><div><p class="note">It runs old da Vinci robots for research, never on people.</p><p>Closest: <a href="https://github.com/jhu-dvrk/sawIntuitiveResearchKit" data-on="linux">dVRK</a>, MIT. Runs on Linux</p><p>Our plan: Build it</p></div></li>
+</ul>
+<section class="method">
+<h2>How we know</h2>
+<div>
+<p>Licences and activity were read from the projects' own repositories between 24 December 2026 and 26 December 2026. Whether a project does the whole job is our judgement, made by reading about it. Unless a tool links to a test, we haven't tried it.</p>
+<p id="creative-commons">* A Creative Commons licence. Anyone may use, change and sell the work, but it isn't made for software.</p>
+<p><a href="/about/">Who makes this list, and how</a> or <a href="https://github.com/amiriteorg/openclone/issues">report a mistake</a></p>
+</div>
+</section>
+<section class="fields">
+<h2>Other fields</h2>
+<p>With how many of their paid tools have an open alternative that does the job.</p>
+<ul>
+<li><a href="/office/">Office and documents</a> <span>20 of 23</span></li>
+<li><a href="/notes/">Notes, wikis and writing</a> <span>9 of 12</span></li>
+<li><a href="/communication/">Email, chat and calls</a> <span>12 of 13</span></li>
+<li><a href="/marketing/">Marketing, websites and publishing</a> <span>21 of 30</span></li>
+<li><a href="/projects/">Projects, tasks and time</a> <span>10 of 12</span></li>
+<li><a href="/design/">Images and design</a> <span>10 of 19</span></li>
+<li><a href="/3d/">3D and game making</a> <span>10 of 25</span></li>
+<li><a href="/cad/">CAD, engineering and making</a> <span>6 of 19</span></li>
+<li><a href="/factory/">Factories and quality</a> <span>11 of 22</span></li>
+<li><a href="/video/">Video</a> <span>17 of 30</span></li>
+<li><a href="/audio/">Music and audio</a> <span>13 of 23</span></li>
+<li><a href="/development/">Developer tools</a> <span>25 of 29</span></li>
+<li><a href="/hosting/">Hosting, data and operations</a> <span>46 of 50</span></li>
+<li><a href="/ai/">AI tools</a> <span>13 of 14</span></li>
+<li><a href="/business/">Sales, finance and running a business</a> <span>29 of 56</span></li>
+<li><a href="/clinics-and-trades/">Clinics, trades and local businesses</a> <span>10 of 26</span></li>
+<li><a href="/learning/">Schools and learning</a> <span>12 of 19</span></li>
+<li><a href="/science/">Science, statistics and maps</a> <span>18 of 26</span></li>
+<li><a href="/files/">Files, backup and virtual machines</a> <span>7 of 8</span></li>
+<li><a href="/security/">Security and remote access</a> <span>17 of 29</span></li>
+<li><a href="/desktop/">Desktop utilities</a> <span>18 of 23</span></li>
+<li><a href="/built-in-apps/">Apps that come with your hardware</a> <span>6 of 14</span></li>
+<li><a href="/personal/">Personal life and hobbies</a> <span>22 of 32</span></li>
+<li><a href="/games/">Games</a> <span>24 of 61</span></li>
+<li><a href="/simulation/">Simulators and physics</a> <span>14 of 30</span></li>
+<li><a href="/data/">Data, maps and media libraries</a> <span>11 of 33</span></li>
+<li><a href="/operating-systems/">Operating systems and platforms</a> <span>9 of 14</span></li>
+<li><a href="/smart-home/">Smart home and TV</a> <span>18 of 27</span></li>
+<li><a href="/vr/">VR, AR and smart glasses</a> <span>6 of 16</span></li>
+<li><a href="/electronics/">Electronics and power</a> <span>13 of 26</span></li>
+<li><a href="/biology/">Biology and medicine</a> <span>22 of 34</span></li>
+<li><a href="/space/">Space and astronomy</a> <span>12 of 14</span></li>
+<li><a href="/gadgets/">Gadgets, machines and lab gear</a> <span>27 of 44</span></li>
+</ul>
+</section>
+</main>
+<footer>
+<p>openclone is free under the <a href="https://github.com/amiriteorg/openclone/blob/main/LICENSE">AGPL-3.0</a>. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

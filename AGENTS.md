@@ -24,8 +24,9 @@
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
-- `site/` is openclone.sh: `template.html` and `public/`. `public/index.html` is generated, the other
-  files are written by hand. Its headers allow no inline scripts or styles.
+- `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`
+  and `public/`. The `index.html` files and `sitemap.xml` in `public/` are generated, the other files are written by
+  hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
 - `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/upkeep.md`,

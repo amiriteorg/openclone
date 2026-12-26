@@ -398,7 +398,7 @@ def build_page(projects, rows):
 def pages(projects, categories, rows):
     return {DOCS / "catalogue.md": catalogue_page(projects, categories, rows),
             DOCS / "build-list.md": build_page(projects, rows),
-            webpage.OUTPUT: webpage.render(projects, categories, rows, sort_queue(rows), tag, creative, PLACES)}
+            **webpage.site(projects, categories, rows, sort_queue(rows), tag, creative, PLACES)}
 
 
 def main(command):
@@ -407,9 +407,10 @@ def main(command):
     if command == "build":
         write_database(DATA / "openclone.db", projects, categories, rows)
         for path, text in wanted.items():
+            path.parent.mkdir(exist_ok=True)
             path.write_text(text)
     else:
-        stale = [path.name for path, text in wanted.items()
+        stale = [str(path.relative_to(ROOT)) for path, text in wanted.items()
                  if not path.exists() or path.read_text() != text]
         if stale:
             sys.exit(f"out of date: {', '.join(stale)}. Run python3 scripts/catalogue.py build")
