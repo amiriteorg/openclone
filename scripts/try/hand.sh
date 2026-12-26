@@ -16,12 +16,20 @@ pen() { cat > /run/desk/pen; sleep 0.5; }                                     # 
 big() { wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz; sleep 0.8; } # fill the screen with the window in front
 windows() { wmctrl -l | cut -d' ' -f5-; }
 front() { wmctrl -a "$1"; sleep 0.4; }                                        # front "part of a title"
-steady() { # wait until the screen stops changing, for at most so many seconds
-  local a b end=$((SECONDS + ${1:-30})); a=$(import -window root rgb:- | md5sum)
+worked() { awk '/^cpu / { print $2 + $3 + $4 + $7 + $8 }' /proc/stat; }        # what all processors did until now, in hundredths of a second
+steady() { # wait until the screen stops changing and the program stops working, for at most so many seconds
+  # Only looking isn't enough: on a busy machine a progress bar can stand still for a while. A program that works all the time, even
+  # when nobody touches it, sets RESTLESS in its steps. Then only the screen counts.
+  local a b before after end=$((SECONDS + ${1:-30})); a=$(import -window root rgb:- | md5sum)
   while [ $SECONDS -lt $end ]; do
-    sleep 1; b=$(import -window root rgb:- | md5sum); [ "$a" != "$b" ] || return 0; a=$b
+    before=$(worked); sleep 1; after=$(worked); b=$(import -window root rgb:- | md5sum)
+    [ "$a" != "$b" ] || { [ -z "${RESTLESS:-}" ] && [ $((after - before)) -gt 50 ]; } || return 0
+    a=$b
   done
-  echo "The screen still changes."
+  echo "It still changes or works after ${1:-30} seconds."
+}
+made() { # made ~/work/out/sign/tin_ …: end the job if there is no file that begins like this. A click that got lost says nothing by itself
+  local start; for start in "$@"; do compgen -G "$start*" > /dev/null || { echo "$start* wasn't made."; exit 1; }; done
 }
 app() { # app /path/to/program file …: start it and leave it running
   (setsid "$@" > /tmp/app.log 2>&1 &); sleep 1

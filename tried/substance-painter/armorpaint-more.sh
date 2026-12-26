@@ -62,8 +62,9 @@ export_to() { # File, Export, Textures: one set of pictures for each part. Witho
   local up=${2:-0}                                 # at 2048 points the window has no lines for width and height, so everything is 30 points higher
   mkdir -p "$1"; slow 23 33; sleep 0.8; slow 40 322; sleep 0.8; slow 240 322; sleep 1.5; steady 5
   item 560 $((505 - up)) 3; slow 950 $((565 - up)); save_to "$1" robot
+  made "$1"robot_{rubber,steel,tin}_
 }
-look() { blender -b --factory-startup -P ~/look.py -- ~/work/out/"$1".png ~/work/in/robot.glb ~/work/out/"$1" near 2>&1 | grep "{"; }
+look() { blender -b --factory-startup -P /opt/look.py -- ~/work/out/"$1".png ~/work/in/robot.glb ~/work/out/"$1" near 2>&1 | grep "{"; }
 dressed() { start; settings; robot; size 1024; clothes; }   # the size first: changed after the layers were made, it often ended the program
 
 sign() {

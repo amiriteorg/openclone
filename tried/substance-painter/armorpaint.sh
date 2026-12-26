@@ -1,7 +1,7 @@
 # The ten Substance Painter jobs in ArmorPaint, built from its source of 22 December 2026. The points are screen points on a desk of 1600 by 1000, docs/trying.md explains it.
 # Each job starts with "start". They pass a project on: bake, material, wear, and from there paint, later and export_. sign, line and mend are in armorpaint-more.sh.
 
-here=/home/person/work
+here=/home/person/work RESTLESS=1    # it draws its window all the time
 type_() { xdotool type --clearmodifiers --delay 130 -- "$1"; sleep 0.5; }          # slowly: it takes one letter for each picture that it draws, and loses the others
 slow() { at "$1" "$2"; sleep 0.2; xdotool mousedown "${3:-1}"; sleep 0.25; xdotool mouseup "${3:-1}"; sleep 0.4; }    # a click that is long enough for it
 link() { # a slow drag: from the output of a node to an input, or a border of the window
@@ -39,7 +39,7 @@ save_to() { # the same window for saving: save_to folder/ name
   click 1090 719; sleep 1.5; steady 20
 }
 project() { key ctrl+o; pick $here/out/projects/"$1"/ 491 370; sleep 2; steady 30; }   # open a project. Each has its own folder, so it is always the first file
-keep() { mkdir -p ~/work/out/projects/"$1"; key ctrl+shift+s; save_to $here/out/projects/"$1"/ "$1"; }
+keep() { mkdir -p ~/work/out/projects/"$1"; key ctrl+shift+s; save_to $here/out/projects/"$1"/ "$1"; made $here/out/projects/"$1"/"$1".arm; }
 robot() { key ctrl+i; pick $here/in/ 899 370; click 762 483; sleep 0.5; click 870 573; sleep 2; steady 20; }     # robot.fbx, Split By: Material
 nearer() { move 640 300 640 500; [ "$1" = 0 ] || wheel 640 700 up "${1:-3}"; steady 10; }          # it looks at the feet after opening
 maps() { # maps folder name preset [size, or same]: export the textures, one set for each part. The size here is also the size of the layers in the project
@@ -50,6 +50,7 @@ maps() { # maps folder name preset [size, or same]: export the textures, one set
   esac
   choose 640 $y "Per O"; steady 20; [ -z "$4" ] || choose 640 $y "Per O"; steady 20; choose 900 $y "$3"; steady 20; [ -n "$padding" ] || slow 822 $((y + 30)); padding=on
   shot "${5:-export-window}"; slow 950 $((y + 60)); sleep 1; save_to "$1" "$2"; sleep 3; steady 120
+  made "$1"robot_{rubber,steel,tin}_
 }
 size() { # Layers, Edit: 1024 points. The list ends at 2048, smaller is Custom
   slow 1470 65; sleep 0.5; slow 1363 113; sleep 0.5; type_ C; steady 60; key Return; sleep 1; number 1363 142 1024; steady 20; number 1363 170 1024; steady 20; key Escape; sleep 0.5
