@@ -23,13 +23,15 @@
   reading list. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
+- `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
+  the jobs, the steps and the results. `page.py` writes `site/public/photoshop/`. See `docs/trying.md`.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
-- `site/` is openclone.sh: `template.html` and `public/`. `public/index.html` is generated, the other
-  files are written by hand. Its headers allow no inline scripts or styles.
+- `site/` is openclone.sh: `template.html`, `tried.html` and `public/`. The `index.html` files in `public/` are
+  generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
 - `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/upkeep.md`,
-  `docs/safety.md`, `docs/engines.md` and `docs/plan.md` are written by hand.
+  `docs/safety.md`, `docs/trying.md`, `docs/engines.md` and `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
 - CI: `.github/workflows/alchemi.yml` reviews the code in each pull request into `main`. The tests
   and the catalogue check don't run on pull requests, so run them before you push.
@@ -48,6 +50,7 @@
 - Refresh the facts (a few minutes): `python3 scripts/fetch.py`
 - Try the daily check (rewrites `data/` and the pages): `python3 scripts/refresh.py`
 - Check new projects before listing them: `python3 scripts/vet/vet.py root@machine --since origin/main`
+- Rebuild the pages with tried programs: `python3 scripts/try/page.py`
 - Security: `./.agents/bin/eng security`
 
 ## Rules a change must not break

@@ -1,7 +1,7 @@
 # How projects are checked for security
 
 Many projects in the catalogue are new and few people have looked at them. Before a project is listed, its
-code is checked for signs that it could harm whoever installs it. Nothing from the project is run.
+code is checked for signs that it could harm whoever installs it. The check runs nothing from the project.
 
 ## What is checked
 
@@ -21,6 +21,9 @@ two virtual machines that are thrown away afterwards:
 1. **The first downloads.** It can reach the internet, but not the machine it runs on or any private network
    around it. It tries, and stops if anything answers.
 2. **The second scans.** It has no network card. It gets the downloads read-only, and only its reports come out.
+
+The same machines are used to [try programs](trying.md). There the second one does run them, also without a
+network card. Only programs that passed this check are tried.
 
 The machine underneath never mounts a disk that a virtual machine wrote. The virtual machines run as an account
 that exists only while they do, and can touch only their own folder.

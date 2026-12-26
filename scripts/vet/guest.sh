@@ -1,6 +1,7 @@
 #!/bin/bash
-# Runs as root inside a throwaway VM started by host.sh. Nothing from a project is ever run or
-# installed: it is downloaded in one VM and read by scanners in another.
+# Runs as root inside a throwaway VM started by host.sh. The check never runs or installs anything from a
+# project: it is downloaded in one VM and read by scanners in another. Only scripts/try runs programs, in the
+# stage called desk, which has no network either.
 set -uo pipefail
 
 J=/run/job O=/run/result TOOLS=/opt/vet
@@ -79,9 +80,7 @@ download() { # download ID URL, as the scan user
   printf '%s\t%s\t%s\t%s\n' "$id" "$state" "$(git -C "$d" rev-parse HEAD 2>/dev/null)" "$(du -sm "$d" 2>/dev/null | cut -f1)"
 }
 
-fetch() {
-  online
-  # Fail closed: this VM must reach the internet and nothing near the machine it runs on.
+alone() { # fail closed: this VM must reach the internet and nothing near the machine it runs on
   local a p near
   near=$(for a in 10.0.2.2 172.17.0.1 100.100.100.100 169.254.169.254 $(cat $J/near.txt); do
     for p in 22 53 80 443; do
@@ -89,6 +88,10 @@ fetch() {
     done
   done; wait)
   [ -z "$near" ] || stop "reachable from inside the VM:" $near
+}
+
+fetch() {
+  online; alone
   mkfs.ext4 -q "$(disk src)"; mkdir -p /src; mount -o nosuid,nodev,noexec "$(disk src)" /src; chown scan:scan /src
   export GIT_LFS_SKIP_SMUDGE=1 GIT_TERMINAL_PROMPT=0 HOME=/home/scan; export -f download
   grep -E '^[a-z0-9-]+	https://(github\.com|gitlab\.com|codeberg\.org|gitlab\.gnome\.org|gitlab\.freedesktop\.org|gitlab\.nura\.eco|gitea\.wildfiregames\.com|git\.deuxfleurs\.fr|source\.mnt\.re)/[A-Za-z0-9._/-]+$' $J/list.tsv |
@@ -166,8 +169,11 @@ scan() {
   finish
 }
 
+# A desktop job brings its own fetch, and a desk. See scripts/try.
+[ ! -f $J/desk.sh ] || . $J/desk.sh
 case $STAGE in
   build) set -eE; trap 'stop "build failed at line $LINENO"' ERR; build ;;
   fetch) fetch ;;
   scan) scan ;;
+  desk) desk ;;
 esac
