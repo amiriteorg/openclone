@@ -17342,14 +17342,15 @@
  },
  "hyprnote": {
   "archived": false,
-  "commits_year": 6796,
+  "branch": null,
+  "commits_year": 6831,
   "created": "2024-12-09",
   "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://anarlog.so",
   "host_licence": "MIT",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -17369,13 +17370,13 @@
     "path": "enterprise/LICENSE"
    }
   ],
-  "people": 46,
+  "people": 49,
   "release": {
-   "date": "2026-12-23",
-   "tag": "desktop_v2.0.21"
+   "date": "2026-12-25",
+   "tag": "desktop_v2.0.22"
   },
   "repo": "fastrepl/anarlog",
-  "stars": 13861,
+  "stars": 14506,
   "tree_truncated": false,
   "url": "https://github.com/fastrepl/anarlog"
  },
@@ -17385,7 +17386,7 @@
   "commits_year": 6,
   "created": "2022-11-27",
   "description": "A lightweight GUI backup manager for Apple iPhone and iPad on Linux",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -17414,7 +17415,7 @@
   "commits_year": 0,
   "created": "2023-08-04",
   "description": "Powerful menu bar manager for macOS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://icemenubar.app",
   "host_licence": "GPL-3.0",
   "language": "Swift",
@@ -17433,7 +17434,7 @@
    "tag": "0.11.12"
   },
   "repo": "jordanbaird/Ice",
-  "stars": 30279,
+  "stars": 30291,
   "tree_truncated": false,
   "url": "https://github.com/jordanbaird/Ice"
  },
@@ -17443,7 +17444,7 @@
   "commits_year": 127,
   "created": "2016-01-28",
   "description": ":snowflake: Visual editor for open FPGA boards",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://icestudio.io",
   "host_licence": "GPL-2.0",
   "language": "JavaScript",
@@ -17472,7 +17473,7 @@
   "commits_year": 217,
   "created": "2018-10-21",
   "description": "200+ open source icon sets. Icons are validated, cleaned up, optimised, ready to render as SVG. Updated automatically several times a week.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://icon-sets.iconify.design/",
   "host_licence": null,
   "language": "TypeScript",
@@ -17489,10 +17490,10 @@
  "igv": {
   "archived": false,
   "branch": null,
-  "commits_year": 291,
+  "commits_year": 290,
   "created": "2012-02-11",
   "description": "Integrative Genomics Viewer. Fast, efficient, scalable visualization tool for genomics data and annotations ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://igv.org",
   "host_licence": "MIT",
   "language": "Java",
@@ -17515,14 +17516,14 @@
  "ikemen-go": {
   "archived": false,
   "branch": null,
-  "commits_year": 2280,
+  "commits_year": 2284,
   "created": "2019-01-21",
   "description": "An open-source fighting game engine that supports MUGEN resources.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://ikemen-engine.github.io",
   "host_licence": "NOASSERTION",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -17537,21 +17538,21 @@
    "tag": "v1.0.0"
   },
   "repo": "ikemen-engine/Ikemen-GO",
-  "stars": 1746,
+  "stars": 1752,
   "tree_truncated": false,
   "url": "https://github.com/ikemen-engine/Ikemen-GO"
  },
  "iki": {
   "archived": false,
   "branch": null,
-  "commits_year": 1146,
+  "commits_year": 1174,
   "created": "2026-06-04",
   "description": "Open-source Live2D alternative with AI rigging: turn PNG/PSD layers, one image or AI-drawn parts into a talking 2D VTuber-style model or AI avatar for the web. Auto-rigging, lip sync, WebGL2, MCP server, Claude Code/Codex plugin. MIT.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://zeikar.dev/iki/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -17562,11 +17563,11 @@
   "paid_licences": [],
   "people": 3,
   "release": {
-   "date": "2026-12-24",
-   "tag": "@ikijs/mcp@0.57.0"
+   "date": "2026-12-25",
+   "tag": "@ikijs/editor@0.56.1"
   },
   "repo": "zeikar/iki",
-  "stars": 135,
+  "stars": 141,
   "tree_truncated": false,
   "url": "https://github.com/zeikar/iki"
  },
@@ -17576,7 +17577,7 @@
   "commits_year": 190,
   "created": "2012-05-08",
   "description": "ilastik-shell, applets, and workflows to string them together.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://ilastik.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -17630,7 +17631,7 @@
   "commits_year": 1336,
   "created": "2013-03-25",
   "description": "IMathAS Online Math Assessment",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -17652,14 +17653,15 @@
  },
  "imgproxy": {
   "archived": false,
-  "commits_year": 386,
+  "branch": null,
+  "commits_year": 389,
   "created": "2017-06-20",
   "description": "Fast and secure standalone server for resizing, processing, and converting images on the fly",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://imgproxy.net",
   "host_licence": "Apache-2.0",
   "language": "Go",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -17674,20 +17676,21 @@
    "tag": "v4.0.28"
   },
   "repo": "imgproxy/imgproxy",
-  "stars": 11265,
+  "stars": 11268,
   "tree_truncated": false,
   "url": "https://github.com/imgproxy/imgproxy"
  },
  "immich": {
   "archived": false,
+  "branch": null,
   "commits_year": 3177,
   "created": "2022-02-03",
   "description": "High performance self-hosted photo and video management solution.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://immich.app",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -17702,17 +17705,17 @@
    "tag": "v4.0.1"
   },
   "repo": "immich-app/immich",
-  "stars": 123784,
+  "stars": 124143,
   "tree_truncated": false,
   "url": "https://github.com/immich-app/immich"
  },
  "immichframe": {
   "archived": false,
   "branch": null,
-  "commits_year": 240,
+  "commits_year": 239,
   "created": "2024-01-14",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://immichframe.dev/",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -17731,7 +17734,7 @@
    "tag": "v1.0.41.0"
   },
   "repo": "immichFrame/ImmichFrame",
-  "stars": 2527,
+  "stars": 2530,
   "tree_truncated": false,
   "url": "https://github.com/immichFrame/ImmichFrame"
  },
@@ -17741,7 +17744,7 @@
   "commits_year": 52,
   "created": "2020-09-20",
   "description": "Impostor - An open source reimplementation of the Among Us Server",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -17767,14 +17770,14 @@
  "inav": {
   "archived": false,
   "branch": null,
-  "commits_year": 2219,
+  "commits_year": 2221,
   "created": "2015-03-13",
   "description": "INAV: Navigation-enabled flight control software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://inavflight.github.io",
   "host_licence": "GPL-3.0",
   "language": "C",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -17789,20 +17792,21 @@
    "tag": "9.1.0"
   },
   "repo": "iNavFlight/inav",
-  "stars": 4371,
+  "stars": 4380,
   "tree_truncated": false,
   "url": "https://github.com/iNavFlight/inav"
  },
  "inbox-zero": {
   "archived": false,
-  "commits_year": 3875,
+  "branch": null,
+  "commits_year": 3878,
   "created": "2023-07-12",
   "description": "The world's best AI personal assistant for email. Open source app to help you reach inbox zero fast.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getinboxzero.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -17819,20 +17823,21 @@
   ],
   "people": 92,
   "release": {
-   "date": "2026-12-02",
-   "tag": "desktop-v0.1.32"
+   "date": "2026-12-25",
+   "tag": "desktop-v0.1.35"
   },
   "repo": "elie222/inbox-zero",
-  "stars": 13442,
+  "stars": 13447,
   "tree_truncated": false,
   "url": "https://github.com/elie222/inbox-zero"
  },
  "incus": {
   "archived": false,
+  "branch": null,
   "commits_year": 7281,
   "created": "2023-07-22",
   "description": "Powerful system container and virtual machine manager ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://linuxcontainers.org/incus",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -17851,21 +17856,21 @@
    "tag": "v7.8.0"
   },
   "repo": "lxc/incus",
-  "stars": 6991,
+  "stars": 7002,
   "tree_truncated": false,
   "url": "https://github.com/lxc/incus"
  },
  "indi": {
   "archived": false,
   "branch": null,
-  "commits_year": 590,
+  "commits_year": 596,
   "created": "2016-05-15",
   "description": "INDI Core Library Repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.indilib.org",
   "host_licence": "LGPL-2.1",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -17910,7 +17915,7 @@
   "commits_year": 43,
   "created": "2019-12-05",
   "description": "Firmware for Pinetime smartwatch written in C++ and based on FreeRTOS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C",
@@ -17935,14 +17940,15 @@
  },
  "infisical": {
   "archived": false,
-  "commits_year": 20447,
+  "branch": null,
+  "commits_year": 20474,
   "created": "2022-08-05",
   "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://infisical.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -17963,7 +17969,7 @@
    "tag": "v0.167.31"
   },
   "repo": "Infisical/infisical",
-  "stars": 34455,
+  "stars": 34499,
   "tree_truncated": false,
   "url": "https://github.com/Infisical/infisical"
  },
@@ -17973,7 +17979,7 @@
   "commits_year": 4222,
   "created": "2026-06-06",
   "description": "Traza como a mano: modelador 3D libre para arquitectura, ingeniería y diseño 3D. Linux, Windows y macOS. BIM e IFC con IngePresupuestos. Abre archivos .skp.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://ingetrazo.com",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -17992,7 +17998,7 @@
    "tag": "v0.6.6"
   },
   "repo": "ingelibre/ingetrazo",
-  "stars": 1789,
+  "stars": 1794,
   "tree_truncated": false,
   "url": "https://github.com/ingelibre/ingetrazo"
  },
@@ -18002,7 +18008,7 @@
   "commits_year": 63,
   "created": "2018-08-31",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "C++",
@@ -18030,7 +18036,7 @@
   "commits_year": 100,
   "created": "2017-06-09",
   "description": "Inkscape vector image editor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "other",
   "language": null,
@@ -18046,16 +18052,17 @@
   "people": 100,
   "release": null,
   "repo": "gitlab.com/inkscape/inkscape",
-  "stars": 4038,
+  "stars": 4040,
   "tree_truncated": false,
   "url": "https://gitlab.com/inkscape/inkscape"
  },
  "inkscape-silhouette": {
   "archived": false,
+  "branch": null,
   "commits_year": 86,
   "created": "2013-05-09",
   "description": "An extension to drive Silhouette vinyl cutters (e.g. Cameo, Portrait, Curio series) from within inkscape.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "Python",
@@ -18080,10 +18087,11 @@
  },
  "inkstitch": {
   "archived": false,
-  "commits_year": 281,
+  "branch": null,
+  "commits_year": 276,
   "created": "2016-01-06",
   "description": "Ink/Stitch: an Inkscape extension for machine embroidery design",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://inkstitch.org",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -18102,16 +18110,17 @@
    "tag": "v3.3.0"
   },
   "repo": "inkstitch/inkstitch",
-  "stars": 1432,
+  "stars": 1433,
   "tree_truncated": false,
   "url": "https://github.com/inkstitch/inkstitch"
  },
  "inkue": {
   "archived": false,
+  "branch": null,
   "commits_year": 270,
   "created": "2026-04-10",
   "description": "Professional, cross-platform show-control app — cue lists for theatre, concerts and live events. Tauri + Rust + React.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://github.com/FonograF/Inkue",
   "host_licence": "GPL-3.0",
   "language": "Rust",
@@ -18140,7 +18149,7 @@
   "commits_year": 2069,
   "created": "2026-10-23",
   "description": "Free, private PDF editor and printer & scanner app for Windows (and Mac). Fill & sign, redact, OCR, organize pages, scan to PDF. No account, no ads, no telemetry. Acrobat and HP Smart alternative.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://bermudezsystems.com/products/inkvolt/",
   "host_licence": "AGPL-3.0",
   "language": "C#",
@@ -18174,7 +18183,7 @@
   "commits_year": 0,
   "created": "2020-11-19",
   "description": "Inochi2D Rigging Application",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "BSD-2-Clause",
   "language": "D",
@@ -18193,20 +18202,21 @@
    "tag": "v0.8.6"
   },
   "repo": "Inochi2D/inochi-creator",
-  "stars": 1296,
+  "stars": 1297,
   "tree_truncated": false,
   "url": "https://github.com/Inochi2D/inochi-creator"
  },
  "insomnia": {
   "archived": false,
-  "commits_year": 845,
+  "branch": null,
+  "commits_year": 848,
   "created": "2016-04-23",
   "description": "The open-source, cross-platform API client for GraphQL, REST, WebSockets, SSE and gRPC. With Cloud, Local and Git storage.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://insomnia.rest",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18221,7 +18231,7 @@
    "tag": "core@13.5.0"
   },
   "repo": "Kong/insomnia",
-  "stars": 40230,
+  "stars": 40235,
   "tree_truncated": false,
   "url": "https://github.com/Kong/insomnia"
  },
@@ -18231,7 +18241,7 @@
   "commits_year": 0,
   "created": "2015-09-14",
   "description": "Interactive field-aligned mesh generator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -18247,7 +18257,7 @@
   "people": 2,
   "release": null,
   "repo": "wjakob/instant-meshes",
-  "stars": 6365,
+  "stars": 6367,
   "tree_truncated": false,
   "url": "https://github.com/wjakob/instant-meshes"
  },
@@ -18257,7 +18267,7 @@
   "commits_year": 1467,
   "created": "2026-04-30",
   "description": "The open-source alternative to Webflow, Framer and WordPress. Agentic self-hosted visual CMS outputting clean static pages. Users, roles, plugins, content, database, it's all there. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://instatic.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -18276,20 +18286,21 @@
    "tag": "v1.0.0"
   },
   "repo": "CoreBunch/Instatic",
-  "stars": 9232,
+  "stars": 9235,
   "tree_truncated": false,
   "url": "https://github.com/CoreBunch/Instatic"
  },
  "intellij": {
   "archived": false,
-  "commits_year": 50359,
+  "branch": null,
+  "commits_year": 50366,
   "created": "2011-09-30",
   "description": "IntelliJ IDEA & IntelliJ Platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jetbrains.com/idea",
   "host_licence": "NOASSERTION",
   "language": "Kotlin",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "unknown",
@@ -18304,20 +18315,21 @@
    "tag": "pycharm/2026.3.2"
   },
   "repo": "JetBrains/intellij-community",
-  "stars": 20825,
+  "stars": 20827,
   "tree_truncated": true,
   "url": "https://github.com/JetBrains/intellij-community"
  },
  "inventree": {
   "archived": false,
-  "commits_year": 1481,
+  "branch": null,
+  "commits_year": 1497,
   "created": "2017-03-23",
   "description": "Open Source Inventory Management System",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.inventree.org",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -18328,11 +18340,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-17",
-   "tag": "1.7.7"
+   "date": "2026-12-24",
+   "tag": "1.7.8"
   },
   "repo": "inventree/InvenTree",
-  "stars": 8248,
+  "stars": 8259,
   "tree_truncated": false,
   "url": "https://github.com/inventree/InvenTree"
  },
@@ -18342,7 +18354,7 @@
   "commits_year": 367,
   "created": "2012-10-31",
   "description": "3D medical imaging reconstruction software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invesalius.github.io/",
   "host_licence": "GPL-2.0",
   "language": "Python",
@@ -18372,10 +18384,11 @@
  },
  "invoiceninja": {
   "archived": false,
+  "branch": null,
   "commits_year": 2320,
   "created": "2013-11-26",
   "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invoiceninja.com",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -18394,16 +18407,17 @@
    "tag": "v5.14.1"
   },
   "repo": "invoiceninja/invoiceninja",
-  "stars": 10781,
+  "stars": 10792,
   "tree_truncated": false,
   "url": "https://github.com/invoiceninja/invoiceninja"
  },
  "invoiceshelf": {
   "archived": false,
+  "branch": null,
   "commits_year": 876,
   "created": "2024-01-26",
   "description": "Open Source Invoicing Solution for Individuals & Businesses",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invoiceshelf.com",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
@@ -18422,20 +18436,21 @@
    "tag": "2.4.9"
   },
   "repo": "InvoiceShelf/InvoiceShelf",
-  "stars": 2149,
+  "stars": 2151,
   "tree_truncated": false,
   "url": "https://github.com/InvoiceShelf/InvoiceShelf"
  },
  "invokeai": {
   "archived": false,
-  "commits_year": 5330,
+  "branch": null,
+  "commits_year": 5311,
   "created": "2022-08-17",
   "description": "Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invoke.ai",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18470,7 +18485,7 @@
    "tag": "v7.0.1"
   },
   "repo": "invoke-ai/InvokeAI",
-  "stars": 29478,
+  "stars": 29484,
   "tree_truncated": false,
   "url": "https://github.com/invoke-ai/InvokeAI"
  },
@@ -18480,7 +18495,7 @@
   "commits_year": 116,
   "created": "2014-08-12",
   "description": "Automate your life!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://iobroker.net",
   "host_licence": "MIT",
   "language": "Shell",
@@ -18506,14 +18521,14 @@
  "ip-location-db": {
   "archived": false,
   "branch": null,
-  "commits_year": 209,
+  "commits_year": 210,
   "created": "2020-01-27",
   "description": "ip to location database by ASN, GeoFeed, Whois, iptoasn.com, db-ip lite, GeoLite2",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": "JavaScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [],
   "paid_licences": [],
   "people": 3,
@@ -18522,21 +18537,21 @@
    "tag": "latest"
   },
   "repo": "sapics/ip-location-db",
-  "stars": 2290,
+  "stars": 2292,
   "tree_truncated": false,
   "url": "https://github.com/sapics/ip-location-db"
  },
  "ironos": {
   "archived": false,
   "branch": null,
-  "commits_year": 56,
+  "commits_year": 57,
   "created": "2016-09-13",
   "description": "Open Source Soldering Iron firmware",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://ralim.github.io/IronOS/",
   "host_licence": "GPL-3.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18551,7 +18566,7 @@
    "tag": "v2.23"
   },
   "repo": "Ralim/IronOS",
-  "stars": 8508,
+  "stars": 8510,
   "tree_truncated": false,
   "url": "https://github.com/Ralim/IronOS"
  },
@@ -18561,7 +18576,7 @@
   "commits_year": 358,
   "created": "2022-03-29",
   "description": "A free, open source, and community-driven dance game.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.itgmania.com/",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -18586,10 +18601,11 @@
  },
  "itop": {
   "archived": false,
+  "branch": null,
   "commits_year": 906,
   "created": "2018-08-23",
   "description": "A simple, web based CMDB & IT Service Management tool ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://combodo.com/features/",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
@@ -18608,20 +18624,21 @@
    "tag": "3.3.0-1"
   },
   "repo": "Combodo/iTop",
-  "stars": 1244,
+  "stars": 1245,
   "tree_truncated": false,
   "url": "https://github.com/Combodo/iTop"
  },
  "j-lawyer": {
   "archived": false,
-  "commits_year": 1352,
+  "branch": null,
+  "commits_year": 1382,
   "created": "2018-10-30",
   "description": "Main project containing all submodules for building an entire j-lawyer.org system. Submit issues (bugs, enhancement requests) here. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.j-lawyer.org",
   "host_licence": "AGPL-3.0",
   "language": "Java",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -18646,7 +18663,7 @@
   "commits_year": 362,
   "created": "2015-01-29",
   "description": "Master repository for Jaamsim source code",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -18665,20 +18682,21 @@
    "tag": "v2026-09"
   },
   "repo": "jaamsim/jaamsim",
-  "stars": 251,
+  "stars": 252,
   "tree_truncated": false,
   "url": "https://github.com/jaamsim/jaamsim"
  },
  "jabref": {
   "archived": false,
-  "commits_year": 2640,
+  "branch": null,
+  "commits_year": 2638,
   "created": "2014-03-11",
   "description": "Desktop app for managing BibTeX and BibLaTeX (.bib) libraries",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.jabref.org",
   "host_licence": "MIT",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18693,16 +18711,17 @@
    "tag": "v6.0"
   },
   "repo": "JabRef/jabref",
-  "stars": 4986,
+  "stars": 4991,
   "tree_truncated": false,
   "url": "https://github.com/JabRef/jabref"
  },
  "jambonz": {
   "archived": false,
+  "branch": null,
   "commits_year": 76,
   "created": "2020-01-17",
   "description": "Core telephony feature server for the jambones platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -18724,14 +18743,15 @@
  },
  "jamovi": {
   "archived": false,
-  "commits_year": 409,
+  "branch": null,
+  "commits_year": 412,
   "created": "2015-12-21",
   "description": "jamovi - open software to bridge the gap between researcher and statistician",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.jamovi.org",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18752,10 +18772,11 @@
  },
  "jan": {
   "archived": false,
+  "branch": null,
   "commits_year": 2719,
   "created": "2023-08-17",
   "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jan.ai/",
   "host_licence": "NOASSERTION",
   "language": "Rust",
@@ -18774,7 +18795,7 @@
    "tag": "v0.8.8"
   },
   "repo": "janhq/jan",
-  "stars": 46848,
+  "stars": 46893,
   "tree_truncated": false,
   "url": "https://github.com/janhq/jan"
  },
@@ -18784,7 +18805,7 @@
   "commits_year": 153,
   "created": "2016-12-26",
   "description": "JanusGraph: an open-source, distributed graph database",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://janusgraph.org",
   "host_licence": "NOASSERTION",
   "language": "Java",
@@ -18809,14 +18830,15 @@
  },
  "jasp": {
   "archived": false,
-  "commits_year": 524,
+  "branch": null,
+  "commits_year": 526,
   "created": "2013-06-01",
   "description": "JASP aims to be a complete statistical package for both Bayesian and Frequentist statistical methods, that is easy to use and familiar to users of SPSS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "jasp-stats.org",
   "host_licence": "AGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -18831,21 +18853,21 @@
    "tag": "v0.99.0"
   },
   "repo": "jasp-stats/jasp-desktop",
-  "stars": 1035,
+  "stars": 1034,
   "tree_truncated": false,
   "url": "https://github.com/jasp-stats/jasp-desktop"
  },
  "jbrowse": {
   "archived": false,
   "branch": null,
-  "commits_year": 33542,
+  "commits_year": 34078,
   "created": "2018-10-05",
   "description": "Source code for JBrowse 2, a modern React-based genome browser",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jbrowse.org/jb2",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -18856,8 +18878,8 @@
   "paid_licences": [],
   "people": 33,
   "release": {
-   "date": "2026-05-21",
-   "tag": "v4.3.0"
+   "date": "2026-12-25",
+   "tag": "v4.3.1"
   },
   "repo": "GMOD/jbrowse-components",
   "stars": 304,
@@ -18866,14 +18888,15 @@
  },
  "jellyfin": {
   "archived": false,
-  "commits_year": 2260,
+  "branch": null,
+  "commits_year": 2363,
   "created": "2018-12-09",
   "description": "The Free Software Media System - Server Backend & API",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jellyfin.org",
   "host_licence": "GPL-2.0",
   "language": "C#",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18888,20 +18911,21 @@
    "tag": "v12.4"
   },
   "repo": "jellyfin/jellyfin",
-  "stars": 60859,
+  "stars": 60929,
   "tree_truncated": false,
   "url": "https://github.com/jellyfin/jellyfin"
  },
  "jenkins": {
   "archived": false,
-  "commits_year": 1346,
+  "branch": null,
+  "commits_year": 1359,
   "created": "2010-11-22",
   "description": "Jenkins automation server",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.jenkins.io",
   "host_licence": "MIT",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -18916,7 +18940,7 @@
    "tag": "jenkins-2.596"
   },
   "repo": "jenkinsci/jenkins",
-  "stars": 26862,
+  "stars": 26866,
   "tree_truncated": false,
   "url": "https://github.com/jenkinsci/jenkins"
  },
@@ -18926,7 +18950,7 @@
   "commits_year": 471,
   "created": "2024-10-03",
   "description": "Control any computer remotely",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jetkvm.com",
   "host_licence": "GPL-2.0",
   "language": "Go",
@@ -18945,16 +18969,17 @@
    "tag": "release/0.5.12"
   },
   "repo": "jetkvm/kvm",
-  "stars": 5627,
+  "stars": 5635,
   "tree_truncated": false,
   "url": "https://github.com/jetkvm/kvm"
  },
  "jitsi": {
   "archived": false,
+  "branch": null,
   "commits_year": 1553,
   "created": "2013-12-16",
   "description": "Jitsi Meet - Secure, Simple and Scalable Video Conferences that you use as a standalone app or embed in your web application.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jitsi.org/meet",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
@@ -18973,20 +18998,21 @@
    "tag": "stable/jitsi-meet_11653"
   },
   "repo": "jitsi/jitsi-meet",
-  "stars": 30496,
+  "stars": 30509,
   "tree_truncated": false,
   "url": "https://github.com/jitsi/jitsi-meet"
  },
  "jitsu": {
   "archived": false,
-  "commits_year": 2182,
+  "branch": null,
+  "commits_year": 2208,
   "created": "2020-08-04",
   "description": "Jitsu is an open-source Segment alternative. Fully-scriptable data ingestion engine for modern data teams. Set-up a real-time data pipeline in minutes, not days",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jitsu.com",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -19006,7 +19032,7 @@
    "tag": "jitsu-cli1.11.0"
   },
   "repo": "jitsucom/jitsu",
-  "stars": 5167,
+  "stars": 5170,
   "tree_truncated": false,
   "url": "https://github.com/jitsucom/jitsu"
  },
@@ -19016,7 +19042,7 @@
   "commits_year": 222,
   "created": "2010-05-26",
   "description": "Apache JMeter open-source load testing tool for analyzing and measuring the performance of a variety of services",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jmeter.apache.org/",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -19035,21 +19061,21 @@
    "tag": "rel/v5.6.3"
   },
   "repo": "apache/jmeter",
-  "stars": 9637,
+  "stars": 9638,
   "tree_truncated": false,
   "url": "https://github.com/apache/jmeter"
  },
  "jmri": {
   "archived": false,
   "branch": null,
-  "commits_year": 5113,
+  "commits_year": 5125,
   "created": "2015-09-19",
   "description": "JMRI model railroad digital command & control software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.jmri.org",
   "host_licence": "NOASSERTION",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19070,14 +19096,15 @@
  },
  "joplin": {
   "archived": false,
-  "commits_year": 2320,
+  "branch": null,
+  "commits_year": 2325,
   "created": "2017-01-16",
   "description": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://joplinapp.org",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19092,7 +19119,7 @@
    "tag": "v3.7.27"
   },
   "repo": "laurent22/joplin",
-  "stars": 57800,
+  "stars": 57821,
   "tree_truncated": false,
   "url": "https://github.com/laurent22/joplin"
  },
@@ -19102,7 +19129,7 @@
   "commits_year": 136,
   "created": "2017-12-17",
   "description": "An open source flight dynamics & control software library",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jsbsim-team.github.io/jsbsim-reference-manual/",
   "host_licence": "LGPL-2.1",
   "language": "C++",
@@ -19131,7 +19158,7 @@
   "commits_year": 195,
   "created": "2012-05-15",
   "description": "Create behavioral experiments in a browser using JavaScript",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.jspsych.org",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -19160,7 +19187,7 @@
   "commits_year": 155,
   "created": "2012-10-10",
   "description": "Modeling language for Mathematical Optimization (linear, mixed-integer, conic, semidefinite, nonlinear)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://jump.dev/JuMP.jl/",
   "host_licence": "NOASSERTION",
   "language": "Julia",
@@ -19186,14 +19213,14 @@
  "jumpserver": {
   "archived": false,
   "branch": null,
-  "commits_year": 1726,
+  "commits_year": 1737,
   "created": "2014-07-04",
   "description": "JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://jumpserver.com",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19208,7 +19235,7 @@
    "tag": "v5.3.0"
   },
   "repo": "jumpserver/jumpserver",
-  "stars": 32189,
+  "stars": 32196,
   "tree_truncated": false,
   "url": "https://github.com/jumpserver/jumpserver"
  },
@@ -19218,7 +19245,7 @@
   "commits_year": 351,
   "created": "2015-05-28",
   "description": "Open source pedestrian dynamics simulator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://jupedsim.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -19247,7 +19274,7 @@
   "commits_year": 724,
   "created": "2016-03-21",
   "description": "A modern load testing tool, using Go and JavaScript",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://grafana.com/oss/k6/",
   "host_licence": "AGPL-3.0",
   "language": "Go",
@@ -19266,20 +19293,21 @@
    "tag": "v2.4.0"
   },
   "repo": "grafana/k6",
-  "stars": 32616,
+  "stars": 32623,
   "tree_truncated": false,
   "url": "https://github.com/grafana/k6"
  },
  "kafka": {
   "archived": false,
-  "commits_year": 2277,
+  "branch": null,
+  "commits_year": 2291,
   "created": "2011-08-15",
   "description": "Apache Kafka - A distributed event streaming platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kafka.apache.org/",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19296,7 +19324,7 @@
   "people": 100,
   "release": null,
   "repo": "apache/kafka",
-  "stars": 34504,
+  "stars": 34541,
   "tree_truncated": false,
   "url": "https://github.com/apache/kafka"
  },
@@ -19306,7 +19334,7 @@
   "commits_year": 0,
   "created": "2013-11-02",
   "description": "Firmware for Keyboardio keyboards and other keyboards with AVR or ARM MCUs.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://keyboard.io",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -19322,20 +19350,21 @@
   "people": 100,
   "release": null,
   "repo": "keyboardio/Kaleidoscope",
-  "stars": 823,
+  "stars": 824,
   "tree_truncated": false,
   "url": "https://github.com/keyboardio/Kaleidoscope"
  },
  "kanboard": {
   "archived": false,
-  "commits_year": 284,
+  "branch": null,
+  "commits_year": 287,
   "created": "2014-01-25",
   "description": "Kanban project management software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kanboard.org",
   "host_licence": "MIT",
   "language": "PHP",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -19350,20 +19379,21 @@
    "tag": "v1.2.60"
   },
   "repo": "kanboard/kanboard",
-  "stars": 10025,
+  "stars": 10029,
   "tree_truncated": false,
   "url": "https://github.com/kanboard/kanboard"
  },
  "kaneo": {
   "archived": false,
-  "commits_year": 3503,
+  "branch": null,
+  "commits_year": 3539,
   "created": "2024-12-31",
   "description": "⚡ Project management that doesn't become the project. Boards, Gantt charts, and GitHub integration. Self-host it or use Kaneo Cloud.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kaneo.app/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19378,7 +19408,7 @@
    "tag": "v2.53.0"
   },
   "repo": "usekaneo/kaneo",
-  "stars": 10159,
+  "stars": 10184,
   "tree_truncated": false,
   "url": "https://github.com/usekaneo/kaneo"
  },
@@ -19388,7 +19418,7 @@
   "commits_year": 367,
   "created": "2019-02-02",
   "description": "Kanidm: A simple, secure, and fast identity management platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kanidm.com",
   "host_licence": "MPL-2.0",
   "language": "Rust",
@@ -19407,7 +19437,7 @@
    "tag": "v1.12.4"
   },
   "repo": "kanidm/kanidm",
-  "stars": 5713,
+  "stars": 5716,
   "tree_truncated": false,
   "url": "https://github.com/kanidm/kanidm"
  },
@@ -19417,7 +19447,7 @@
   "commits_year": 2635,
   "created": "2017-10-26",
   "description": "Worldbuilding and RPG campaign management tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kanka.io",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -19442,14 +19472,15 @@
  },
  "karakeep": {
   "archived": false,
-  "commits_year": 1091,
+  "branch": null,
+  "commits_year": 1103,
   "created": "2024-02-06",
   "description": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://karakeep.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19464,16 +19495,17 @@
    "tag": "v0.36.0"
   },
   "repo": "karakeep-app/karakeep",
-  "stars": 31440,
+  "stars": 31508,
   "tree_truncated": false,
   "url": "https://github.com/karakeep-app/karakeep"
  },
  "karrio": {
   "archived": true,
-  "commits_year": 591,
+  "branch": null,
+  "commits_year": 527,
   "created": "2018-04-05",
   "description": "Programmable Shipping APIs (self-hosted)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://karrio.io",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -19504,10 +19536,11 @@
  },
  "kasmvnc": {
   "archived": false,
+  "branch": null,
   "commits_year": 871,
   "created": "2020-09-13",
   "description": "Modern VNC Server and client, web based and secure",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -19526,21 +19559,21 @@
    "tag": "v1.5.2"
   },
   "repo": "kasmtech/KasmVNC",
-  "stars": 5433,
+  "stars": 5435,
   "tree_truncated": false,
   "url": "https://github.com/kasmtech/KasmVNC"
  },
  "kde-connect": {
   "archived": false,
   "branch": null,
-  "commits_year": 780,
+  "commits_year": 774,
   "created": "2015-09-18",
   "description": "Multi-platform app that allows your devices to communicate",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/network/kdeconnect-kde",
   "host_licence": null,
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19577,21 +19610,21 @@
   "people": 100,
   "release": null,
   "repo": "KDE/kdeconnect-kde",
-  "stars": 4296,
+  "stars": 4298,
   "tree_truncated": false,
   "url": "https://github.com/KDE/kdeconnect-kde"
  },
  "kde-plasma": {
   "archived": false,
   "branch": null,
-  "commits_year": 1310,
+  "commits_year": 1317,
   "created": "2015-09-18",
   "description": "Plasma for the Desktop",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/plasma/plasma-desktop",
   "host_licence": "NOASSERTION",
   "language": "QML",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19603,20 +19636,21 @@
   "people": 100,
   "release": null,
   "repo": "KDE/plasma-desktop",
-  "stars": 1433,
+  "stars": 1434,
   "tree_truncated": false,
   "url": "https://github.com/KDE/plasma-desktop"
  },
  "kdenlive": {
   "archived": false,
-  "commits_year": 1911,
+  "branch": null,
+  "commits_year": 1910,
   "created": "2015-09-18",
   "description": "Free and open source video editor, based on MLT Framework and KDE Frameworks",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/multimedia/kdenlive",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19628,20 +19662,21 @@
   "people": 100,
   "release": null,
   "repo": "KDE/kdenlive",
-  "stars": 6383,
+  "stars": 6404,
   "tree_truncated": false,
   "url": "https://github.com/KDE/kdenlive"
  },
  "keepassxc": {
   "archived": false,
-  "commits_year": 175,
+  "branch": null,
+  "commits_year": 176,
   "created": "2016-02-28",
   "description": "KeePassXC is a cross-platform community-driven port of the Windows application “KeePass Password Safe”.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://keepassxc.org/",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19681,16 +19716,17 @@
    "tag": "2.8.0"
   },
   "repo": "keepassxreboot/keepassxc",
-  "stars": 30818,
+  "stars": 30862,
   "tree_truncated": false,
   "url": "https://github.com/keepassxreboot/keepassxc"
  },
  "keila": {
   "archived": false,
+  "branch": null,
   "commits_year": 437,
   "created": "2021-01-01",
   "description": "Open Source Newsletter Tool.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://keila.io",
   "host_licence": "AGPL-3.0",
   "language": "Elixir",
@@ -19709,21 +19745,21 @@
    "tag": "0.40.2"
   },
   "repo": "pentacent/keila",
-  "stars": 2281,
+  "stars": 2282,
   "tree_truncated": false,
   "url": "https://github.com/pentacent/keila"
  },
  "kelvin": {
   "archived": false,
   "branch": null,
-  "commits_year": 15582,
+  "commits_year": 16485,
   "created": "2026-12-03",
   "description": "PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://trykelvin.app/",
   "host_licence": "GPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19732,27 +19768,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 14,
+  "people": 15,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v0.2.3"
+   "date": "2026-12-26",
+   "tag": "v0.2.6"
   },
   "repo": "hridaya423/kelvin",
-  "stars": 1061,
+  "stars": 1124,
   "tree_truncated": false,
   "url": "https://github.com/hridaya423/kelvin"
  },
  "kestra": {
   "archived": false,
   "branch": null,
-  "commits_year": 5807,
+  "commits_year": 5798,
   "created": "2019-08-24",
   "description": "Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrastructure, business processes and AI agents. Declarative YAML, event-driven, any language, Git-versioned, scalable to millions of executions.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://go.kestra.io/home",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19767,20 +19803,21 @@
    "tag": "v2.1.2"
   },
   "repo": "kestra-io/kestra",
-  "stars": 30594,
+  "stars": 30608,
   "tree_truncated": false,
   "url": "https://github.com/kestra-io/kestra"
  },
  "ketcher": {
   "archived": false,
-  "commits_year": 2337,
+  "branch": null,
+  "commits_year": 2336,
   "created": "2017-09-05",
   "description": "Web-based molecule sketcher",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lifescience.opensource.epam.com/KetcherDemoSA/index.html",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19800,16 +19837,17 @@
    "tag": "v3.21.0"
   },
   "repo": "epam/ketcher",
-  "stars": 967,
+  "stars": 969,
   "tree_truncated": true,
   "url": "https://github.com/epam/ketcher"
  },
  "keycloak": {
   "archived": false,
+  "branch": null,
   "commits_year": 3370,
   "created": "2013-07-02",
   "description": "Open Source Identity and Access Management For Modern Applications and Services",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.keycloak.org",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -19828,17 +19866,17 @@
    "tag": "26.8.4"
   },
   "repo": "keycloak/keycloak",
-  "stars": 38676,
+  "stars": 38750,
   "tree_truncated": false,
   "url": "https://github.com/keycloak/keycloak"
  },
  "keyshade": {
   "archived": false,
   "branch": null,
-  "commits_year": 25,
+  "commits_year": 24,
   "created": "2023-12-23",
   "description": "Realtime secret and configuration management tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://keyshade.io",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -19863,14 +19901,15 @@
  },
  "kicad": {
   "archived": false,
-  "commits_year": 11057,
+  "branch": null,
+  "commits_year": 11143,
   "created": "2013-12-02",
   "description": "This is an active mirror of the KiCad development branch, which is hosted at GitLab (updated every time something is pushed). Pull requests on GitHub are not accepted or watched.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://gitlab.com/kicad/code/kicad",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -19910,16 +19949,17 @@
    "tag": "10.0.9"
   },
   "repo": "KiCad/kicad-source-mirror",
-  "stars": 3351,
+  "stars": 3360,
   "tree_truncated": false,
   "url": "https://github.com/KiCad/kicad-source-mirror"
  },
  "killbill": {
   "archived": false,
+  "branch": null,
   "commits_year": 255,
   "created": "2012-10-21",
   "description": "Open-Source Subscription Billing & Payments Platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://killbill.io",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -19938,20 +19978,21 @@
    "tag": "killbill-0.25.8"
   },
   "repo": "killbill/killbill",
-  "stars": 5916,
+  "stars": 5917,
   "tree_truncated": false,
   "url": "https://github.com/killbill/killbill"
  },
  "killerpdf": {
   "archived": false,
-  "commits_year": 6959,
+  "branch": null,
+  "commits_year": 6960,
   "created": "2026-04-16",
   "description": "Free and open-source PDF editor for Windows, Linux and Android with its own PDF 2.0 engine. View, annotate, OCR, edit text, redact, sign, fill forms, compare, merge, split and export to Word, Excel and PowerPoint. Reads EPUB and DjVu. No account, no subscription.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://KillerPDF.net",
   "host_licence": "GPL-3.0",
   "language": "C#",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19960,26 +20001,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 18,
+  "people": 19,
   "release": {
    "date": "2026-12-22",
    "tag": "v2.0.1"
   },
   "repo": "SteveTheKiller/KillerPDF",
-  "stars": 4702,
+  "stars": 4713,
   "tree_truncated": false,
   "url": "https://github.com/SteveTheKiller/KillerPDF"
  },
  "kimai": {
   "archived": false,
-  "commits_year": 308,
+  "branch": null,
+  "commits_year": 311,
   "created": "2016-10-20",
   "description": "Kimai is the #1 open-source time-tracking application. From freelancers to companies and organisations - everyone can manage timesheets, generate reports, create invoices and so much more... Web-based multi-user application, available as On-Premise or SaaS version: https://www.kimai.org",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.kimai.org",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -19988,13 +20030,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 87,
+  "people": 88,
   "release": {
    "date": "2026-12-20",
    "tag": "2.77.0"
   },
   "repo": "kimai/kimai",
-  "stars": 5229,
+  "stars": 5232,
   "tree_truncated": false,
   "url": "https://github.com/kimai/kimai"
  },
@@ -20004,7 +20046,7 @@
   "commits_year": 457,
   "created": "2019-08-30",
   "description": "Video solution for sport analysis. Capture, inspect, compare, annotate and measure technical performances. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.kinovea.org",
   "host_licence": "GPL-2.0",
   "language": "C#",
@@ -20030,7 +20072,7 @@
   "commits_year": 76,
   "created": "2026-02-18",
   "description": "A self-hosted restaurant online ordering, table reservation, and management system. KitchenAsty enables restaurants, cafes, and takeaways to accept online orders for delivery and pickup, manage menus, handle table reservations, and run operations from a single admin panel ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kitchenasty.com/",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -20049,17 +20091,17 @@
    "tag": "v0.3.2"
   },
   "repo": "mighty840/kitchenasty",
-  "stars": 64,
+  "stars": 63,
   "tree_truncated": false,
   "url": "https://github.com/mighty840/kitchenasty"
  },
  "kitsu": {
   "archived": false,
   "branch": null,
-  "commits_year": 4548,
+  "commits_year": 4546,
   "created": "2017-03-26",
   "description": "Collaboration Platform for Animation and VFX Productions",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kitsu.cg-wire.com",
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
@@ -20078,16 +20120,17 @@
    "tag": "v1.1.1"
   },
   "repo": "cgwire/kitsu",
-  "stars": 817,
+  "stars": 818,
   "tree_truncated": false,
   "url": "https://github.com/cgwire/kitsu"
  },
  "kiwi-tcms": {
   "archived": false,
+  "branch": null,
   "commits_year": 529,
   "created": "2017-05-25",
   "description": "open source test management system with over 2 million downloads!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kiwitcms.org",
   "host_licence": "GPL-2.0",
   "language": "Python",
@@ -20113,14 +20156,14 @@
  "kiwix": {
   "archived": false,
   "branch": null,
-  "commits_year": 258,
+  "commits_year": 272,
   "created": "2017-12-03",
   "description": "Kiwix for Windows and GNU/Linux desktops",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://download.kiwix.org/release/kiwix-desktop/",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20140,7 +20183,7 @@
    "tag": "2.5.1"
   },
   "repo": "kiwix/kiwix-desktop",
-  "stars": 1637,
+  "stars": 1641,
   "tree_truncated": false,
   "url": "https://github.com/kiwix/kiwix-desktop"
  },
@@ -20150,11 +20193,11 @@
   "commits_year": 3102,
   "created": "2024-09-17",
   "description": "Klacks: open-source workforce scheduling for shift and field operations, self-hosted, with a built-in AI assistant. Backend (.NET, AGPL-3.0) and entry point of the project: releases, issues and discussions live here.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://klacks-software.ch",
   "host_licence": "AGPL-3.0",
   "language": "C#",
-  "last_commit": "2026-12-19",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20165,8 +20208,8 @@
   "paid_licences": [],
   "people": 2,
   "release": {
-   "date": "2026-12-11",
-   "tag": "v1.0.88"
+   "date": "2026-12-25",
+   "tag": "v1.0.89"
   },
   "repo": "HeribertG/Klacks.Api",
   "stars": 16,
@@ -20179,7 +20222,7 @@
   "commits_year": 0,
   "created": "2018-05-26",
   "description": "Klaro Privacy Manager. An open-source, privacy-friendly & compliant consent manager for your website.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://klaro.org",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
@@ -20205,7 +20248,7 @@
   "commits_year": 759,
   "created": "2017-02-12",
   "description": "KLayout Main Sources",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.klayout.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -20229,7 +20272,7 @@
    "tag": "v0.30.14"
   },
   "repo": "KLayout/klayout",
-  "stars": 1299,
+  "stars": 1302,
   "tree_truncated": false,
   "url": "https://github.com/KLayout/klayout"
  },
@@ -20239,7 +20282,7 @@
   "commits_year": 410,
   "created": "2016-05-25",
   "description": "Klipper is a 3d-printer firmware",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C",
@@ -20255,7 +20298,7 @@
   "people": 100,
   "release": null,
   "repo": "Klipper3d/klipper",
-  "stars": 12219,
+  "stars": 12220,
   "tree_truncated": false,
   "url": "https://github.com/Klipper3d/klipper"
  },
@@ -20265,7 +20308,7 @@
   "commits_year": 1731,
   "created": "2015-02-25",
   "description": "kpi is the server for KoboToolbox. It includes an API for users to access data and manage their forms, question library, sharing settings, create reports, and export data. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.kobotoolbox.org",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -20284,21 +20327,21 @@
    "tag": "2.026.43d"
   },
   "repo": "kobotoolbox/kpi",
-  "stars": 192,
+  "stars": 193,
   "tree_truncated": false,
   "url": "https://github.com/kobotoolbox/kpi"
  },
  "kodi": {
   "archived": false,
   "branch": null,
-  "commits_year": 6413,
+  "commits_year": 6420,
   "created": "2011-01-03",
   "description": "Kodi is an award-winning free and open source home theater/media center software and entertainment hub for digital media. With its beautiful interface and powerful skinning engine, it's available for Android, BSD, Linux, macOS, iOS, tvOS and Windows.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kodi.tv/",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20313,7 +20356,7 @@
    "tag": "21.3-Omega"
   },
   "repo": "xbmc/xbmc",
-  "stars": 21665,
+  "stars": 21671,
   "tree_truncated": false,
   "url": "https://github.com/xbmc/xbmc"
  },
@@ -20323,7 +20366,7 @@
   "commits_year": 73,
   "created": "2026-06-05",
   "description": "Field Service Management System Built on Frappe for ERPNext",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kodlyft.com",
   "host_licence": "MIT",
   "language": "Vue",
@@ -20345,10 +20388,11 @@
  },
  "koha": {
   "archived": false,
+  "branch": null,
   "commits_year": 4139,
   "created": "2012-09-20",
   "description": "Koha is a free software integrated library system (ILS). Koha is distributed under the GNU GPL version 3 or later. ***Note: this is a synced mirror of the official Koha repo. Note: This project uses its own bug tracker, see https://bugs.koha-community.org/ to report a bug or submit a patch.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://koha-community.org/",
   "host_licence": "GPL-3.0",
   "language": "Perl",
@@ -20374,7 +20418,7 @@
   "commits_year": 3958,
   "created": "2016-01-19",
   "description": "Kolibri Learning Platform: the offline app for universal education",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://learningequality.org/kolibri/",
   "host_licence": "MIT",
   "language": "Python",
@@ -20393,16 +20437,17 @@
    "tag": "v0.19.5"
   },
   "repo": "learningequality/kolibri",
-  "stars": 1219,
+  "stars": 1220,
   "tree_truncated": false,
   "url": "https://github.com/learningequality/kolibri"
  },
  "kopia": {
   "archived": false,
+  "branch": null,
   "commits_year": 474,
   "created": "2015-12-19",
   "description": "Cross-platform backup tool for Windows, macOS & Linux with fast, incremental backups, client-side end-to-end encryption, compression and data deduplication. CLI and GUI included.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kopia.io",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -20421,21 +20466,21 @@
    "tag": "v0.23.1"
   },
   "repo": "kopia/kopia",
-  "stars": 15169,
+  "stars": 15180,
   "tree_truncated": false,
   "url": "https://github.com/kopia/kopia"
  },
  "koreader": {
   "archived": false,
   "branch": null,
-  "commits_year": 877,
+  "commits_year": 880,
   "created": "2013-03-24",
   "description": "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats, running on Cervantes, Kindle, Kobo, PocketBook and Android devices",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://koreader.rocks/",
   "host_licence": "AGPL-3.0",
   "language": "Lua",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20450,7 +20495,7 @@
    "tag": "v2026.07.1"
   },
   "repo": "koreader/koreader",
-  "stars": 32023,
+  "stars": 32044,
   "tree_truncated": false,
   "url": "https://github.com/koreader/koreader"
  },
@@ -20460,7 +20505,7 @@
   "commits_year": 572,
   "created": "2021-06-05",
   "description": "Krayin CRM is Free & Open Source CRM Built with Laravel for Customer, Lead, and Sales Management.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://krayincrm.com",
   "host_licence": "MIT",
   "language": "PHP",
@@ -20479,20 +20524,21 @@
    "tag": "v2.2.8"
   },
   "repo": "krayin/laravel-crm",
-  "stars": 24416,
+  "stars": 24428,
   "tree_truncated": false,
   "url": "https://github.com/krayin/laravel-crm"
  },
  "krita": {
   "archived": false,
-  "commits_year": 1827,
+  "branch": null,
+  "commits_year": 1819,
   "created": "2015-10-09",
   "description": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch built on the KDE and Qt frameworks.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/graphics/krita",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -20509,16 +20555,17 @@
   "people": 100,
   "release": null,
   "repo": "KDE/krita",
-  "stars": 11043,
+  "stars": 11058,
   "tree_truncated": false,
   "url": "https://github.com/KDE/krita"
  },
  "ksnip": {
   "archived": false,
+  "branch": null,
   "commits_year": 42,
   "created": "2016-07-31",
   "description": "ksnip the cross-platform screenshot and annotation tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -20537,21 +20584,21 @@
    "tag": "v1.10.1"
   },
   "repo": "ksnip/ksnip",
-  "stars": 3418,
+  "stars": 3420,
   "tree_truncated": false,
   "url": "https://github.com/ksnip/ksnip"
  },
  "kstars": {
   "archived": false,
   "branch": null,
-  "commits_year": 1047,
+  "commits_year": 1077,
   "created": "2015-09-18",
   "description": "Desktop Planetarium",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/education/kstars",
   "host_licence": null,
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -20588,16 +20635,17 @@
   "people": 100,
   "release": null,
   "repo": "KDE/kstars",
-  "stars": 299,
+  "stars": 300,
   "tree_truncated": false,
   "url": "https://github.com/KDE/kstars"
  },
  "kudu": {
   "archived": false,
+  "branch": null,
   "commits_year": 692,
   "created": "2026-03-14",
   "description": "Free Windows, Mac and Linux cleaner, scanner, and more.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://usekudu.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -20616,16 +20664,17 @@
    "tag": "v3.17.0"
   },
   "repo": "AdventDevInc/kudu",
-  "stars": 4745,
+  "stars": 4757,
   "tree_truncated": false,
   "url": "https://github.com/AdventDevInc/kudu"
  },
  "kutt": {
   "archived": false,
+  "branch": null,
   "commits_year": 22,
   "created": "2018-02-13",
   "description": "Free Modern URL Shortener.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://kutt.to",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -20644,17 +20693,17 @@
    "tag": "v3.2.7"
   },
   "repo": "thedevs-network/kutt",
-  "stars": 11252,
+  "stars": 11256,
   "tree_truncated": false,
   "url": "https://github.com/thedevs-network/kutt"
  },
  "label-studio": {
   "archived": false,
   "branch": null,
-  "commits_year": 1818,
+  "commits_year": 1809,
   "created": "2019-06-19",
   "description": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://labelstud.io",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
@@ -20673,7 +20722,7 @@
    "tag": "1.23.2"
   },
   "repo": "HumanSignal/label-studio",
-  "stars": 28924,
+  "stars": 28926,
   "tree_truncated": false,
   "url": "https://github.com/HumanSignal/label-studio"
  },
@@ -20683,7 +20732,7 @@
   "commits_year": 1,
   "created": "2026-12-15",
   "description": "LabFlow: the free, open-source LabVIEW alternative. Graphical dataflow programming for test and measurement. Built by the TestFlow team (testflowinc.com).",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://testflowinc.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -20708,14 +20757,15 @@
  },
  "labplot": {
   "archived": false,
-  "commits_year": 1453,
+  "branch": null,
+  "commits_year": 1448,
   "created": "2015-09-18",
   "description": "LabPlot is a FREE, open source and cross-platform Data Visualization and Analysis software accessible to everyone.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/education/labplot",
   "host_licence": null,
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -20752,16 +20802,17 @@
   "people": 66,
   "release": null,
   "repo": "KDE/labplot",
-  "stars": 505,
+  "stars": 506,
   "tree_truncated": false,
   "url": "https://github.com/KDE/labplot"
  },
  "lago": {
   "archived": false,
+  "branch": null,
   "commits_year": 245,
   "created": "2022-02-28",
   "description": "Billing and monetization for AI and software companies. Real-time metering, pricing, billing and invoicing on Lago Cloud, for human and AI agent customers.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.getlago.com",
   "host_licence": "AGPL-3.0",
   "language": "Go",
@@ -20780,21 +20831,21 @@
    "tag": "v1.59.0"
   },
   "repo": "getlago/lago",
-  "stars": 11024,
+  "stars": 11032,
   "tree_truncated": false,
   "url": "https://github.com/getlago/lago"
  },
  "lammps": {
   "archived": false,
   "branch": null,
-  "commits_year": 6785,
+  "commits_year": 6768,
   "created": "2013-08-09",
   "description": "Public development project of the LAMMPS MD software package  ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.lammps.org",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20809,20 +20860,21 @@
    "tag": "stable_30Sep2026_update2"
   },
   "repo": "lammps/lammps",
-  "stars": 3177,
+  "stars": 3178,
   "tree_truncated": false,
   "url": "https://github.com/lammps/lammps"
  },
  "langfuse": {
   "archived": false,
-  "commits_year": 6835,
+  "branch": null,
+  "commits_year": 6867,
   "created": "2023-05-18",
   "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://langfuse.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -20839,24 +20891,25 @@
   ],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v4.104.0"
+   "date": "2026-12-24",
+   "tag": "v4.105.0"
   },
   "repo": "langfuse/langfuse",
-  "stars": 39001,
+  "stars": 39062,
   "tree_truncated": false,
   "url": "https://github.com/langfuse/langfuse"
  },
  "languagetool": {
   "archived": false,
-  "commits_year": 2340,
+  "branch": null,
+  "commits_year": 2358,
   "created": "2013-08-08",
   "description": "Style and Grammar Checker for 25+ Languages",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://languagetool.org",
   "host_licence": "LGPL-2.1",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20868,7 +20921,7 @@
   "people": 100,
   "release": null,
   "repo": "languagetool-org/languagetool",
-  "stars": 15399,
+  "stars": 15406,
   "tree_truncated": false,
   "url": "https://github.com/languagetool-org/languagetool"
  },
@@ -20878,7 +20931,7 @@
   "commits_year": 71,
   "created": "2026-03-01",
   "description": "Open Source, phone-controlled browser party games for couch-friendly chaos.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
@@ -20903,10 +20956,11 @@
  },
  "lasuite-docs": {
   "archived": false,
+  "branch": null,
   "commits_year": 1249,
   "created": "2024-01-09",
   "description": "Docs is an open-source text editor: web-native, made for real-time collaboration, cleanly structured documents and sub-documents with full ownership of your data. Built to scale with Django and React.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://demo.docs.la-suite.eu/docs/6d1b6f7f-db33-4673-9277-4bf47b9881ec/",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -20925,7 +20979,7 @@
    "tag": "v6.2.0"
   },
   "repo": "suitenumerique/docs",
-  "stars": 17051,
+  "stars": 17057,
   "tree_truncated": false,
   "url": "https://github.com/suitenumerique/docs"
  },
@@ -20935,7 +20989,7 @@
   "commits_year": 1,
   "created": "2022-10-06",
   "description": "📢 Laudspeaker is an Open Source Customer Engagement and Product Onboarding Platform. Open Source alternative to  Braze /  One Signal / Customer Io / Appcues / Pendo . Use Laudspeaker to design product onboarding flows and send product and event triggered emails, sms, push and more. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://laudspeaker.com/?ref=github",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -20960,20 +21014,21 @@
    "tag": "v.1.7.0"
   },
   "repo": "laudspeaker/laudspeaker",
-  "stars": 2639,
+  "stars": 2640,
   "tree_truncated": false,
   "url": "https://github.com/laudspeaker/laudspeaker"
  },
  "lazygit": {
   "archived": false,
-  "commits_year": 2494,
+  "branch": null,
+  "commits_year": 2549,
   "created": "2018-05-19",
   "description": "simple terminal UI for git commands",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -20984,20 +21039,21 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-12",
-   "tag": "v0.68.0"
+   "date": "2026-12-25",
+   "tag": "v0.69.0"
   },
   "repo": "jesseduffield/lazygit",
-  "stars": 84659,
+  "stars": 84702,
   "tree_truncated": false,
   "url": "https://github.com/jesseduffield/lazygit"
  },
  "leantime": {
   "archived": false,
-  "commits_year": 1240,
+  "branch": null,
+  "commits_year": 1262,
   "created": "2015-01-23",
   "description": "Leantime is a goals focused project management system for non-project managers. Building with ADHD, Autism, and dyslexia in mind.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://leantime.io",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
@@ -21012,21 +21068,21 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-13",
-   "tag": "v3.18.0"
+   "date": "2026-12-24",
+   "tag": "v3.19.0"
   },
   "repo": "Leantime/leantime",
-  "stars": 12254,
+  "stars": 12261,
   "tree_truncated": false,
   "url": "https://github.com/Leantime/leantime"
  },
  "lerobot": {
   "archived": false,
   "branch": null,
-  "commits_year": 892,
+  "commits_year": 889,
   "created": "2024-01-26",
   "description": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://huggingface.co/docs/lerobot",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -21045,7 +21101,7 @@
    "tag": "v0.7.1"
   },
   "repo": "huggingface/lerobot",
-  "stars": 29662,
+  "stars": 29691,
   "tree_truncated": false,
   "url": "https://github.com/huggingface/lerobot"
  },
@@ -21055,7 +21111,7 @@
   "commits_year": 281,
   "created": "2015-05-22",
   "description": "Source code of the recurrent donations platform Liberapay",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://liberapay.com/",
   "host_licence": null,
   "language": "Python",
@@ -21075,7 +21131,7 @@
   "commits_year": 38,
   "created": "2013-02-13",
   "description": "A cross-platform protocol library to communicate with iOS devices",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://libimobiledevice.org",
   "host_licence": "LGPL-2.1",
   "language": "C",
@@ -21099,7 +21155,7 @@
    "tag": "1.4.0"
   },
   "repo": "libimobiledevice/libimobiledevice",
-  "stars": 8452,
+  "stars": 8456,
   "tree_truncated": false,
   "url": "https://github.com/libimobiledevice/libimobiledevice"
  },
@@ -21109,7 +21165,7 @@
   "commits_year": 0,
   "created": "2015-03-03",
   "description": "A C library for parsing/normalizing street addresses around the world. Powered by statistical NLP and open geo data.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C",
@@ -21134,14 +21190,15 @@
  },
  "librecad": {
   "archived": false,
-  "commits_year": 458,
+  "branch": null,
+  "commits_year": 459,
   "created": "2011-04-10",
   "description": "LibreCAD is a cross-platform 2D CAD program. It can read DXF/DWG, and write DXF/DWG/PDF/SVG files. It supports point/line/circle/ellipse/parabola/hyperbola/spline primitives. The GUI is highly customizable, and has dozens of translations.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://librecad.org/",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21152,24 +21209,25 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-10-17",
-   "tag": "v2.2.1.6"
+   "date": "2026-12-25",
+   "tag": "v2.2.1.7"
   },
   "repo": "LibreCAD/LibreCAD",
-  "stars": 6745,
+  "stars": 6756,
   "tree_truncated": false,
   "url": "https://github.com/LibreCAD/LibreCAD"
  },
  "librechat": {
   "archived": false,
-  "commits_year": 5148,
+  "branch": null,
+  "commits_year": 5665,
   "created": "2023-02-12",
   "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://librechat.ai/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-19",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21181,7 +21239,7 @@
   "people": 100,
   "release": null,
   "repo": "LibreChat-AI/LibreChat",
-  "stars": 48553,
+  "stars": 48606,
   "tree_truncated": false,
   "url": "https://github.com/LibreChat-AI/LibreChat"
  },
@@ -21191,7 +21249,7 @@
   "commits_year": 80,
   "created": "2019-02-07",
   "description": "LibreClinica is the community driven successor of OpenClinica. It is an open source clinical trial software for Electronic Data Capture (EDC) Clinical Data Management (CDM).",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://libreclinica.org",
   "host_licence": "LGPL-3.0",
   "language": "Java",
@@ -21221,10 +21279,11 @@
  },
  "libredesk": {
   "archived": false,
-  "commits_year": 2220,
+  "branch": null,
+  "commits_year": 2186,
   "created": "2024-05-12",
   "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://libredesk.io",
   "host_licence": "AGPL-3.0",
   "language": "Go",
@@ -21243,21 +21302,21 @@
    "tag": "v2.10.0"
   },
   "repo": "abhinavxd/libredesk",
-  "stars": 5717,
+  "stars": 5745,
   "tree_truncated": false,
   "url": "https://github.com/abhinavxd/libredesk"
  },
  "libreelec": {
   "archived": false,
   "branch": null,
-  "commits_year": 5204,
+  "commits_year": 5182,
   "created": "2016-03-13",
   "description": "Just enough OS for KODI",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://libreelec.tv",
   "host_licence": null,
   "language": "Makefile",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [],
   "paid_licences": [],
   "people": 100,
@@ -21266,7 +21325,7 @@
    "tag": "12.95.1"
   },
   "repo": "LibreELEC/LibreELEC.tv",
-  "stars": 2912,
+  "stars": 2914,
   "tree_truncated": false,
   "url": "https://github.com/LibreELEC/LibreELEC.tv"
  },
@@ -21276,7 +21335,7 @@
   "commits_year": 2,
   "created": "2019-12-01",
   "description": "🐢 🌎 📚 a community-owned language-learning platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://librelingo.app",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -21301,14 +21360,15 @@
  },
  "librenms": {
   "archived": false,
-  "commits_year": 2140,
+  "branch": null,
+  "commits_year": 2146,
   "created": "2013-10-28",
   "description": "Community-based GPL-licensed network monitoring system",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.librenms.org",
   "host_licence": "NOASSERTION",
   "language": "PHP",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21323,20 +21383,21 @@
    "tag": "26.12.2"
   },
   "repo": "librenms/librenms",
-  "stars": 5087,
+  "stars": 5093,
   "tree_truncated": false,
   "url": "https://github.com/librenms/librenms"
  },
  "libreoffice": {
   "archived": false,
+  "branch": null,
   "commits_year": 10695,
   "created": "2013-10-31",
   "description": "Read-only LibreOffice core repo - no pull request (use gerrit instead https://gerrit.libreoffice.org/) - don't download zip, use https://dev-www.libreoffice.org/bundles/  instead",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.libreoffice.org/",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -21358,7 +21419,7 @@
   "people": 100,
   "release": null,
   "repo": "LibreOffice/core",
-  "stars": 4836,
+  "stars": 4844,
   "tree_truncated": true,
   "url": "https://github.com/LibreOffice/core"
  },
@@ -21368,7 +21429,7 @@
   "commits_year": 175,
   "created": "2012-11-26",
   "description": "LibrePlan - Open Web Planning",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.libreplan.dev",
   "host_licence": "AGPL-3.0",
   "language": "Java",
@@ -21393,14 +21454,15 @@
  },
  "libresign": {
   "archived": false,
-  "commits_year": 11393,
+  "branch": null,
+  "commits_year": 11537,
   "created": "2020-08-25",
   "description": "Control how your documents get signed",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://libresign.coop",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -21421,14 +21483,15 @@
  },
  "libresprite": {
   "archived": false,
-  "commits_year": 134,
+  "branch": null,
+  "commits_year": 135,
   "created": "2016-08-31",
   "description": "Animated sprite editor & pixel art tool -- Fork of the last GPLv2 commit of Aseprite",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://libresprite.github.io/",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21437,13 +21500,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 74,
+  "people": 75,
   "release": {
    "date": "2026-10-02",
    "tag": "v1.3"
   },
   "repo": "LibreSprite/LibreSprite",
-  "stars": 9075,
+  "stars": 9103,
   "tree_truncated": false,
   "url": "https://github.com/LibreSprite/LibreSprite"
  },
@@ -21453,7 +21516,7 @@
   "commits_year": 158,
   "created": "2017-02-19",
   "description": "LibreTime: Radio Broadcast & Automation Platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://libretime.org",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
@@ -21478,10 +21541,11 @@
  },
  "libretranslate": {
   "archived": false,
+  "branch": null,
   "commits_year": 146,
   "created": "2020-12-19",
   "description": "Free and Open Source Machine Translation API. Self-hosted, offline capable and easy to setup.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://libretranslate.com",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -21500,7 +21564,7 @@
    "tag": "v1.11.0"
   },
   "repo": "LibreTranslate/LibreTranslate",
-  "stars": 18172,
+  "stars": 18206,
   "tree_truncated": false,
   "url": "https://github.com/LibreTranslate/LibreTranslate"
  },
@@ -21510,7 +21574,7 @@
   "commits_year": 63,
   "created": "2020-07-25",
   "description": "100kHz to 6GHz 2 port USB based VNA",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -21536,14 +21600,14 @@
  "lichess": {
   "archived": false,
   "branch": null,
-  "commits_year": 9986,
+  "commits_year": 9990,
   "created": "2012-02-21",
   "description": "♞ lichess.org: the forever free, adless and open source chess server ♞",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lichess.org",
   "host_licence": "AGPL-3.0",
   "language": "Scala",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21563,7 +21627,7 @@
    "tag": "v1.1.0"
   },
   "repo": "lichess-org/lila",
-  "stars": 19194,
+  "stars": 19198,
   "tree_truncated": false,
   "url": "https://github.com/lichess-org/lila"
  },
@@ -21573,7 +21637,7 @@
   "commits_year": 1178,
   "created": "2024-01-31",
   "description": "Lichtblick is an integrated visualization and diagnosis tool for robotics, available in your browser or as a desktop app on Linux, Windows, and macOS.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -21598,14 +21662,15 @@
  },
  "liftlog": {
   "archived": false,
-  "commits_year": 801,
+  "branch": null,
+  "commits_year": 797,
   "created": "2021-05-27",
   "description": "A cross platform app for tracking your lifts in the gym",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://liftlog.online",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-01",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21620,20 +21685,21 @@
    "tag": "4.27.2"
   },
   "repo": "LiamMorrow/LiftLog",
-  "stars": 629,
+  "stars": 631,
   "tree_truncated": false,
   "url": "https://github.com/LiamMorrow/LiftLog"
  },
  "lightcraft": {
   "archived": false,
-  "commits_year": 11825,
+  "branch": null,
+  "commits_year": 12538,
   "created": "2026-09-30",
   "description": "LightCraft: An open-source non-destructive photo editor written from scratch in pure Rust",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getartcraft.com/apps/lightcraft",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -21649,20 +21715,21 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-13",
-   "tag": "v0.23.0"
+   "date": "2026-12-25",
+   "tag": "v0.24.0"
   },
   "repo": "storytold/lightcraft",
-  "stars": 17199,
+  "stars": 17253,
   "tree_truncated": false,
   "url": "https://github.com/storytold/lightcraft"
  },
  "lightdash": {
   "archived": false,
-  "commits_year": 14713,
+  "branch": null,
+  "commits_year": 14680,
   "created": "2021-03-19",
   "description": "Agentic BI. Analytics at the speed of code ⚡️",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lightdash.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -21687,20 +21754,21 @@
    "tag": "3.554.0"
   },
   "repo": "lightdash/lightdash",
-  "stars": 6307,
+  "stars": 6308,
   "tree_truncated": false,
   "url": "https://github.com/lightdash/lightdash"
  },
  "limesurvey": {
   "archived": false,
-  "commits_year": 2333,
+  "branch": null,
+  "commits_year": 2335,
   "created": "2012-01-30",
   "description": "🔥 LimeSurvey – A powerful, open-source survey platform. A free alternative to SurveyMonkey, Typeform, Qualtrics, and Google Forms, making it simple to create online surveys and forms with unmatched flexibility. Download at https://community.limesurvey.org",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.limesurvey.org",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21712,7 +21780,7 @@
   "people": 100,
   "release": null,
   "repo": "LimeSurvey/LimeSurvey",
-  "stars": 3827,
+  "stars": 3831,
   "tree_truncated": false,
   "url": "https://github.com/LimeSurvey/LimeSurvey"
  },
@@ -21722,7 +21790,7 @@
   "commits_year": 114,
   "created": "2015-03-13",
   "description": "City Simulation Game",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -21766,7 +21834,7 @@
   "commits_year": 61,
   "created": "2016-12-05",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": null,
   "language": null,
@@ -21776,7 +21844,7 @@
   "people": 100,
   "release": null,
   "repo": "LineageOS/android",
-  "stars": 4826,
+  "stars": 4827,
   "tree_truncated": false,
   "url": "https://github.com/LineageOS/android"
  },
@@ -21786,7 +21854,7 @@
   "commits_year": 195,
   "created": "2021-06-10",
   "description": "The mouse and trackpad utility for Mac.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://linearmouse.app",
   "host_licence": "MIT",
   "language": "Swift",
@@ -21805,17 +21873,17 @@
    "tag": "v0.14.0"
   },
   "repo": "linearmouse/linearmouse",
-  "stars": 7379,
+  "stars": 7383,
   "tree_truncated": false,
   "url": "https://github.com/linearmouse/linearmouse"
  },
  "linguacafe": {
   "archived": false,
   "branch": "vue3",
-  "commits_year": 27,
+  "commits_year": 26,
   "created": "2022-09-20",
   "description": "LinguaCafe is a self-hosted software that helps language learners read foreign languages.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://simjanos-dev.github.io/LinguaCafeHome/",
   "host_licence": "GPL-3.0",
   "language": "Vue",
@@ -21834,7 +21902,7 @@
    "tag": "v0.14.1"
   },
   "repo": "simjanos-dev/LinguaCafe",
-  "stars": 1505,
+  "stars": 1506,
   "tree_truncated": false,
   "url": "https://github.com/simjanos-dev/LinguaCafe"
  },
@@ -21844,7 +21912,7 @@
   "commits_year": 210,
   "created": "2025-11-28",
   "description": "Open-source alternative to Branch.io, AppsFlyer OneLink, and Firebase Dynamic Links. Self-hosted deep linking engine with device detection, analytics, deferred deep linking, and smart routing.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.linkforty.com/getting-started/self-hosting",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -21869,10 +21937,11 @@
  },
  "linkstack": {
   "archived": false,
+  "branch": null,
   "commits_year": 30,
   "created": "2022-02-14",
   "description": "LinkStack - the ultimate solution for creating a personalized & professional profile page. Showcase all your important links in one place, forget the limitation of one link on social media. Set up your personal site on your own server with just a few clicks.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://linkstack.org",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
@@ -21891,21 +21960,21 @@
    "tag": "v4.8.8"
   },
   "repo": "LinkStackOrg/LinkStack",
-  "stars": 4000,
+  "stars": 4002,
   "tree_truncated": false,
   "url": "https://github.com/LinkStackOrg/LinkStack"
  },
  "linkwarden": {
   "archived": false,
   "branch": null,
-  "commits_year": 665,
+  "commits_year": 671,
   "created": "2022-04-09",
   "description": "⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://linkwarden.app",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -21920,17 +21989,17 @@
    "tag": "v2.18.0"
   },
   "repo": "linkwarden/linkwarden",
-  "stars": 20782,
+  "stars": 20848,
   "tree_truncated": false,
   "url": "https://github.com/linkwarden/linkwarden"
  },
  "linux-mint": {
   "archived": false,
   "branch": null,
-  "commits_year": 620,
+  "commits_year": 615,
   "created": "2011-12-20",
   "description": "A Linux desktop featuring a traditional layout, built from modern technology and introducing brand new innovative features. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "JavaScript",
@@ -21949,7 +22018,7 @@
    "tag": "master.lmde7"
   },
   "repo": "linuxmint/cinnamon",
-  "stars": 5699,
+  "stars": 5698,
   "tree_truncated": false,
   "url": "https://github.com/linuxmint/cinnamon"
  },
@@ -21959,7 +22028,7 @@
   "commits_year": 31,
   "created": "2015-01-08",
   "description": "Linux Show Player - Cue player designed for stage productions",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://linux-show-player.org",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -21985,14 +22054,14 @@
  "linuxcnc": {
   "archived": false,
   "branch": null,
-  "commits_year": 2875,
+  "commits_year": 2893,
   "created": "2012-03-08",
   "description": "LinuxCNC controls CNC machines. It can drive milling machines, lathes, 3d printers, laser cutters, plasma cutters, robot arms, hexapods, and more.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://linuxcnc.org/",
   "host_licence": "GPL-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -22012,20 +22081,21 @@
    "tag": "v2.10.0-pre2"
   },
   "repo": "LinuxCNC/linuxcnc",
-  "stars": 2587,
+  "stars": 2590,
   "tree_truncated": false,
   "url": "https://github.com/LinuxCNC/linuxcnc"
  },
  "listmonk": {
   "archived": false,
-  "commits_year": 576,
+  "branch": null,
+  "commits_year": 586,
   "created": "2019-06-26",
   "description": "High performance, self-hosted, newsletter and mailing list manager with a modern dashboard. Single binary app.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://listmonk.app",
   "host_licence": "AGPL-3.0",
   "language": "Go",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -22040,17 +22110,17 @@
    "tag": "v7.0.0-beta.3"
   },
   "repo": "knadh/listmonk",
-  "stars": 24824,
+  "stars": 24848,
   "tree_truncated": false,
   "url": "https://github.com/knadh/listmonk"
  },
  "livekit-agents": {
   "archived": false,
   "branch": null,
-  "commits_year": 2111,
+  "commits_year": 2107,
   "created": "2023-10-19",
   "description": "A framework for building realtime voice AI agents 🤖🎙️📹 ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.livekit.io/agents",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -22074,16 +22144,17 @@
    "tag": "livekit-agents@1.9.7"
   },
   "repo": "livekit/agents",
-  "stars": 16022,
+  "stars": 16044,
   "tree_truncated": false,
   "url": "https://github.com/livekit/agents"
  },
  "lively": {
   "archived": false,
+  "branch": null,
   "commits_year": 26,
   "created": "2019-08-08",
   "description": "Free and open-source software that allows users to set animated desktop wallpapers and screensavers powered by WinUI 3.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://livelywallpaper.net",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -22102,16 +22173,17 @@
    "tag": "v2.2.1.0"
   },
   "repo": "lively-community/lively",
-  "stars": 20579,
+  "stars": 20602,
   "tree_truncated": false,
   "url": "https://github.com/lively-community/lively"
  },
  "liveplay": {
   "archived": false,
+  "branch": null,
   "commits_year": 452,
   "created": "2025-10-31",
   "description": "A free, open-source audio playback system designed for live sound operators who need reliable, flexible cue management. Built with C++ for the audio core, and modern web technologies (Electron, Vue 3, Nuxt 3) for the UI, it runs on Windows, macOS, and Linux.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://tdoukinitsas.github.io/liveplay/",
   "host_licence": "AGPL-3.0",
   "language": "C++",
@@ -22136,10 +22208,11 @@
  },
  "lmms": {
   "archived": false,
+  "branch": null,
   "commits_year": 184,
   "created": "2014-01-09",
   "description": "Cross-platform music production software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lmms.io",
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -22158,16 +22231,17 @@
    "tag": "v1.2.2"
   },
   "repo": "LMMS/lmms",
-  "stars": 10872,
+  "stars": 10882,
   "tree_truncated": false,
   "url": "https://github.com/LMMS/lmms"
  },
  "local-upscale": {
   "archived": false,
+  "branch": null,
   "commits_year": 1080,
   "created": "2026-08-06",
   "description": "Free, open-source desktop app for offline AI image and video upscaling, denoising and restoration. Runs entirely on your machine: macOS (Metal), Windows and Linux. Tauri + Svelte host, PyTorch engine. Beta.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://localsr.com",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -22191,21 +22265,21 @@
    "tag": "v0.7.4-beta"
   },
   "repo": "HerRei/local-upscale",
-  "stars": 550,
+  "stars": 554,
   "tree_truncated": false,
   "url": "https://github.com/HerRei/local-upscale"
  },
  "localsend": {
   "archived": false,
   "branch": null,
-  "commits_year": 444,
+  "commits_year": 445,
   "created": "2022-12-16",
   "description": "An open-source cross-platform alternative to AirDrop",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://localsend.org",
   "host_licence": "Apache-2.0",
   "language": "Dart",
-  "last_commit": "2026-12-14",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -22220,7 +22294,7 @@
    "tag": "v1.19.1"
   },
   "repo": "localsend/localsend",
-  "stars": 106071,
+  "stars": 106333,
   "tree_truncated": false,
   "url": "https://github.com/localsend/localsend"
  },
@@ -22230,7 +22304,7 @@
   "commits_year": 558,
   "created": "2011-02-17",
   "description": "Write scalable load tests in plain Python 🚗💨",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://locust.cloud",
   "host_licence": "MIT",
   "language": "Python",
@@ -22249,20 +22323,21 @@
    "tag": "2.48.0"
   },
   "repo": "locustio/locust",
-  "stars": 28372,
+  "stars": 28376,
   "tree_truncated": false,
   "url": "https://github.com/locustio/locust"
  },
  "logchimp": {
   "archived": false,
-  "commits_year": 541,
+  "branch": null,
+  "commits_year": 557,
   "created": "2020-01-19",
   "description": "🔥 🔥 🔥 Open Source Canny, ProductBoard, UserJot Alternative. Track your customers feedback to build better products with LogChimp. ⭐️ Star to support our work!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://logchimp.app",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -22283,7 +22358,7 @@
    "tag": "v0.9.4"
   },
   "repo": "logchimp/logchimp",
-  "stars": 1140,
+  "stars": 1138,
   "tree_truncated": false,
   "url": "https://github.com/logchimp/logchimp"
  },
@@ -22293,7 +22368,7 @@
   "commits_year": 3,
   "created": "2022-07-03",
   "description": "24 channel, 100Msps logic analyzer hardware and software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -22318,14 +22393,15 @@
  },
  "logseq": {
   "archived": false,
-  "commits_year": 3847,
+  "branch": null,
+  "commits_year": 3812,
   "created": "2020-05-23",
   "description": "A privacy-first, open-source platform for knowledge management and collaboration. Download link:  http://github.com/logseq/logseq/releases. roadmap: https://logseq.io/p/NX4mc_ggEV",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://logseq.com",
   "host_licence": "AGPL-3.0",
   "language": "Clojure",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -22340,20 +22416,21 @@
    "tag": "2.0.4"
   },
   "repo": "logseq/logseq",
-  "stars": 46043,
+  "stars": 46068,
   "tree_truncated": false,
   "url": "https://github.com/logseq/logseq"
  },
  "logto": {
   "archived": false,
-  "commits_year": 1666,
+  "branch": null,
+  "commits_year": 1697,
   "created": "2021-06-19",
   "description": "🧑‍🚀 Authentication and authorization infrastructure for SaaS and AI apps, built on OIDC and OAuth 2.1 with multi-tenancy, SSO, and RBAC.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://logto.io",
   "host_licence": "MPL-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -22368,7 +22445,7 @@
    "tag": "v1.47.0"
   },
   "repo": "logto-io/logto",
-  "stars": 15077,
+  "stars": 15086,
   "tree_truncated": false,
   "url": "https://github.com/logto-io/logto"
  },
@@ -22378,7 +22455,7 @@
   "commits_year": 430,
   "created": "2016-05-24",
   "description": "An automated insulin delivery app for iOS, built on LoopKit",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://loopdocs.org",
   "host_licence": "NOASSERTION",
   "language": "Swift",
@@ -22397,20 +22474,21 @@
    "tag": "v3.4.4"
   },
   "repo": "LoopKit/Loop",
-  "stars": 1764,
+  "stars": 1765,
   "tree_truncated": false,
   "url": "https://github.com/LoopKit/Loop"
  },
  "loopcraft": {
   "archived": false,
-  "commits_year": 1861,
+  "branch": null,
+  "commits_year": 2024,
   "created": "2026-10-15",
   "description": "LoopCraft: An open-source music production studio and beat maker written from scratch in pure Rust",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getartcraft.com/apps/loopcraft",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -22424,10 +22502,10 @@
    }
   ],
   "paid_licences": [],
-  "people": 17,
+  "people": 19,
   "release": null,
   "repo": "storytold/loopcraft",
-  "stars": 372,
+  "stars": 396,
   "tree_truncated": false,
   "url": "https://github.com/storytold/loopcraft"
  },
@@ -22437,7 +22515,7 @@
   "commits_year": 282,
   "created": "2019-04-15",
   "description": "LoopStructural is an open-source 3D structural geological modelling library. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
@@ -22456,21 +22534,21 @@
    "tag": "v1.13.0"
   },
   "repo": "Loop3D/LoopStructural",
-  "stars": 311,
+  "stars": 312,
   "tree_truncated": false,
   "url": "https://github.com/Loop3D/LoopStructural"
  },
  "lore": {
   "archived": false,
   "branch": null,
-  "commits_year": 1686,
+  "commits_year": 1693,
   "created": "2026-05-21",
   "description": "Lore is a next-generation, open source version control system",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lore.org",
   "host_licence": "MIT",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -22485,7 +22563,7 @@
    "tag": "v0.16.0"
   },
   "repo": "EpicGames/lore",
-  "stars": 9546,
+  "stars": 9555,
   "tree_truncated": false,
   "url": "https://github.com/EpicGames/lore"
  },
@@ -22495,7 +22573,7 @@
   "commits_year": 5,
   "created": "2025-11-05",
   "description": "An open-source web-based animation editor for creating and editing Lottie animations. Import SVGs, create keyframe animations, edit existing Lottie files, and export to JSON format.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -22517,10 +22595,11 @@
  },
  "lowcoder": {
   "archived": false,
-  "commits_year": 965,
+  "branch": null,
+  "commits_year": 963,
   "created": "2023-04-19",
   "description": "🔥 🔥 🔥 The Open Source Retool, Tooljet and Appsmith Alternative",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.lowcoder.cloud/",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -22539,7 +22618,7 @@
    "tag": "3.0.2"
   },
   "repo": "lowcoder-org/lowcoder",
-  "stars": 1630,
+  "stars": 1633,
   "tree_truncated": false,
   "url": "https://github.com/lowcoder-org/lowcoder"
  },
@@ -22549,7 +22628,7 @@
   "commits_year": 142,
   "created": "2018-07-11",
   "description": "Linux Studio Plugins Project",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lsp-plug.in/",
   "host_licence": "LGPL-3.0",
   "language": "Makefile",
@@ -22573,17 +22652,17 @@
    "tag": "1.2.38"
   },
   "repo": "lsp-plugins/lsp-plugins",
-  "stars": 923,
+  "stars": 926,
   "tree_truncated": false,
   "url": "https://github.com/lsp-plugins/lsp-plugins"
  },
  "luanti": {
   "archived": false,
   "branch": null,
-  "commits_year": 825,
+  "commits_year": 821,
   "created": "2011-08-07",
   "description": "Luanti (formerly Minetest) is an open source voxel game-creation platform with easy modding and game creation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.luanti.org/",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -22607,21 +22686,21 @@
    "tag": "5.18.1"
   },
   "repo": "luanti-org/luanti",
-  "stars": 14018,
+  "stars": 14023,
   "tree_truncated": false,
   "url": "https://github.com/luanti-org/luanti"
  },
  "lucide": {
   "archived": false,
   "branch": null,
-  "commits_year": 988,
+  "commits_year": 989,
   "created": "2020-06-08",
   "description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lucide.dev",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -22636,7 +22715,7 @@
    "tag": "1.96.0"
   },
   "repo": "lucide-icons/lucide",
-  "stars": 26729,
+  "stars": 26762,
   "tree_truncated": false,
   "url": "https://github.com/lucide-icons/lucide"
  },
@@ -22646,7 +22725,7 @@
   "commits_year": 0,
   "created": "2021-04-20",
   "description": "Arduino/ESP32 based DIY VR Haptic gloves. Compatible with SteamVR via OpenGloves.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C++",
@@ -22672,7 +22751,7 @@
   "commits_year": 3,
   "created": "2026-10-15",
   "description": "Open-source noise cancellation for your meetings. A Krisp alternative for macOS.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Rust",
@@ -22697,10 +22776,11 @@
  },
  "lulu": {
   "archived": false,
+  "branch": null,
   "commits_year": 143,
   "created": "2017-09-10",
   "description": "LuLu is the free open-source macOS firewall",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://objective-see.org/products/lulu.html",
   "host_licence": "GPL-3.0",
   "language": "Objective-C",
@@ -22719,7 +22799,7 @@
    "tag": "v4.6.0"
   },
   "repo": "objective-see/LuLu",
-  "stars": 13941,
+  "stars": 13953,
   "tree_truncated": false,
   "url": "https://github.com/objective-see/LuLu"
  },
@@ -22729,7 +22809,7 @@
   "commits_year": 30,
   "created": "2020-04-22",
   "description": "The LumenPnP is an open source pick and place machine.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "HTML",
@@ -22748,7 +22828,7 @@
    "tag": "v4.2.0"
   },
   "repo": "opulo-inc/lumenpnp",
-  "stars": 3807,
+  "stars": 3809,
   "tree_truncated": false,
   "url": "https://github.com/opulo-inc/lumenpnp"
  },
@@ -22758,7 +22838,7 @@
   "commits_year": 59,
   "created": "2026-10-23",
   "description": "Open-source creator & editor for Lottie and dotLottie animations — state machines, GPU canvas, GIF/WebP/WebM export, MCP server for AI agents. Web + desktop (Tauri, Rust).",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Rust",
@@ -22783,10 +22863,11 @@
  },
  "lumi": {
   "archived": false,
+  "branch": null,
   "commits_year": 18,
   "created": "2020-01-30",
   "description": "Lumi is a Desktop App that offers a collection of tools to create, edit and share digital content with your class.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://Lumi.education",
   "host_licence": null,
   "language": "JavaScript",
@@ -22806,14 +22887,14 @@
  "lutris": {
   "archived": false,
   "branch": null,
-  "commits_year": 1210,
+  "commits_year": 1224,
   "created": "2013-10-08",
   "description": "Lutris desktop client",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lutris.net",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -22834,10 +22915,11 @@
  },
  "luxcore": {
   "archived": false,
+  "branch": null,
   "commits_year": 652,
   "created": "2017-11-22",
   "description": "LuxCore source repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "C++",
@@ -22856,7 +22938,7 @@
    "tag": "wheels-v2.11.2"
   },
   "repo": "LuxCoreRender/LuxCore",
-  "stars": 1363,
+  "stars": 1373,
   "tree_truncated": false,
   "url": "https://github.com/LuxCoreRender/LuxCore"
  },
@@ -22866,7 +22948,7 @@
   "commits_year": 637,
   "created": "2012-05-08",
   "description": "Server for Squeezebox and compatible players. This server is also called Lyrion Music Server.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://lyrion.org",
   "host_licence": "NOASSERTION",
   "language": "Perl",
@@ -22882,16 +22964,17 @@
   "people": 100,
   "release": null,
   "repo": "LMS-Community/slimserver",
-  "stars": 1847,
+  "stars": 1849,
   "tree_truncated": false,
   "url": "https://github.com/LMS-Community/slimserver"
  },
  "maccy": {
   "archived": false,
+  "branch": null,
   "commits_year": 195,
   "created": "2018-01-31",
   "description": "Lightweight clipboard manager for macOS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://maccy.app",
   "host_licence": "MIT",
   "language": "Swift",
@@ -22910,7 +22993,7 @@
    "tag": "2.8.0"
   },
   "repo": "p0deje/Maccy",
-  "stars": 22781,
+  "stars": 22789,
   "tree_truncated": false,
   "url": "https://github.com/p0deje/Maccy"
  },
@@ -22920,7 +23003,7 @@
   "commits_year": 12144,
   "created": "2025-11-08",
   "description": "Macro is a unified workspace for teams: email, chat, docs, tasks, agents, calls, and CRM — @-linked together with shared AI memory.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://macro.com",
   "host_licence": "AGPL-3.0",
   "language": "Rust",
@@ -22939,16 +23022,17 @@
    "tag": "v2026.12.18.0"
   },
   "repo": "macro-inc/macro",
-  "stars": 7178,
+  "stars": 7210,
   "tree_truncated": true,
   "url": "https://github.com/macro-inc/macro"
  },
  "macsai": {
   "archived": false,
+  "branch": null,
   "commits_year": 274,
   "created": "2026-05-27",
   "description": "Mac Sai: the open-source Mac cleaner, optimizer, and malware scanner. A free, Apple-notarized alternative to CleanMyMac, built with Swift 6 and SwiftUI.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://github.com/iliyami/MacSai",
   "host_licence": "BSD-3-Clause",
   "language": "Swift",
@@ -22967,7 +23051,7 @@
    "tag": "v1.33.1"
   },
   "repo": "iliyami/MacSai",
-  "stars": 2321,
+  "stars": 2331,
   "tree_truncated": false,
   "url": "https://github.com/iliyami/MacSai"
  },
@@ -22977,7 +23061,7 @@
   "commits_year": 18,
   "created": "2026-08-17",
   "description": "Free, open-source VueScan alternative for macOS — native SwiftUI scanner app for USB, AirScan/eSCL and Image Capture scanners",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://hassanniazi.github.io/MacScannerX/",
   "host_licence": "Apache-2.0",
   "language": "Swift",
@@ -23003,10 +23087,10 @@
  "magic-vlsi": {
   "archived": false,
   "branch": null,
-  "commits_year": 456,
+  "commits_year": 453,
   "created": "2019-03-26",
   "description": "Magic VLSI Layout Tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C",
@@ -23032,10 +23116,10 @@
  "magistrala": {
   "archived": false,
   "branch": null,
-  "commits_year": 267,
+  "commits_year": 266,
   "created": "2015-07-06",
   "description": "IoT Platform Framework",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.absmach.eu/products/magistrala",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -23061,14 +23145,14 @@
  "mail-archiver": {
   "archived": false,
   "branch": null,
-  "commits_year": 823,
+  "commits_year": 835,
   "created": "2025-05-06",
   "description": "Mail-Archiver is a web application for archiving, searching, and exporting emails from multiple accounts. Featuring folder sync, attachment support, mailbox migration  and a dashboard.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C#",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -23083,16 +23167,17 @@
    "tag": "2612.1"
   },
   "repo": "s1t5/mail-archiver",
-  "stars": 2371,
+  "stars": 2372,
   "tree_truncated": false,
   "url": "https://github.com/s1t5/mail-archiver"
  },
  "mailcow": {
   "archived": false,
+  "branch": null,
   "commits_year": 572,
   "created": "2016-12-09",
   "description": "mailcow: dockerized - 🐮 + 🐋 = 💕",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mailcow.email",
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -23111,20 +23196,21 @@
    "tag": "2026-12a"
   },
   "repo": "mailcow/mailcow-dockerized",
-  "stars": 13978,
+  "stars": 13983,
   "tree_truncated": false,
   "url": "https://github.com/mailcow/mailcow-dockerized"
  },
  "mailcraft": {
   "archived": false,
-  "commits_year": 7946,
+  "branch": null,
+  "commits_year": 8118,
   "created": "2026-10-12",
   "description": "MailCraft: an open-source, clean-room mail, calendar and contacts program in pure Rust, for Microsoft 365, Outlook.com and IMAP. Public beta.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mailcraft.work",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -23144,16 +23230,17 @@
    "tag": "v0.19.0"
   },
   "repo": "UCSLabs/mailcraft",
-  "stars": 1280,
+  "stars": 1293,
   "tree_truncated": false,
   "url": "https://github.com/UCSLabs/mailcraft"
  },
  "mailspring": {
   "archived": false,
-  "commits_year": 940,
+  "branch": null,
+  "commits_year": 939,
   "created": "2016-10-13",
   "description": ":love_letter: A beautiful, fast and fully open source mail client for Mac, Windows and Linux.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getmailspring.com/",
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -23172,21 +23259,21 @@
    "tag": "2.0.3"
   },
   "repo": "Foundry376/Mailspring",
-  "stars": 18143,
+  "stars": 18147,
   "tree_truncated": false,
   "url": "https://github.com/Foundry376/Mailspring"
  },
  "mainsail": {
   "archived": false,
   "branch": null,
-  "commits_year": 324,
+  "commits_year": 328,
   "created": "2020-02-16",
   "description": "Mainsail is the popular web interface for managing and controlling 3D printers with Klipper.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.mainsail.xyz",
   "host_licence": "GPL-3.0",
   "language": "Vue",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -23201,7 +23288,7 @@
    "tag": "v2.20.0"
   },
   "repo": "mainsail-crew/mainsail",
-  "stars": 2271,
+  "stars": 2272,
   "tree_truncated": false,
   "url": "https://github.com/mainsail-crew/mainsail"
  },
@@ -23211,7 +23298,7 @@
   "commits_year": 172,
   "created": "2016-03-10",
   "description": "A Blocks / JavaScript code editor for the micro:bit built on Microsoft MakeCode",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://makecode.microbit.org",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -23237,7 +23324,7 @@
   "commits_year": 0,
   "created": "2017-04-05",
   "description": "This is the main repository for the MakeHuman application as such.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.makehumancommunity.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -23266,7 +23353,7 @@
    "tag": "v1.3.0"
   },
   "repo": "makehumancommunity/makehuman",
-  "stars": 1724,
+  "stars": 1730,
   "tree_truncated": false,
   "url": "https://github.com/makehumancommunity/makehuman"
  },
@@ -23276,7 +23363,7 @@
   "commits_year": 14,
   "created": "2026-08-13",
   "description": "Manara is an open-source Data Loss Prevention (DLP) and Data Security Posture Management (DSPM) platform that provides security, IT, and DevOps teams with real-time data discovery, continuous classification, and automated leak prevention across endpoints, cloud storage, and SaaS applications through a unified web console.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Go",
@@ -23298,14 +23385,15 @@
  },
  "manifold": {
   "archived": false,
-  "commits_year": 541,
+  "branch": null,
+  "commits_year": 566,
   "created": "2019-02-27",
   "description": "Geometry library for topological robustness",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -23320,16 +23408,17 @@
    "tag": "v4.0.0"
   },
   "repo": "elalish/manifold",
-  "stars": 2545,
+  "stars": 2551,
   "tree_truncated": false,
   "url": "https://github.com/elalish/manifold"
  },
  "manuskript": {
   "archived": false,
+  "branch": null,
   "commits_year": 47,
   "created": "2015-06-22",
   "description": "A open-source tool for writers",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.theologeek.ch/manuskript",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -23348,21 +23437,21 @@
    "tag": "0.17.0"
   },
   "repo": "olivierkes/manuskript",
-  "stars": 2515,
+  "stars": 2514,
   "tree_truncated": false,
   "url": "https://github.com/olivierkes/manuskript"
  },
  "manyfold": {
   "archived": false,
   "branch": null,
-  "commits_year": 5312,
+  "commits_year": 5302,
   "created": "2021-02-05",
   "description": "A self-hosted digital asset manager for 3d print files.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://manyfold.app",
   "host_licence": "AGPL-3.0",
   "language": "Ruby",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -23377,20 +23466,21 @@
    "tag": "v0.156.0"
   },
   "repo": "manyfold3d/manyfold",
-  "stars": 2305,
+  "stars": 2306,
   "tree_truncated": false,
   "url": "https://github.com/manyfold3d/manyfold"
  },
  "maplibre": {
   "archived": false,
-  "commits_year": 1698,
+  "branch": null,
+  "commits_year": 1704,
   "created": "2020-12-08",
   "description": "MapLibre GL JS - Interactive vector tile maps in the browser",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://maplibre.org/maplibre-gl-js/docs/",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -23405,7 +23495,7 @@
    "tag": "v6.23.1"
   },
   "repo": "maplibre/maplibre-gl-js",
-  "stars": 12398,
+  "stars": 12414,
   "tree_truncated": false,
   "url": "https://github.com/maplibre/maplibre-gl-js"
  },
@@ -23415,7 +23505,7 @@
   "commits_year": 557,
   "created": "2013-11-11",
   "description": "Open source video mapping software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://mapmapteam.github.io",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -23431,21 +23521,21 @@
   "people": 19,
   "release": null,
   "repo": "mapmapteam/mapmap",
-  "stars": 745,
+  "stars": 747,
   "tree_truncated": false,
   "url": "https://github.com/mapmapteam/mapmap"
  },
  "maptool": {
   "archived": false,
   "branch": null,
-  "commits_year": 1003,
+  "commits_year": 1007,
   "created": "2014-10-21",
   "description": "Virtual Tabletop for playing roleplaying games with remote players or face to face.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://rptools.net",
   "host_licence": "AGPL-3.0",
   "language": "Java",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -23460,21 +23550,21 @@
    "tag": "1.18.9"
   },
   "repo": "RPTools/maptool",
-  "stars": 946,
+  "stars": 947,
   "tree_truncated": false,
   "url": "https://github.com/RPTools/maptool"
  },
  "marble": {
   "archived": false,
   "branch": null,
-  "commits_year": 146,
+  "commits_year": 145,
   "created": "2015-09-18",
   "description": "Virtual Globe and World Atlas that you can use to learn more about the Earth",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://invent.kde.org/education/marble",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -23527,14 +23617,14 @@
  "marlin": {
   "archived": false,
   "branch": null,
-  "commits_year": 974,
+  "commits_year": 1008,
   "created": "2011-08-13",
   "description": "Marlin is a firmware for RepRap 3D printers optimized for both 8 and 32 bit microcontrollers.  Marlin supports all common platforms.   Many commercial 3D printers come with Marlin installed.  Check with your vendor if you need source code for your specific machine.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://marlinfw.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -23549,17 +23639,17 @@
    "tag": "2.1.3"
   },
   "repo": "MarlinFirmware/Marlin",
-  "stars": 17715,
+  "stars": 17716,
   "tree_truncated": false,
   "url": "https://github.com/MarlinFirmware/Marlin"
  },
  "matecat": {
   "archived": false,
   "branch": null,
-  "commits_year": 3862,
+  "commits_year": 3860,
   "created": "2014-12-22",
   "description": "MateCat is an AI driven translation tool for language industry professionals. Matecat makes machine translation post-editing and project outsourcing easy.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.matecat.com",
   "host_licence": "LGPL-3.0",
   "language": "PHP",
@@ -23584,14 +23674,15 @@
  },
  "material-maker": {
   "archived": false,
-  "commits_year": 738,
+  "branch": null,
+  "commits_year": 771,
   "created": "2018-07-22",
   "description": "A procedural textures authoring and 3D model painting tool based on the Godot game engine",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "GDScript",
-  "last_commit": "2026-12-05",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -23600,26 +23691,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 39,
+  "people": 40,
   "release": {
    "date": "2026-10-25",
    "tag": "1.8"
   },
   "repo": "RodZill4/material-maker",
-  "stars": 6664,
+  "stars": 6705,
   "tree_truncated": false,
   "url": "https://github.com/RodZill4/material-maker"
  },
  "materialcraft": {
   "archived": false,
-  "commits_year": 2097,
+  "branch": null,
+  "commits_year": 2098,
   "created": "2026-11-01",
   "description": "MaterialCraft: An open-source, node-based material designer written from scratch in pure Rust",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://getartcraft.com/apps/materialcraft",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -23639,16 +23731,17 @@
    "tag": "v0.5.0"
   },
   "repo": "storytold/materialcraft",
-  "stars": 602,
+  "stars": 608,
   "tree_truncated": false,
   "url": "https://github.com/storytold/materialcraft"
  },
  "matomo": {
   "archived": false,
-  "commits_year": 1192,
+  "branch": null,
+  "commits_year": 1191,
   "created": "2011-03-30",
   "description": "Empowering People Ethically 🚀 — Matomo is hiring! Join us → https://matomo.org/jobs Matomo is the leading open-source alternative to Google Analytics, giving you complete control and built-in privacy. Easily collect, visualise, and analyse data from websites & apps. Star us on GitHub ⭐️  – Pull Requests welcome! ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://matomo.org/",
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -23667,7 +23760,7 @@
    "tag": "6.0.1"
   },
   "repo": "matomo-org/matomo",
-  "stars": 22115,
+  "stars": 22125,
   "tree_truncated": false,
   "url": "https://github.com/matomo-org/matomo"
  },
@@ -23677,7 +23770,7 @@
   "commits_year": 179,
   "created": "2015-01-22",
   "description": "An open source multi-modality radiation treatment planning sytem developed by e0404 @ DKFZ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.matRad.org",
   "host_licence": "NOASSERTION",
   "language": "MATLAB",
@@ -23706,7 +23799,7 @@
   "commits_year": 589,
   "created": "2015-07-28",
   "description": "Multi-Agent Transport Simulation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "www.matsim.org",
   "host_licence": null,
   "language": "Java",
@@ -23726,14 +23819,14 @@
  "matterbridge": {
   "archived": false,
   "branch": null,
-  "commits_year": 54,
+  "commits_year": 55,
   "created": "2024-02-22",
   "description": "Matterbridge plugin manager for Matter",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://github.com/Luligu/matterbridge/blob/main/README.md",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-18",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -23744,8 +23837,8 @@
   "paid_licences": [],
   "people": 4,
   "release": {
-   "date": "2026-12-18",
-   "tag": "3.11.8"
+   "date": "2026-12-25",
+   "tag": "3.11.9"
   },
   "repo": "Luligu/matterbridge",
   "stars": 1030,
@@ -23754,14 +23847,15 @@
  },
  "mattermost": {
   "archived": false,
-  "commits_year": 2796,
+  "branch": null,
+  "commits_year": 2798,
   "created": "2015-06-15",
   "description": "Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mattermost.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "mixed",
@@ -23783,20 +23877,21 @@
   ],
   "people": 100,
   "release": {
-   "date": "2026-12-16",
-   "tag": "v12.2.1"
+   "date": "2026-12-24",
+   "tag": "v11.7.18"
   },
   "repo": "mattermost/mattermost",
-  "stars": 39943,
+  "stars": 39951,
   "tree_truncated": false,
   "url": "https://github.com/mattermost/mattermost"
  },
  "mautic": {
   "archived": false,
-  "commits_year": 11735,
+  "branch": null,
+  "commits_year": 11789,
   "created": "2013-08-19",
   "description": "Mautic: Open Source Marketing Automation Software.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.mautic.org",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -23815,20 +23910,21 @@
    "tag": "7.3.0"
   },
   "repo": "mautic/mautic",
-  "stars": 11276,
+  "stars": 11283,
   "tree_truncated": false,
   "url": "https://github.com/mautic/mautic"
  },
  "mealie": {
   "archived": false,
-  "commits_year": 1819,
+  "branch": null,
+  "commits_year": 1833,
   "created": "2020-12-07",
   "description": "Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and mealie will automatically import the relevant data or add a family recipe with the UI editor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://docs.mealie.io",
   "host_licence": "AGPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -23843,7 +23939,7 @@
    "tag": "v3.33.0"
   },
   "repo": "mealie-recipes/mealie",
-  "stars": 14255,
+  "stars": 14281,
   "tree_truncated": false,
   "url": "https://github.com/mealie-recipes/mealie"
  },
@@ -23853,7 +23949,7 @@
   "commits_year": 83,
   "created": "2026-11-19",
   "description": "Local, private grammar checker for macOS. An open-source LLM runs on your Mac.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meboki.com/",
   "host_licence": "GPL-3.0",
   "language": "Swift",
@@ -23872,7 +23968,7 @@
    "tag": "v1.0.14"
   },
   "repo": "mebokihq/meboki",
-  "stars": 86,
+  "stars": 87,
   "tree_truncated": false,
   "url": "https://github.com/mebokihq/meboki"
  },
@@ -23882,7 +23978,7 @@
   "commits_year": 438,
   "created": "2022-05-18",
   "description": "Code that drives the public web-based tools for the Media Cloud Online News Archive and Directory.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://search.mediacloud.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -23904,14 +24000,15 @@
  },
  "mediacms": {
   "archived": false,
-  "commits_year": 149,
+  "branch": null,
+  "commits_year": 146,
   "created": "2020-12-15",
   "description": "MediaCMS is a modern, fully featured open source video and media CMS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mediacms.io",
   "host_licence": "AGPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-17",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -23922,21 +24019,21 @@
   "paid_licences": [],
   "people": 56,
   "release": {
-   "date": "2026-12-17",
-   "tag": "v9.10.2"
+   "date": "2026-12-24",
+   "tag": "v9.10.3"
   },
   "repo": "mediacms-io/mediacms",
-  "stars": 5218,
+  "stars": 5220,
   "tree_truncated": false,
   "url": "https://github.com/mediacms-io/mediacms"
  },
  "mediamtx": {
   "archived": false,
   "branch": null,
-  "commits_year": 926,
+  "commits_year": 918,
   "created": "2019-12-28",
   "description": "Ready-to-use Media-over-QUIC / SRT / WebRTC / RTSP / RTMP / LL-HLS / MPEG-TS / RTP live media server and media proxy that allows to read, publish, proxy, record and playback real-time video and audio streams.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mediamtx.org",
   "host_licence": "MIT",
   "language": "Go",
@@ -23955,21 +24052,21 @@
    "tag": "v1.23.0"
   },
   "repo": "bluenviron/mediamtx",
-  "stars": 21002,
+  "stars": 21009,
   "tree_truncated": false,
   "url": "https://github.com/bluenviron/mediamtx"
  },
  "mediawiki": {
   "archived": false,
   "branch": null,
-  "commits_year": 4086,
+  "commits_year": 4082,
   "created": "2012-11-01",
   "description": "🌻 The collaborative editing software that runs Wikipedia. Mirror from https://gerrit.wikimedia.org/g/mediawiki/core. See https://mediawiki.org/wiki/Developer_access for contributing.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.mediawiki.org",
   "host_licence": "NOASSERTION",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -23981,16 +24078,17 @@
   "people": 100,
   "release": null,
   "repo": "wikimedia/mediawiki",
-  "stars": 5271,
+  "stars": 5272,
   "tree_truncated": false,
   "url": "https://github.com/wikimedia/mediawiki"
  },
  "medito": {
   "archived": false,
-  "commits_year": 1104,
+  "branch": null,
+  "commits_year": 1103,
   "created": "2021-02-28",
   "description": "The Medito app is a 100% free meditation app built with flutter. The app is available on Android and iOS.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "Dart",
@@ -24009,20 +24107,21 @@
    "tag": "v2.0.48"
   },
   "repo": "meditohq/medito-app",
-  "stars": 1360,
+  "stars": 1361,
   "tree_truncated": false,
   "url": "https://github.com/meditohq/medito-app"
  },
  "medusa": {
   "archived": false,
-  "commits_year": 2333,
+  "branch": null,
+  "commits_year": 2363,
   "created": "2020-01-18",
   "description": "The world's most flexible commerce platform for agents and developers",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://medusajs.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "mixed",
@@ -24039,21 +24138,21 @@
   ],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v2.25.3"
+   "date": "2026-12-25",
+   "tag": "v2.25.5"
   },
   "repo": "medusajs/medusa",
-  "stars": 37869,
+  "stars": 37896,
   "tree_truncated": false,
   "url": "https://github.com/medusajs/medusa"
  },
  "meep": {
   "archived": false,
   "branch": null,
-  "commits_year": 186,
+  "commits_year": 185,
   "created": "2014-03-28",
   "description": "free finite-difference time-domain (FDTD) software for electromagnetic simulations",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -24077,16 +24176,17 @@
    "tag": "v1.36.0"
   },
   "repo": "NanoComp/meep",
-  "stars": 1886,
+  "stars": 1896,
   "tree_truncated": false,
   "url": "https://github.com/NanoComp/meep"
  },
  "meerk40t": {
   "archived": false,
+  "branch": null,
   "commits_year": 472,
   "created": "2019-07-20",
   "description": "Hackable Laser software for K40 / GRBL / Fibre Lasers",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
@@ -24105,20 +24205,21 @@
    "tag": "0.9.8100"
   },
   "repo": "meerk40t/meerk40t",
-  "stars": 465,
+  "stars": 464,
   "tree_truncated": false,
   "url": "https://github.com/meerk40t/meerk40t"
  },
  "meetily": {
   "archived": false,
-  "commits_year": 345,
+  "branch": null,
+  "commits_year": 347,
   "created": "2024-12-26",
   "description": "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://meetily.ai",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meetily.ai",
   "host_licence": "MIT",
   "language": "Rust",
-  "last_commit": "2026-12-17",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24133,16 +24234,17 @@
    "tag": "v0.5.1"
   },
   "repo": "Zackriya-Solutions/meetily",
-  "stars": 33672,
+  "stars": 33727,
   "tree_truncated": false,
   "url": "https://github.com/Zackriya-Solutions/meetily"
  },
  "meilisearch": {
   "archived": false,
+  "branch": null,
   "commits_year": 1946,
   "created": "2018-04-23",
   "description": "A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.meilisearch.com",
   "host_licence": "NOASSERTION",
   "language": "Rust",
@@ -24177,16 +24279,17 @@
    "tag": "v1.60.2"
   },
   "repo": "meilisearch/meilisearch",
-  "stars": 60309,
+  "stars": 60325,
   "tree_truncated": false,
   "url": "https://github.com/meilisearch/meilisearch"
  },
  "meld": {
   "archived": false,
+  "branch": null,
   "commits_year": 367,
   "created": "2012-06-03",
   "description": "Read-only mirror of https://gitlab.gnome.org/GNOME/meld",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://gitlab.gnome.org/GNOME/meld",
   "host_licence": "GPL-2.0",
   "language": "Python",
@@ -24202,16 +24305,17 @@
   "people": 100,
   "release": null,
   "repo": "GNOME/meld",
-  "stars": 1381,
+  "stars": 1382,
   "tree_truncated": false,
   "url": "https://github.com/GNOME/meld"
  },
  "meltano": {
   "archived": false,
-  "commits_year": 711,
+  "branch": null,
+  "commits_year": 713,
   "created": "2021-06-21",
   "description": "Meltano: the declarative code-first data integration engine that powers your wildest data and ML-powered product ideas. Say goodbye to writing, maintaining, and scaling your own API integrations.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meltano.com/",
   "host_licence": "MIT",
   "language": "Python",
@@ -24230,21 +24334,21 @@
    "tag": "v4.5.0"
   },
   "repo": "meltano/meltano",
-  "stars": 2706,
+  "stars": 2707,
   "tree_truncated": false,
   "url": "https://github.com/meltano/meltano"
  },
  "mentraos": {
   "archived": false,
   "branch": null,
-  "commits_year": 14673,
+  "commits_year": 14666,
   "created": "2023-08-12",
   "description": "MentraOS is the leading smart glasses OS. See live captions, stream your view, talk to AI, and capture photos hands-free on compatible glasses.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://Mentraglass.com",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24259,7 +24363,7 @@
    "tag": "mentra-v3.5.0"
   },
   "repo": "Mentra-Community/MentraOS",
-  "stars": 2502,
+  "stars": 2504,
   "tree_truncated": false,
   "url": "https://github.com/Mentra-Community/MentraOS"
  },
@@ -24269,7 +24373,7 @@
   "commits_year": 1233,
   "created": "2024-04-23",
   "description": "The complete open source platform to run your entire marketplace. Storefront, vendor panel, admin console, and integrations in one enterprise-grade platform you own.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.mercurjs.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -24295,14 +24399,14 @@
  "mesa": {
   "archived": false,
   "branch": null,
-  "commits_year": 920,
+  "commits_year": 932,
   "created": "2014-09-19",
   "description": "Mesa is an open-source Python library for agent-based modeling, ideal for simulating complex systems and exploring emergent behaviors.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mesa.readthedocs.io",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24317,20 +24421,21 @@
    "tag": "v3.5.5"
   },
   "repo": "mesa/mesa",
-  "stars": 4033,
+  "stars": 4036,
   "tree_truncated": false,
   "url": "https://github.com/mesa/mesa"
  },
  "mesh-repair-mcp": {
   "archived": false,
-  "commits_year": 81,
+  "branch": null,
+  "commits_year": 102,
   "created": "2026-11-28",
-  "description": "Verify CAD exports and repair 3D meshes with a local MCP server, CLI or Python. Check STL geometry and dimensions, preview fixes on copies, and recheck the exported file. Supports Blender and OBJ workflows.",
-  "fetched": "2026-12-24",
+  "description": "A verification and repair layer for AI-generated 3D geometry. Check CAD exports against drawing tolerances, repair mesh defects on a copy, and verify the saved file locally via MCP, CLI, or Python.",
+  "fetched": "2026-12-26",
   "homepage": "https://liamding.cc/mesh-repair-mcp/",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -24341,25 +24446,25 @@
   "paid_licences": [],
   "people": 1,
   "release": {
-   "date": "2026-12-24",
-   "tag": "v0.7.1"
+   "date": "2026-12-25",
+   "tag": "v0.8.1"
   },
   "repo": "alphadl/mesh-repair-mcp",
-  "stars": 197,
+  "stars": 204,
   "tree_truncated": false,
   "url": "https://github.com/alphadl/mesh-repair-mcp"
  },
  "mesh2cad": {
   "archived": false,
   "branch": null,
-  "commits_year": 197,
+  "commits_year": 209,
   "created": "2026-10-13",
   "description": "Convert STL/OBJ/PLY meshes into editable CAD (STEP + parametric CadQuery/OpenSCAD/FreeCAD) with primitive fitting. CLI + MCP server",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24374,20 +24479,21 @@
    "tag": "v0.43.0"
   },
   "repo": "emirmrkaljevic/mesh2cad",
-  "stars": 198,
+  "stars": 199,
   "tree_truncated": false,
   "url": "https://github.com/emirmrkaljevic/mesh2cad"
  },
  "meshcentral": {
   "archived": false,
-  "commits_year": 625,
+  "branch": null,
+  "commits_year": 623,
   "created": "2017-08-28",
   "description": "A complete web-based remote monitoring and management web site. Once setup you can install agents and perform remote desktop session to devices on the local network or over the Internet.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meshcentral.com",
   "host_licence": "Apache-2.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24402,17 +24508,17 @@
    "tag": "1.3.3"
   },
   "repo": "Ylianst/MeshCentral",
-  "stars": 7959,
+  "stars": 7975,
   "tree_truncated": false,
   "url": "https://github.com/Ylianst/MeshCentral"
  },
  "meshcore": {
   "archived": false,
   "branch": null,
-  "commits_year": 1829,
+  "commits_year": 1825,
   "created": "2025-01-19",
   "description": "A new lightweight, hybrid routing mesh protocol for packet radios",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meshcore.io",
   "host_licence": "MIT",
   "language": "C",
@@ -24431,7 +24537,7 @@
    "tag": "companion-v1.19.0"
   },
   "repo": "meshcore-dev/MeshCore",
-  "stars": 4338,
+  "stars": 4349,
   "tree_truncated": false,
   "url": "https://github.com/meshcore-dev/MeshCore"
  },
@@ -24441,7 +24547,7 @@
   "commits_year": 30,
   "created": "2016-11-07",
   "description": "The open source mesh processing system",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://www.meshlab.net",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -24460,20 +24566,21 @@
    "tag": "MeshLab-2025.07"
   },
   "repo": "cnr-isti-vclab/meshlab",
-  "stars": 5989,
+  "stars": 5993,
   "tree_truncated": false,
   "url": "https://github.com/cnr-isti-vclab/meshlab"
  },
  "meshlib": {
   "archived": false,
-  "commits_year": 2119,
+  "branch": null,
+  "commits_year": 2145,
   "created": "2021-12-30",
   "description": "3D geometry processing SDK: fast mesh boolean, mesh repair, decimation, remeshing, offset, point cloud triangulation and ICP registration. C++ with Python, C#, C and JavaScript bindings.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meshlib.io",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "restricted",
@@ -24488,16 +24595,17 @@
    "tag": "v3.2.1.282"
   },
   "repo": "MeshInspector/MeshLib",
-  "stars": 862,
+  "stars": 863,
   "tree_truncated": false,
   "url": "https://github.com/MeshInspector/MeshLib"
  },
  "meshoptimizer": {
   "archived": false,
+  "branch": null,
   "commits_year": 650,
   "created": "2016-09-09",
   "description": "Mesh optimization library that makes meshes smaller and faster to render",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meshoptimizer.org/",
   "host_licence": "MIT",
   "language": "C++",
@@ -24516,20 +24624,21 @@
    "tag": "v1.3"
   },
   "repo": "zeux/meshoptimizer",
-  "stars": 9636,
+  "stars": 9680,
   "tree_truncated": false,
   "url": "https://github.com/zeux/meshoptimizer"
  },
  "meshright": {
   "archived": false,
-  "commits_year": 61,
+  "branch": null,
+  "commits_year": 66,
   "created": "2026-07-31",
   "description": "Free, open source 3D mesh repair for 3D printing and scanning. A beginner-friendly Meshmixer alternative that runs on your own computer.",
-  "fetched": "2026-12-24",
-  "homepage": null,
+  "fetched": "2026-12-26",
+  "homepage": "www.meshright.xyz",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24540,8 +24649,8 @@
   "paid_licences": [],
   "people": 1,
   "release": {
-   "date": "2026-12-21",
-   "tag": "v0.6.0"
+   "date": "2026-12-24",
+   "tag": "v0.7.0"
   },
   "repo": "Huzy85/MeshRight",
   "stars": 13,
@@ -24550,14 +24659,15 @@
  },
  "meshroom": {
   "archived": false,
-  "commits_year": 1420,
+  "branch": null,
+  "commits_year": 1434,
   "created": "2015-04-22",
   "description": "Node-based Visual Programming Toolbox",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://meshroom.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "unknown",
@@ -24571,27 +24681,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 67,
+  "people": 68,
   "release": {
-   "date": "2025-08-19",
-   "tag": "v2025.1.0"
+   "date": "2026-12-24",
+   "tag": "v2026.1.0"
   },
   "repo": "alicevision/Meshroom",
-  "stars": 13235,
+  "stars": 13241,
   "tree_truncated": false,
   "url": "https://github.com/alicevision/Meshroom"
  },
  "meshtastic": {
   "archived": false,
   "branch": null,
-  "commits_year": 2197,
+  "commits_year": 2189,
   "created": "2020-02-01",
   "description": "The official firmware for Meshtastic, an open-source, off-grid mesh communication system.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://meshtastic.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -24606,20 +24716,21 @@
    "tag": "v2.7.26.54e0d8d"
   },
   "repo": "meshtastic/firmware",
-  "stars": 8773,
+  "stars": 8776,
   "tree_truncated": false,
   "url": "https://github.com/meshtastic/firmware"
  },
  "meshwright": {
   "archived": false,
-  "commits_year": 131,
+  "branch": null,
+  "commits_year": 145,
   "created": "2026-08-21",
   "description": "Know why your model won't print. Fix it. Prove it. — mesh analysis, repair and smart retopology for 3D printing, by Geekatplay Studio",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://geekatplay.gumroad.com/coffee",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24630,24 +24741,25 @@
   "paid_licences": [],
   "people": 1,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v2.31.0"
+   "date": "2026-12-25",
+   "tag": "v2.32.2"
   },
   "repo": "GeekatplayStudio/Meshwright",
-  "stars": 78,
+  "stars": 80,
   "tree_truncated": false,
   "url": "https://github.com/GeekatplayStudio/Meshwright"
  },
  "metabase": {
   "archived": false,
-  "commits_year": 8185,
+  "branch": null,
+  "commits_year": 8179,
   "created": "2015-02-02",
   "description": "The easy-to-use open source Business Intelligence and Embedded Analytics tool that lets everyone work with data :bar_chart:",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://metabase.com",
   "host_licence": "NOASSERTION",
   "language": "Clojure",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -24683,17 +24795,17 @@
    "tag": "v0.66.3"
   },
   "repo": "metabase/metabase",
-  "stars": 51102,
+  "stars": 51124,
   "tree_truncated": false,
   "url": "https://github.com/metabase/metabase"
  },
  "micro-manager": {
   "archived": false,
   "branch": null,
-  "commits_year": 1168,
+  "commits_year": 1167,
   "created": "2015-01-14",
   "description": "Microscope control and image acquisition integrated with ImageJ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://micro-manager.org",
   "host_licence": null,
   "language": "Java",
@@ -24713,7 +24825,7 @@
   "commits_year": 371,
   "created": "2014-04-23",
   "description": "Free implementation of Play Services",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://microg.org",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -24732,7 +24844,7 @@
    "tag": "v0.3.19.252432"
   },
   "repo": "microg/GmsCore",
-  "stars": 15936,
+  "stars": 15965,
   "tree_truncated": false,
   "url": "https://github.com/microg/GmsCore"
  },
@@ -24742,7 +24854,7 @@
   "commits_year": 2,
   "created": "2016-03-18",
   "description": "Mobile Device Management server",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://micromdm.io",
   "host_licence": "MIT",
   "language": "Go",
@@ -24767,10 +24879,11 @@
  },
  "microrealestate": {
   "archived": false,
+  "branch": null,
   "commits_year": 28,
   "created": "2017-11-05",
   "description": "Self-hosted property management app for landlords to manage leases, rents and receipts.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://microrealestate.app",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -24789,21 +24902,21 @@
    "tag": "v1.4.0"
   },
   "repo": "microrealestate/microrealestate",
-  "stars": 1251,
+  "stars": 1253,
   "tree_truncated": false,
   "url": "https://github.com/microrealestate/microrealestate"
  },
  "mikopbx": {
   "archived": false,
   "branch": null,
-  "commits_year": 1281,
+  "commits_year": 1271,
   "created": "2019-06-07",
   "description": "MikoPBX — free open-source PBX for small business, built on Asterisk 22, PHP 8.4, and Phalcon 5. Deploy as ISO, Docker, LXC, or in the cloud.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.mikopbx.com",
   "host_licence": "GPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -24828,7 +24941,7 @@
   "commits_year": 0,
   "created": "2020-05-06",
   "description": "Web Augmented Reality. Image Tracking, Face Tracking. Tensorflow.js",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -24854,10 +24967,10 @@
  "mindustry": {
   "archived": false,
   "branch": null,
-  "commits_year": 1816,
+  "commits_year": 1809,
   "created": "2017-04-30",
   "description": "The automation tower defense RTS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mindustrygame.github.io",
   "host_licence": "GPL-3.0",
   "language": "Java",
@@ -24876,7 +24989,7 @@
    "tag": "v160.9"
   },
   "repo": "Anuken/Mindustry",
-  "stars": 30231,
+  "stars": 30237,
   "tree_truncated": false,
   "url": "https://github.com/Anuken/Mindustry"
  },
@@ -24886,7 +24999,7 @@
   "commits_year": 9,
   "created": "2022-02-12",
   "description": "ROS 1 & 2 repos based on Mini Pupper legged robots from MangDang",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mangdang.store/",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -24911,10 +25024,11 @@
  },
  "miniflux": {
   "archived": false,
-  "commits_year": 658,
+  "branch": null,
+  "commits_year": 661,
   "created": "2017-11-20",
   "description": "Minimalist and opinionated feed reader",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://miniflux.app",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -24933,7 +25047,7 @@
    "tag": "2.3.7"
   },
   "repo": "miniflux/v2",
-  "stars": 10061,
+  "stars": 10075,
   "tree_truncated": false,
   "url": "https://github.com/miniflux/v2"
  },
@@ -24943,7 +25057,7 @@
   "commits_year": 139,
   "created": "2024-10-21",
   "description": "An open source alternative of Minitab Express, with some additional quality/stats/plotting functions that only available in JMP or Minitab. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -24972,7 +25086,7 @@
   "commits_year": 305,
   "created": "2013-02-04",
   "description": "Mission Planner Ground Control Station for ArduPilot (c# .net)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://ardupilot.org/planner/",
   "host_licence": "GPL-3.0",
   "language": "C#",
@@ -24997,14 +25111,15 @@
  },
  "mister-dm": {
   "archived": false,
-  "commits_year": 1451,
+  "branch": null,
+  "commits_year": 1523,
   "created": "2026-10-29",
   "description": "misterdownloadmanager: The ultimate open-source, clean-room download manager written from scratch in pure Rust for Windows, Mac, and Linux",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://misterdownloadmanager.com",
   "host_licence": "GPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -25013,22 +25128,23 @@
    }
   ],
   "paid_licences": [],
-  "people": 91,
+  "people": 93,
   "release": {
    "date": "2026-12-20",
    "tag": "v0.6.1"
   },
   "repo": "anefzaoui/misterdownloadmanager",
-  "stars": 26856,
+  "stars": 27225,
   "tree_truncated": false,
   "url": "https://github.com/anefzaoui/misterdownloadmanager"
  },
  "mitmproxy": {
   "archived": false,
+  "branch": null,
   "commits_year": 253,
   "created": "2010-02-16",
   "description": "An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mitmproxy.org",
   "host_licence": "MIT",
   "language": "Python",
@@ -25047,16 +25163,17 @@
    "tag": "v12.3.2"
   },
   "repo": "mitmproxy/mitmproxy",
-  "stars": 47998,
+  "stars": 48085,
   "tree_truncated": false,
   "url": "https://github.com/mitmproxy/mitmproxy"
  },
  "mixpost": {
   "archived": false,
+  "branch": null,
   "commits_year": 73,
   "created": "2022-07-22",
   "description": "Open source, self-hosted social media management and scheduler. Publish to Facebook, X, Mastodon, Bluesky and Pixelfed from your own server.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mixpost.app",
   "host_licence": "AGPL-3.0",
   "language": "Vue",
@@ -25075,20 +25192,21 @@
    "tag": "3.0.1"
   },
   "repo": "inovector/mixpost",
-  "stars": 4071,
+  "stars": 4077,
   "tree_truncated": false,
   "url": "https://github.com/inovector/mixpost"
  },
  "mixxx": {
   "archived": false,
-  "commits_year": 3210,
+  "branch": null,
+  "commits_year": 3235,
   "created": "2013-05-17",
   "description": "Mixxx is Free DJ software that gives you everything you need to perform live mixes.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://mixxx.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -25103,20 +25221,21 @@
    "tag": "2.6.1"
   },
   "repo": "mixxxdj/mixxx",
-  "stars": 7589,
+  "stars": 7606,
   "tree_truncated": false,
   "url": "https://github.com/mixxxdj/mixxx"
  },
  "mlflow": {
   "archived": false,
-  "commits_year": 5613,
+  "branch": null,
+  "commits_year": 5645,
   "created": "2018-06-05",
   "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mlflow.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -25131,17 +25250,17 @@
    "tag": "v3.19.0"
   },
   "repo": "mlflow/mlflow",
-  "stars": 29804,
+  "stars": 30372,
   "tree_truncated": false,
   "url": "https://github.com/mlflow/mlflow"
  },
  "mne": {
   "archived": false,
   "branch": null,
-  "commits_year": 783,
+  "commits_year": 780,
   "created": "2011-01-28",
   "description": "MNE: Magnetoencephalography (MEG) and Electroencephalography (EEG) in Python",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mne.tools",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -25169,7 +25288,7 @@
   "commits_year": 47,
   "created": "2020-11-25",
   "description": "MNT Reform: Open Source Portable Computer",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "cern-ohl-s-2.0",
   "language": null,
@@ -25195,7 +25314,7 @@
   "commits_year": 561,
   "created": "2021-05-28",
   "description": "MobiFlight is an open source project that allows you to create your own home cockpit for your favorite flight simulator in a flexible, affordable and extremely user-friendly way.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mobiflight.com",
   "host_licence": "MIT",
   "language": "C#",
@@ -25223,7 +25342,7 @@
   "commits_year": 100,
   "created": "2017-12-08",
   "description": "Gather, organize and mobilize yourselves with a convivial, ethical, and emancipating tool. https://mobilizon.org\r\n\r\nDiscuss at https://app.element.io/#/room/#mobilizon:matrix.org\r\n\r\nJoin the forum: https://framacolibri.org/c/mobilizon/39",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "agpl-3.0",
   "language": null,
@@ -25246,14 +25365,14 @@
  "modflow-6": {
   "archived": false,
   "branch": null,
-  "commits_year": 554,
+  "commits_year": 558,
   "created": "2018-01-03",
   "description": "USGS Modular Hydrologic Model",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://modflow6.readthedocs.io/",
   "host_licence": "NOASSERTION",
   "language": "Fortran",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -25274,10 +25393,11 @@
  },
  "modly": {
   "archived": false,
+  "branch": null,
   "commits_year": 695,
   "created": "2026-03-17",
   "description": "Desktop app to generate 3D models from images or prompt using local AI — runs entirely on your GPU",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://modly3d.app",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -25296,20 +25416,21 @@
    "tag": "v0.5.2"
   },
   "repo": "lightningpixel/modly",
-  "stars": 9171,
+  "stars": 9218,
   "tree_truncated": false,
   "url": "https://github.com/lightningpixel/modly"
  },
  "mole": {
   "archived": false,
-  "commits_year": 4116,
+  "branch": null,
+  "commits_year": 4154,
   "created": "2025-09-23",
   "description": "🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mole.fit",
   "host_licence": "GPL-3.0",
   "language": "Shell",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -25324,7 +25445,7 @@
    "tag": "V1.78.0"
   },
   "repo": "tw93/Mole",
-  "stars": 78952,
+  "stars": 79079,
   "tree_truncated": false,
   "url": "https://github.com/tw93/Mole"
  },
@@ -25334,11 +25455,11 @@
   "commits_year": 1159,
   "created": "2018-01-17",
   "description": "A comprehensive macromolecular library",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://molstar.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -25347,7 +25468,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 70,
+  "people": 71,
   "release": {
    "date": "2026-12-19",
    "tag": "v5.14.0"
@@ -25362,7 +25483,7 @@
   "commits_year": 100,
   "created": "2019-03-18",
   "description": "The open source XR runtime.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "other",
   "language": null,
@@ -25388,7 +25509,7 @@
   "commits_year": 19,
   "created": "2017-09-16",
   "description": "🖥 Control your display's brightness & volume on your Mac as if it was a native Apple Display. Use Apple Keyboard keys or custom shortcuts. Shows the native macOS OSDs.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://monitorcontrol.app",
   "host_licence": "MIT",
   "language": "Swift",
@@ -25407,16 +25528,17 @@
    "tag": "v4.4.0"
   },
   "repo": "MonitorControl/MonitorControl",
-  "stars": 35094,
+  "stars": 35099,
   "tree_truncated": false,
   "url": "https://github.com/MonitorControl/MonitorControl"
  },
  "moodle": {
   "archived": false,
-  "commits_year": 3572,
+  "branch": null,
+  "commits_year": 3571,
   "created": "2009-12-16",
   "description": "Moodle - the world's open source learning platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://moodle.org/",
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -25432,7 +25554,7 @@
   "people": 100,
   "release": null,
   "repo": "moodle/moodle",
-  "stars": 7739,
+  "stars": 7741,
   "tree_truncated": true,
   "url": "https://github.com/moodle/moodle"
  },
@@ -25442,7 +25564,7 @@
   "commits_year": 0,
   "created": "2019-04-11",
   "description": "🌕🏄🏿 Surf the musical road among the stars. Side project built by two people in a few months to demonstrate WebXR.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://moonrider.xyz",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -25465,14 +25587,14 @@
  "moonlight": {
   "archived": false,
   "branch": null,
-  "commits_year": 617,
+  "commits_year": 618,
   "created": "2018-04-28",
   "description": "GameStream client for PCs (Windows, Mac, Linux, and Steam Link)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -25487,7 +25609,7 @@
    "tag": "v6.2.0"
   },
   "repo": "moonlight-stream/moonlight-qt",
-  "stars": 20478,
+  "stars": 20508,
   "tree_truncated": false,
   "url": "https://github.com/moonlight-stream/moonlight-qt"
  },
@@ -25497,7 +25619,7 @@
   "commits_year": 12,
   "created": "2026-06-14",
   "description": "Morti is an open-source furniture design app for cabinets, wardrobes, and shelves. You can make money by turning it into custom planning, quoting, and sales tools for furniture companies like IKEA.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://morti.app/",
   "host_licence": "MIT",
   "language": "Vue",
@@ -25523,7 +25645,7 @@
   "commits_year": 407,
   "created": "2016-03-10",
   "description": "Eclipse Mosquitto - An open source MQTT broker",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mosquitto.org",
   "host_licence": "NOASSERTION",
   "language": "C",
@@ -25539,7 +25661,7 @@
   "people": 100,
   "release": null,
   "repo": "eclipse-mosquitto/mosquitto",
-  "stars": 11600,
+  "stars": 11599,
   "tree_truncated": false,
   "url": "https://github.com/eclipse-mosquitto/mosquitto"
  },
@@ -25549,7 +25671,7 @@
   "commits_year": 435,
   "created": "2019-03-08",
   "description": "Brushless DC motor controller",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mjbots.com",
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -25568,21 +25690,21 @@
    "tag": "firmware/v1.2.1"
   },
   "repo": "mjbots/moteus",
-  "stars": 1428,
+  "stars": 1430,
   "tree_truncated": false,
   "url": "https://github.com/mjbots/moteus"
  },
  "motis": {
   "archived": false,
   "branch": null,
-  "commits_year": 477,
+  "commits_year": 475,
   "created": "2020-04-14",
   "description": "multimodal routing, geocoding, and map tiles",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -25597,7 +25719,7 @@
    "tag": "v2.11.4"
   },
   "repo": "motis-project/motis",
-  "stars": 663,
+  "stars": 664,
   "tree_truncated": false,
   "url": "https://github.com/motis-project/motis"
  },
@@ -25607,7 +25729,7 @@
   "commits_year": 304,
   "created": "2026-02-24",
   "description": "A lightweight, open-source, fully local alternative to Logitech Options+ for remapping Logitech HID++ mice.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
@@ -25626,7 +25748,7 @@
    "tag": "v3.7.4"
   },
   "repo": "TomBadash/Mouser",
-  "stars": 5462,
+  "stars": 5468,
   "tree_truncated": false,
   "url": "https://github.com/TomBadash/Mouser"
  },
@@ -25636,7 +25758,7 @@
   "commits_year": 103,
   "created": "2019-02-15",
   "description": ":robot: MoveIt for ROS 2",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://moveit.ai/",
   "host_licence": "BSD-3-Clause",
   "language": "C++",
@@ -25659,10 +25781,10 @@
  "mrbs": {
   "archived": false,
   "branch": null,
-  "commits_year": 1018,
+  "commits_year": 1019,
   "created": "2021-07-20",
   "description": "MRBS application code",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -25693,10 +25815,10 @@
  "mucommander": {
   "archived": false,
   "branch": null,
-  "commits_year": 150,
+  "commits_year": 148,
   "created": "2014-02-02",
   "description": "A lightweight, cross-platform file manager with a dual-pane interface",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.mucommander.com",
   "host_licence": "NOASSERTION",
   "language": "Java",
@@ -25715,21 +25837,21 @@
    "tag": "1.6.2-1"
   },
   "repo": "mucommander/mucommander",
-  "stars": 1299,
+  "stars": 1300,
   "tree_truncated": false,
   "url": "https://github.com/mucommander/mucommander"
  },
  "mudclub": {
   "archived": false,
   "branch": null,
-  "commits_year": 290,
+  "commits_year": 292,
   "created": "2021-07-29",
   "description": "Simple Rails app to manage a basketball club",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "Ruby",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -25751,10 +25873,10 @@
  "mujoco": {
   "archived": false,
   "branch": null,
-  "commits_year": 3557,
+  "commits_year": 3556,
   "created": "2021-08-27",
   "description": "Multi-Joint dynamics with Contact. A general purpose physics simulator.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://mujoco.org",
   "host_licence": "Apache-2.0",
   "language": "C++",
@@ -25773,16 +25895,17 @@
    "tag": "4.2.0"
   },
   "repo": "google-deepmind/mujoco",
-  "stars": 19243,
+  "stars": 19277,
   "tree_truncated": false,
   "url": "https://github.com/google-deepmind/mujoco"
  },
  "mumble": {
   "archived": false,
+  "branch": null,
   "commits_year": 638,
   "created": "2011-02-26",
   "description": "Mumble is an open-source, low-latency, high quality voice chat software.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://www.mumble.info",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -25807,14 +25930,15 @@
  },
  "musescore": {
   "archived": false,
-  "commits_year": 5381,
+  "branch": null,
+  "commits_year": 5378,
   "created": "2012-05-26",
   "description": "MuseScore is an open source and free music notation software. For support, contribution, bug reports, visit MuseScore.org. Fork and make pull requests!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://musescore.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -25829,20 +25953,21 @@
    "tag": "v4.7.8"
   },
   "repo": "musescore/MuseScore",
-  "stars": 15663,
+  "stars": 15677,
   "tree_truncated": false,
   "url": "https://github.com/musescore/MuseScore"
  },
  "music-assistant": {
   "archived": false,
-  "commits_year": 5978,
+  "branch": null,
+  "commits_year": 6085,
   "created": "2019-05-09",
   "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "https://music-assistant.io",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -25853,11 +25978,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-18",
-   "tag": "2.11.1"
+   "date": "2026-12-24",
+   "tag": "2.11.2"
   },
   "repo": "music-assistant/server",
-  "stars": 3505,
+  "stars": 3510,
   "tree_truncated": false,
   "url": "https://github.com/music-assistant/server"
  },
@@ -25867,7 +25992,7 @@
   "commits_year": 1257,
   "created": "2010-06-01",
   "description": "Server for the MusicBrainz project (website, API, database tools)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-26",
   "homepage": "http://musicbrainz.org/doc/MusicBrainz_Server",
   "host_licence": "NOASSERTION",
   "language": "Perl",
@@ -25883,7 +26008,7 @@
   "people": 100,
   "release": null,
   "repo": "metabrainz/musicbrainz-server",
-  "stars": 1133,
+  "stars": 1134,
   "tree_truncated": false,
   "url": "https://github.com/metabrainz/musicbrainz-server"
  },

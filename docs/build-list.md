@@ -396,7 +396,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | --- | --- | --- | --- | --- | --- |
 | [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 2025-11-20 | 0 |  | 49,682 | ABBYY FineReader |
 | [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,914 | Synology and QNAP storage |
-| [Ice](https://github.com/jordanbaird/Ice) | 2025-09-20 | 0 |  | 30,279 | Bartender |
+| [Ice](https://github.com/jordanbaird/Ice) | 2025-09-20 | 0 |  | 30,291 | Bartender |
 | [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,259 | Topaz Video |
 | [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) | 2026-12-24 | 6 |  | 16,617 | Keyboard Maestro and BetterTouchTool |
 | [APITable](https://github.com/apitable/apitable) | 2026-09-06 | 6 |  | 15,694 | Notion, Coda, Airtable, monday.com |
@@ -412,7 +412,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Open Book](https://github.com/joeycastillo/The-Open-Book) | 2023-08-30 | 0 |  | 8,113 | Kindle and Kobo software |
 | [Relativty](https://github.com/relativty/Relativty) | 2024-02-06 | 0 |  | 7,278 | Meta Quest and Steam Frame |
 | [shapez](https://github.com/tobspr-games/shapez.io) | 2026-09-05 | 5 |  | 7,031 | Factorio and Satisfactory |
-| [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,365 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
+| [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,367 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Piper](https://github.com/libratbag/piper) | 2026-12-07 | 11 |  | 6,115 | Logitech Options+, Razer Synapse and Corsair iCUE |
 | [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,002 | Vuforia and Wikitude |
 | [WireViz](https://github.com/wireviz/WireViz) | 2026-10-25 | 6 |  | 5,386 | Capital and RapidHarness |
@@ -448,14 +448,14 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [audapolis](https://github.com/bugbakery/audapolis) | 2026-06-24 | 2 |  | 1,915 | Descript |
 | [North Star](https://github.com/leapmotion/ProjectNorthStar) | 2020-05-20 | 0 |  | 1,856 | Meta Quest and Steam Frame |
 | [Pupil](https://github.com/pupil-labs/pupil) | 2026-12-21 | 2 |  | 1,761 | Tobii Pro and EyeLink |
-| [MakeHuman](https://github.com/makehumancommunity/makehuman) | 2024-06-26 | 0 |  | 1,724 | Character Creator |
+| [MakeHuman](https://github.com/makehumancommunity/makehuman) | 2024-06-26 | 0 |  | 1,730 | Character Creator |
 | [Thor](https://github.com/AngelLM/Thor) | 2025-05-09 | 0 |  | 1,697 | Universal Robots and FANUC arms |
 | [Open Dynamic Robot](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) | 2022-09-06 | 0 |  | 1,567 | Boston Dynamics Spot and Unitree Go2 |
 | [Klaro](https://github.com/kiprotect/klaro) | 2025-03-27 | 0 |  | 1,537 | Cookiebot, OneTrust |
 | [AITrack](https://github.com/AIRLegend/aitrack) | 2022-09-15 | 0 |  | 1,515 | TrackIR and Tobii Eye Tracker 5 |
 | [NanoVNA](https://github.com/ttrftech/NanoVNA) | 2020-11-11 | 0 |  | 1,458 | Keysight and Rohde & Schwarz network analysers |
 | [QRemeshify](https://github.com/ksami/QRemeshify) | 2024-10-08 | 0 |  | 1,318 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
-| [Inochi Creator](https://github.com/Inochi2D/inochi-creator) | 2025-03-12 | 0 |  | 1,296 | Live2D Cubism |
+| [Inochi Creator](https://github.com/Inochi2D/inochi-creator) | 2025-03-12 | 0 |  | 1,297 | Live2D Cubism |
 | [Voron Trident](https://github.com/VoronDesign/Voron-Trident) | 2026-10-22 | 7 |  | 1,188 | Bambu Lab and Prusa 3D printers |
 | [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) | 2026-12-09 | 11 |  | 1,131 | Schrödinger and MOE |
 | [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,056 | OBDeleven and VCDS |
@@ -468,7 +468,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Tania](https://github.com/usetania/tania-core) | 2026-03-03 | 3 |  | 829 | Climate FieldView |
 | [Captable](https://github.com/captableinc/captable) | 2024-09-19 | 0 | yes | 827 | Carta |
 | [ToddlerBot](https://github.com/hshi74/toddlerbot) | 2026-11-16 | 8 |  | 824 | Figure, Optimus and Unitree G1 |
-| [Kaleidoscope](https://github.com/keyboardio/Kaleidoscope) | 2025-09-26 | 0 |  | 823 | ZSA and Kinesis keyboards |
+| [Kaleidoscope](https://github.com/keyboardio/Kaleidoscope) | 2025-09-26 | 0 |  | 824 | ZSA and Kinesis keyboards |
 | [focus-stack](https://github.com/PetteriAimonen/focus-stack) | 2026-01-11 | 9 |  | 688 | Helicon Focus |
 | [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) | 2025-12-25 | 3 |  | 675 | Oura Ring |
 | [Moon Rider](https://github.com/supermedium/moonrider) | 2024-03-05 | 0 |  | 668 | Beat Saber |
