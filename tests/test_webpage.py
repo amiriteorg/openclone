@@ -85,6 +85,16 @@ class Page(unittest.TestCase):
         self.assertIn(names, self.html)
         self.assertIn(names, self.site[webpage.PUBLIC / "about" / "index.html"])
 
+    def test_no_page_skips_a_heading_level(self):
+        """A screen reader walks a page by its headings, and a gap sounds like something was left out."""
+        pages = {file: text for file, text in self.site.items() if file.suffix == ".html"}
+        pages |= {file: file.read_text() for file in (webpage.PUBLIC / tool / "index.html" for tool in webpage.TRIED)}
+        for file, text in pages.items():
+            levels = [int(level) for level in re.findall(r"<h([1-6])[ >]", text)]
+            with self.subTest(page=file.parent.name):
+                self.assertEqual(levels[0], 1)
+                self.assertEqual([], [(a, b) for a, b in zip(levels, levels[1:]) if b > a + 1])
+
     def test_a_drawing_is_solid_as_far_as_its_category_is_covered(self):
         groups = re.findall(r'<details.*?<span class="count">(\d+) of (\d+)</span>.*?data-edge="(\d+)".*?'
                             r'<svg width="(\d+)"(.*?)</details>', self.html, re.DOTALL)
