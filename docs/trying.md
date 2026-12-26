@@ -70,7 +70,8 @@ result. Two helpers in `scripts/try/hand.sh` keep the steps honest:
 
 - `steady 30` waits until the screen stops changing and the program stops calculating, for at most 30 seconds. A program that
   never stops calculating needs `RESTLESS=1` at the top of its steps.
-- `made ~/work/out/web.jpg` ends a job when a file that begins like that isn't there. Put it at the end of each job.
+- `made ~/work/out/web.jpg` waits until a file that begins like that is there and complete, and ends the job if it isn't
+  after a minute. Put it at the end of each job.
 
 | File | Has |
 | --- | --- |

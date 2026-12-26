@@ -28,8 +28,19 @@ steady() { # wait until the screen stops changing and the program stops working,
   done
   echo "It still changes or works after ${1:-30} seconds."
 }
-made() { # made ~/work/out/sign/tin_ …: end the job if there is no file that begins like this. A click that got lost says nothing by itself
-  local start; for start in "$@"; do compgen -G "$start*" > /dev/null || { echo "$start* wasn't made."; exit 1; }; done
+made() { # made ~/work/out/sign/tin_ …: end the job if no file begins like this, after a minute. A click that got lost says nothing by itself
+  local start now end=$((SECONDS + 60))
+  for start in "$@"; do
+    until compgen -G "$start*" > /dev/null; do
+      [ $SECONDS -lt $end ] || { echo "$start* wasn't made."; exit 1; }
+      sleep 1
+    done
+  done
+  for _ in $(seq 30); do # and let the program finish writing them
+    now=$(for start in "$@"; do ls -l "$start"*; done); sleep 1
+    [ "$now" != "$(for start in "$@"; do ls -l "$start"*; done)" ] || return 0
+  done
+  echo "It is still writing."; exit 1
 }
 app() { # app /path/to/program file …: start it and leave it running
   (setsid "$@" > /tmp/app.log 2>&1 &); sleep 1

@@ -14,6 +14,7 @@ import sys
 import tarfile
 import tempfile
 import threading
+import time
 import tomllib
 import unittest
 import unittest.mock
@@ -91,6 +92,27 @@ class Plans(unittest.TestCase):
                             self.assertRaisesRegex(SystemExit, "changed on the way", desk.main)
                         else:
                             self.assertFalse(desk.main())
+
+
+@unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
+class Hands(unittest.TestCase):
+    def made(self, folder, before, names):
+        began = time.monotonic()
+        done = subprocess.run(["bash", "-c", f". {ROOT}/scripts/try/hand.sh; {before} made {names}; echo went on"], cwd=folder, capture_output=True, text=True)
+        return done.returncode, done.stdout, time.monotonic() - began
+
+    def test_a_job_ends_when_a_file_is_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / "tin_base.png").write_bytes(b"x")
+            self.assertEqual(self.made(folder, "", "tin_")[:2], (0, "went on\n"))
+            self.assertEqual(self.made(folder, "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };", "tin_ steel_")[:2], (1, "steel_* wasn't made.\n"))
+
+    def test_a_file_that_is_still_written_is_waited_for(self):
+        with tempfile.TemporaryDirectory() as folder:
+            slow = "(sleep 2; for i in 1 2 3 4 5 6; do echo x >> late.png; sleep 0.5; done) &"
+            code, _, seconds = self.made(folder, slow, "late")
+            self.assertEqual((code, (pathlib.Path(folder) / "late.png").read_text()), (0, "x\n" * 6))
+            self.assertLess(seconds, 20)
 
 
 class Machine:
@@ -249,6 +271,7 @@ class Repeats(unittest.TestCase):
             code, files, _ = self.repeat(Machine({1: made}))
             self.assertEqual((code, set(files) - {"desk-1.log", "desk-2.log", "out/a/b"}), (1, set()))
 
+    @unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
     def test_a_warning_while_packing_is_not_a_file(self):
         with tempfile.TemporaryDirectory() as home:
             home = pathlib.Path(home)
