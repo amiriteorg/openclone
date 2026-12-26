@@ -68,7 +68,10 @@ line = os.open("/dev/virtio-ports/desk", os.O_RDWR)
 print("desk is ready", flush=True)  # host.sh waits for this in the console. What is sent earlier gets lost
 while True:
     message = json.loads(pull(line, int.from_bytes(pull(line, 8), "big")))
-    reply = {"code": 0} if "stop" in message else answer(message)
+    try:
+        reply = {"code": 0} if "stop" in message else answer(message)
+    except OSError as error:  # a file that can't be written is no reason to end the desk, with everything that was done on it
+        reply = {"code": 1, "out": base64.b64encode(str(error).encode(errors="replace")).decode()}
     body = json.dumps(reply | {"id": message.get("id")}).encode()
     body = memoryview(len(body).to_bytes(8, "big") + body)  # a view, because cutting a large answer up copies it each time
     while body:

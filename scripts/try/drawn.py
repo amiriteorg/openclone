@@ -19,9 +19,22 @@ import time
 LONGEST = 300  # seconds. It draws nothing while it reads or writes something large
 
 
-def closed(*_):
+def closed():
     print("The window closed.", flush=True)
     os._exit(3)
+
+
+class Error(ctypes.Structure):
+    _fields_ = [("type", ctypes.c_int), ("display", ctypes.c_void_p), ("about", ctypes.c_ulong), ("serial", ctypes.c_ulong), ("code", ctypes.c_ubyte)]
+
+
+@ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.POINTER(Error))
+def failed(display, error):  # what the screen answers when we ask for something that it can't do
+    code = error.contents.code
+    if code in (3, 9, errors.value):  # there is no such window, or nothing to watch in it any more
+        closed()
+    print(f"The screen answered with error {code}.", flush=True)
+    os._exit(1)
 
 
 x11, damage = ctypes.CDLL("libX11.so.6"), ctypes.CDLL("libXdamage.so.1")
@@ -29,11 +42,11 @@ x11.XOpenDisplay.restype = ctypes.c_void_p
 display = ctypes.c_void_p(x11.XOpenDisplay(None))
 if not display:
     sys.exit("There is no screen.")
-failed = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)(closed)  # the screen's answer about a window that is gone
+window, other, first, errors = ctypes.c_ulong(), ctypes.c_int(), ctypes.c_int(), ctypes.c_int()
 x11.XSetErrorHandler(failed)
-window, other, first = ctypes.c_ulong(), ctypes.c_int(), ctypes.c_int()
 x11.XGetInputFocus(display, ctypes.byref(window), ctypes.byref(other))
-damage.XDamageQueryExtension(display, ctypes.byref(first), ctypes.byref(other))
+if not damage.XDamageQueryExtension(display, ctypes.byref(first), ctypes.byref(errors)):
+    sys.exit("This screen can't tell what is drawn.")
 damage.XDamageCreate.restype = ctypes.c_ulong
 changes = ctypes.c_ulong(damage.XDamageCreate(display, window, 3))  # 3: tell once, until we have taken note
 x11.XSelectInput(display, window, 1 << 17)  # and when it closes
@@ -58,14 +71,14 @@ def noted():
 def drawn(count):
     end = time.monotonic() + LONGEST
     noted()
-    while x11.XPending(display):  # these pictures were drawn before
+    for _ in range(x11.XPending(display)):  # these pictures were drawn before
         if happened():
             noted()
     while count:
         left = end - time.monotonic()
         if left <= 0 or not x11.XPending(display) and not select.select([x11.XConnectionNumber(display)], [], [], left)[0]:
             sys.exit(f"It has drawn nothing for {LONGEST // 60} minutes.")
-        if happened():
+        if x11.XPending(display) and happened():
             time.sleep(0.004)  # a large picture can come in several parts
             noted()
             count -= 1

@@ -3,6 +3,8 @@
 import base64
 import contextlib
 import copy
+import ctypes
+import gzip
 import hashlib
 import io
 import json
@@ -95,6 +97,13 @@ class Plans(unittest.TestCase):
                         else:
                             self.assertFalse(desk.main())
 
+    def test_a_file_that_does_not_arrive_is_noticed(self):
+        said = io.StringIO()
+        with (unittest.mock.patch.object(desk, "talk", return_value={"code": 1, "out": base64.b64encode(b"Permission denied").decode()}),
+              unittest.mock.patch.object(sys, "argv", ["desk.py", "root@machine", "photoshop", "gimp", "put", __file__, "/there"]),
+              contextlib.redirect_stdout(said)):
+            self.assertEqual((desk.main(), said.getvalue()), (1, "Permission denied"))
+
 
 @unittest.skipIf(os.name == "nt", "this runs on the desk, which is Linux")
 class Hands(unittest.TestCase):
@@ -120,9 +129,31 @@ class Hands(unittest.TestCase):
     def test_an_empty_file_or_one_that_goes_away_was_not_made(self):
         quick = "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };"
         for before, says in (("touch tin_base.png;", "It is still writing, or a file is empty.\n"),
-                             ("echo x > tin_base.png; wc() { command wc \"$@\"; rm -f tin_base.png; };", "tin_* wasn't made.\n")):
+                             ("echo x > tin_base.png; wc() { command wc \"$@\" && rm -f tin_base.png; };", "tin_* wasn't made.\n")):
             with self.subTest(before), tempfile.TemporaryDirectory() as folder:
                 self.assertEqual(self.made(folder, before + quick, "tin_")[:2], (1, says))
+
+    def test_a_file_that_cannot_be_read_was_not_made(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / "tin_base.png").symlink_to("/not/there")
+            self.assertEqual(self.made(folder, "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };", "tin_")[:2], (1, "tin_* wasn't made.\n"))
+
+    def armorpaint(self, front, code, steps):
+        """Its steps, with a window in front and with drawn.py ending like this. Prints every click and every wait."""
+        before = f"xset() {{ :; }}; xdotool() {{ case $1 in getwindowfocus) echo '{front}' ;; click) echo $1 $2 ;; esac; }}; . {ROOT}/scripts/try/hand.sh"
+        after = f". {ROOT}/tried/substance-painter/armorpaint.sh; drawn() {{ echo drawn >&2; return {code}; }}; sleep 0.01"
+        done = subprocess.run(["bash", "-c", f"{before}; {after}; {steps}"], capture_output=True, text=True, timeout=60)
+        return done.returncode, done.stdout.split("\n")[:-1], done.stderr.count("drawn")
+
+    def test_armorpaint_steps_end_when_it_hangs_but_not_when_it_was_closed(self):
+        for front, code, ends in (("x - ArmorPaint", 0, 0), ("x - ArmorPaint", 3, 0), ("x - ArmorPaint", 1, 1), ("Files", 1, 0)):
+            with self.subTest(front=front, code=code):
+                self.assertEqual(self.armorpaint(front, code, "echo went on")[:2], (ends, [] if ends else ["went on"]))
+
+    def test_armorpaint_sees_every_step_of_the_wheel(self):
+        code, said, waits = self.armorpaint("x - ArmorPaint", 0, "wheel 1 1 up 3; wheel 1 1 down 1")
+        self.assertEqual((code, said), (0, ["click 4", "click 4", "click 4", "click 5"]))
+        self.assertGreaterEqual(waits, 1 + 4 + 4)  # one for each step, and those before and after
 
     def test_a_program_has_started_when_it_shows_a_new_window(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -133,13 +164,18 @@ class Hands(unittest.TestCase):
             self.assertEqual((done.returncode, done.stdout, done.stderr), (1, "0x12\nNo new window in two minutes.\n", ""))
 
 
+class Error(ctypes.Structure):
+    """XErrorEvent, as libX11 describes it."""
+    _fields_ = [("type", ctypes.c_int), ("display", ctypes.c_void_p), ("resourceid", ctypes.c_ulong), ("serial", ctypes.c_ulong), ("code", ctypes.c_ubyte)]
+
+
 class Pictures(unittest.TestCase):
     NEW, OTHER, CLOSED = 90, 22, 17
 
-    def wait(self, *words, early=(), later=(), each=0.0):
-        """Runs drawn.py with a screen that tells of these events: some before a letter was typed, some after it. Every look at the clock
-        takes a while. Returns what happened in which order, and how it ended."""
-        waiting, later, happened, now, screen = list(early), [list(events) for events in later], [], [0.0], unittest.mock.MagicMock()
+    def wait(self, *words, early=(), later=(), each=0.0, error=None, able=1, fast=False):
+        """Runs drawn.py with a screen that tells of these events: some from before a letter was typed, which are still on their way, and some
+        after it. Every look at the clock takes a while. A fast program has drawn again whenever somebody takes note. Returns what happened in which order, and how it ended."""
+        waiting, way, later, happened, now, screen = [], [], [list(events) for events in later], [], [0.0], unittest.mock.MagicMock()
         seen = [True]  # the screen tells of a new picture once, until somebody has taken note
 
         def pending(display):
@@ -148,15 +184,35 @@ class Pictures(unittest.TestCase):
             return len(waiting)
 
         def tell(display, event):
+            if len(happened) > 20_000:
+                raise RuntimeError("it never ends")
             event[0] = waiting.pop(0)
             seen[0] = seen[0] and event[0] != self.NEW
             happened.append(event[0])
 
         def note(*_):
             seen[0] = True
+            waiting.extend([self.NEW] * fast)
 
-        def number(display, first, other):
-            first._obj.value = self.NEW
+        def sync(*_):  # after this, everything that was on its way is here
+            waiting.extend(way)
+            way.clear()
+
+        def typed(command, check):
+            happened.append(command[-1])
+            way.extend(early)
+
+        def number(display, first, errors):
+            first._obj.value, errors._obj.value = self.NEW, 150
+            return able
+
+        def watch(*_):
+            if error:  # libX11 calls the program back with it, and nothing can be raised through that
+                about = Error(code=error)
+                back = ctypes.cast(screen.XSetErrorHandler.call_args.args[0], ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p))
+                back(1, ctypes.addressof(about))
+                raise SystemExit(codes[0])
+            return 2
 
         def look(*_):
             if later:
@@ -167,16 +223,19 @@ class Pictures(unittest.TestCase):
             now[0] += each
             return now[0]
 
+        codes = []
+
         def ended(code):
+            codes.append(code)
             raise SystemExit(code)
 
-        screen.XOpenDisplay.return_value, screen.XDamageCreate.return_value = 1, 2
+        screen.XOpenDisplay.return_value, screen.XDamageCreate.side_effect = 1, watch
         screen.XPending.side_effect, screen.XNextEvent.side_effect = pending, tell
-        screen.XDamageQueryExtension.side_effect, screen.XDamageSubtract.side_effect = number, note
+        screen.XDamageQueryExtension.side_effect, screen.XDamageSubtract.side_effect, screen.XSync.side_effect = number, note, sync
         with (unittest.mock.patch("ctypes.CDLL", return_value=screen), unittest.mock.patch("select.select", look), unittest.mock.patch("os._exit", ended),
-              unittest.mock.patch("subprocess.run", lambda command, check: happened.append(command[-1])), unittest.mock.patch("time.sleep"),
+              unittest.mock.patch("subprocess.run", typed), unittest.mock.patch("time.sleep"),
               unittest.mock.patch("time.monotonic", clock), unittest.mock.patch.object(sys, "argv", ["drawn.py", *words]),
-              contextlib.redirect_stdout(io.StringIO())):
+              unittest.mock.patch.object(sys, "unraisablehook"), contextlib.redirect_stdout(io.StringIO())):
             try:
                 runpy.run_path(str(ROOT / "scripts/try/drawn.py"))
             except SystemExit as stopped:
@@ -198,6 +257,18 @@ class Pictures(unittest.TestCase):
         happened, how = self.wait("1", later=[[self.OTHER] * 9999], each=1.0)  # it still tells of other things
         self.assertEqual((set(happened), how), ({self.OTHER}, "It has drawn nothing for 5 minutes."))
         self.assertLess(len(happened), 400)
+
+
+    def test_only_a_window_that_is_gone_counts_as_closed(self):
+        for error, code in ((3, 3), (9, 3), (150, 3), (11, 1), (1, 1)):
+            with self.subTest(error):
+                self.assertEqual(self.wait("4", error=error), ([], code))
+        self.assertEqual(self.wait("4", able=0), ([], "This screen can't tell what is drawn."))
+
+    def test_pictures_that_never_stop_do_not_hold_it_up(self):
+        happened, how = self.wait("2", "a", early=[self.OTHER, self.NEW], fast=True)
+        self.assertEqual((set(happened), how), ({"a", self.OTHER, self.NEW}, 0))
+        self.assertLess(len(happened), 9)
 
 
 class Pens(unittest.TestCase):
@@ -376,14 +447,47 @@ class Repeats(unittest.TestCase):
             entry = tarfile.TarInfo("large")
             entry.size = 5000
             tar.addfile(entry, io.BytesIO(b"0" * 5000))
-        for shared, fill in (({}, less), ({"comment": "every file gets a copy of this"}, lambda tar: tar.addfile(tarfile.TarInfo("a")))):
-            with self.subTest(shared), tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(desk, "MOST", 1000):
+
+        def jump(tar):  # a file with holes: it says that it has one byte, and makes tarfile jump over many
+            entry = tarfile.TarInfo("jump")
+            entry.size = 90_000
+            head = bytearray(entry.tobuf(tarfile.GNU_FORMAT))
+            head[156:157], head[483:495] = tarfile.GNUTYPE_SPARSE, b"%011o\0" % 1
+            head[148:156] = b"%06o\0 " % (sum(head[:148]) + 8 * ord(" ") + sum(head[156:]))
+            tar.fileobj.write(head + b"0" * 100_000)
+
+        for shared, fill in (({}, less), ({}, jump),
+                             ({"comment": "every file gets a copy of this"}, lambda tar: tar.addfile(tarfile.TarInfo("a")))):
+            with (self.subTest(shared or fill), tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(desk, "MOST", 1000),
+                  unittest.mock.patch.object(desk, "NAMES", 50_000)):
                 packed = io.BytesIO()
                 with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT, pax_headers=shared) as tar:
                     fill(tar)
                 packed.seek(0)
                 self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
-                self.assertEqual(list(pathlib.Path(folder).iterdir()), [])
+                self.assertLess(sum(file.stat().st_size for file in pathlib.Path(folder).iterdir()), 1000)
+
+    def test_an_archive_is_read_once_from_start_to_end(self):
+        plain = desk.Careful(io.BytesIO(gzip.compress(b"0123456789" * 1000)))
+        plain.seek(5005)
+        self.assertEqual((plain.read(3), plain.tell()), (b"567", 5008))
+        self.assertRaisesRegex(SystemExit, "makes no sense", plain.seek, 5007)  # it would have to start again, and could do that for ever
+        plain.seek(20_000)
+        self.assertEqual((plain.read(1), plain.tell()), (b"", 10_000))
+
+    def test_an_archive_is_not_kept_in_memory(self):
+        packed, kept, start = io.BytesIO(), [], tarfile.open
+        with start(fileobj=packed, mode="w:gz") as tar:
+            for number in range(50):
+                entry = tarfile.TarInfo(f"{number}/" + "long" * 50)
+                entry.size = 512 * (number % 3)
+                tar.addfile(entry, io.BytesIO(b"0" * entry.size))
+        packed.seek(0)
+        with (tempfile.TemporaryDirectory() as folder,
+              unittest.mock.patch.object(desk.tarfile, "open", lambda **how: (kept.append(start(**how)), kept[0])[1])):
+            desk.unpack(packed, 1, pathlib.Path(folder))
+            self.assertEqual(len([file for file in pathlib.Path(folder).rglob("*") if file.is_file()]), 50)
+        self.assertLess(len(kept[0].members), 2)
 
     def test_a_list_of_pieces_that_never_ends_is_refused(self):
         with unittest.mock.patch.object(desk, "talk") as talk, tempfile.TemporaryDirectory() as folder:
@@ -445,6 +549,8 @@ class Repeats(unittest.TestCase):
             here.sendall(len(left).to_bytes(8, "big") + left)
             self.assertRaisesRegex(SystemExit, "an earlier command", ask, {"get": "/not/there"})
             here.recv(1 << 16)
+            failed = ask({"put": str(ROOT), "data": ""})  # one file that can't be written once ended a desk, with everything that was done on it
+            self.assertEqual((failed["code"], b"directory" in base64.b64decode(failed["out"])), (1, True))
             self.assertEqual(ask({"stop": True})["code"], 0)
             ears.join(10)
             self.assertFalse(ears.is_alive())

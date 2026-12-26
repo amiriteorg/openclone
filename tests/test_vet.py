@@ -254,7 +254,8 @@ class Host(unittest.TestCase):
             desk.bind(str(self.top / "state/x/desk-1.sock"))
             desk.listen()
             desk.settimeout(20)
-            threading.Thread(target=answer, daemon=True).start()
+            desk_works = threading.Thread(target=answer, daemon=True)
+            desk_works.start()
             for message, code in ((b"", 1), (size[:4], 1), (size + b"hal", 1), (size + b"hello", 0)):
                 with self.subTest(message), tempfile.TemporaryFile() as sent, tempfile.TemporaryFile() as said:
                     sent.write(message)
@@ -262,6 +263,8 @@ class Host(unittest.TestCase):
                     self.assertEqual(self.host("talk", "x", "1", stdin=sent, stdout=said).wait(30), code)
                     said.seek(0)
                     self.assertEqual(said.read(), b"" if code else size + b"there")
+            desk.shutdown(socket.SHUT_RDWR)  # ends the wait for the next one
+            desk_works.join(10)
         self.assertEqual(arrived, [size + b"hello"])
 
     def test_bad_names_and_numbers_do_nothing(self):

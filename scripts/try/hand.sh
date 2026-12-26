@@ -33,8 +33,7 @@ made() { # made ~/work/out/sign/tin_ …: end the job if no file begins like thi
   while :; do
     missing="" now=""
     for start in "$@"; do
-      compgen -G "$start*" > /dev/null || missing+="$start* "
-      now+=$(wc -c "$start"* 2>/dev/null)$'\n'
+      now+=$(wc -c "$start"* 2>/dev/null)$'\n' || missing+="$start* " # it can't be read, or it isn't there
     done
     if [ -n "$missing" ]; then
       [ $SECONDS -lt $end ] || { echo "${missing}wasn't made."; exit 1; }

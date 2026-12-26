@@ -132,23 +132,39 @@ def bring_back(machine, job, desk, folder):
             unpack(packed, desk, folder)
 
 
-class Careful(gzip.GzipFile):
-    """Outside the files there are only names. tarfile reads them into memory and keeps them, before anybody can look at them."""
-    left = NAMES
+class Careful:
+    """The unpacked archive, for tarfile. Outside the files there are only names, and it reads those into memory before anybody can look at
+    them. It jumps over what it doesn't want, and that has to be unpacked too. So there is a limit for both, and this only goes forward."""
+
+    def __init__(self, packed):
+        self.plain, self.left, self.at = gzip.GzipFile(fileobj=packed, mode="rb"), NAMES, 0
+
+    def tell(self):
+        return self.at
 
     def read(self, size=-1):
-        data = super().read(self.left + 1 if size < 0 else min(size, self.left + 1))
+        data = self.plain.read(self.left + 1 if size < 0 else min(size, self.left + 1))
+        self.at += len(data)
         self.left -= len(data)
         if self.left < 0:
             raise SystemExit("Its archive makes no sense.")
         return data
 
+    def seek(self, offset):
+        if not self.at <= offset <= MOST + NAMES:
+            raise SystemExit("Its archive makes no sense.")
+        while self.at < offset:
+            data = self.plain.read(min(offset - self.at, 1 << 20))
+            if not data:
+                break
+            self.at += len(data)
+
 
 def unpack(packed, desk, folder):
     """Plain files only, inside the folder, and no more than fits."""
     size = 0
-    with (Careful(fileobj=packed, mode="rb") as plain, tarfile.open(fileobj=plain, mode="r:") as tar,
-          tempfile.TemporaryDirectory(dir=folder) as beside):
+    plain = Careful(packed)
+    with tarfile.open(fileobj=plain, mode="r:") as tar, tempfile.TemporaryDirectory(dir=folder) as beside:
         for number, entry in enumerate(tar):
             size += entry.size
             if size > MOST or number >= MANY:
@@ -260,9 +276,6 @@ def main():
         vet.ssh(args.machine, f"bash {vet.HERE}/host.sh clean {job}")
     elif args.what == "close":
         host(args.machine, "close", job, args.desk)
-    elif args.what == "put":
-        data = pathlib.Path(args.rest[0]).read_bytes()
-        whole(data, talk(args.machine, job, args.desk, {"put": args.rest[1], "data": base64.b64encode(data).decode()}))
     else:
         if args.what == "see":
             shown = talk(args.machine, job, args.desk, {"run": "import -window root -quality 85 /run/desk/see.jpg"})
@@ -271,6 +284,11 @@ def main():
             shown = talk(args.machine, job, args.desk, {"get": args.rest[0]})
             if "data" in shown:
                 pathlib.Path(args.rest[1]).write_bytes(whole(base64.b64decode(shown["data"]), shown))
+        elif args.what == "put":
+            data = pathlib.Path(args.rest[0]).read_bytes()
+            shown = talk(args.machine, job, args.desk, {"put": args.rest[1], "data": base64.b64encode(data).decode()})
+            if not shown["code"]:
+                whole(data, shown)
         else:
             shown = talk(args.machine, job, args.desk, {"run": " ".join(args.rest), "seconds": args.seconds})
         sys.stdout.write(base64.b64decode(shown.get("out", "")).decode(errors="replace"))
