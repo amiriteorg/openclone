@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- index.html is written by scripts/try/page.py. Edit site/tried.html or tried/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title in open programs | openclone</title>
+<meta name="description" content="$said">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/$tool/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../tried.css">
+<script src="../tried.js" defer></script>
+</head>
+<body>
+<svg class="shapes" aria-hidden="true"><defs>
+$shapes
+</defs></svg>
+<header>
+<nav><a href="../"><img src="../logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="#how">How we tried them</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+</header>
+<main>
+<div class="score">
+<div>
+<h1>$title in open programs</h1>
+<p>$said</p>
+</div>
+$score
+</div>
+$jobs
+<section class="method" id="how">
+<h2>How we tried them</h2>
+<div>
+<p>What had to come out was written down before any program was started. Yes means that all of it did, with the program as you download it. Partly means that something was missing, or that it took a second program.</p>
+<p>An AI did the work in each program's own window, with mouse, keyboard and pen. It practised first, and what you see comes from one complete run of each job. Someone who knows the program well may get a better result.</p>
+<p>Other software measured the saved files. How good a picture looks is the AI's judgement, so compare them yourself.</p>
+<p>Tried on $day: $versions, on Linux, without a graphics card or the internet.</p>
+<p><a href="https://github.com/amiriteorg/openclone/tree/main/tried">See every step, or try it again</a></p>
+</div>
+</section>
+</main>
+<footer>
+<p>$credits</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+<dialog aria-label="Compare the pictures">
+<div class="who" role="group" aria-label="Whose picture"></div>
+<div class="view" role="group" aria-label="What to see"></div>
+<button type="button" class="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+</dialog>
+</body>
+</html>

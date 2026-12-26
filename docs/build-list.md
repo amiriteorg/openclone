@@ -6,9 +6,9 @@ Each list runs from the most worth doing to the least. The score is pain x (6 - 
 
 ## Start here
 
-1. **SolidWorks and Fusion** (help). SolidCraft already does parts, assemblies and drawings, on the desktop and in the browser. Its users ask most for opening Fusion and SolidWorks files, and neither works yet.
-2. **Adobe Substance 3D Painter** (help). TextureCraft paints, bakes and exports, and calls itself alpha. It can't open Painter's own projects yet. Until it is ready, ArmorPaint is the finished one.
-3. **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** (help). Nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It is made for Windows and has no smoothing step. In our copy it runs on a Mac and on Linux too, and it smooths and bakes normal maps. Next we offer that to its owner.
+1. **Adobe Substance 3D Painter** (help). TextureCraft did nine of our ten test jobs, and ArmorPaint did five. TextureCraft can't open Painter's own projects yet. Both call themselves alpha.
+2. **SolidWorks and Fusion** (help). SolidCraft already does parts, assemblies and drawings, on the desktop and in the browser. Its users ask most for opening Fusion and SolidWorks files, and neither works yet.
+3. **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** (help). Nearly there. Meshwright already repairs, rebuilds, unwraps and re-textures. It is made for Windows and has no smoothing step. In our copy it runs on a Mac and on Linux too, and it smooths and bakes normal maps. We have offered that to its owner.
 4. **Adobe Photoshop** (help). PhotoCraft calls itself alpha. First on its own list of gaps: PSD files that Photoshop always accepts, then speed.
 5. **Adobe Illustrator** (help). VectorCraft calls itself alpha. Drawing and type work. Some of Illustrator's own files open with the wrong layer structure.
 6. **Adobe Premiere Pro** (help). FilmCraft calls itself alpha. It can't open Premiere's own projects, and has had little testing with footage from real cameras.
@@ -262,7 +262,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | --- | --- | --- | --- | --- | --- |
 | **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** | 21 | 4 | 2 | [Meshwright Studio](https://github.com/GeekatplayStudio/Meshwright) (new) | Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step. |
 | **Adobe Illustrator** | 20 | 5 | 3 | [VectorCraft](https://github.com/storytold/vectorcraft) (new) | Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine. ([source](https://inkscape.org/learn/faq/)) |
-| **Adobe Substance 3D Painter** | 17 | 4 | 3 | [TextureCraft](https://github.com/storytold/texturecraft) (new) | ArmorPaint is the finished one. TextureCraft works most like Painter and is a few months old. |
+| **Adobe Substance 3D Painter** | 17 | 4 | 3 | [TextureCraft](https://github.com/storytold/texturecraft) (new) | TextureCraft works most like Painter and is a few months old. ArmorPaint has been around for years. |
 | **Otter and Fireflies** | 16 | 4 | 2 | [Meetily](https://github.com/Zackriya-Solutions/meetily) | Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid. ([source](https://github.com/Zackriya-Solutions/meetily/issues/226)) |
 | **Logitech Options+** | 16 | 4 | 2 | [OpenLogi](https://github.com/AprilNEA/OpenLogi) (new) | OpenLogi and Mouser are both less than a year old, and OpenLogi says it may still change a lot. Solaar is older and for Linux. |
 | **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF edits the text in a PDF but has no Mac version. PdfCraft has one and calls itself alpha. |

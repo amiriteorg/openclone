@@ -1,0 +1,63 @@
+# What came out of the ten jobs. A person or an AI looked at every result. docs/trying.md has the words.
+day = 2026-12-26
+said = "PhotoCraft did nine of the ten jobs as well as we asked, GIMP six and Krita five. The others worked in part. Cutting out fur is still hard for all three."
+
+# What the pictures show. The files are in site/public/photoshop, and pictures.sh makes them.
+[views]
+psd = { result = "Adobe's sample file", types = "A file with one layer of each kind", window = "In the program" }
+cut-out = { result = "The whole fox", near = "The fur, enlarged", window = "In the program" }
+combine = { result = "The whole picture", near = "Feet and shadow, enlarged", window = "In the program" }
+remove = { result = "The whole picture", near = "The place, enlarged", window = "In the program" }
+light = { result = "The whole picture", later = "Changed after opening it again", window = "In the program" }
+raw = { result = "Canon EOS 5D Mark IV", window = "In the program" }
+paint = { result = "The painting", stroke = "One stroke, pressed harder and harder", window = "In the program" }
+text = { result = "The whole picture", near = "Enlarged", window = "In the program" }
+web = { result = "The whole picture", window = "In the program" }
+print = { window = "In the program" }
+
+# What the program started from.
+[before]
+psd = { name = "In Photoshop", note = "Photoshop saves a picture of what it shows inside its files." }
+cut-out = { note = "The photo." }
+combine = { note = "The landscape." }
+remove = { note = "The photo." }
+light = { note = "The photo." }
+raw = { name = "From the camera", note = "The picture that the camera made itself." }
+web = { note = "The photo hangs 3 degrees to one side." }
+print = { note = "The photo." }
+
+[programs.gimp]
+psd = { verdict = "partly", note = "All layers and masks open. The text turns into a picture, and most effects are missing or look different. Saving as PSD loses the rest of them." }
+cut-out = { verdict = "partly", note = "The fur is soft and the mask can be corrected, but enlarged it has a thin grey rim. GIMP needed about 16 seconds without showing that it was working." }
+combine = { verdict = "yes", note = "Fox and shadow have their own layers, and everything can still be moved." }
+remove = { verdict = "partly", note = "It has no tool that does this by itself, so we copied over the fox by hand. The snow is right, but a soft dark patch is left between the trees." }
+light = { verdict = "yes", note = "The correction could still be changed after opening the file again. Hidden, the photo is untouched." }
+raw = { verdict = "partly", note = "It can't open raw files. All five cameras worked in darktable, a second open program, and GIMP took over from there. The grey squares come out grey." }
+paint = { verdict = "yes", note = "The stroke grows evenly with pressure. The brushes with texture and the ones that mix colours are there." }
+text = { verdict = "yes", note = "After opening the file again, only the words were changed. Outline and shadow followed." }
+web = { verdict = "yes", note = "Level to 0.3 degrees, 269 KB. The size shows once the preview is switched on." }
+print = { verdict = "yes", note = "The screen shows the print and the ink amounts, and the TIFF has four inks with the profile inside. GIMP makes the inks only when saving, so they can't be edited one by one." }
+
+[programs.krita]
+psd = { verdict = "partly", note = "Both of Adobe's files open, and text can be changed. But a yellow circle is gone from one of them, adjustment layers come in empty, and smart objects become plain pictures." }
+cut-out = { verdict = "partly", note = "No rim of the old background, and the mask can be corrected. Enlarged, the dark edge of the ears is smeared and the chest has a lumpy outline." }
+combine = { verdict = "yes", note = "Fox and shadow have their own layers, and everything can still be moved." }
+remove = { verdict = "partly", note = "The Smart Patch tool filled the place in two strokes, and the edge of the snow is right. At full size there are soft patches between the trees and smudges in the snow." }
+light = { verdict = "yes", note = "The correction could still be changed after opening the file again. Hidden, the photo is untouched." }
+raw = { verdict = "partly", note = "Four of the five cameras open. Canon's newer CR3 files don't. The grey squares come out grey, but there is no dropper, so the numbers for white balance have to be found by trying." }
+paint = { verdict = "yes", note = "The stroke grows evenly with pressure. This is what Krita is made for: many brushes come with it, with textures and with colours that mix." }
+text = { verdict = "yes", note = "After opening the file again, only the words were changed. Outline and shadow followed." }
+web = { verdict = "partly", note = "Straight along the shore, 3 by 2 and 197 KB. But Krita doesn't show the size before saving. You find out afterwards." }
+print = { verdict = "yes", note = "The screen shows the print and warns about colours that the inks can't reach. The photo then stays in four inks while you work, with the profile inside." }
+
+[programs.photocraft]
+psd = { verdict = "yes", note = "It looks the same as in Photoshop. After saving, the layers, text, effects and masks are all still there." }
+cut-out = { verdict = "partly", note = "The fur is soft, but enlarged it has a thin dark rim. Select and Mask, its tool for fine hair, does nothing in this version." }
+combine = { verdict = "yes", note = "The shadow has its own layer, and everything can still be moved." }
+remove = { verdict = "yes", note = "One stroke with the Remove tool did most of it in seconds. The edge of the snow and some twigs needed the Clone Stamp." }
+light = { verdict = "yes", note = "The correction could still be changed after opening the file again. Hidden, the photo is untouched." }
+raw = { verdict = "yes", note = "All five cameras open. The grey squares come out grey. There is no dropper for white balance, and Fuji's colours look pale." }
+paint = { verdict = "yes", note = "The stroke grows evenly with pressure, and the Mixer Brush really mixes colours." }
+text = { verdict = "yes", note = "After opening the file again, only the words were changed. Outline and shadow followed." }
+web = { verdict = "yes", note = "Level to 0.2 degrees, 286 KB, and the size is shown before saving." }
+print = { verdict = "yes", note = "Four inks, with the profile inside. The preview only worked after converting, maybe because our machine has no graphics card." }

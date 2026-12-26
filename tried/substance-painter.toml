@@ -1,0 +1,92 @@
+# Ten jobs people do in Substance 3D Painter, done in open alternatives. docs/trying.md explains how, and what the
+# words mean. "done" was written on 26 December 2026, before any of the programs was started.
+# The test model is a tin robot. model.py makes it, and look.py takes the same picture of every result.
+tool = "substance-painter"
+title = "Ten Substance Painter jobs"
+
+[[jobs]]
+id = "open"
+does = "Bring in a model"
+done = "The robot opens from a GLB and from an FBX file, upright and in the same size, with a set of textures for each of its three materials. The robot without a UV map gets one by itself."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "bake"
+does = "Bake detail from a finer model"
+done = "The rivets, slits and rounded edges of the fine robot show on the light one, without holes or smears. Maps of corners and hollows are made with it."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "material"
+does = "Cover it in materials"
+done = "Paint, brushed steel and rubber with a grain lie on the right parts. They come with the program, and their colour and the size of their pattern can be changed afterwards."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "wear"
+does = "Wear the edges and add dirt"
+done = "Bare metal shows along the edges and dirt sits in the hollows. The program finds both by itself, the amount can be changed later, and one worn spot is painted by hand on top."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "paint"
+does = "Paint with a pen"
+done = "With a drawing tablet, a harder press makes a wider stroke. One stroke changes colour, roughness and height, and runs across a seam in the UV map without a gap."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "sign"
+does = "Put a sign on a curved side"
+done = "A picture with a transparent background lies on the round belly without being stretched. It can still be moved, turned and made smaller."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "line"
+does = "Paint an exact line"
+done = "A stripe of the same width goes around the head through points that are set one by one. The points can be moved afterwards, and the stripe follows."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "mend"
+does = "Repair a finished texture"
+done = "A robot with a finished texture opens with it. The black scratch on its chest is gone, and the pattern of the paint goes on where it was."
+source = "https://www.adobe.com/products/substance3d/discover/3d-texturing.html"
+uses = []
+
+[[jobs]]
+id = "later"
+does = "Change it later"
+done = "After saving, closing and opening the project, the colour of the lowest layer can be changed. Going from 1024 to 4096 points makes the painted strokes sharper and doesn't just blow them up."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[[jobs]]
+id = "export"
+does = "Hand it to a game engine"
+done = "The textures are saved with 4096 points, with shade, roughness and metal together in one picture, as Unreal Engine and glTF want it. In Blender the robot looks as it did in the program."
+source = "https://www.adobe.com/products/substance3d/apps/painter.html"
+uses = []
+
+[programs.texturecraft]
+name = "TextureCraft"
+version = "0.7.4"
+start = "texturecraft-0.7.4-linux-x86_64.AppImage"
+files = [{ name = "texturecraft-0.7.4-linux-x86_64.AppImage", sha256 = "260330595dbf3204d17035d1efd7781b2bd4e6eb23ab5e2383205cc974fdf128", url = "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-linux-x86_64.AppImage" }]
+packages = ["blender"]
+
+[programs.armorpaint]
+name = "ArmorPaint"
+version = "of 22 December 2026, built from its source"
+start = "armorpaint"
+files = [{ name = "armory", commit = "c592c21da588054d8c99e048add7541536c133dc", url = "https://github.com/armory3d/armory" }]
+packages = ["blender", "make", "clang", "libvulkan-dev", "libssl-dev", "libxi-dev", "libxrandr-dev", "libxcursor-dev", "libasound2-dev"]
+build = "cd paint && ../base/make --compile"  # its own readme. In the VM without a network
+
+[material]

@@ -54,6 +54,12 @@ class Page(unittest.TestCase):
         self.assertIn('class="star" href="#creative-commons"', self.html)
         self.assertIn('<p id="creative-commons">* ', self.html)
 
+    def test_a_tool_that_was_tried_leads_to_its_page(self):
+        links = set(re.findall(r'<a href="/([a-z-]+)/">See ten of its jobs', self.html))
+        self.assertEqual(links, webpage.TRIED)
+        for tool in links:
+            self.assertTrue((webpage.SITE / "public" / tool / "index.html").exists(), tool)
+
     def test_a_drawing_is_solid_as_far_as_its_category_is_covered(self):
         groups = re.findall(r'<details.*?<span class="count">(\d+) of (\d+)</span>.*?data-edge="(\d+)".*?'
                             r'<svg width="(\d+)"(.*?)</details>', self.html, re.DOTALL)

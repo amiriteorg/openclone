@@ -1,0 +1,56 @@
+/* The pages that show what came out of ten jobs. They come after styles.css. */
+.score { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem 4rem; align-items: start; padding: clamp(2rem, 4vw, 3.25rem) var(--side) clamp(2.5rem, 5vw, 4rem); }
+.score p { max-inline-size: 30rem; margin-block-start: 1rem; font-size: 1.125rem; }
+table { inline-size: 100%; border-collapse: collapse; }
+th { font-weight: 500; text-align: start; }
+thead th { padding: 0 0 .8rem; font-weight: 600; font-size: 1.3rem; letter-spacing: -.03em; line-height: 1.2; }
+thead span { display: block; margin-block-start: .15rem; color: var(--quiet); font: 500 .95rem var(--mono); letter-spacing: 0; }
+tbody tr { border-block-start: 1px solid var(--line); transition: background .15s; }
+tbody tr:hover { background: var(--raised); }
+tbody th, tbody td { padding: .55rem 1rem .55rem 0; }
+tbody a { display: block; text-decoration: none; }
+tbody a:hover { color: var(--lamp); }
+thead th, tbody td { inline-size: 19%; }
+.verdict { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); }
+
+.job { border-block-start: 1px solid var(--line); padding: 1.75rem var(--side) clamp(2.5rem, 5vw, 4rem); scroll-margin-block-start: 0; }
+.job header { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: .75rem 4rem; align-items: baseline; }
+.job h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); letter-spacing: -.04em; }
+.job header p { max-inline-size: 46rem; }
+.job ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; margin-block-start: 1.75rem; }
+.job li { display: grid; grid-template-rows: auto auto 1fr; gap: .7rem; }
+.job h3 { font-size: 1.125rem; letter-spacing: -.02em; }
+.shot { display: block; overflow: clip; border-radius: .5rem; background: var(--raised); outline: 1px solid transparent; outline-offset: -1px; transition: outline-color .15s; }
+.shot:hover { outline-color: var(--lamp); }
+.shot img, .empty { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+.empty { display: grid; place-items: center; border: 1px dashed #323237; border-radius: .5rem; }
+.job li div { display: grid; gap: .3rem; align-content: start; font-size: .97rem; }
+
+dialog { inline-size: 100dvw; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: .9rem var(--side); border: 0; background: var(--page); color: var(--ink); }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .9rem; }
+dialog img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+dialog div { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+dialog .who { padding-inline: 3rem; }
+dialog div button { padding: .32rem .9rem; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--quiet); transition: color .15s, border-color .15s; }
+dialog div button:hover { color: var(--ink); border-color: #3b3b41; }
+dialog div button[aria-pressed="true"] { border-color: var(--lamp); color: var(--ink); }
+.close { position: absolute; inset: .8rem var(--side) auto auto; display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--page); }
+.close:hover { color: var(--lamp); }
+.close svg { inline-size: 1rem; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+
+@media (max-width: 62rem) {
+  .score, .job header { grid-template-columns: 1fr; }
+  .job ol { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+}
+/* On a phone each job gets a line of its own, with the answers below it. */
+@media (max-width: 34rem) {
+  .job ol { grid-template-columns: 1fr; }
+  dialog .who { justify-content: start; padding-inline: 0 3rem; }
+  dialog div button { padding-inline: .7rem; font-size: .95rem; }
+  thead tr, tbody tr { display: flex; flex-wrap: wrap; column-gap: .75rem; }
+  thead td { display: none; }
+  thead th, tbody td { flex: 1 1 0; inline-size: auto; padding-inline-end: 0; }
+  thead th { font-size: 1rem; }
+  tbody th { flex: 1 0 100%; padding: .7rem 0 0; }
+  tbody td { padding: .15rem 0 .7rem; }
+}

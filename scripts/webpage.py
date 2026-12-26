@@ -40,6 +40,7 @@ WHERE = {"mac": "on Mac", "windows": "on Windows", "linux": "on Linux", "ios": "
          "vr": "in VR", "web": "in the browser", "device": "as a device or system of its own"}
 LINES = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"'
 START = "photoshop"  # the tool that is open when the page loads
+TRIED = {file.parent.name for file in (ROOT / "tried").glob("*/results.toml")}  # scripts/try/page.py writes their pages
 
 
 def link(project, more=""):
@@ -135,6 +136,8 @@ def answer(tool, projects, tag):
         text.append("Also " + ", ".join(others))
     if plan(tool, projects):
         text.append("Our plan: " + plan(tool, projects))
+    if tool["id"] in TRIED:
+        text.append(f'<a href="/{tool["id"]}/">See ten of its jobs done in open programs</a>')
     lines = "".join(f"<p>{line}</p>" for line in text)
     proof = f' <a href="{escape(tool["source"])}">Source</a>' if tool["source"] else ""
     note = f'<p class="note">{escape(tool["note"])}{proof}</p>' if tool["note"] else ""
