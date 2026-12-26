@@ -146,7 +146,7 @@ class Careful:
         data = self.plain.read(self.left + 1 if size < 0 else min(size, self.left + 1))
         self.at += len(data)
         self.left -= len(data)
-        if self.left < 0:
+        if self.left < 0 or self.at > MOST + NAMES:
             raise SystemExit("Its archive makes no sense.")
         return data
 

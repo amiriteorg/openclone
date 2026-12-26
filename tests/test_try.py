@@ -215,8 +215,9 @@ class Pictures(unittest.TestCase):
             return 2
 
         def look(*_):
-            if later:
+            if later:  # it can wake us up with nothing to tell: an empty list
                 waiting.extend(later.pop(0))
+                return [True] * 3
             return [bool(waiting)] * 3
 
         def clock():
@@ -258,6 +259,8 @@ class Pictures(unittest.TestCase):
         self.assertEqual((set(happened), how), ({self.OTHER}, "It has drawn nothing for 5 minutes."))
         self.assertLess(len(happened), 400)
 
+    def test_a_wake_up_without_news_is_not_a_picture(self):
+        self.assertEqual(self.wait("1", later=[[], [self.NEW]]), ([self.NEW], 0))
 
     def test_only_a_window_that_is_gone_counts_as_closed(self):
         for error, code in ((3, 3), (9, 3), (150, 3), (11, 1), (1, 1)):
@@ -474,6 +477,14 @@ class Repeats(unittest.TestCase):
         self.assertRaisesRegex(SystemExit, "makes no sense", plain.seek, 5007)  # it would have to start again, and could do that for ever
         plain.seek(20_000)
         self.assertEqual((plain.read(1), plain.tell()), (b"", 10_000))
+
+    def test_a_long_jump_in_an_archive_takes_little_memory_and_has_an_end(self):
+        plain = desk.Careful(io.BytesIO(gzip.compress(bytes(3 << 20))))
+        with (unittest.mock.patch.object(desk, "MOST", 2 << 20), unittest.mock.patch.object(desk, "NAMES", 1000),
+              unittest.mock.patch.object(plain.plain, "read", wraps=plain.plain.read) as read):
+            plain.seek((2 << 20) + 1000)
+            self.assertLessEqual(max(call.args[0] for call in read.call_args_list), 1 << 20)
+            self.assertRaisesRegex(SystemExit, "makes no sense", plain.read, 1)
 
     def test_an_archive_is_not_kept_in_memory(self):
         packed, kept, start = io.BytesIO(), [], tarfile.open
