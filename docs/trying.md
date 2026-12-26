@@ -60,9 +60,10 @@ python3 scripts/try/desk.py root@machine photoshop gimp repeat light    # only t
 
 `desks` in `tried/photoshop.toml` says which jobs share a desktop. A job that needs another one's file comes after it.
 All others get a desktop of their own, and they work side by side, as many as the machine has memory and processors for.
-The rest wait their turn, and the first list goes first, so put the longest one there. A desktop has 8 processors, or as
-many as `processors` says there, because a program that draws too slowly loses clicks and letters. The files, the output
-and the time of each job land in `.vet/repeats`. The command ends when the last job does, and fails if one of them did.
+The rest wait until there is room, in no fixed order. On a quiet machine the first list starts first, so put the longest
+one there. A desktop has 8 processors, or as many as `processors` says there, because a program that draws too slowly
+loses clicks and letters. The files, the output and the time of each job land in `.vet/repeats`. The command ends when
+the last job does, and fails if one of them did or a desktop stayed open.
 
 It only knows whether the steps ran and the files are there. Measure the files, and look at them, before you believe a
 result. Two helpers in `scripts/try/hand.sh` keep the steps honest:
