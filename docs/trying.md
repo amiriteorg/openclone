@@ -39,17 +39,46 @@ There is no graphics card in it, so we don't say how fast a program is.
 You need the machine from [safety.md](safety.md), set up once.
 
 ```sh
-python3 scripts/try/desk.py root@machine photoshop gimp fetch       # downloads, once
+python3 scripts/try/desk.py root@machine photoshop gimp fetch       # downloads, once, and again after each `vet.py setup`
 python3 scripts/try/desk.py root@machine photoshop gimp open        # a clean desktop, for at most 12 hours
-python3 scripts/try/desk.py root@machine photoshop gimp put tried/photoshop/gimp.sh /home/person/steps.sh
-python3 scripts/try/desk.py root@machine photoshop gimp run '. ~/steps.sh; web' --seconds 600
+python3 scripts/try/desk.py root@machine photoshop gimp run '. /opt/gimp.sh; web' --seconds 600
 python3 scripts/try/desk.py root@machine photoshop gimp see screen.jpg
 python3 scripts/try/desk.py root@machine photoshop gimp close
 ```
 
+`open` takes the steps in `tried/photoshop/gimp.sh` along to `/opt`. While you write them, `put` a newer copy there
+without starting again. `--desk 2` is a second desktop with the same program, so two people can work at once.
+When the connection breaks in the middle of a command, close that desktop and open it again.
+
+## Doing the jobs again
+
+Rule 6 asks for a second run, and each new version of a program gets one too:
+
+```sh
+python3 scripts/try/desk.py root@machine photoshop gimp repeat          # all ten
+python3 scripts/try/desk.py root@machine photoshop gimp repeat light    # only the desktop with that job
+```
+
+`desks` in `tried/photoshop.toml` says which jobs share a desktop. A job that needs another one's file comes after it.
+All others get a desktop of their own, and they work side by side, as many as the machine has memory and processors for.
+The rest wait until there is room, in no fixed order. On a quiet machine the first list starts first, so put the longest
+one there. A desktop has 8 processors, or as many as `processors` says there. The files, the output and the time of each
+job land in `.vet/repeats`. The command ends when the last job does, and fails if one of them did or a desktop stayed
+open. A failed job leaves a picture of its screen, `shots/stopped-1.jpg`.
+
+It only knows whether the steps ran and the files are there. Measure the files, and look at them, before you believe a
+result. Three helpers in `scripts/try/hand.sh` keep the steps honest:
+
+- `steady 30` waits until the screen stops changing and the program stops calculating, for at most 30 seconds. A program that
+  never stops calculating needs `RESTLESS=1` at the top of its steps.
+- `made ~/work/out/web.jpg` waits until a file that begins like that is there and complete. It ends the job when none comes
+  within a minute, or when it is empty. Put it at the end of each job.
+- `drawn 4` waits until the program has drawn four more pictures. Some programs look at the mouse and keyboard once for each
+  picture, and miss a key that was already up again. `tried/substance-painter/armorpaint.sh` shows how to use it.
+
 | File | Has |
 | --- | --- |
-| `tried/photoshop.toml` | The jobs, the programs and the test pictures, with checksums |
+| `tried/photoshop.toml` | The jobs, the programs and the test pictures, with checksums, and which jobs share a desktop |
 | `tried/photoshop/prepare.sh` | What is made from the test pictures before anything starts |
 | `tried/photoshop/gimp.sh` | The steps in GIMP, one function for each job. The others have one too |
 | `tried/photoshop/check.py` | The measurements |

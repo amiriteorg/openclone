@@ -18,7 +18,7 @@
 - `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml` and `pages.toml`.
   `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
-  pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions.
+  pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions and the second AI's.
   `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly
   reading list. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
@@ -52,6 +52,8 @@
 - Try the daily check (rewrites `data/` and the pages): `python3 scripts/refresh.py`
 - Check new projects before listing them: `python3 scripts/vet/vet.py root@machine --since origin/main`
 - Rebuild the pages with tried programs: `python3 scripts/try/page.py`
+- Do a program's ten jobs again: `python3 scripts/try/desk.py root@machine photoshop gimp repeat`
+- What to build next: `python3 scripts/brief.py`
 - Security: `./.agents/bin/eng security`
 
 ## Rules a change must not break
@@ -65,6 +67,7 @@
 - Search GitHub, the web and a directory before calling a tool missing. Memory has been wrong often.
 - Builds are clean room. Never use Craft Anything's deep mode on a paid product.
 - An engine saying "Ready" is not evidence. "When a release counts" in `README.md` decides.
+- An AI from another company checks every build. See `docs/engines.md`.
 - Don't download or run a new project's code outside those virtual machines. Reading single files on
   GitHub is fine. Never publish a security problem or a leaked key that the check finds.
 - Read a project's own page before adding it. Skip repositories that only hold installers for

@@ -53,7 +53,7 @@ file() { # type a name into that window: file in/robot.glb
 }
 new() { key ctrl+n; sleep 1.5; steady 10; click 983 167; file "in/$1"; click 1021 913; sleep 3; steady 60; key F2; sleep 1; steady 10; }   # New Project, 1024 points. F2 is the 3D view alone
 load() { key ctrl+o; file "projects/$1" 120; sleep 2; steady 60; key F2; sleep 1; steady 10; }
-save() { click 43 32; sleep 0.7; click 82 262; file "projects/$1" 120; sleep 2; steady 60; }             # File, Save As
+save() { click 43 32; sleep 0.7; click 82 262; file "projects/$1" 120; sleep 2; steady 60; made ~/work/projects/"$1"; }   # File, Save As
 front_view() { xdotool keydown alt keydown shift; drag 500 800 540 800; xdotool keyup shift keyup alt; sleep 1; steady 10; }     # Alt+Shift snaps to the next quarter turn
 turn() { drag 1221 148 $((1221 + $1)) $((148 + ${2:-0})); sleep 0.5; at 1000 860; sleep 0.7; steady 10; }                       # the round arrow in the corner. 196 to the side is a quarter turn
 all() { click 69 153; sleep 0.7; click 86 445; sleep 1.5; steady 10; }                         # the shelf: every kind of thing
@@ -76,8 +76,9 @@ textures() { # export the textures: textures folder template. 360 is every chann
   click 1225 275; file "out/$1"                # the folder can only be chosen, typing into the field does nothing
   [ -z "$3" ] || shot "$3"
   click 1280 878; sleep 3; steady 300; click 1033 878; sleep 1; steady 10
+  made ~/work/out/"$1"/mesh_{rubber,steel,tin}_
 }
-model() { click 43 32; sleep 0.7; click 95 411; sleep 1.5; steady 5; click 996 603; file "out/$1"; sleep 1; steady 30; }        # File, Export Mesh
+model() { click 43 32; sleep 0.7; click 95 411; sleep 1.5; steady 5; click 996 603; file "out/$1"; sleep 1; steady 30; made ~/work/out/"$1"; }   # File, Export Mesh
 
 dress() { # three materials that come with it, dropped on the parts of the robot from the front
   all; find_ "Car Paint"; drag 87 205 767 500; sleep 2; steady 60

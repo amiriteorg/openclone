@@ -66,6 +66,7 @@ cut_out() {
   click 1165 439; twice 1340 385; key ctrl+a; say Fox; key Return; steady 10
   save_as $OUT/cut-out.kra; key Return; steady 60; export_ $OUT/cut-out.png; key Return; sleep 3; steady 60
   shot cut-out
+  made ~/work/out/cut-out.kra ~/work/out/cut-out.png
 }
 
 brush() {  # brush "part of its name" size: pick it from the list in the toolbar
@@ -97,6 +98,7 @@ combine() {
   key 2; steady 20; wheel 865 810 up 5; steady 20; blades 716 788 822 12 50 16 0 0.7; steady 10; blades 906 1004 790 12 50 20 -30 0.7; steady 20; key 2; steady 20
   click 1290 439; save_as $OUT/combine.kra; key Return; steady 60; export_ $OUT/combine.png; key Return; sleep 3; steady 60
   shot combine
+  made ~/work/out/combine.kra ~/work/out/combine.png
 }
 
 path() {  # path pressure x,y x,y …: one stroke through these points, at the same pressure
@@ -113,6 +115,7 @@ remove() {
   size 90; path 1 528,578 522,590 510,600 497,608; ready                                # a brown arc was left where the cheek was
   click 13 184; export_ $OUT/remove.png; key Return; sleep 3; steady 60
   shot remove
+  made ~/work/out/remove.png
 }
 
 inbox() { eval "$(xdotool getactivewindow getwindowgeometry --shell)"; echo $((X + $1)) $((Y + $2)); }    # points measured from the corner of the window in front, for boxes that open in a different place each time
@@ -132,6 +135,7 @@ light() {
   export_ $OUT/light-2.png; key Return; sleep 3; steady 60
   click 1165 385; click 1165 412; steady 10                                             # the eyes in front of both layers
   export_ $OUT/light-hidden.png; key Return; sleep 3; steady 60
+  made ~/work/out/light-1.png ~/work/out/light-2.png ~/work/out/light-hidden.png ~/work/out/light.kra
 }
 box() { sleep 1; local i; for i in $(seq 60); do [ "$(wmctrl -l | wc -l)" -gt 1 ] && break; sleep 1; done; steady 60; }          # wait for a box to open
 number() { click "$1" "$2" 3; key ctrl+a; say "$3"; key Return; }                      # number fields with a slider in them: the right button lets you type, only Return keeps it
@@ -154,6 +158,7 @@ raw() {
     key ctrl+w; steady 5; load $IN/$f; box; key Return; ready; raw_out $OUT/raw-${f%.*}
   done
   load $IN/canon-r6-mark-2.cr3; box; windows; shot raw-cr3; key Return                       # "Krita does not support this file format."
+  made ~/work/out/raw-{canon-5d-mark-4,nikon-z6-2,sony-a7-3,fuji-x-t4}.{png,jpg}
 }
 colour() {  # the front colour in the toolbar, by its number. Waits until the box is really there
   steady 40; click 253 49; local i; for i in 1 2 3 4 5 6 7 8 9; do windows | grep -q "Select a Color" && break; sleep 1; done
@@ -196,6 +201,7 @@ paint() {
   layer Grass; brush "Basic-5 Size" 16; colour 24353a; grass 74 1130 70 190 170 1; colour 3f5a45; grass 74 1130 40 160 170 2; colour 8a9a55; grass 74 1130 30 140 110 3; colour e8bd78; grass 74 1130 40 170 45 4; steady 30
   key ctrl+shift+a; shot paint
   save_as $OUT/paint.kra; steady 20; png $OUT/paint.png
+  made ~/work/out/paint-pressure.png ~/work/out/paint.kra ~/work/out/paint.png
 }
 
 fit() { menu 105 200 217 534 280; steady 5; }                                           # View > Zoom, Rotate, and Mirror > Fit to View
@@ -227,6 +233,7 @@ text() {
   click 1290 766; click 39 100; click 300 300; steady 5; key ctrl+a; say "Wide open skies"; steady 10
   click 13 184; steady 10; shot text; png $OUT/text-2.png
   low_text_panel; click 1426 85                                                         # the panels as they were
+  made ~/work/out/text-1.png ~/work/out/text-2.png ~/work/out/text.kra
 }
 
 web() {
@@ -239,6 +246,7 @@ web() {
   key ctrl+alt+i; sleep 2; steady 10; value 735 362 1600; steady 5; click 904 684; sleep 3; steady 20; fit    # Image > Scale Image To New Size
   shot web
   export_ $OUT/web.jpg; shot web-saving; key Return; written $OUT/web.jpg               # quality 80, as proposed. The box doesn't show how big the file will be
+  made ~/work/out/web.jpg
 }
 
 print_() {
@@ -254,6 +262,7 @@ print_() {
   click 39 378; click 700 480; click 1531 85; steady 5; click 1583 129; steady 10       # the colour sampler on the fox's back, and the inks of that point in per cent
   shot print
   export_ $OUT/print.tif; key Return; written $OUT/print.tif
+  made ~/work/out/print.tif
 }
 
 psd() {
@@ -268,4 +277,5 @@ psd() {
   click 1340 616; steady 5; say letter; steady 5; click 1260 591; steady 5; twice 1348 342; key ctrl+a; say 1.8; key Return; steady 5       # Add Property: Letter Spacing
   click 13 184; low_text_panel; twice 1300 440; key ctrl+a; say "OPEN CLONE"; key Return; steady 5
   save_as $OUT/layer-comps-changed.psd; key Return; sleep 2; steady 60; shot psd
+  made ~/work/out/layer-comps-changed.psd ~/work/out/layer-comps.png ~/work/out/layer-types-saved.psd ~/work/out/layer-types.png
 }

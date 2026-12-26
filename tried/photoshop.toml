@@ -79,18 +79,51 @@ version = "3.2.8"
 start = "GIMP-3.2.8-x86_64.AppImage"
 files = [{ name = "GIMP-3.2.8-x86_64.AppImage", sha256 = "8b43dc23e58a1b66ace9dd6d4d5f7e8532f3398e6109f95a1ec0b6ad036aa250", url = "https://mirrors.dotsrc.org/gimp/pub/gimp/v3.2/linux/GIMP-3.2.8-x86_64.AppImage" }]  # a mirror of download.gimp.org, with its checksum
 packages = ["darktable"]
+desks = [
+  ["cut_out", "combine"],
+  ["psd"],
+  ["remove"],
+  ["light"],
+  ["raw"],
+  ["paint"],
+  ["text"],
+  ["web"],
+  ["print_"],
+]
 
 [programs.krita]
 name = "Krita"
 version = "5.3.5"
 start = "krita-5.3.5-x86_64.AppImage"
 files = [{ name = "krita-5.3.5-x86_64.AppImage", sha256 = "05bfa8e17d61c5f626842892f48c9074503708d1ddd1d87ad841dd2d2af19fa8", url = "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-x86_64.AppImage" }]
+desks = [
+  ["start; cut_out", "combine"],
+  ["start; psd"],
+  ["start; remove"],
+  ["start; light"],
+  ["start; raw"],
+  ["start; paint"],
+  ["start; text"],
+  ["start; web"],
+  ["start; print_"],
+]
 
 [programs.photocraft]
 name = "PhotoCraft"
 version = "0.24.6"
 start = "photocraft-0.24.6-linux-x86_64.AppImage"
 files = [{ name = "photocraft-0.24.6-linux-x86_64.AppImage", sha256 = "997155e6c0eeec84b90011f5d2e409414d730b9e62dc17b203ffb18edcb899fa", url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.AppImage" }]
+desks = [
+  ["start; cut_out", "start; combine"],
+  ["start; psd"],
+  ["start; remove"],
+  ["start; light"],
+  ["start; raw"],
+  ["start; paint"],
+  ["start; text"],
+  ["start; web"],
+  ["start; print_"],
+]
 
 [material.layer-types]
 file = "layer-types.psd"
