@@ -6,6 +6,7 @@ import os
 import pathlib
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -84,6 +85,22 @@ class Sending(unittest.TestCase):
             with unittest.mock.patch.object(vet, "ssh", half), self.assertRaises(subprocess.CalledProcessError):
                 vet.send("machine", f"{folder}/there", {"host.sh": b"x" * 5000})
             self.assertEqual(list(pathlib.Path(f"{folder}/there").iterdir()), [])
+
+    def test_a_shell_that_is_ended_leaves_nothing_behind(self):
+        with tempfile.TemporaryDirectory() as folder:
+            there = pathlib.Path(folder) / "there"
+            def ended(_, command, input):
+                with subprocess.Popen(["sh", "-c", command], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True) as shell:
+                    for _ in range(100):
+                        if list(there.glob(".new-*")):
+                            break
+                        time.sleep(0.05)
+                    time.sleep(0.2)
+                    os.killpg(shell.pid, signal.SIGHUP)
+                    self.assertNotEqual(shell.wait(10), 0)
+            with unittest.mock.patch.object(vet, "ssh", ended):
+                vet.send("machine", str(there), {"host.sh": b"x"})
+            self.assertEqual(list(there.iterdir()), [])
 
 
 @unittest.skipUnless(shutil.which("flock") and shutil.which("setsid"), "host.sh only runs on Linux")

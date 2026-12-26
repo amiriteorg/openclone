@@ -78,7 +78,7 @@ def send(machine, folder, files):
     # Beside it first, and then each file in one move: somebody else can be sending, reading or running the same ones.
     there = shlex.quote(folder)
     ssh(machine, f"mkdir -p {there} && new=$(mktemp -d {there}/.new-XXXXXX) && trap 'rm -rf \"$new\"' EXIT && "
-                 f"tar xf - --no-same-owner -C \"$new\" && mv -f \"$new\"/* {there}/", input=packed.getvalue())
+                 f"trap 'exit 1' HUP INT TERM && tar xf - --no-same-owner -C \"$new\" && mv -f \"$new\"/* {there}/", input=packed.getvalue())
 
 
 def scripts():

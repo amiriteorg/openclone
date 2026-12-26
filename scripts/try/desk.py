@@ -46,7 +46,7 @@ LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", f"ControlPath={
 UNPACKING = threading.Lock()
 APART = 1  # second
 MOST, MANY = 20_000_000_000, 10_000  # bytes and files from one desk. A program in there could send back an archive that never ends
-NAMES = 4_000_000  # bytes for the names between two files
+NAMES = 20_000_000  # bytes for all names in an archive
 PACK = ("rm -rf ~/pieces; mkdir -p ~/pieces ~/work/out; set -o pipefail; "
         "{ tar c -C ~/work/out . | gzip -1 | split -b 150M - ~/pieces/; } 2> ~/pieces.txt || { cat ~/pieces.txt; exit 1; }; ls ~/pieces/*")
 
@@ -112,8 +112,11 @@ def bring_back(machine, job, desk, folder):
     said = base64.b64decode(listed.get("out", "")).decode(errors="replace")
     if listed["code"]:
         raise SystemExit(f"Can't pack its files: {said!r:.300}")
+    pieces = said[:100_000].split()
+    if len(pieces) > 200:
+        raise SystemExit("Its files are too large.")
     with tempfile.TemporaryFile() as packed:
-        for piece in said.split():
+        for piece in pieces:
             reply = talk(machine, job, desk, {"get": piece})
             if "data" not in reply:
                 raise SystemExit(f"Can't get {piece!r:.100}")
@@ -126,7 +129,7 @@ def bring_back(machine, job, desk, folder):
 
 
 class Careful(gzip.GzipFile):
-    """Between two files there are only names. tarfile reads them into memory before anybody can look at them, so they have an end."""
+    """Outside the files there are only names. tarfile reads them into memory and keeps them, before anybody can look at them."""
     left = NAMES
 
     def read(self, size=-1):
@@ -143,7 +146,6 @@ def unpack(packed, desk, folder):
     with (Careful(fileobj=packed, mode="rb") as plain, tarfile.open(fileobj=plain, mode="r:") as tar,
           tempfile.TemporaryDirectory(dir=folder) as beside):
         for number, entry in enumerate(tar):
-            plain.left = NAMES
             size += entry.size
             if size > MOST or number >= MANY:
                 raise SystemExit("Its files are too large, or too many.")
@@ -154,10 +156,10 @@ def unpack(packed, desk, folder):
                 raise SystemExit(f"A file wants to leave the folder: {entry.name!r:.100}")
             there.parent.mkdir(parents=True, exist_ok=True)
             copy = pathlib.Path(beside, "copy")
-            plain.left += entry.size
+            names, plain.left = plain.left, plain.left + entry.size
             with tar.extractfile(entry) as inside, copy.open("wb") as outside:
                 shutil.copyfileobj(inside, outside)
-            plain.left = NAMES
+            plain.left = names
             if there.is_file() and not filecmp.cmp(copy, there, shallow=False):
                 print(f"Two desks made {str(there.relative_to(folder))!r}. The one of desk {desk} is kept.", flush=True)
             os.replace(copy, there)

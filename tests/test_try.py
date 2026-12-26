@@ -225,16 +225,24 @@ class Repeats(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("too many", said)
 
-    def test_a_name_that_never_ends_is_refused(self):
-        with tempfile.TemporaryDirectory() as folder:
-            packed = io.BytesIO()
-            with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT) as tar:
-                entry = tarfile.TarInfo("a")
-                entry.pax_headers = {"comment": "x" * 5_000_000}
-                tar.addfile(entry)
-            packed.seek(0)
-            self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
-            self.assertEqual(list(pathlib.Path(folder).iterdir()), [])
+    def test_names_that_never_end_are_refused(self):
+        for count, long, kind in ((1, 25_000_000, tarfile.REGTYPE), (30, 1_000_000, tarfile.DIRTYPE), (30, 1_000_000, tarfile.REGTYPE)):
+            with tempfile.TemporaryDirectory() as folder:
+                packed = io.BytesIO()
+                with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT) as tar:
+                    for number in range(count):
+                        entry = tarfile.TarInfo(f"{number}")
+                        entry.pax_headers, entry.type = {"comment": "x" * long}, kind
+                        tar.addfile(entry)
+                packed.seek(0)
+                self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
+
+    def test_a_list_of_pieces_that_never_ends_is_refused(self):
+        with unittest.mock.patch.object(desk, "talk") as talk, tempfile.TemporaryDirectory() as folder:
+            talk.side_effect = lambda *about: ({"code": 0, "data": "", "sha256": hashlib.sha256(b"").hexdigest()} if "get" in about[3]
+                                               else {"code": 0, "out": base64.b64encode(b"a " * 10_000).decode()})
+            self.assertRaisesRegex(SystemExit, "too large", desk.bring_back, "root@machine", "job", 1, pathlib.Path(folder))
+            self.assertEqual(talk.call_count, 1)
 
     def test_nothing_is_left_of_a_file_that_cannot_be_kept(self):
         for made in ({".": b"x"}, {"a/b": b"x", "a": b"x"}):
