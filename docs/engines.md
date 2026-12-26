@@ -16,7 +16,8 @@ If an engine lacks something, change it there. Don't build a second one here.
 
 ## Starting a build
 
-1. Pick a tool from the [build list](build-list.md).
+1. Take the next tool from the [build list](build-list.md). `python3 scripts/brief.py` shows the first ones, and what
+   each still needs.
 2. Write `builds/<tool id>.toml`. [expensify.toml](../builds/expensify.toml) is an example for something
    we build, [ai-mesh-cleanup.toml](../builds/ai-mesh-cleanup.toml) for a project we help.
 3. Print the brief, read it, and run the commands it gives you:
@@ -45,6 +46,10 @@ its history and licence stay.
   which reads a program's code. It is never used on a paid product.
 - **"Ready" is not finished.** Craft Anything says "Ready" even when no test ran. A build is finished
   when it meets the five points in the [README](../README.md#when-a-release-counts), and a person says so.
+- **A second AI checks every build.** It comes from another company than the one that built it, because an AI overlooks its
+  own mistakes. It starts fresh, in a copy of the project, with this brief and without our opinion:
+  `python3 scripts/brief.py ai-mesh-cleanup 3 check`. What it finds is a lead: repeat it, fix it, and have the fix checked
+  again. Its approval alone doesn't finish a build either.
 - **Helping is one job at a time.** The brief asks for the first job the project doesn't do yet, tested and
   described in its own guides. Name another job by its number: `brief.py ai-mesh-cleanup 3`. Ask before you
   contact its owners.

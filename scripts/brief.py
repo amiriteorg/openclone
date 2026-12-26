@@ -1,7 +1,9 @@
 """Turn a build spec and the catalogue into the text an engine builds from.
 
-    python3 scripts/brief.py expensify             print the brief. How to start goes to stderr
-    python3 scripts/brief.py ai-mesh-cleanup 3     only its third job, for a project we help
+    python3 scripts/brief.py                             what is next on the build list
+    python3 scripts/brief.py expensify                   print the brief. How to start goes to stderr
+    python3 scripts/brief.py ai-mesh-cleanup 3           only its third job, for a project we help
+    python3 scripts/brief.py ai-mesh-cleanup 3 check     the brief for the second AI, which checks what the first one built
 
 builds/<tool id>.toml says what the alternative has to do. docs/engines.md explains it.
 """
@@ -13,7 +15,8 @@ import tomllib
 
 import catalogue
 
-BUILDS = pathlib.Path(__file__).resolve().parent.parent / "builds"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BUILDS = ROOT / "builds"
 ENGINES = ("craft-anything", "bonkbuild")
 BONKBUILD = "bonkbuild[agents] @ git+https://github.com/amiriteorg/bonkbuild"
 IN_BASE = {"yes": "does this already", "part": "does part of this", "no": "doesn't do this"}
@@ -107,6 +110,38 @@ def software(spec, tool, projects, only=None):
     return "\n".join(out)
 
 
+def check(spec, tool, projects, only=None):
+    """For an AI of another company than the one that built it. It says nothing about what we think of the result."""
+    base = projects[tool["base"][0]] if tool["base"] else None
+    out = [f"# Check a build: {tool['name']}", "",
+           "Another AI built what is in this folder. You didn't, and that is why you are asked. Its own report says little, so "
+           "don't rely on it.", "",
+           " ".join(spec["goal"].split()), ""]
+    if base:
+        out += [f"It started from {base['name']} ({base['url']}, {base['licence']}).", ""]
+    out += ["## What it has to do", ""]
+    out += [f"{number}. {job['does']} Described at {job['source']}" for number, job in enumerate(spec["jobs"], 1)]
+    if only:
+        out += ["", f"Only job {only} was built. Check that one, and that nothing else broke."]
+    return "\n".join(out + [
+        "", "## How to check it", "",
+        "- Do each job in the program itself, the way a user would, with a file that a real person could have. Say whether it works, "
+        "partly works or doesn't, and what you saw: the command and what it printed, or the file and what is in it.",
+        "- Run its tests. Then look for tests that would pass without the feature too.",
+        "- Read the code for mistakes, lost data, security holes, and errors that are never shown.",
+        "- Look for anything taken from the paid product: code, name, logo, pictures or wording. Check that the licence and "
+        "copyright notices of copied code are still there.",
+        "- For everything you find, give the place, how to repeat it and what goes wrong. Leave out matters of taste.",
+        "- Say what you couldn't check. Change nothing."])
+
+
+def queue(rows, tried, written):
+    """The tools to start with, in the order of the build list, and what each still needs."""
+    return [f"{tool['first']}. {tool['name']} ({tool['id']}): ten jobs {'tried' if tool['id'] in tried else 'not tried'}, "
+            f"{'spec written' if tool['id'] in written else 'no spec'}"
+            for tool in sorted((row for row in rows if row.get("first")), key=lambda row: row["first"])]
+
+
 def physical(spec):
     """Bonkbuild reads a goal in plain words and checks every wish it finds in it."""
     return " ".join([" ".join(spec["goal"].split()), *(job["does"] for job in spec["jobs"])])
@@ -124,7 +159,11 @@ def start(key, spec, tool, projects, only=None):
             f'{command} --project-folder "$(cd ../{key} && pwd)" --existing edit']
 
 
-def main(key, only=None):
+def main(key=None, only=None, checking=False):
+    if key is None:
+        print(*queue(catalogue.catalogue()[2], {file.parent.name for file in ROOT.glob("tried/*/results.toml")},
+                     {file.stem for file in BUILDS.glob("*.toml")}), sep="\n")
+        return
     path = BUILDS / f"{key}.toml"
     if path.parent != BUILDS or not path.exists():
         ready = ", ".join(sorted(p.stem for p in BUILDS.glob("*.toml")))
@@ -135,11 +174,17 @@ def main(key, only=None):
     issues = problems(key, spec, tool, only)
     if issues:
         sys.exit("\n".join(issues))
+    if checking:
+        print(check(spec, tool, projects, only))
+        return
     print(physical(spec) if spec["engine"] == "bonkbuild" else software(spec, tool, projects, only))
     print("\nTo start:", *start(key, spec, tool, projects, only), sep="\n  ", file=sys.stderr)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3) or not all(a.isdigit() for a in sys.argv[2:]):
+    words = sys.argv[1:]
+    checking = len(words) > 1 and words[-1] == "check"
+    words = words[:-1] if checking else words
+    if len(words) > 2 or not all(a.isdigit() and int(a) for a in words[1:]):
         sys.exit(__doc__)
-    main(sys.argv[1], *map(int, sys.argv[2:]))
+    main(*words[:1], *map(int, words[1:]), checking=checking)

@@ -1,6 +1,7 @@
 """An engine builds whatever the brief says, so a spec has to be complete before it starts."""
 
 import pathlib
+import subprocess
 import sys
 import tomllib
 import unittest
@@ -108,6 +109,25 @@ class Text(unittest.TestCase):
         read = spec("bonkbuild", 2)
         self.assertEqual(brief.physical(read), "A thing. Add a thing. Add a thing.")
         self.assertIn(" bonkbuild build ", brief.start("x", read, tool(base=[]), {})[0])
+
+    def test_the_second_ai_gets_the_jobs_and_no_opinion(self):
+        text = brief.check(spec(jobs=2), tool(), PROJECTS)
+        self.assertIn("2. Add a thing. Described at " + SOURCE, text)
+        self.assertIn("B (https://example.org/b, MIT)", text)
+        self.assertNotRegex(text, "doesn't do this|does this already")  # what the builder's side thinks
+        self.assertNotIn("Work from public pages", text)
+        one = brief.check(spec(jobs=2), tool(action="help"), PROJECTS, 2)
+        self.assertIn("Only job 2 was built", one)
+
+    def test_only_a_real_job_can_be_named(self):
+        for words, code in ((["expensify", "0", "check"], 1), (["ai-mesh-cleanup", "0"], 1), (["ai-mesh-cleanup", "1", "check"], 0), ([], 0)):
+            done = subprocess.run([sys.executable, str(ROOT / "scripts/brief.py"), *words], capture_output=True, text=True)
+            self.assertEqual(done.returncode, code, words)
+
+    def test_what_is_next_follows_the_build_list(self):
+        rows = [tool(id="c", name="C", first=2), tool(id="a", name="A", first=1), tool(id="z", name="Z")]
+        self.assertEqual(brief.queue(rows, {"a"}, {"c"}),
+                         ["1. A (a): ten jobs tried, no spec", "2. C (c): ten jobs not tried, spec written"])
 
     def test_finished_means_what_the_readme_promises(self):
         readme = (ROOT / "README.md").read_text()
