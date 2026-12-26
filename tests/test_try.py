@@ -111,55 +111,116 @@ class Hands(unittest.TestCase):
 
     def test_a_file_that_is_still_written_is_waited_for(self):
         with tempfile.TemporaryDirectory() as folder:
-            slow = "(sleep 2; for i in 1 2 3 4 5 6; do echo x >> late.png; sleep 0.5; done) &"
+            late = pathlib.Path(folder) / "late.png"
+            slow = "(sleep 2; for i in 1 2 3 4 5 6; do echo x >> late.png; command sleep 0.5; done) > /dev/null 2>&1 &"
             code, _, seconds = self.made(folder, slow, "late")
-            self.assertEqual((code, (pathlib.Path(folder) / "late.png").read_text()), (0, "x\n" * 6))
+            self.assertEqual((code, late.read_text()), (0, "x\n" * 6))
             self.assertLess(seconds, 20)
+
+    def test_an_empty_file_or_one_that_goes_away_was_not_made(self):
+        quick = "SECONDS=0; sleep() { SECONDS=$((SECONDS + 20)); };"
+        for before, says in (("touch tin_base.png;", "It is still writing, or a file is empty.\n"),
+                             ("echo x > tin_base.png; wc() { command wc \"$@\"; rm -f tin_base.png; };", "tin_* wasn't made.\n")):
+            with self.subTest(before), tempfile.TemporaryDirectory() as folder:
+                self.assertEqual(self.made(folder, before + quick, "tin_")[:2], (1, says))
 
     def test_a_program_has_started_when_it_shows_a_new_window(self):
         with tempfile.TemporaryDirectory() as folder:
-            (pathlib.Path(folder) / "windows").write_text("0x1\n0x12\n")
-            steps = (f". {ROOT}/scripts/try/hand.sh; opened() {{ cat windows; }}; setsid() {{ \"$@\"; }}; program() {{ sleep 2; echo 0x2 >> windows; }}\n"
-                     "app program; tail -1 windows; sleep() { :; }; app true")
+            (pathlib.Path(folder) / "windows").write_text("0x1\n")
+            steps = (f". {ROOT}/scripts/try/hand.sh; opened() {{ cat windows; }}; setsid() {{ \"$@\"; }}; program() {{ command sleep 2; echo 0x12 >> windows; }}\n"
+                     "app program; tail -1 windows; sleep() { :; }; app true; echo went on")
             done = subprocess.run(["bash", "-c", steps], cwd=folder, capture_output=True, text=True, timeout=60)
-            self.assertEqual((done.stdout, done.stderr), ("0x2\nNo new window in two minutes.\n", ""))
+            self.assertEqual((done.returncode, done.stdout, done.stderr), (1, "0x12\nNo new window in two minutes.\n", ""))
 
 
 class Pictures(unittest.TestCase):
-    PICTURE, OTHER, CLOSED = 90, 22, 17
+    NEW, OTHER, CLOSED = 90, 22, 17
 
-    def wait(self, events, *words):
-        """Runs drawn.py with a screen that tells of these events, and returns what happened in which order, and its exit code."""
-        events, happened, screen = list(events), [], unittest.mock.MagicMock()
+    def wait(self, *words, early=(), later=(), each=0.0):
+        """Runs drawn.py with a screen that tells of these events: some before a letter was typed, some after it. Every look at the clock
+        takes a while. Returns what happened in which order, and how it ended."""
+        waiting, later, happened, now, screen = list(early), [list(events) for events in later], [], [0.0], unittest.mock.MagicMock()
+        seen = [True]  # the screen tells of a new picture once, until somebody has taken note
+
+        def pending(display):
+            while waiting and waiting[0] == self.NEW and not seen[0]:
+                waiting.pop(0)
+            return len(waiting)
 
         def tell(display, event):
-            event[0] = events.pop(0)
+            event[0] = waiting.pop(0)
+            seen[0] = seen[0] and event[0] != self.NEW
             happened.append(event[0])
 
+        def note(*_):
+            seen[0] = True
+
         def number(display, first, other):
-            first._obj.value = self.PICTURE
+            first._obj.value = self.NEW
+
+        def look(*_):
+            if later:
+                waiting.extend(later.pop(0))
+            return [bool(waiting)] * 3
+
+        def clock():
+            now[0] += each
+            return now[0]
+
+        def ended(code):
+            raise SystemExit(code)
 
         screen.XOpenDisplay.return_value, screen.XDamageCreate.return_value = 1, 2
-        screen.XPending.side_effect = lambda display: len(events)
-        screen.XNextEvent.side_effect, screen.XDamageQueryExtension.side_effect = tell, number
-        said = io.StringIO()
-        with (unittest.mock.patch("ctypes.CDLL", return_value=screen), unittest.mock.patch("select.select", return_value=([], [], [])),
+        screen.XPending.side_effect, screen.XNextEvent.side_effect = pending, tell
+        screen.XDamageQueryExtension.side_effect, screen.XDamageSubtract.side_effect = number, note
+        with (unittest.mock.patch("ctypes.CDLL", return_value=screen), unittest.mock.patch("select.select", look), unittest.mock.patch("os._exit", ended),
               unittest.mock.patch("subprocess.run", lambda command, check: happened.append(command[-1])), unittest.mock.patch("time.sleep"),
-              unittest.mock.patch.object(sys, "argv", ["drawn.py", *words]), contextlib.redirect_stdout(said)):
+              unittest.mock.patch("time.monotonic", clock), unittest.mock.patch.object(sys, "argv", ["drawn.py", *words]),
+              contextlib.redirect_stdout(io.StringIO())):
             try:
                 runpy.run_path(str(ROOT / "scripts/try/drawn.py"))
             except SystemExit as stopped:
-                return happened, stopped.code, said.getvalue()
-        return happened, 0, said.getvalue()
+                return happened, stopped.code
+        return happened, 0
 
     def test_each_letter_gets_its_pictures(self):
-        new, other = self.PICTURE, self.OTHER
-        self.assertEqual(self.wait([new, other, new, new], "2"), ([new, other, new], 0, ""))
-        self.assertEqual(self.wait([new, new, other, new, new], "2", "ab"), (["a", new, new, "b", other, new, new], 0, ""))
+        new, other = self.NEW, self.OTHER
+        self.assertEqual(self.wait("2", later=[[new, other, new, new]]), ([new, other, new], 0))
+        self.assertEqual(self.wait("2", "ab", later=[[new, new], [other, new], [new]]), (["a", new, new, "b", other, new, new], 0))
+
+    def test_pictures_from_before_the_letter_do_not_count(self):
+        new = self.NEW
+        self.assertEqual(self.wait("2", "a", early=[new, new], later=[[new], [new]]), (["a", new, new, new, new], 0))
 
     def test_a_window_that_closes_or_hangs_ends_the_wait(self):
-        self.assertEqual(self.wait([self.PICTURE, self.CLOSED, self.PICTURE], "4"), ([self.PICTURE, self.CLOSED], 1, "The window closed.\n"))
-        self.assertEqual(self.wait([self.PICTURE], "2", "ab"), (["a", self.PICTURE], 1, "It has drawn nothing for two minutes.\n"))
+        self.assertEqual(self.wait("4", later=[[self.NEW, self.CLOSED, self.NEW]]), ([self.NEW, self.CLOSED], 3))
+        self.assertEqual(self.wait("2", "ab", later=[[self.NEW]]), (["a", self.NEW], "It has drawn nothing for 5 minutes."))
+        happened, how = self.wait("1", later=[[self.OTHER] * 9999], each=1.0)  # it still tells of other things
+        self.assertEqual((set(happened), how), ({self.OTHER}, "It has drawn nothing for 5 minutes."))
+        self.assertLess(len(happened), 400)
+
+
+class Pens(unittest.TestCase):
+    def strokes(self, rows):
+        """What the pen does: near, touches or not, how hard and where, at every report."""
+        names = ("EV_KEY", "EV_ABS", "BTN_TOOL_PEN", "BTN_TOUCH", "BTN_STYLUS", "ABS_X", "ABS_Y", "ABS_PRESSURE", "INPUT_PROP_DIRECT")
+        now, reports, evdev = dict.fromkeys(names, 0), [], unittest.mock.MagicMock()
+        for name in names:
+            setattr(evdev.ecodes, name, name)
+        evdev.UInput.return_value.write.side_effect = lambda kind, name, value: now.update({name: value})
+        evdev.UInput.return_value.syn.side_effect = lambda: reports.append(tuple(now[name] for name in ("BTN_TOOL_PEN", "BTN_TOUCH", "ABS_PRESSURE", "ABS_X")))
+        with (unittest.mock.patch.dict(sys.modules, {"evdev": evdev}), unittest.mock.patch("os.mkfifo", create=True), unittest.mock.patch("os.chmod"),
+              unittest.mock.patch("time.sleep"), unittest.mock.patch("builtins.open", side_effect=[io.StringIO(rows), KeyboardInterrupt])):
+            code = compile((ROOT / "scripts/try/pen.py").read_bytes(), "pen.py", "exec")
+            self.assertRaises(KeyboardInterrupt, exec, code, {})
+        return reports
+
+    def test_a_point_without_pressure_never_touches(self):
+        self.assertEqual(self.strokes("800 500\n"), [(1, 0, 0, 16000), (0, 0, 0, 16000)])
+        self.assertEqual(self.strokes("1 1 1\n2 2\n"), [(1, 0, 0, 20), (1, 1, 8191, 20), (1, 0, 0, 20), (1, 0, 0, 40), (0, 0, 0, 40)])
+
+    def test_an_empty_line_lifts_the_pen(self):
+        self.assertEqual([touches for _, touches, _, _ in self.strokes("1 1 1\n\n2 2 1\n")], [0, 1, 0, 0, 1, 0])
 
 
 class Machine:
@@ -307,6 +368,23 @@ class Repeats(unittest.TestCase):
                 packed.seek(0)
                 self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
 
+    def test_an_archive_cannot_get_around_the_limits(self):
+        def less(tar):  # a folder that is smaller than nothing makes room for a file that is too large
+            entry = tarfile.TarInfo("less")
+            entry.type, entry.pax_headers = tarfile.DIRTYPE, {"size": "-1000000"}
+            tar.addfile(entry)
+            entry = tarfile.TarInfo("large")
+            entry.size = 5000
+            tar.addfile(entry, io.BytesIO(b"0" * 5000))
+        for shared, fill in (({}, less), ({"comment": "every file gets a copy of this"}, lambda tar: tar.addfile(tarfile.TarInfo("a")))):
+            with self.subTest(shared), tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(desk, "MOST", 1000):
+                packed = io.BytesIO()
+                with tarfile.open(fileobj=packed, mode="w:gz", format=tarfile.PAX_FORMAT, pax_headers=shared) as tar:
+                    fill(tar)
+                packed.seek(0)
+                self.assertRaisesRegex(SystemExit, "makes no sense", desk.unpack, packed, 1, pathlib.Path(folder))
+                self.assertEqual(list(pathlib.Path(folder).iterdir()), [])
+
     def test_a_list_of_pieces_that_never_ends_is_refused(self):
         with unittest.mock.patch.object(desk, "talk") as talk, tempfile.TemporaryDirectory() as folder:
             talk.side_effect = lambda *about: ({"code": 0, "data": "", "sha256": hashlib.sha256(b"").hexdigest()} if "get" in about[3]
@@ -348,13 +426,21 @@ class Repeats(unittest.TestCase):
             size = here.recv(8, socket.MSG_WAITALL)
             return unittest.mock.Mock(stdout=size + here.recv(int.from_bytes(size, "big"), socket.MSG_WAITALL))
 
+        read, nobody, naps, sleep = os.read, [b""] * 3, [], time.sleep  # the line says "nothing more" while nobody is on the other end
+
+        def rest(seconds):
+            naps.append(seconds)
+            sleep(seconds)
+
         with (here, there, unittest.mock.patch("pwd.getpwnam"), unittest.mock.patch.object(os, "open", return_value=there.fileno()),
+              unittest.mock.patch.object(os, "read", lambda line, size: nobody.pop() if nobody else read(line, size)), unittest.mock.patch("time.sleep", rest),
               unittest.mock.patch.object(desk.subprocess, "run", line), contextlib.redirect_stdout(io.StringIO())):
             here.settimeout(10)
             ears = threading.Thread(target=runpy.run_path, args=(str(ROOT / "scripts/try/ears.py"),), daemon=True)
             ears.start()
             ask = lambda message: desk.talk("root@machine", "job", 1, message)  # noqa: E731
             self.assertEqual(ask({"get": "/not/there"})["code"], 1)
+            self.assertEqual(len(naps), 3)  # and not as often as the processor can
             left = json.dumps({"get": "/not/there", "id": "0"}).encode()  # its sender is gone before the answer comes
             here.sendall(len(left).to_bytes(8, "big") + left)
             self.assertRaisesRegex(SystemExit, "an earlier command", ask, {"get": "/not/there"})

@@ -69,7 +69,7 @@ X
   for _ in $(seq 60); do xdpyinfo >/dev/null 2>&1 && break; sleep 1; done
   xhost +SI:localuser:person >/dev/null; xset s off
   # The screen makes room for a pen when one comes near for the first time. A program that runs by then can take the first stroke for a mouse.
-  timeout 10 bash -c 'echo "800 500" > /run/desk/pen' || echo "the pen doesn't work"
+  { [ -p /run/desk/pen ] && timeout 10 bash -c 'echo "800 500" > /run/desk/pen'; } || echo "the pen doesn't work"
   mkdir -p /home/person/{work,bin}; chmod -R a+rX /opt/programs /opt/material
   cp $J/*.sh $J/*.py /opt/; chmod a+r /opt/*.sh /opt/*.py
   chown -R person: /home/person

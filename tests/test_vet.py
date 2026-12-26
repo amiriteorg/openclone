@@ -7,6 +7,7 @@ import pathlib
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -90,7 +91,8 @@ class Sending(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             there = pathlib.Path(folder) / "there"
             def ended(_, command, input):
-                with subprocess.Popen(["sh", "-c", command], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True) as shell:
+                with subprocess.Popen(["sh", "-c", command], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True,
+                                      preexec_fn=lambda: signal.signal(signal.SIGHUP, signal.SIG_DFL)) as shell:  # after nohup it is ignored
                     for _ in range(100):
                         if list(there.glob(".new-*")):
                             break
@@ -231,6 +233,36 @@ class Host(unittest.TestCase):
         self.free(1000 * GB)
         time.sleep(3)
         self.assertEqual(self.running(), [])
+
+    def test_a_message_that_was_cut_off_is_not_passed_on(self):
+        # The desk would wait for the rest, and take the next message for it.
+        (self.top / "state/x").mkdir()
+        (self.top / "home/desks").mkdir()
+        size, arrived = (5).to_bytes(8, "big"), []
+
+        def answer():
+            while True:
+                try:
+                    line, _ = desk.accept()
+                except OSError:
+                    return
+                with line:
+                    line.sendall(size + b"there")
+                    arrived.append(line.recv(100))
+
+        with socket.socket(socket.AF_UNIX) as desk:
+            desk.bind(str(self.top / "state/x/desk-1.sock"))
+            desk.listen()
+            desk.settimeout(20)
+            threading.Thread(target=answer, daemon=True).start()
+            for message, code in ((b"", 1), (size[:4], 1), (size + b"hal", 1), (size + b"hello", 0)):
+                with self.subTest(message), tempfile.TemporaryFile() as sent, tempfile.TemporaryFile() as said:
+                    sent.write(message)
+                    sent.seek(0)
+                    self.assertEqual(self.host("talk", "x", "1", stdin=sent, stdout=said).wait(30), code)
+                    said.seek(0)
+                    self.assertEqual(said.read(), b"" if code else size + b"there")
+        self.assertEqual(arrived, [size + b"hello"])
 
     def test_bad_names_and_numbers_do_nothing(self):
         for words in (("clean", ""), ("clean", "../x"), ("desk", "x", "0"), ("desk", "x", "1;id"), ("close", "x", "100"), ("desk", "x", "1", "0"), ("desk", "x", "1", "8;id"), ()):

@@ -11,9 +11,11 @@ import os
 import pathlib
 import pwd
 import subprocess
+import time
 
 HOME = "/home/person"
 LARGEST = 180_000_000  # host.sh talk stops after 256 MB, and base64 makes a file a third larger
+OUT = "/run/desk.out"  # not in /run/desk, where a program could put something else in its place
 WHO = pwd.getpwnam("person").pw_uid
 
 
@@ -40,20 +42,25 @@ def answer(message):
         data = path.read_bytes()
         return {"code": 0, "sha256": hashlib.sha256(data).hexdigest(), "data": base64.b64encode(data).decode()}
     # The output goes to a file, so that a program left running in the background doesn't hold the answer up.
-    with open("/run/desk/out", "wb") as out:
+    with open(OUT, "wb") as out:
         try:
             code = subprocess.run(["/bin/bash", "-c", message["run"]], cwd=f"{HOME}/work", env=person(), user=WHO,
                                   group=WHO, extra_groups=[], stdin=subprocess.DEVNULL, stdout=out, stderr=out,
                                   timeout=message.get("seconds", 120)).returncode
         except subprocess.TimeoutExpired:
             code = 124
-    return {"code": code, "out": base64.b64encode(pathlib.Path("/run/desk/out").read_bytes()[-200_000:]).decode()}
+    with open(OUT, "rb") as out:
+        out.seek(max(0, os.fstat(out.fileno()).st_size - 200_000))
+        return {"code": code, "out": base64.b64encode(out.read(200_000)).decode()}
 
 
 def pull(line, count):
     data = b""
     while len(data) < count:
-        data += os.read(line, min(count - len(data), 1 << 16))
+        part = os.read(line, min(count - len(data), 1 << 16))
+        data += part
+        if not part:  # nobody is on the other end now
+            time.sleep(0.02)
     return data
 
 

@@ -48,6 +48,7 @@ python3 scripts/try/desk.py root@machine photoshop gimp close
 
 `open` takes the steps in `tried/photoshop/gimp.sh` along to `/opt`. While you write them, `put` a newer copy there
 without starting again. `--desk 2` is a second desktop with the same program, so two people can work at once.
+When the connection breaks in the middle of a command, close that desktop and open it again.
 
 ## Doing the jobs again
 
@@ -70,8 +71,8 @@ result. Three helpers in `scripts/try/hand.sh` keep the steps honest:
 
 - `steady 30` waits until the screen stops changing and the program stops calculating, for at most 30 seconds. A program that
   never stops calculating needs `RESTLESS=1` at the top of its steps.
-- `made ~/work/out/web.jpg` waits until a file that begins like that is there and complete, and ends the job if it isn't
-  after a minute. Put it at the end of each job.
+- `made ~/work/out/web.jpg` waits until a file that begins like that is there and complete. It ends the job when none comes
+  within a minute, or when it is empty. Put it at the end of each job.
 - `drawn 4` waits until the program has drawn four more pictures. Some programs look at the mouse and keyboard once for each
   picture, and miss a key that was already up again. `tried/substance-painter/armorpaint.sh` shows how to use it.
 

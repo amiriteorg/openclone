@@ -6,10 +6,13 @@ here=/home/person/work RESTLESS=1    # it draws its window all the time
 # machine and on what else runs there. So every pause here lasts until it has drawn four more, and every key and button stays down as long. Four, because
 # three can be ready and waiting (GPU_FRAMEBUFFER_COUNT in its source). With one, it lost a letter in each of four long names on a busy machine.
 xset r off                           # a key that stays down longer must not repeat itself
-sleep() { command sleep "$1" & case $(xdotool getwindowfocus getwindowname 2>/dev/null) in *ArmorPaint*) drawn 4 ;; esac; wait $!; }
+sleep() { command sleep "$1" & case $(xdotool getwindowfocus getwindowname 2>/dev/null) in *ArmorPaint*) drawn 4 || [ $? = 3 ] || exit 1 ;; esac; wait $!; }
 key() { local k; for k in "$@"; do xdotool keydown "$k"; sleep 0.05; xdotool keyup "$k"; sleep 0.05; done; sleep 0.2; }
 type_() { drawn 4 "$1" || exit 1; sleep 0.4; }
 click() { slow "$@"; }
+wheel() { # one step for each picture, because two in the same one count as one
+  at "$1" "$2"; local i; for ((i = 0; i < $4; i++)); do xdotool click "$([ "$3" = up ] && echo 4 || echo 5)"; sleep 0.05; done; sleep 0.3
+}
 slow() { at "$1" "$2"; sleep 0.2; xdotool mousedown "${3:-1}"; sleep 0.25; xdotool mouseup "${3:-1}"; sleep 0.4; }    # a click that is long enough for it
 link() { # a slow drag: from the output of a node to an input, or a border of the window
   at "$1" "$2"; sleep 0.2; xdotool mousedown 1; sleep 0.25

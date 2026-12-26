@@ -99,7 +99,7 @@ def talk(machine, job, desk, message):
     if not isinstance(reply, dict) or type(reply.get("code")) is not int:
         raise SystemExit(f"The answer of desk {desk} makes no sense.")
     if reply.get("id") != number:  # the one who sent that message was gone before the desk had done it
-        raise SystemExit(f"Desk {desk} answered an earlier command, not this one. Look what is on its screen.")
+        raise SystemExit(f"Desk {desk} answered an earlier command, not this one. Close it and open it again.")
     return reply
 
 
@@ -153,6 +153,9 @@ def unpack(packed, desk, folder):
             size += entry.size
             if size > MOST or number >= MANY:
                 raise SystemExit("Its files are too large, or too many.")
+            if entry.size < 0 or tar.pax_headers:  # tar never writes these here. They get around the limits
+                raise SystemExit("Its archive makes no sense.")
+            tar.members.clear()  # it keeps them all otherwise
             if not entry.isfile():
                 continue
             there = pathlib.Path(folder, *(part for part in entry.name.split("/") if part not in ("", ".")))

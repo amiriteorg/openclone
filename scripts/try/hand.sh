@@ -29,25 +29,27 @@ steady() { # wait until the screen stops changing and the program stops working,
   echo "It still changes or works after ${1:-30} seconds."
 }
 made() { # made ~/work/out/sign/tin_ …: end the job if no file begins like this, after a minute. A click that got lost says nothing by itself
-  local start now end=$((SECONDS + 60))
-  for start in "$@"; do
-    until compgen -G "$start*" > /dev/null; do
-      [ $SECONDS -lt $end ] || { echo "$start* wasn't made."; exit 1; }
-      sleep 1
+  local start missing now before="" end=$((SECONDS + 60))
+  while :; do
+    missing="" now=""
+    for start in "$@"; do
+      compgen -G "$start*" > /dev/null || missing+="$start* "
+      now+=$(wc -c "$start"* 2>/dev/null)$'\n'
     done
+    if [ -n "$missing" ]; then
+      [ $SECONDS -lt $end ] || { echo "${missing}wasn't made."; exit 1; }
+    elif [ "$now" = "$before" ] && ! grep -q '^ *0 ' <<< "$now"; then return 0 # nothing is empty, and nothing grows any more
+    elif [ $SECONDS -ge $((end + 240)) ]; then echo "It is still writing, or a file is empty."; exit 1
+    fi
+    before=$now; sleep 1
   done
-  for _ in $(seq 30); do # and let the program finish writing them
-    now=$(for start in "$@"; do ls -l "$start"*; done); sleep 1
-    [ "$now" != "$(for start in "$@"; do ls -l "$start"*; done)" ] || return 0
-  done
-  echo "It is still writing."; exit 1
 }
-app() { # app /path/to/program file …: start it, wait at most two minutes for its first window, and leave it running
+app() { # app /path/to/program file …: start it, wait for its first window, and leave it running. End the job if none comes in two minutes
   # A screen where nothing moves can also mean that the program is still being read from the disk.
   local before i; before=$(opened)
   (setsid "$@" > /tmp/app.log 2>&1 &)
   for i in $(seq 240); do opened | grep -qvxF "${before:-none}" && { sleep 1; return; }; sleep 0.5; done
-  echo "No new window in two minutes."
+  echo "No new window in two minutes."; exit 1
 }
 opened() { xprop -root _NET_CLIENT_LIST | grep -o '0x[0-9a-f]*'; }             # the numbers of all windows. wmctrl crashes on ArmorPaint's
 drawn() { python3 -I /opt/drawn.py "$@"; }                                    # drawn 4: wait until the program has drawn four more pictures

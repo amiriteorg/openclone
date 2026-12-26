@@ -24,18 +24,25 @@ def at(x, y):
     pen.write(e.EV_ABS, e.ABS_Y, round(y * FINE))
 
 
+def lift():
+    pen.write(e.EV_KEY, e.BTN_TOUCH, 0)
+    pen.write(e.EV_ABS, e.ABS_PRESSURE, 0)
+    pen.syn()
+
+
 while True:
     down = near = False
     with open("/run/desk/pen") as strokes:
         for row in strokes:
             if not row.strip():
-                pen.write(e.EV_KEY, e.BTN_TOUCH, 0)
-                pen.write(e.EV_ABS, e.ABS_PRESSURE, 0)
-                pen.syn()
+                lift()
                 down = False
                 time.sleep(0.05)
                 continue
             x, y, *press = map(float, row.split())
+            if down and not press:
+                lift()
+                down = False
             at(x, y)
             if not near:
                 pen.write(e.EV_KEY, e.BTN_TOOL_PEN, 1)

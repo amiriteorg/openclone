@@ -5,17 +5,32 @@
 
 Some programs look at the mouse and the keyboard once for each picture. What happened and was over before that never happened for
 them. Count one more than the pictures that the program can have ready and waiting, because those are older than your key.
+
+It ends with 0 when they are drawn, 3 when the window closed, and 1 when anything else went wrong.
 """
 
 import ctypes
+import os
 import select
 import subprocess
 import sys
 import time
 
+LONGEST = 300  # seconds. It draws nothing while it reads or writes something large
+
+
+def closed(*_):
+    print("The window closed.", flush=True)
+    os._exit(3)
+
+
 x11, damage = ctypes.CDLL("libX11.so.6"), ctypes.CDLL("libXdamage.so.1")
 x11.XOpenDisplay.restype = ctypes.c_void_p
 display = ctypes.c_void_p(x11.XOpenDisplay(None))
+if not display:
+    sys.exit("There is no screen.")
+failed = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)(closed)  # the screen's answer about a window that is gone
+x11.XSetErrorHandler(failed)
 window, other, first = ctypes.c_ulong(), ctypes.c_int(), ctypes.c_int()
 x11.XGetInputFocus(display, ctypes.byref(window), ctypes.byref(other))
 damage.XDamageQueryExtension(display, ctypes.byref(first), ctypes.byref(other))
@@ -26,21 +41,33 @@ x11.XSync(display, 0)
 event = (ctypes.c_long * 24)()
 
 
+def happened():
+    """What the screen tells next. True for a new picture."""
+    x11.XNextEvent(display, event)
+    kind = ctypes.c_int.from_buffer(event).value
+    if kind == 17:
+        closed()
+    return kind == first.value
+
+
+def noted():
+    damage.XDamageSubtract(display, changes, ctypes.c_ulong(0), ctypes.c_ulong(0))
+    x11.XSync(display, 0)
+
+
 def drawn(count):
-    end = time.monotonic() + 120  # it draws nothing while it reads or writes something large
+    end = time.monotonic() + LONGEST
+    noted()
+    while x11.XPending(display):  # these pictures were drawn before
+        if happened():
+            noted()
     while count:
-        if not x11.XPending(display) and not select.select([x11.XConnectionNumber(display)], [], [], max(0, end - time.monotonic()))[0]:
-            print("It has drawn nothing for two minutes.")
-            sys.exit(1)
-        x11.XNextEvent(display, event)
-        kind = ctypes.c_int.from_buffer(event).value
-        if kind == 17:
-            print("The window closed.")
-            sys.exit(1)
-        if kind == first.value:
+        left = end - time.monotonic()
+        if left <= 0 or not x11.XPending(display) and not select.select([x11.XConnectionNumber(display)], [], [], left)[0]:
+            sys.exit(f"It has drawn nothing for {LONGEST // 60} minutes.")
+        if happened():
             time.sleep(0.004)  # a large picture can come in several parts
-            damage.XDamageSubtract(display, changes, ctypes.c_ulong(0), ctypes.c_ulong(0))
-            x11.XSync(display, 0)
+            noted()
             count -= 1
 
 

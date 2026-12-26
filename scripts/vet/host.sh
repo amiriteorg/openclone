@@ -188,6 +188,8 @@ case ${1:-} in
     [ ! -L "$STATE/$2/desk-$seat.sock" ] || exit 1
     exec flock "$DESKS/$2.desk-$seat.talk" python3 -I -c '
 import socket, sys
+message = sys.stdin.buffer.read()
+if len(message) < 8 or len(message) != 8 + int.from_bytes(message[:8], "big"): sys.exit("The message was cut off.")
 line = socket.socket(socket.AF_UNIX); line.connect(sys.argv[1])
 def pull(count):
     data = b""
@@ -196,7 +198,7 @@ def pull(count):
         if not part: sys.exit("The desktop is gone.")
         data += part
     return data
-line.sendall(sys.stdin.buffer.read())
+line.sendall(message)
 size = pull(8); sys.stdout.buffer.write(size + pull(min(int.from_bytes(size, "big"), 1 << 28)))
 ' "$STATE/$2/desk-$seat.sock" ;;
   clean)
