@@ -19,7 +19,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 
 | Paid tool | Score | Pain | Effort | Start from | Note |
 | --- | --- | --- | --- | --- | --- |
-| **KeyShot** | 13 | 4 | 4 |  | Four projects aim at it, all started since October 2026. Kaamos opens CAD files in a browser. We are building Materialism there too, on MuTracer. |
+| **KeyShot** | 13 | 4 | 4 | [Materialism](https://github.com/amiriteorg/materialism) (quiet, new) | Five projects aim at it, all started since October 2026. Kaamos and Materialism open CAD files in a browser. Materialism is ours. |
 | **Patreon and Ko-fi** | 12 | 4 | 3 |  | Liberapay takes regular gifts. Members' posts and downloads tied to payments are missing. |
 | **Audible** | 12 | 4 | 3 |  | It plays the audiobooks you have. Buying new ones is missing. |
 | **Nest and ecobee thermostats** | 12 | 4 | 3 |  | OTGateway controls boilers that speak OpenTherm. A finished thermostat is missing. |
@@ -519,5 +519,6 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Lull](https://github.com/psanders/lull) | 2026-10-15 | 3 |  | 3 | Krisp |
 | [LabFlow](https://github.com/AKamaly/LabFlow) | 2026-12-15 | 1 |  | 2 | LabVIEW |
 | [Unsubbed Clients](https://github.com/unsubbed/clients) | 2026-11-05 | 1 |  | 1 | HoneyBook and Dubsado |
+| [Materialism](https://github.com/amiriteorg/materialism) | 2026-12-27 | 7 |  | 0 | KeyShot |
 | [ExpenseStuff](https://github.com/JoshuaStorm1017/expensestuff) | 2026-07-21 | 3 |  | 0 | Expensify |
 | [OpenRiskSim](https://github.com/fernandevdaza/openrisksim) | 2026-10-07 | 9 |  | 0 | Crystal Ball and @RISK |

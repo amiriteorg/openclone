@@ -23877,6 +23877,37 @@
   "tree_truncated": false,
   "url": "https://github.com/storytold/materialcraft"
  },
+ "materialism": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 7,
+  "created": "2026-12-27",
+  "description": "A studio for product pictures, in the browser. Open a CAD or 3D file, put real materials on it, light it and save a ray-traced picture or film.",
+  "fetched": "2026-12-27",
+  "homepage": "https://materialism.app",
+  "host_licence": "Apache-2.0",
+  "language": "TypeScript",
+  "last_commit": "2026-12-27",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "Apache-2.0",
+    "path": "LICENSE-APACHE"
+   },
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE-MIT"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": null,
+  "repo": "amiriteorg/materialism",
+  "stars": 0,
+  "tree_truncated": false,
+  "url": "https://github.com/amiriteorg/materialism"
+ },
  "matomo": {
   "archived": false,
   "branch": null,
