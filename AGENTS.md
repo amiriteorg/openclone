@@ -16,8 +16,7 @@
 ## Repository map
 
 - `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml`, `pages.toml` and
-  `starts.toml`.
-  `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
+  `starts.toml`. `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions and the second AI's.
   `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly
