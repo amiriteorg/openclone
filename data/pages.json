@@ -160,12 +160,12 @@
   "named": true,
   "status": 200
  },
- "https://astropad.com/product/luna-display/": {
-  "checked": "2026-12-24",
+ "https://astropad.com/product/lunadisplay/": {
+  "checked": "2026-12-27",
   "ending": [],
-  "final": "https://astropad.com/product/luna-display/",
-  "named": false,
-  "status": 404
+  "final": "https://astropad.com/product/lunadisplay/",
+  "named": true,
+  "status": 200
  },
  "https://atari.com/collections/rollercoaster-tycoon": {
   "checked": "2026-12-25",
@@ -516,13 +516,6 @@
   "ending": [],
   "final": "https://create.roblox.com/",
   "named": false,
-  "status": 200
- },
- "https://cronitor.io/": {
-  "checked": "2026-12-24",
-  "ending": [],
-  "final": "https://monitor.io/",
-  "named": true,
   "status": 200
  },
  "https://crowdin.com/": {
@@ -2579,6 +2572,13 @@
   "named": true,
   "status": 200
  },
+ "https://monitor.io/": {
+  "checked": "2026-12-27",
+  "ending": [],
+  "final": "https://monitor.io/",
+  "named": true,
+  "status": 200
+ },
  "https://montecarlo.ai/": {
   "checked": "2026-12-26",
   "ending": [],
@@ -2707,8 +2707,8 @@
   "named": true,
   "status": 200
  },
- "https://notebooklm.google/": {
-  "checked": "2026-12-24",
+ "https://notebook.google/": {
+  "checked": "2026-12-27",
   "ending": [],
   "final": "https://notebook.google/",
   "named": true,
@@ -3504,7 +3504,7 @@
   "status": 200
  },
  "https://support.apple.com/en-us/119857": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ending": [],
   "final": "https://support.apple.com/en-us/119857",
   "named": true,
@@ -3756,13 +3756,6 @@
   "named": true,
   "status": 200
  },
- "https://vwo.com/": {
-  "checked": "2026-12-24",
-  "ending": [],
-  "final": "https://wingify.com/",
-  "named": true,
-  "status": 200
- },
  "https://wallbox.com/en_us/": {
   "checked": "2026-12-26",
   "ending": [],
@@ -3844,6 +3837,13 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://wilcom.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://wingify.com/": {
+  "checked": "2026-12-27",
+  "ending": [],
+  "final": "https://wingify.com/",
   "named": true,
   "status": 200
  },
@@ -4241,10 +4241,10 @@
   "named": true,
   "status": 200
  },
- "https://www.android.com/better-together/quick-share-app/": {
-  "checked": "2026-12-24",
+ "https://www.android.com/intl/en_us/quick-share/": {
+  "checked": "2026-12-27",
   "ending": [],
-  "final": "https://www.android.com/quick-share/with-windows-pc/",
+  "final": "https://www.android.com/intl/en_us/quick-share/",
   "named": true,
   "status": 200
  },
@@ -5204,13 +5204,6 @@
   "named": true,
   "status": 200
  },
- "https://www.cyberark.com/": {
-  "checked": "2026-12-24",
-  "ending": [],
-  "final": "https://www.paloaltonetworks.com/idira",
-  "named": true,
-  "status": 200
- },
  "https://www.dartfish.com/": {
   "checked": "2026-12-26",
   "ending": [],
@@ -5432,7 +5425,7 @@
   "status": 200
  },
  "https://www.duetdisplay.com/": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ending": [],
   "final": "https://www.duetdisplay.com/",
   "named": true,
@@ -7624,7 +7617,7 @@
   "status": 200
  },
  "https://www.optimizely.com/": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "ending": [],
   "final": "https://www.optimizely.com/",
   "named": true,
@@ -7718,6 +7711,13 @@
   "checked": "2026-12-24",
   "ending": [],
   "final": "https://www.palantir.com/platforms/gotham/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.paloaltonetworks.com/idira": {
+  "checked": "2026-12-27",
+  "ending": [],
+  "final": "https://www.paloaltonetworks.com/idira",
   "named": true,
   "status": 200
  },
@@ -7878,7 +7878,7 @@
   "status": 200
  },
  "https://www.pingdom.com/": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "ending": [],
   "final": "https://www.pingdom.com/",
   "named": true,
