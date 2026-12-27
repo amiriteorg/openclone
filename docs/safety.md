@@ -25,6 +25,11 @@ two virtual machines that are thrown away afterwards:
 The same machines are used to [try programs](trying.md). There the second one does run them, also without a
 network card. Only programs that passed this check are tried.
 
+Our machines only run Linux. To see whether a program starts on Windows and macOS, we start its official download on
+[GitHub's machines](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners), which are thrown away too.
+Those can reach the internet, so the program gets a machine of its own, and nothing there is secret or can write to this
+repository. Only programs that passed this check are started, and `start.py` refuses to run anywhere else.
+
 The machine underneath never mounts a disk that a virtual machine wrote. The virtual machines run as an account
 that exists only while they do, and can touch only their own folder.
 

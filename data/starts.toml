@@ -1,0 +1,71 @@
+# The Windows and Mac downloads that GitHub's machines start for us. See docs/trying.md.
+#
+# Take the file a new user would get from the project's own download page, and the checksum its makers publish: next to
+# the file, in a SHA256SUMS, or GitHub's own ("digest" in `gh api repos/<repo>/releases/latest`). Only projects that
+# passed the security check.
+#
+# windows: `run` is the program's file name after installing. `quiet` are the options that let an .exe installer run
+#          without questions. An .msi and a .zip need none.
+# macos:   `app` is the program in the .dmg or .zip.
+
+[gimp]
+name = "GIMP"
+version = "3.2.8"
+[gimp.windows]
+url = "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.8-setup.exe"
+sha256 = "1d78874295661d791eaf149982e9b3564888631ea29186da5ff99e8114020a5b"
+quiet = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS"]
+run = "gimp-3.exe"
+[gimp.macos]
+url = "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg"
+sha256 = "06404a375106b7613ba3a14c7d8d9a7cbe18b9b9e2b2050bb72f3162cbcfc395"
+app = "GIMP.app"
+
+[krita]
+name = "Krita"
+version = "5.3.5"
+[krita.windows]
+url = "https://download.kde.org/stable/krita/5.3.5/krita-x64-5.3.5-setup.exe"
+sha256 = "c21930c3d409519a873d3de9793068df954c21a4209c3ac42ef7732f82beaf27"
+quiet = ["/S"]
+run = "krita.exe"
+[krita.macos]
+url = "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg"
+sha256 = "273f61d6b6a0bfacb21084336cc6522b66c1d74b9f92a59e641b69cd66988175"
+app = "krita.app"
+
+[photocraft]
+name = "PhotoCraft"
+version = "0.24.6"
+[photocraft.windows]
+url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-x64.msi"
+sha256 = "9a0b652b1088ef3a6f1b3fcea9db8c91bb4d6c5fa9e8a688c9e87dcbd150653d"
+run = "photocraft.exe"
+[photocraft.macos]
+url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-macos-universal.dmg"
+sha256 = "27374a348493300059273cac4b8f62ddc2d732b946b90bec42820eb6f80f2117"
+app = "PhotoCraft.app"
+
+[texturecraft]
+name = "TextureCraft"
+version = "0.7.4"
+[texturecraft.windows]
+url = "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-windows-x64.msi"
+sha256 = "aa85dc1dfc0c68c32a420a90b052a1877b099814d9ffa6c2fde5367366c5af10"
+run = "texturecraft.exe"
+[texturecraft.macos]
+url = "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-macos-universal.dmg"
+sha256 = "309d3b10693441b1326622ec7f601cc07033f6289f37d53e859be1930bbf53ea"
+app = "TextureCraft.app"
+
+[material-maker]
+name = "Material Maker"
+version = "1.8"
+[material-maker.windows]
+url = "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip"
+sha256 = "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"
+run = "material_maker.exe"
+[material-maker.macos]
+url = "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8.dmg"
+sha256 = "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8"
+app = "Material Maker.app"
