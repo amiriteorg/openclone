@@ -34514,10 +34514,11 @@
  },
  "orange": {
   "archived": false,
+  "branch": null,
   "commits_year": 271,
   "created": "2013-02-22",
   "description": "🍊 :bar_chart: :bulb: Orange: Interactive data analysis",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://orangedatamining.com",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -34536,16 +34537,17 @@
    "tag": "3.41.0"
   },
   "repo": "biolab/orange3",
-  "stars": 5779,
+  "stars": 5781,
   "tree_truncated": false,
   "url": "https://github.com/biolab/orange3"
  },
  "orangehrm": {
   "archived": false,
+  "branch": null,
   "commits_year": 44,
   "created": "2017-01-05",
   "description": "OrangeHRM is a comprehensive Human Resource Management (HRM) System that captures  all the essential functionalities required for any enterprise. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "PHP",
@@ -34564,21 +34566,21 @@
    "tag": "v5.9.1"
   },
   "repo": "orangehrm/orangehrm",
-  "stars": 1169,
+  "stars": 1172,
   "tree_truncated": false,
   "url": "https://github.com/orangehrm/orangehrm"
  },
  "orbiter": {
   "archived": false,
   "branch": null,
-  "commits_year": 90,
+  "commits_year": 95,
   "created": "2021-07-27",
   "description": "Open-source repository of Orbiter Space Flight Simulator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -34593,20 +34595,21 @@
    "tag": "2024"
   },
   "repo": "orbitersim/orbiter",
-  "stars": 2030,
+  "stars": 2031,
   "tree_truncated": false,
   "url": "https://github.com/orbitersim/orbiter"
  },
  "orcaslicer": {
   "archived": false,
-  "commits_year": 5746,
+  "branch": null,
+  "commits_year": 5764,
   "created": "2022-07-16",
   "description": "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.orcaslicer.com",
   "host_licence": "AGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -34621,17 +34624,17 @@
    "tag": "v2.5.4"
   },
   "repo": "OrcaSlicer/OrcaSlicer",
-  "stars": 17032,
+  "stars": 17083,
   "tree_truncated": false,
   "url": "https://github.com/OrcaSlicer/OrcaSlicer"
  },
  "orekit": {
   "archived": false,
   "branch": null,
-  "commits_year": 979,
+  "commits_year": 977,
   "created": "2014-08-11",
   "description": "OREKIT is a free low level space dynamics library written in Java. Please visit our Gitlab instance for issues and contributions: https://gitlab.orekit.org",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.orekit.org/",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -34655,7 +34658,7 @@
    "tag": "14.0"
   },
   "repo": "CS-SI/Orekit",
-  "stars": 328,
+  "stars": 329,
   "tree_truncated": false,
   "url": "https://github.com/CS-SI/Orekit"
  },
@@ -34665,7 +34668,7 @@
   "commits_year": 1063,
   "created": "2026-06-13",
   "description": "A modern piano-learning and MIDI visualization cross-platform app — falling notes, interactive chord & scale explorers, real-time chord detection, practice mode & lesson arranger.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://orfeo.cc",
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -34689,7 +34692,7 @@
    "tag": "v2.0.0"
   },
   "repo": "Squarebow/Orfeo",
-  "stars": 904,
+  "stars": 936,
   "tree_truncated": false,
   "url": "https://github.com/Squarebow/Orfeo"
  },
@@ -34699,7 +34702,7 @@
   "commits_year": 285,
   "created": "2015-07-17",
   "description": "Github mirror of https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.orfeo-toolbox.org/",
   "host_licence": "Apache-2.0",
   "language": "C++",
@@ -34721,14 +34724,15 @@
  },
  "organicmaps": {
   "archived": false,
-  "commits_year": 2161,
+  "branch": null,
+  "commits_year": 2186,
   "created": "2020-12-27",
   "description": "🍃 Organic Maps is a free Android & iOS offline maps app for more than 12M travelers, tourists, hikers, and cyclists. It uses crowd-sourced OpenStreetMap data and is developed with love by the community. No ads, no tracking, no data collection, no crapware. Please donate to support the development!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://organicmaps.app",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "unknown",
@@ -34744,11 +34748,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "2026.12.23-1-android"
+   "date": "2026-12-26",
+   "tag": "2026.12.26-2-android"
   },
   "repo": "organicmaps/organicmaps",
-  "stars": 16429,
+  "stars": 16461,
   "tree_truncated": false,
   "url": "https://github.com/organicmaps/organicmaps"
  },
@@ -34758,7 +34762,7 @@
   "commits_year": 673,
   "created": "2017-04-24",
   "description": "Mirror for the Orthanc server core from Mercurial: https://orthanc.uclouvain.be/hg/orthanc/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -34783,7 +34787,7 @@
   "commits_year": 100,
   "created": "2024-08-27",
   "description": "***This code is inactive and has been superseded by OSCAR-SQL ***",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "gpl-3.0",
   "language": null,
@@ -34805,14 +34809,15 @@
  },
  "osmand": {
   "archived": false,
-  "commits_year": 7743,
+  "branch": null,
+  "commits_year": 7806,
   "created": "2011-01-15",
   "description": "OsmAnd",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://osmand.net",
   "host_licence": "NOASSERTION",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "restricted",
@@ -34827,21 +34832,21 @@
    "tag": "2.0.0"
   },
   "repo": "osmandapp/OsmAnd",
-  "stars": 6203,
+  "stars": 6211,
   "tree_truncated": false,
   "url": "https://github.com/osmandapp/OsmAnd"
  },
  "oss-documentscanner": {
   "archived": false,
   "branch": null,
-  "commits_year": 1765,
+  "commits_year": 1798,
   "created": "2020-07-29",
   "description": "Document scanning app ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://ossdocumentscanner.akylas.fr/",
   "host_licence": "MIT",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -34850,27 +34855,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 99,
+  "people": 100,
   "release": {
-   "date": "2026-12-09",
-   "tag": "com.akylas.cardwallet/ios/alpha/2.00.3/73"
+   "date": "2026-12-26",
+   "tag": "com.akylas.documentscanner/ios/alpha/2.00.4/95"
   },
   "repo": "ossappscollective/OSS-DocumentScanner",
-  "stars": 2792,
+  "stars": 2804,
   "tree_truncated": false,
   "url": "https://github.com/ossappscollective/OSS-DocumentScanner"
  },
  "ossia-score": {
   "archived": false,
   "branch": null,
-  "commits_year": 4009,
+  "commits_year": 4324,
   "created": "2013-10-15",
   "description": "ossia score, an interactive sequencer for the intermedia arts",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://ossia.io",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -34885,7 +34890,7 @@
    "tag": "v3.9.1"
   },
   "repo": "ossia/score",
-  "stars": 2129,
+  "stars": 2130,
   "tree_truncated": false,
   "url": "https://github.com/ossia/score"
  },
@@ -34895,7 +34900,7 @@
   "commits_year": 211,
   "created": "2022-06-26",
   "description": "OTGateway is a powerful open-source solution for controlling OpenTherm-compatible boilers, turning your heating system into a smart one. Set the perfect temperature, save on energy bills, and eliminate unnecessary hassle — integration with Home Assistant makes heating management simple and automated.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://otgw.app",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -34914,21 +34919,21 @@
    "tag": "v2.0.4"
   },
   "repo": "Laxilef/OTGateway",
-  "stars": 497,
+  "stars": 500,
   "tree_truncated": false,
   "url": "https://github.com/Laxilef/OTGateway"
  },
  "our-world-in-data": {
   "archived": false,
   "branch": null,
-  "commits_year": 3866,
+  "commits_year": 3862,
   "created": "2021-09-17",
   "description": "A compute graph for loading and transforming OWID's data",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.owid.io/projects/etl",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -34940,20 +34945,21 @@
   "people": 34,
   "release": null,
   "repo": "owid/etl",
-  "stars": 172,
+  "stars": 174,
   "tree_truncated": false,
   "url": "https://github.com/owid/etl"
  },
  "outline": {
   "archived": false,
-  "commits_year": 2739,
+  "branch": null,
+  "commits_year": 2770,
   "created": "2016-05-22",
   "description": "The fastest knowledge base for growing teams. Beautiful, realtime collaborative, feature packed, and markdown compatible.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.getoutline.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "restricted",
@@ -34968,7 +34974,7 @@
    "tag": "v1.14.1"
   },
   "repo": "outline/outline",
-  "stars": 41672,
+  "stars": 41701,
   "tree_truncated": false,
   "url": "https://github.com/outline/outline"
  },
@@ -34978,7 +34984,7 @@
   "commits_year": 609,
   "created": "2018-06-29",
   "description": "OvenMediaEngine (OME) is a Sub-Second Latency Live Streaming Server with Large-Scale and High-Definition. #WebRTC #LLHLS",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://ovenmedia.com",
   "host_licence": "AGPL-3.0",
   "language": "C++",
@@ -35002,16 +35008,17 @@
    "tag": "v0.21.3"
   },
   "repo": "OvenMediaLabs/OvenMediaEngine",
-  "stars": 3321,
+  "stars": 3322,
   "tree_truncated": false,
   "url": "https://github.com/OvenMediaLabs/OvenMediaEngine"
  },
  "overleaf": {
   "archived": false,
+  "branch": null,
   "commits_year": 1826,
   "created": "2014-02-08",
   "description": "A web-based collaborative LaTeX editor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
@@ -35030,7 +35037,7 @@
    "tag": "v0.1.3"
   },
   "repo": "overleaf/overleaf",
-  "stars": 18448,
+  "stars": 18458,
   "tree_truncated": false,
   "url": "https://github.com/overleaf/overleaf"
  },
@@ -35040,7 +35047,7 @@
   "commits_year": 768,
   "created": "2022-01-18",
   "description": "Overte open source virtual worlds platform.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://overte.org/",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -35059,16 +35066,17 @@
    "tag": "2026.10.1"
   },
   "repo": "overte-org/overte",
-  "stars": 300,
+  "stars": 301,
   "tree_truncated": false,
   "url": "https://github.com/overte-org/overte"
  },
  "owncast": {
   "archived": false,
-  "commits_year": 1256,
+  "branch": null,
+  "commits_year": 1249,
   "created": "2020-05-24",
   "description": "Take control over your live stream video by running it yourself.  Streaming + chat out of the box.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://owncast.online",
   "host_licence": "MIT",
   "language": "Go",
@@ -35092,7 +35100,7 @@
    "tag": "v0.3.0"
   },
   "repo": "owncast/owncast",
-  "stars": 11778,
+  "stars": 11784,
   "tree_truncated": false,
   "url": "https://github.com/owncast/owncast"
  },
@@ -35102,7 +35110,7 @@
   "commits_year": 2411,
   "created": "2022-08-01",
   "description": "Lightning fast data version control system for large repositories of data. Feels like git, pushes and pulls like oxen.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://oxen.ai",
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -35121,20 +35129,21 @@
    "tag": "v0.72.1"
   },
   "repo": "Oxen-AI/Oxen",
-  "stars": 1220,
+  "stars": 1221,
   "tree_truncated": false,
   "url": "https://github.com/Oxen-AI/Oxen"
  },
  "oxybrush": {
   "archived": false,
-  "commits_year": 667,
+  "branch": null,
+  "commits_year": 703,
   "created": "2026-10-31",
   "description": "Open-source digital sculpting app in Rust — sculpt 3D models like digital clay. Windows, Linux and MacOS.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://crisprintsstuff.github.io/OxyBrush/",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -35150,25 +35159,25 @@
   "paid_licences": [],
   "people": 4,
   "release": {
-   "date": "2026-12-22",
-   "tag": "v5.6.1"
+   "date": "2026-12-25",
+   "tag": "v6.0.0"
   },
   "repo": "crisprintsstuff/OxyBrush",
-  "stars": 67,
+  "stars": 108,
   "tree_truncated": false,
   "url": "https://github.com/crisprintsstuff/OxyBrush"
  },
  "pa11y": {
   "archived": false,
   "branch": null,
-  "commits_year": 36,
+  "commits_year": 37,
   "created": "2013-03-05",
   "description": "Pa11y is your automated accessibility testing pal",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pa11y.org",
   "host_licence": "LGPL-3.0",
   "language": "JavaScript",
-  "last_commit": "2026-11-01",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -35183,7 +35192,7 @@
    "tag": "10.0.0"
   },
   "repo": "pa11y/pa11y",
-  "stars": 4617,
+  "stars": 4618,
   "tree_truncated": false,
   "url": "https://github.com/pa11y/pa11y"
  },
@@ -35193,7 +35202,7 @@
   "commits_year": 14,
   "created": "2013-09-12",
   "description": "Pa11y Dashboard is a web interface which helps you monitor the accessibility of your websites",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pa11y.org",
   "host_licence": "GPL-3.0",
   "language": "JavaScript",
@@ -35219,14 +35228,14 @@
  "palace": {
   "archived": false,
   "branch": null,
-  "commits_year": 2599,
+  "commits_year": 2601,
   "created": "2022-11-28",
   "description": "3D finite element solver for computational electromagnetics",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://awslabs.github.io/palace",
   "host_licence": "Apache-2.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -35240,13 +35249,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 35,
+  "people": 36,
   "release": {
    "date": "2026-11-23",
    "tag": "v0.20.0"
   },
   "repo": "awslabs/palace",
-  "stars": 643,
+  "stars": 650,
   "tree_truncated": false,
   "url": "https://github.com/awslabs/palace"
  },
@@ -35256,7 +35265,7 @@
   "commits_year": 266,
   "created": "2017-01-12",
   "description": "Convenient Power System Modelling and Analysis based on PYPOWER and pandas",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pandapower.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -35275,16 +35284,17 @@
    "tag": "v3.5.6"
   },
   "repo": "e2nIEE/pandapower",
-  "stars": 1356,
+  "stars": 1362,
   "tree_truncated": false,
   "url": "https://github.com/e2nIEE/pandapower"
  },
  "pangolin": {
   "archived": false,
-  "commits_year": 5494,
+  "branch": null,
+  "commits_year": 5366,
   "created": "2024-09-27",
   "description": "Open-source reverse proxy and VPN replacement built on WireGuard®. Identity-aware, zero-trust access to private apps, servers, and AI models from anywhere, without opening ports.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pangolin.net",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -35303,7 +35313,7 @@
    "tag": "1.28.3"
   },
   "repo": "fosrl/pangolin",
-  "stars": 24377,
+  "stars": 24416,
   "tree_truncated": false,
   "url": "https://github.com/fosrl/pangolin"
  },
@@ -35313,7 +35323,7 @@
   "commits_year": 25,
   "created": "2012-09-17",
   "description": "Pannellum is a lightweight, free, and open source panorama viewer for the web.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pannellum.org/",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -35341,7 +35351,7 @@
   "commits_year": 100,
   "created": "2022-03-21",
   "description": "Web API for storing and sharing pictures (server-side of a Panoramax instance)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "mit",
   "language": null,
@@ -35363,14 +35373,15 @@
  },
  "paperless-ngx": {
   "archived": false,
-  "commits_year": 1943,
+  "branch": null,
+  "commits_year": 1957,
   "created": "2022-02-12",
-  "description": "A community-supported supercharged document management system: scan, index and archive all your documents",
-  "fetched": "2026-12-24",
-  "homepage": "http://docs.paperless-ngx.com/",
+  "description": "A community-supported open-source document management system: scan, index and archive all your documents",
+  "fetched": "2026-12-27",
+  "homepage": "https://docs.paperless-ngx.com/",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -35385,16 +35396,17 @@
    "tag": "v3.6.3"
   },
   "repo": "paperless-ngx/paperless-ngx",
-  "stars": 49625,
+  "stars": 49821,
   "tree_truncated": false,
   "url": "https://github.com/paperless-ngx/paperless-ngx"
  },
  "papermark": {
   "archived": false,
+  "branch": null,
   "commits_year": 832,
   "created": "2023-05-29",
   "description": "Papermark is the open-source DocSend alternative  and secure data rooms with built-in analytics and custom domains.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.papermark.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -35424,17 +35436,17 @@
    "tag": "v0.22.0"
   },
   "repo": "papermark/papermark",
-  "stars": 9553,
+  "stars": 9560,
   "tree_truncated": false,
   "url": "https://github.com/papermark/papermark"
  },
  "pappl": {
   "archived": false,
   "branch": null,
-  "commits_year": 142,
+  "commits_year": 141,
   "created": "2020-02-25",
   "description": "PAPPL - Printer Application Framework",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.msweet.org/pappl",
   "host_licence": "Apache-2.0",
   "language": "C",
@@ -35459,10 +35471,11 @@
  },
  "paralino": {
   "archived": false,
+  "branch": null,
   "commits_year": 796,
   "created": "2026-04-22",
   "description": "Paralino - Private and E2EE location sharing with groups, travel tracking, smart alerts, location history and more.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://paralino.com",
   "host_licence": "AGPL-3.0",
   "language": "Kotlin",
@@ -35481,7 +35494,7 @@
    "tag": "v2.8.1-android"
   },
   "repo": "paralino/paralino",
-  "stars": 112,
+  "stars": 113,
   "tree_truncated": false,
   "url": "https://github.com/paralino/paralino"
  },
@@ -35491,7 +35504,7 @@
   "commits_year": 69,
   "created": "2023-07-16",
   "description": "PAROL6: open-source 3D-printed 6-axis desktop robot arm. BOM, STL files, firmware and build instructions.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.source-robotics.com/PAROL-docs/",
   "host_licence": "CERN-OHL-S-2.0",
   "language": "HTML",
@@ -35510,21 +35523,21 @@
    "tag": "V1.1"
   },
   "repo": "Source-Robotics/PAROL6-Desktop-robot-arm",
-  "stars": 3748,
+  "stars": 3757,
   "tree_truncated": false,
   "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm"
  },
  "pascal": {
   "archived": false,
   "branch": null,
-  "commits_year": 2507,
+  "commits_year": 2513,
   "created": "2025-10-16",
   "description": "Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://editor.pascal.app",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -35533,22 +35546,23 @@
    }
   ],
   "paid_licences": [],
-  "people": 69,
+  "people": 68,
   "release": {
    "date": "2026-11-17",
    "tag": "@pascal-app/cli@1.1.6"
   },
   "repo": "pascalorg/editor",
-  "stars": 26819,
+  "stars": 26945,
   "tree_truncated": false,
   "url": "https://github.com/pascalorg/editor"
  },
  "passbolt": {
   "archived": false,
-  "commits_year": 1927,
+  "branch": null,
+  "commits_year": 1926,
   "created": "2016-02-23",
   "description": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://passbolt.com",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
@@ -35567,16 +35581,17 @@
    "tag": "v5.19.0"
   },
   "repo": "passbolt/passbolt_api",
-  "stars": 6288,
+  "stars": 6291,
   "tree_truncated": false,
   "url": "https://github.com/passbolt/passbolt_api"
  },
  "payload": {
   "archived": false,
+  "branch": null,
   "commits_year": 2026,
   "created": "2021-01-05",
   "description": "Payload is the open-source, fullstack Next.js framework, giving you instant backend superpowers. Get a full TypeScript backend and admin panel instantly. Use Payload as a headless CMS or for building powerful applications.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://payloadcms.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -35595,16 +35610,17 @@
    "tag": "v3.97.0"
   },
   "repo": "payloadcms/payload",
-  "stars": 46376,
+  "stars": 46404,
   "tree_truncated": false,
   "url": "https://github.com/payloadcms/payload"
  },
  "payroll-engine": {
   "archived": false,
+  "branch": null,
   "commits_year": 92,
   "created": "2023-05-23",
   "description": "Open-source framework for regulation-driven payroll applications — multi-tenant, multi-country, API-first, with No-Code/Low-Code automation and test-driven development.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://payrollengine.org/",
   "host_licence": "MIT",
   "language": "PowerShell",
@@ -35630,14 +35646,14 @@
  "payvy": {
   "archived": false,
   "branch": null,
-  "commits_year": 345,
+  "commits_year": 346,
   "created": "2026-11-10",
   "description": "Open-source, agent-first accounts payable. Pays through your own bank (Mercury, Ramp, Brex); never holds your money.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -35658,10 +35674,11 @@
  },
  "pcbcraft": {
   "archived": false,
+  "branch": null,
   "commits_year": 11876,
   "created": "2026-11-04",
   "description": "Electronics design that feels like KiCad, built for people and agents to work on the same board",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://app.pcbcraft.io",
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -35685,7 +35702,7 @@
    "tag": "v0.3.0"
   },
   "repo": "tangency-labs/pcbcraft",
-  "stars": 396,
+  "stars": 416,
   "tree_truncated": false,
   "url": "https://github.com/tangency-labs/pcbcraft"
  },
@@ -35695,7 +35712,7 @@
   "commits_year": 151,
   "created": "2011-08-19",
   "description": "PDAL is Point Data Abstraction Library. GDAL for point cloud data.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pdal.io",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -35714,16 +35731,17 @@
    "tag": "2.10.2"
   },
   "repo": "PDAL/PDAL",
-  "stars": 1462,
+  "stars": 1463,
   "tree_truncated": false,
   "url": "https://github.com/PDAL/PDAL"
  },
  "pdfarranger": {
   "archived": false,
-  "commits_year": 91,
+  "branch": null,
+  "commits_year": 88,
   "created": "2015-10-21",
   "description": "Small python-gtk application, which helps the user to merge or split PDF documents and rotate, crop and rearrange their pages using an interactive and intuitive graphical interface.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -35742,20 +35760,21 @@
    "tag": "1.14.0"
   },
   "repo": "pdfarranger/pdfarranger",
-  "stars": 6172,
+  "stars": 6179,
   "tree_truncated": false,
   "url": "https://github.com/pdfarranger/pdfarranger"
  },
  "pdfcraft": {
   "archived": false,
-  "commits_year": 10370,
+  "branch": null,
+  "commits_year": 10725,
   "created": "2026-09-30",
   "description": "PdfCraft: An open-source PDF reader and editor written from scratch in pure Rust",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://getartcraft.com/apps/pdfcraft",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -35780,16 +35799,17 @@
    "tag": "v0.23.2"
   },
   "repo": "storytold/pdfcraft",
-  "stars": 24343,
+  "stars": 24608,
   "tree_truncated": false,
   "url": "https://github.com/storytold/pdfcraft"
  },
  "peazip": {
   "archived": false,
+  "branch": null,
   "commits_year": 211,
   "created": "2010-11-13",
   "description": "Free Zip / Unzip software and Rar file extractor. Cross-platform file and archive manager. Features volume spanning, compression, authenticated encryption. Supports 7Z, 7-Zip sfx, ACE, ARJ, Brotli, BZ2, CAB, CHM, CPIO, DEB, GZ, ISO, JAR, LHA/LZH, NSIS, OOo, PAQ/LPAQ, PEA, QUAD, RAR, RPM, split, TAR, Z, ZIP, ZIPX, Zstandard.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://peazip.github.io",
   "host_licence": "LGPL-3.0",
   "language": "Pascal",
@@ -35808,21 +35828,21 @@
    "tag": "11.5.0"
   },
   "repo": "peazip/PeaZip",
-  "stars": 8326,
+  "stars": 8349,
   "tree_truncated": false,
   "url": "https://github.com/peazip/PeaZip"
  },
  "pebbleos": {
   "archived": false,
   "branch": null,
-  "commits_year": 7363,
+  "commits_year": 7366,
   "created": "2025-05-20",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pebbleos.readthedocs.io/latest/",
   "host_licence": "Apache-2.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -35837,16 +35857,17 @@
    "tag": "v4.30.7"
   },
   "repo": "coredevices/PebbleOS",
-  "stars": 1591,
+  "stars": 1599,
   "tree_truncated": false,
   "url": "https://github.com/coredevices/PebbleOS"
  },
  "peertube": {
   "archived": false,
+  "branch": null,
   "commits_year": 2238,
   "created": "2015-10-29",
   "description": "ActivityPub-federated video streaming platform using P2P directly in your web browser",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://joinpeertube.org/",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -35865,7 +35886,7 @@
    "tag": "v9.0.1"
   },
   "repo": "Chocobozzz/PeerTube",
-  "stars": 15476,
+  "stars": 15483,
   "tree_truncated": false,
   "url": "https://github.com/Chocobozzz/PeerTube"
  },
@@ -35875,7 +35896,7 @@
   "commits_year": 7,
   "created": "2013-11-05",
   "description": "Pelias is a modular open-source geocoder using Elasticsearch.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pelias.io",
   "host_licence": "MIT",
   "language": "Twig",
@@ -35906,11 +35927,11 @@
   "commits_year": 514,
   "created": "2024-03-19",
   "description": "Free, open source game server management panel built on Laravel and Docker.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pelican.dev",
   "host_licence": "AGPL-3.0",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "unknown",
@@ -35930,21 +35951,21 @@
    "tag": "v1.0.1"
   },
   "repo": "pelican/panel",
-  "stars": 2523,
+  "stars": 2530,
   "tree_truncated": false,
   "url": "https://github.com/pelican/panel"
  },
  "penguin-pass": {
   "archived": false,
   "branch": null,
-  "commits_year": 91,
+  "commits_year": 116,
   "created": "2026-11-20",
   "description": "Free, open-source indoor cycling game for smart trainers (FTMS, Tacx FE-C, Wahoo, Zwift) built in Rust + Godot 4. Offline .fit rides, ERG workouts, and Linux / Steam Deck native.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://shotah.github.io/penguin_pass/",
   "host_licence": "MIT",
-  "language": "Python",
-  "last_commit": "2026-12-24",
+  "language": "Rust",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -35955,8 +35976,8 @@
   "paid_licences": [],
   "people": 1,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v0.1.26"
+   "date": "2026-12-27",
+   "tag": "v0.1.32"
   },
   "repo": "shotah/penguin_pass",
   "stars": 3,
@@ -35965,14 +35986,15 @@
  },
  "penpot": {
   "archived": false,
-  "commits_year": 5829,
+  "branch": null,
+  "commits_year": 6311,
   "created": "2015-12-29",
   "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://penpot.app",
   "host_licence": "MPL-2.0",
   "language": "Clojure",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -35987,7 +36009,7 @@
    "tag": "2.20.0"
   },
   "repo": "penpot/penpot",
-  "stars": 63716,
+  "stars": 63815,
   "tree_truncated": false,
   "url": "https://github.com/penpot/penpot"
  },
@@ -35997,11 +36019,11 @@
   "commits_year": 308,
   "created": "2012-11-15",
   "description": "An open-source music and rhythm game.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://performous.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36022,10 +36044,11 @@
  },
  "perplexica": {
   "archived": false,
-  "commits_year": 100,
+  "branch": null,
+  "commits_year": 82,
   "created": "2024-04-09",
   "description": "Vane is an AI-powered answering engine.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -36044,17 +36067,17 @@
    "tag": "v1.12.2"
   },
   "repo": "ItzCrazyKns/Vane",
-  "stars": 38663,
+  "stars": 38686,
   "tree_truncated": false,
   "url": "https://github.com/ItzCrazyKns/Vane"
  },
  "phd2": {
   "archived": false,
   "branch": null,
-  "commits_year": 74,
+  "commits_year": 70,
   "created": "2015-06-25",
   "description": "PHD2 Guiding",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://openphdguiding.org",
   "host_licence": "BSD-3-Clause",
   "language": "C++",
@@ -36082,11 +36105,11 @@
   "commits_year": 100,
   "created": "2021-08-02",
   "description": "A Wayland shell for GNOME on mobile devices. See the  [here](https://phosh.mobi/about) for more information. For a matching compositor see [phoc](https://gitlab.gnome.org/World/Phosh/phoc). For an on screen keyboard see [stevia](https://gitlab.gnome.org/World/Phosh/stevia).",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "gpl-3.0",
   "language": null,
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36095,7 +36118,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 93,
+  "people": 92,
   "release": null,
   "repo": "gitlab.gnome.org/World/Phosh/phosh",
   "stars": 87,
@@ -36105,14 +36128,14 @@
  "phosphor": {
   "archived": false,
   "branch": null,
-  "commits_year": 300,
+  "commits_year": 305,
   "created": "2026-04-13",
   "description": "Free and open-source iOS device manager for macOS. Browse backups, export messages, extract photos, manage apps - no subscriptions, no iCloud lock-in.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.moamenbasel.com/Phosphor/",
   "host_licence": "MIT",
   "language": "Swift",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36127,21 +36150,21 @@
    "tag": "v1.5.0"
   },
   "repo": "momenbasel/Phosphor",
-  "stars": 770,
+  "stars": 773,
   "tree_truncated": false,
   "url": "https://github.com/momenbasel/Phosphor"
  },
  "phosphor-vj": {
   "archived": false,
   "branch": null,
-  "commits_year": 1222,
+  "commits_year": 1294,
   "created": "2026-10-16",
   "description": "Free, open-source VJ and projection-mapping software for Mac: clip grid, automatic beat detection, ISF shaders, MIDI/OSC, phone remote, mapping. A Resolume / VDMX / MadMapper alternative.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://phosphorfx.com",
   "host_licence": "GPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -36152,25 +36175,25 @@
   "paid_licences": [],
   "people": 0,
   "release": {
-   "date": "2026-12-24",
-   "tag": "v0.5.87"
+   "date": "2026-12-27",
+   "tag": "v0.5.92"
   },
   "repo": "gworkshopapps/phosphor",
-  "stars": 9,
+  "stars": 10,
   "tree_truncated": false,
   "url": "https://github.com/gworkshopapps/phosphor"
  },
  "photo-sphere-viewer": {
   "archived": false,
   "branch": null,
-  "commits_year": 82,
+  "commits_year": 83,
   "created": "2015-04-10",
   "description": "A JavaScript library to display 360° sphere panoramas.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://photo-sphere-viewer.js.org",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-11-30",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36192,14 +36215,14 @@
  "photobooth-app": {
   "archived": false,
   "branch": null,
-  "commits_year": 603,
+  "commits_year": 698,
   "created": "2022-08-31",
   "description": "Welcome to your brand-new free open-source photobooth-app! Written in Python 🐍, coming along with a modern Vue3 frontend.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://photobooth-app.org/",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -36220,14 +36243,15 @@
  },
  "photocraft": {
   "archived": false,
-  "commits_year": 37572,
+  "branch": null,
+  "commits_year": 44524,
   "created": "2026-09-30",
   "description": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://getartcraft.com/apps/photocraft",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -36247,7 +36271,7 @@
    "tag": "v0.24.6"
   },
   "repo": "storytold/photocraft",
-  "stars": 85768,
+  "stars": 86235,
   "tree_truncated": false,
   "url": "https://github.com/storytold/photocraft"
  },
@@ -36257,7 +36281,7 @@
   "commits_year": 342,
   "created": "2013-08-20",
   "description": "an open source geocoder for openstreetmap data",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -36276,20 +36300,21 @@
    "tag": "1.3.0"
   },
   "repo": "komoot/photon",
-  "stars": 3292,
+  "stars": 3297,
   "tree_truncated": false,
   "url": "https://github.com/komoot/photon"
  },
  "photoprism": {
   "archived": false,
-  "commits_year": 4085,
+  "branch": null,
+  "commits_year": 4100,
   "created": "2018-01-27",
   "description": "AI-Powered Photos App 🌈💎✨",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.photoprism.app",
   "host_licence": "NOASSERTION",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -36304,7 +36329,7 @@
    "tag": "261223-0b3d1d45a"
   },
   "repo": "photoprism/photoprism",
-  "stars": 40568,
+  "stars": 40582,
   "tree_truncated": false,
   "url": "https://github.com/photoprism/photoprism"
  },
@@ -36314,7 +36339,7 @@
   "commits_year": 155,
   "created": "2011-02-16",
   "description": "Digital Asset Management PHP app",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.phraseanet.com",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -36343,7 +36368,7 @@
   "commits_year": 457,
   "created": "2016-01-05",
   "description": "Physical Phone Experiments",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C",
@@ -36362,16 +36387,17 @@
    "tag": "v1.3.0"
   },
   "repo": "phyphox/phyphox-android",
-  "stars": 685,
+  "stars": 688,
   "tree_truncated": false,
   "url": "https://github.com/phyphox/phyphox-android"
  },
  "pi-hole": {
   "archived": false,
+  "branch": null,
   "commits_year": 386,
   "created": "2014-06-08",
   "description": "A black hole for Internet advertisements",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pi-hole.net",
   "host_licence": "NOASSERTION",
   "language": "Shell",
@@ -36390,21 +36416,21 @@
    "tag": "v6.7"
   },
   "repo": "pi-hole/pi-hole",
-  "stars": 63007,
+  "stars": 63064,
   "tree_truncated": false,
   "url": "https://github.com/pi-hole/pi-hole"
  },
  "pi-zero-bikecomputer": {
   "archived": false,
   "branch": null,
-  "commits_year": 351,
+  "commits_year": 358,
   "created": "2019-12-21",
   "description": "An open-source bike computer with GPS and ANT+ capabilities, based on the Raspberry Pi Zero (W, WH, 2 W) or the Compute Module Zero (CM0). It also includes offline maps and navigation.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qiita.com/hishi/items/46619b271daaa9ad41b3",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -36416,7 +36442,7 @@
   "people": 5,
   "release": null,
   "repo": "hishizuka/pizero_bikecomputer",
-  "stars": 1302,
+  "stars": 1303,
   "tree_truncated": false,
   "url": "https://github.com/hishizuka/pizero_bikecomputer"
  },
@@ -36426,7 +36452,7 @@
   "commits_year": 105,
   "created": "2017-11-21",
   "description": "Version web front office de l’application PIA à déployer sur un serveur afin d’en donner l’accès via un navigateur web | Front office of the PIA application to be deployed on a server in order to access it through a web browser.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -36452,14 +36478,14 @@
  "picpeak": {
   "archived": false,
   "branch": null,
-  "commits_year": 2959,
+  "commits_year": 2966,
   "created": "2025-07-15",
   "description": "Open-source, self-hosted photo and video galleries for photographers and events, with client proofing, password protection, guest uploads, custom branding and Docker deployment.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.picpeak.app",
   "host_licence": "MIT",
   "language": "JavaScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36474,7 +36500,7 @@
    "tag": "v3.212.7"
   },
   "repo": "PicPeak/picpeak",
-  "stars": 396,
+  "stars": 398,
   "tree_truncated": false,
   "url": "https://github.com/PicPeak/picpeak"
  },
@@ -36484,7 +36510,7 @@
   "commits_year": 362,
   "created": "2022-10-03",
   "description": " A plate solving telescope finder based around a Raspberry PI and RPI HQ Camera",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Jupyter Notebook",
@@ -36513,7 +36539,7 @@
   "commits_year": 66,
   "created": "2020-09-06",
   "description": "PiFire is a Smart WiFi enabled controller for your pellet smoker / grill.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://docs.pifire.io",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -36542,7 +36568,7 @@
   "commits_year": 85,
   "created": "2019-09-16",
   "description": "Open and inexpensive DIY IP-KVM based on Raspberry Pi",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pikvm.org",
   "host_licence": "GPL-3.0",
   "language": null,
@@ -36558,7 +36584,7 @@
   "people": 100,
   "release": null,
   "repo": "pikvm/pikvm",
-  "stars": 10667,
+  "stars": 10679,
   "tree_truncated": false,
   "url": "https://github.com/pikvm/pikvm"
  },
@@ -36568,7 +36594,7 @@
   "commits_year": 1146,
   "created": "2011-11-01",
   "description": "Core Framework for the Open Core Data & Experience Management Platform (PIM, MDM, CDP, DAM, DXP/CMS & Digital Commerce)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.pimcore.com",
   "host_licence": "NOASSERTION",
   "language": "PHP",
@@ -36592,17 +36618,17 @@
    "tag": "v2026.4.0"
   },
   "repo": "pimcore/pimcore",
-  "stars": 3902,
+  "stars": 3904,
   "tree_truncated": false,
   "url": "https://github.com/pimcore/pimcore"
  },
  "pioneer": {
   "archived": false,
   "branch": null,
-  "commits_year": 429,
+  "commits_year": 428,
   "created": "2011-04-09",
   "description": "A game of lonely space adventure",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pioneerspacesim.net",
   "host_licence": null,
   "language": "C++",
@@ -36615,17 +36641,17 @@
    "tag": "20260907"
   },
   "repo": "pioneerspacesim/pioneer",
-  "stars": 1961,
+  "stars": 1963,
   "tree_truncated": false,
   "url": "https://github.com/pioneerspacesim/pioneer"
  },
  "pioreactor": {
   "archived": false,
   "branch": null,
-  "commits_year": 1265,
+  "commits_year": 1264,
   "created": "2020-07-28",
   "description": "Hardware and software for accessible, extensible, and scalable bioreactors. Built on Raspberry Pi.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pioreactor.com",
   "host_licence": "MIT",
   "language": "Python",
@@ -36651,10 +36677,10 @@
  "pipecat": {
   "archived": false,
   "branch": null,
-  "commits_year": 10905,
+  "commits_year": 10907,
   "created": "2023-12-27",
   "description": "Open Source framework for voice agents, multimodal apps, and realtime AI. Maintained by Daily and the community.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pipecat.ai",
   "host_licence": "BSD-2-Clause",
   "language": "Python",
@@ -36673,20 +36699,21 @@
    "tag": "v1.19.0"
   },
   "repo": "pipecat-ai/pipecat",
-  "stars": 18152,
+  "stars": 18213,
   "tree_truncated": false,
   "url": "https://github.com/pipecat-ai/pipecat"
  },
  "piper": {
   "archived": false,
-  "commits_year": 428,
+  "branch": null,
+  "commits_year": 436,
   "created": "2025-03-28",
   "description": "Fast and local neural text-to-speech engine",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-18",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -36701,7 +36728,7 @@
    "tag": "v1.9.2"
   },
   "repo": "OHF-Voice/piper1-gpl",
-  "stars": 6732,
+  "stars": 6766,
   "tree_truncated": false,
   "url": "https://github.com/OHF-Voice/piper1-gpl"
  },
@@ -36711,7 +36738,7 @@
   "commits_year": 11,
   "created": "2016-03-04",
   "description": "GTK application to configure gaming devices",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "Python",
@@ -36727,17 +36754,17 @@
   "people": 99,
   "release": null,
   "repo": "libratbag/piper",
-  "stars": 6115,
+  "stars": 6118,
   "tree_truncated": false,
   "url": "https://github.com/libratbag/piper"
  },
  "pirate-weather": {
   "archived": false,
   "branch": null,
-  "commits_year": 300,
+  "commits_year": 291,
   "created": "2022-01-05",
   "description": "Code and documentation for the Pirate Weather API",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://pirateweather.net/",
   "host_licence": "Apache-2.0",
   "language": "SCSS",
@@ -36759,10 +36786,11 @@
  },
  "pireel": {
   "archived": false,
+  "branch": null,
   "commits_year": 1017,
   "created": "2026-07-20",
   "description": "Open-source AI video editor: captions, cuts, B-roll, export to Premiere and DaVinci. Drive it from any AI agent over MCP. A CapCut and ChatCut alternative.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pireel.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -36781,21 +36809,21 @@
    "tag": "v2026.11"
   },
   "repo": "pireel/pireel",
-  "stars": 1610,
+  "stars": 1618,
   "tree_truncated": false,
   "url": "https://github.com/pireel/pireel"
  },
  "pitchnet": {
   "archived": false,
   "branch": null,
-  "commits_year": 591,
+  "commits_year": 598,
   "created": "2026-05-09",
   "description": "A lightweight pitch editor built with JUCE, featuring neural pitch detection and vocoder resynthesis for real-time preview.git",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36804,13 +36832,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 8,
+  "people": 9,
   "release": {
    "date": "2026-12-23",
    "tag": "v1.0.5"
   },
   "repo": "SessionLoops/PitchNet",
-  "stars": 292,
+  "stars": 296,
   "tree_truncated": false,
   "url": "https://github.com/SessionLoops/PitchNet"
  },
@@ -36820,7 +36848,7 @@
   "commits_year": 78,
   "created": "2024-12-17",
   "description": "Launch monitor using low-cost raspberry pi and camera hardware to determine ball launch speed, angles and spin.  See https://discord.gg/vGuyAAxXJH (permalink)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://hackaday.io/project/195042-pitrac-the-diy-golf-launch-monitor",
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -36861,21 +36889,21 @@
   "people": 13,
   "release": null,
   "repo": "PiTracLM/PiTrac",
-  "stars": 455,
+  "stars": 457,
   "tree_truncated": false,
   "url": "https://github.com/PiTracLM/PiTrac"
  },
  "pixcull": {
   "archived": false,
   "branch": null,
-  "commits_year": 725,
+  "commits_year": 730,
   "created": "2026-05-18",
   "description": "Local-first AI photo culling for professional photographers — 6-axis rubric, XMP/IPTC export, Lightroom & Capture One ready.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://github.com/ChrisChen667788/pixcull",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36886,8 +36914,8 @@
   "paid_licences": [],
   "people": 4,
   "release": {
-   "date": "2026-10-23",
-   "tag": "v3.95.0"
+   "date": "2026-12-26",
+   "tag": "v3.170.0"
   },
   "repo": "ChrisChen667788/pixcull",
   "stars": 139,
@@ -36896,14 +36924,15 @@
  },
  "pixelorama": {
   "archived": false,
-  "commits_year": 521,
+  "branch": null,
+  "commits_year": 523,
   "created": "2019-08-18",
   "description": "Unleash your creativity with Pixelorama, a powerful and accessible open-source pixel art multitool. Whether you want to create sprites, tiles, animations, or just express yourself in the language of pixel art, this software will realize your pixel-perfect dreams with a vast toolbox of features. Available on Windows, Linux, macOS and the Web!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pixelorama.org/",
   "host_licence": "MIT",
   "language": "GDScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -36918,17 +36947,17 @@
    "tag": "v1.2.5"
   },
   "repo": "Orama-Interactive/Pixelorama",
-  "stars": 11547,
+  "stars": 11600,
   "tree_truncated": false,
   "url": "https://github.com/Orama-Interactive/Pixelorama"
  },
  "planarally": {
   "archived": false,
   "branch": null,
-  "commits_year": 202,
+  "commits_year": 201,
   "created": "2018-02-21",
   "description": "A companion tool for when you travel into the planes.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.planarally.io/",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -36953,14 +36982,15 @@
  },
  "plane": {
   "archived": false,
-  "commits_year": 768,
+  "branch": null,
+  "commits_year": 753,
   "created": "2022-11-19",
   "description": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://plane.so",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -36985,16 +37015,17 @@
    "tag": "v1.5.3"
   },
   "repo": "makeplane/plane",
-  "stars": 64626,
+  "stars": 64719,
   "tree_truncated": false,
   "url": "https://github.com/makeplane/plane"
  },
  "planka": {
   "archived": false,
+  "branch": null,
   "commits_year": 250,
   "created": "2019-08-30",
   "description": "Elegant open source project tracking. Self-hosted Kanban for teams — free Community edition, with PLANKA Pro for organisations.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://planka.app",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
@@ -37018,21 +37049,21 @@
    "tag": "v2.3.1"
   },
   "repo": "plankanban/planka",
-  "stars": 12760,
+  "stars": 12768,
   "tree_truncated": false,
   "url": "https://github.com/plankanban/planka"
  },
  "plasma-bigscreen": {
   "archived": false,
   "branch": null,
-  "commits_year": 558,
+  "commits_year": 559,
   "created": "2020-02-27",
   "description": "Plasma shell for TVs",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://invent.kde.org/plasma/plasma-bigscreen",
   "host_licence": null,
   "language": "QML",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "unknown",
@@ -37069,21 +37100,21 @@
   "people": 47,
   "release": null,
   "repo": "KDE/plasma-bigscreen",
-  "stars": 521,
+  "stars": 523,
   "tree_truncated": false,
   "url": "https://github.com/KDE/plasma-bigscreen"
  },
  "platformio": {
   "archived": false,
   "branch": null,
-  "commits_year": 160,
+  "commits_year": 164,
   "created": "2014-05-09",
   "description": "Your Gateway to Embedded Software Development Excellence :alien:",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://platformio.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -37098,20 +37129,21 @@
    "tag": "v6.2.0"
   },
   "repo": "platformio/platformio-core",
-  "stars": 9728,
+  "stars": 9735,
   "tree_truncated": false,
   "url": "https://github.com/platformio/platformio-core"
  },
  "plausible": {
   "archived": false,
-  "commits_year": 678,
+  "branch": null,
+  "commits_year": 682,
   "created": "2018-12-04",
   "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://plausible.io",
   "host_licence": "AGPL-3.0",
   "language": "Elixir",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -37126,7 +37158,7 @@
    "tag": "v3.2.2"
   },
   "repo": "plausible/analytics",
-  "stars": 30218,
+  "stars": 30245,
   "tree_truncated": false,
   "url": "https://github.com/plausible/analytics"
  },
@@ -37136,7 +37168,7 @@
   "commits_year": 26,
   "created": "2026-07-03",
   "description": "Playcall is the open-source alternative to Gong, built for AI-native GTM teams. Score every call against your playbook and the buyer context your rep was talking to. No vendor lock-in, $30K/year contracts, or 10+ baked-in features your team never touches.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://playcall.dphenomenal.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -37159,10 +37191,10 @@
  "playnite": {
   "archived": false,
   "branch": null,
-  "commits_year": 228,
+  "commits_year": 227,
   "created": "2017-03-25",
   "description": "Video game library manager with support for wide range of 3rd party libraries and game emulation support, providing one unified interface for your games.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://playnite.link",
   "host_licence": "MIT",
   "language": "C#",
@@ -37181,20 +37213,21 @@
    "tag": "10.68"
   },
   "repo": "JosefNemec/Playnite",
-  "stars": 14822,
+  "stars": 14846,
   "tree_truncated": false,
   "url": "https://github.com/JosefNemec/Playnite"
  },
  "playwright": {
   "archived": false,
-  "commits_year": 2993,
+  "branch": null,
+  "commits_year": 3005,
   "created": "2019-11-15",
   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://playwright.dev",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -37209,7 +37242,7 @@
    "tag": "v1.66.1"
   },
   "repo": "microsoft/playwright",
-  "stars": 103304,
+  "stars": 103570,
   "tree_truncated": false,
   "url": "https://github.com/microsoft/playwright"
  },
@@ -37219,7 +37252,7 @@
   "commits_year": 0,
   "created": "2020-08-31",
   "description": "Home of the non-firmware design files for the Ploopy Corporation QMK Mouse.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": null,
@@ -37242,14 +37275,14 @@
  "plotjuggler": {
   "archived": false,
   "branch": null,
-  "commits_year": 1194,
+  "commits_year": 1203,
   "created": "2016-03-01",
   "description": "The Time Series Visualization Tool that you deserve.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.plotjuggler.io",
   "host_licence": "MPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -37270,14 +37303,15 @@
  },
  "plunk": {
   "archived": false,
-  "commits_year": 1025,
+  "branch": null,
+  "commits_year": 1043,
   "created": "2024-07-12",
   "description": "The Open-Source Email Platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.useplunk.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -37286,13 +37320,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 65,
+  "people": 66,
   "release": {
    "date": "2026-12-23",
    "tag": "v0.21.0"
   },
   "repo": "useplunk/plunk",
-  "stars": 5687,
+  "stars": 5692,
   "tree_truncated": false,
   "url": "https://github.com/useplunk/plunk"
  },
@@ -37302,7 +37336,7 @@
   "commits_year": 0,
   "created": "2019-08-28",
   "description": "Pocket size USB powered PCR Thermo Cycler",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -37324,10 +37358,11 @@
  },
  "pocketbase": {
   "archived": true,
+  "branch": null,
   "commits_year": 479,
   "created": "2022-07-05",
   "description": "Open Source realtime backend in 1 file",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pocketbase.io",
   "host_licence": "MIT",
   "language": "Go",
@@ -37346,20 +37381,21 @@
    "tag": "v0.40.6"
   },
   "repo": "pocketbase/pocketbase",
-  "stars": 61592,
+  "stars": 61631,
   "tree_truncated": false,
   "url": "https://github.com/pocketbase/pocketbase"
  },
  "podman-desktop": {
   "archived": false,
-  "commits_year": 3053,
+  "branch": null,
+  "commits_year": 3029,
   "created": "2022-03-03",
   "description": "Podman Desktop is the best free and open source tool to work with Containers and Kubernetes for developers. Get an intuitive and user-friendly interface to effortlessly build, manage, and deploy containers and Kubernetes — all from your desktop.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://podman-desktop.io",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -37374,21 +37410,21 @@
    "tag": "v1.31.0"
   },
   "repo": "podman-desktop/podman-desktop",
-  "stars": 8293,
+  "stars": 8301,
   "tree_truncated": false,
   "url": "https://github.com/podman-desktop/podman-desktop"
  },
  "pokemon-showdown": {
   "archived": false,
   "branch": null,
-  "commits_year": 940,
+  "commits_year": 942,
   "created": "2011-12-23",
   "description": "Pokémon battle simulator.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pokemonshowdown.com",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -37403,16 +37439,17 @@
    "tag": "v0.11.11"
   },
   "repo": "smogon/pokemon-showdown",
-  "stars": 6106,
+  "stars": 6111,
   "tree_truncated": false,
   "url": "https://github.com/smogon/pokemon-showdown"
  },
  "pomerium": {
   "archived": false,
+  "branch": null,
   "commits_year": 762,
   "created": "2019-01-01",
   "description": "Pomerium is an identity and context-aware access proxy.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pomerium.com",
   "host_licence": "Apache-2.0",
   "language": "Go",
@@ -37431,7 +37468,7 @@
    "tag": "v0.34.4"
   },
   "repo": "pomerium/pomerium",
-  "stars": 5151,
+  "stars": 5153,
   "tree_truncated": false,
   "url": "https://github.com/pomerium/pomerium"
  },
@@ -37441,7 +37478,7 @@
   "commits_year": 477,
   "created": "2011-02-19",
   "description": "Mozilla's Localization Platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pontoon.mozilla.org",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -37470,7 +37507,7 @@
   "commits_year": 0,
   "created": "2017-12-16",
   "description": "poseidon system - open source syringe pumps and microscope for laboratories ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pachterlab.github.io/poseidon",
   "host_licence": "BSD-2-Clause",
   "language": "Jupyter Notebook",
@@ -37492,10 +37529,11 @@
  },
  "postal": {
   "archived": false,
+  "branch": null,
   "commits_year": 34,
   "created": "2017-04-19",
   "description": "📮 A fully featured open source mail delivery platform for incoming & outgoing e-mail",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://postalserver.io",
   "host_licence": "MIT",
   "language": "Ruby",
@@ -37514,20 +37552,21 @@
    "tag": "3.5.0"
   },
   "repo": "postalserver/postal",
-  "stars": 17043,
+  "stars": 17045,
   "tree_truncated": false,
   "url": "https://github.com/postalserver/postal"
  },
  "postgresql": {
   "archived": false,
-  "commits_year": 3454,
+  "branch": null,
+  "commits_year": 3443,
   "created": "2010-09-21",
   "description": "Mirror of the official PostgreSQL GIT repository. Note that this is just a *mirror* - we don't work with pull requests on github. To contribute, please see https://wiki.postgresql.org/wiki/Submitting_a_Patch",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.postgresql.org/",
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -37539,16 +37578,17 @@
   "people": 42,
   "release": null,
   "repo": "postgres/postgres",
-  "stars": 23325,
+  "stars": 23368,
   "tree_truncated": false,
   "url": "https://github.com/postgres/postgres"
  },
  "posthog": {
   "archived": false,
-  "commits_year": 50466,
+  "branch": null,
+  "commits_year": 50450,
   "created": "2020-01-23",
   "description": ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools – AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more – capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://posthog.com",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -37573,20 +37613,21 @@
    "tag": "desktop-v0.61.1180"
   },
   "repo": "PostHog/posthog",
-  "stars": 41748,
+  "stars": 41795,
   "tree_truncated": true,
   "url": "https://github.com/PostHog/posthog"
  },
  "postiz": {
   "archived": false,
-  "commits_year": 1956,
+  "branch": null,
+  "commits_year": 1945,
   "created": "2023-07-08",
   "description": "📨 The ultimate agentic social media scheduling tool 🤖",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://postiz.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -37601,7 +37642,7 @@
    "tag": "v2.31.0"
   },
   "repo": "gitroomhq/postiz-app",
-  "stars": 44423,
+  "stars": 44596,
   "tree_truncated": false,
   "url": "https://github.com/gitroomhq/postiz-app"
  },
@@ -37611,7 +37652,7 @@
   "commits_year": 379,
   "created": "2017-09-29",
   "description": "A framework to build power system oriented software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.powsybl.org",
   "host_licence": "MPL-2.0",
   "language": "Java",
@@ -37640,7 +37681,7 @@
   "commits_year": 1950,
   "created": "2023-07-05",
   "description": "🚀 PR Agent: The Original Open-Source PR Reviewer. This project is not the Qodo free tier.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pr-agent.ai",
   "host_licence": "MIT",
   "language": "Python",
@@ -37659,16 +37700,17 @@
    "tag": "v0.51.0"
   },
   "repo": "The-PR-Agent/pr-agent",
-  "stars": 17253,
+  "stars": 17302,
   "tree_truncated": false,
   "url": "https://github.com/The-PR-Agent/pr-agent"
  },
  "presentation-ai": {
   "archived": false,
+  "branch": null,
   "commits_year": 45,
   "created": "2025-03-24",
   "description": "ALLWEONE® Open source AI presentation generator Gamma Alternative. Create professional slides with customizable themes and AI-generated content in minutes.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://presentation.allweone.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -37684,16 +37726,17 @@
   "people": 4,
   "release": null,
   "repo": "allweonedev/presentation-ai",
-  "stars": 3102,
+  "stars": 3106,
   "tree_truncated": false,
   "url": "https://github.com/allweonedev/presentation-ai"
  },
  "presenton": {
   "archived": false,
-  "commits_year": 2118,
+  "branch": null,
+  "commits_year": 2117,
   "created": "2025-05-10",
   "description": "Open-Source AI Presentation Generator and API (Gamma, Canva, Beautiful AI, Decktopus, Presentations AI Alternative)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://presenton.ai",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
@@ -37712,17 +37755,17 @@
    "tag": "electron-v0.9.13-beta"
   },
   "repo": "presenton/presenton",
-  "stars": 12419,
+  "stars": 12456,
   "tree_truncated": false,
   "url": "https://github.com/presenton/presenton"
  },
  "pretalx": {
   "archived": false,
   "branch": null,
-  "commits_year": 1406,
+  "commits_year": 1405,
   "created": "2017-02-24",
   "description": "Conference planning tool: CfP, scheduling, speaker management",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pretalx.com",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -37747,10 +37790,11 @@
  },
  "pretix": {
   "archived": false,
+  "branch": null,
   "commits_year": 1643,
   "created": "2014-09-08",
   "description": "Ticket shop application for conferences, festivals, concerts, tech events, shows, exhibitions, workshops, barcamps, etc.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pretix.eu",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -37766,7 +37810,7 @@
   "people": 100,
   "release": null,
   "repo": "pretix/pretix",
-  "stars": 2601,
+  "stars": 2603,
   "tree_truncated": false,
   "url": "https://github.com/pretix/pretix"
  },
@@ -37776,11 +37820,11 @@
   "commits_year": 929,
   "created": "2019-02-10",
   "description": "A debugging toolset and library for debugging embedded ARM and RISC-V targets on a separate host",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://probe.rs",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -37800,20 +37844,21 @@
    "tag": "v0.32.0"
   },
   "repo": "probe-rs/probe-rs",
-  "stars": 3055,
+  "stars": 3058,
   "tree_truncated": false,
   "url": "https://github.com/probe-rs/probe-rs"
  },
  "probo": {
   "archived": false,
-  "commits_year": 6573,
+  "branch": null,
+  "commits_year": 6569,
   "created": "2025-01-07",
   "description": "Open source solutions for SOC2, GDPR, and ISO27001",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.probo.com",
   "host_licence": "MIT",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -37828,17 +37873,17 @@
    "tag": "probod/v0.381.0"
   },
   "repo": "getprobo/probo",
-  "stars": 1613,
+  "stars": 1616,
   "tree_truncated": false,
   "url": "https://github.com/getprobo/probo"
  },
  "project-alice": {
   "archived": false,
   "branch": null,
-  "commits_year": 746,
+  "commits_year": 743,
   "created": "2023-01-16",
   "description": "An open-source game",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://schombert.github.io/Project-Alice/",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -37857,21 +37902,21 @@
    "tag": "v1.3.0"
   },
   "repo": "schombert/Project-Alice",
-  "stars": 589,
+  "stars": 590,
   "tree_truncated": false,
   "url": "https://github.com/schombert/Project-Alice"
  },
  "project-chrono": {
   "archived": false,
   "branch": null,
-  "commits_year": 1621,
+  "commits_year": 1647,
   "created": "2013-09-03",
   "description": "High-performance C++ library for multiphysics and multibody dynamics simulations",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://projectchrono.org",
   "host_licence": "BSD-3-Clause",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -37886,7 +37931,7 @@
    "tag": "10.0.0"
   },
   "repo": "projectchrono/chrono",
-  "stars": 3242,
+  "stars": 3250,
   "tree_truncated": false,
   "url": "https://github.com/projectchrono/chrono"
  },
@@ -37896,7 +37941,7 @@
   "commits_year": 160,
   "created": "2026-04-15",
   "description": "Open-source booking, CRM & POS for salons, barbershops, cafes and shops. Zero commission. WhatsApp & Telegram reminders. Self-hosted via Docker or cloud at trypronto.app",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://trypronto.app",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -37925,11 +37970,11 @@
   "commits_year": 991,
   "created": "2018-03-12",
   "description": "The ProteoWizard Library is a set of software libraries and tools for rapid development of mass spectrometry and proteomic data analysis software. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://proteowizard.sourceforge.net/",
   "host_licence": "Apache-2.0",
   "language": "C#",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -37952,10 +37997,11 @@
  },
  "protomaps": {
   "archived": false,
-  "commits_year": 39,
+  "branch": null,
+  "commits_year": 35,
   "created": "2021-02-16",
   "description": "Pyramids of map tiles in a single file on static storage",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://protomaps.com/docs/pmtiles/",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -37971,16 +38017,17 @@
   "people": 53,
   "release": null,
   "repo": "protomaps/PMTiles",
-  "stars": 3335,
+  "stars": 3339,
   "tree_truncated": false,
   "url": "https://github.com/protomaps/PMTiles"
  },
  "proxmox": {
   "archived": false,
+  "branch": null,
   "commits_year": 967,
   "created": "2023-05-28",
   "description": "Read-Only mirror of the Proxmox VE Managaer API and Web UI repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": null,
   "language": "JavaScript",
@@ -37990,7 +38037,7 @@
   "people": 66,
   "release": null,
   "repo": "proxmox/pve-manager",
-  "stars": 119,
+  "stars": 121,
   "tree_truncated": false,
   "url": "https://github.com/proxmox/pve-manager"
  },
@@ -38000,7 +38047,7 @@
   "commits_year": 193,
   "created": "2026-06-02",
   "description": "Read-Only Mirror of the Proxmox Mail Gateway API backend daemon repo.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": null,
   "language": "Perl",
@@ -38016,10 +38063,11 @@
  },
  "prusaslicer": {
   "archived": false,
+  "branch": null,
   "commits_year": 1786,
   "created": "2016-03-01",
   "description": "G-code generator for 3D printers (RepRap, Makerbot, Ultimaker etc.)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.prusa3d.com/prusaslicer/",
   "host_licence": "AGPL-3.0",
   "language": "C++",
@@ -38038,21 +38086,21 @@
    "tag": "version_2.9.8"
   },
   "repo": "prusa3d/PrusaSlicer",
-  "stars": 9601,
+  "stars": 9609,
   "tree_truncated": false,
   "url": "https://github.com/prusa3d/PrusaSlicer"
  },
  "psi4": {
   "archived": false,
   "branch": null,
-  "commits_year": 147,
+  "commits_year": 148,
   "created": "2013-04-02",
   "description": "Open-Source Quantum Chemistry – an electronic structure package in C++ driven by Python",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://psicode.org",
   "host_licence": "LGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -38077,21 +38125,21 @@
    "tag": "v1.11"
   },
   "repo": "psi4/psi4",
-  "stars": 1254,
+  "stars": 1256,
   "tree_truncated": false,
   "url": "https://github.com/psi4/psi4"
  },
  "pstash": {
   "archived": false,
   "branch": null,
-  "commits_year": 69,
+  "commits_year": 88,
   "created": "2026-12-16",
   "description": "Open-source, local-first plasmid design, molecular cloning & AI-native bioinformatics workbench (SnapGene/Benchling alternative with 50-tool MCP)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://github.com/jameshyojaelee/pStash#readme",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -38102,11 +38150,11 @@
   "paid_licences": [],
   "people": 4,
   "release": {
-   "date": "2026-12-17",
-   "tag": "v0.2.1"
+   "date": "2026-12-26",
+   "tag": "v0.2.6"
   },
   "repo": "jameshyojaelee/pStash",
-  "stars": 78,
+  "stars": 79,
   "tree_truncated": false,
   "url": "https://github.com/jameshyojaelee/pStash"
  },
@@ -38116,7 +38164,7 @@
   "commits_year": 975,
   "created": "2010-09-01",
   "description": "For running psychology and neuroscience experiments",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.psychopy.org",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -38135,17 +38183,17 @@
    "tag": "2026.2.5"
   },
   "repo": "psychopy/psychopy",
-  "stars": 2147,
+  "stars": 2148,
   "tree_truncated": false,
   "url": "https://github.com/psychopy/psychopy"
  },
  "pterodactyl": {
   "archived": false,
   "branch": null,
-  "commits_year": 433,
+  "commits_year": 424,
   "created": "2015-12-06",
   "description": "Pterodactyl® is a free, open-source game server management panel built with PHP, React, and Go. Designed with security in mind, Pterodactyl runs all game servers in isolated Docker containers while exposing a beautiful and intuitive UI to end users.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pterodactyl.io",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -38164,16 +38212,17 @@
    "tag": "v1.15.3"
   },
   "repo": "pterodactyl/panel",
-  "stars": 9695,
+  "stars": 9705,
   "tree_truncated": false,
   "url": "https://github.com/pterodactyl/panel"
  },
  "pulp": {
   "archived": false,
+  "branch": null,
   "commits_year": 532,
   "created": "2019-02-28",
   "description": "Pulp 3 pulpcore package https://pypi.org/project/pulpcore/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "Python",
@@ -38197,7 +38246,7 @@
    "tag": "3.126.2"
   },
   "repo": "pulp/pulpcore",
-  "stars": 649,
+  "stars": 650,
   "tree_truncated": false,
   "url": "https://github.com/pulp/pulpcore"
  },
@@ -38207,7 +38256,7 @@
   "commits_year": 0,
   "created": "2017-02-25",
   "description": "Read-only mirror of the official repo at git://sigrok.org/pulseview. Pull requests welcome. Please file bugreports at sigrok.org/bugzilla.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://sigrok.org/wiki/PulseView",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -38226,7 +38275,7 @@
    "tag": "continuous"
   },
   "repo": "sigrokproject/pulseview",
-  "stars": 836,
+  "stars": 837,
   "tree_truncated": false,
   "url": "https://github.com/sigrokproject/pulseview"
  },
@@ -38236,7 +38285,7 @@
   "commits_year": 2,
   "created": "2013-08-17",
   "description": "Open source eye tracking ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pupil-labs.com",
   "host_licence": "LGPL-3.0",
   "language": "Python",
@@ -38260,20 +38309,21 @@
    "tag": "v3.5"
   },
   "repo": "pupil-labs/pupil",
-  "stars": 1761,
+  "stars": 1762,
   "tree_truncated": false,
   "url": "https://github.com/pupil-labs/pupil"
  },
  "puremac": {
   "archived": false,
-  "commits_year": 370,
+  "branch": null,
+  "commits_year": 374,
   "created": "2026-04-08",
   "description": "Free, open-source macOS cleaner. CleanMyMac alternative with zero telemetry. Native SwiftUI, scheduled auto-cleaning, Xcode/Homebrew/system cache cleanup. MIT licensed.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.moamenbasel.com/PureMac/",
   "host_licence": "MIT",
   "language": "Swift",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -38288,17 +38338,17 @@
    "tag": "v3.6.0"
   },
   "repo": "momenbasel/PureMac",
-  "stars": 8776,
+  "stars": 8944,
   "tree_truncated": false,
   "url": "https://github.com/momenbasel/PureMac"
  },
  "px4": {
   "archived": false,
   "branch": null,
-  "commits_year": 4279,
+  "commits_year": 4273,
   "created": "2012-08-04",
   "description": "PX4 Autopilot Software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://px4.io",
   "host_licence": "BSD-3-Clause",
   "language": "C++",
@@ -38317,17 +38367,17 @@
    "tag": "v1.18.0"
   },
   "repo": "PX4/PX4-Autopilot",
-  "stars": 13316,
+  "stars": 13347,
   "tree_truncated": false,
   "url": "https://github.com/PX4/PX4-Autopilot"
  },
  "pybamm": {
   "archived": false,
   "branch": null,
-  "commits_year": 649,
+  "commits_year": 642,
   "created": "2018-10-31",
   "description": "Fast and flexible physics-based battery models in Python",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pybamm.org/",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -38346,7 +38396,7 @@
    "tag": "pybamm-v26.12.1.0"
   },
   "repo": "pybamm-team/PyBaMM",
-  "stars": 1768,
+  "stars": 1769,
   "tree_truncated": false,
   "url": "https://github.com/pybamm-team/PyBaMM"
  },
@@ -38356,7 +38406,7 @@
   "commits_year": 614,
   "created": "2019-05-08",
   "description": "MicroPython firmware for Pybricks-compatible devices.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C",
@@ -38385,7 +38435,7 @@
   "commits_year": 3,
   "created": "2011-04-12",
   "description": "Bullet Physics SDK: real-time collision detection and multi-physics simulation for VR, games, visual effects, robotics, machine learning etc.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://bulletphysics.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -38404,21 +38454,21 @@
    "tag": "3.25"
   },
   "repo": "bulletphysics/bullet3",
-  "stars": 15017,
+  "stars": 15024,
   "tree_truncated": false,
   "url": "https://github.com/bulletphysics/bullet3"
  },
  "pylabrobot": {
   "archived": false,
   "branch": null,
-  "commits_year": 809,
+  "commits_year": 808,
   "created": "2022-08-12",
   "description": "interactive & hardware agnostic SDK for lab automation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.pylabrobot.org",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -38430,7 +38480,7 @@
   "people": 88,
   "release": null,
   "repo": "PyLabRobot/pylabrobot",
-  "stars": 689,
+  "stars": 690,
   "tree_truncated": false,
   "url": "https://github.com/PyLabRobot/pylabrobot"
  },
@@ -38440,7 +38490,7 @@
   "commits_year": 99,
   "created": "2017-11-16",
   "description": "Electrical engineering open-source software providing a user-friendly, unified, flexible simulation framework for the multiphysic design and optimization of electrical machines and drives",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pyleecan.org",
   "host_licence": "Apache-2.0",
   "language": "Jupyter Notebook",
@@ -38459,16 +38509,17 @@
    "tag": "1.5.2"
   },
   "repo": "Eomys/pyleecan",
-  "stars": 245,
+  "stars": 248,
   "tree_truncated": false,
   "url": "https://github.com/Eomys/pyleecan"
  },
  "pymeshfix": {
   "archived": false,
+  "branch": null,
   "commits_year": 19,
   "created": "2016-09-20",
   "description": "Python Wrapper for MeshFix: easily repair holes in surface meshes",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://pymeshfix.pyvista.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -38487,7 +38538,7 @@
    "tag": "v0.18.1"
   },
   "repo": "pyvista/pymeshfix",
-  "stars": 424,
+  "stars": 427,
   "tree_truncated": false,
   "url": "https://github.com/pyvista/pymeshfix"
  },
@@ -38497,7 +38548,7 @@
   "commits_year": 8,
   "created": "2020-07-03",
   "description": "The open source mesh processing python library",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -38516,21 +38567,21 @@
    "tag": "v2025.7.post1"
   },
   "repo": "cnr-isti-vclab/PyMeshLab",
-  "stars": 1023,
+  "stars": 1028,
   "tree_truncated": false,
   "url": "https://github.com/cnr-isti-vclab/PyMeshLab"
  },
  "pymol-open-source": {
   "archived": false,
   "branch": null,
-  "commits_year": 100,
+  "commits_year": 115,
   "created": "2018-06-19",
   "description": "Open-source foundation of the user-sponsored PyMOL molecular visualization system.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://pymol.org/",
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "unknown",
@@ -38539,23 +38590,24 @@
    }
   ],
   "paid_licences": [],
-  "people": 38,
+  "people": 39,
   "release": null,
   "repo": "schrodinger/pymol-open-source",
-  "stars": 1799,
+  "stars": 1801,
   "tree_truncated": false,
   "url": "https://github.com/schrodinger/pymol-open-source"
  },
  "pynite": {
   "archived": false,
-  "commits_year": 236,
+  "branch": null,
+  "commits_year": 244,
   "created": "2017-11-03",
   "description": "A 3D structural engineering finite element library for Python.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -38566,11 +38618,11 @@
   "paid_licences": [],
   "people": 32,
   "release": {
-   "date": "2026-12-12",
-   "tag": "3.3.0"
+   "date": "2026-12-25",
+   "tag": "3.4.0"
   },
   "repo": "JWock82/Pynite",
-  "stars": 807,
+  "stars": 810,
   "tree_truncated": false,
   "url": "https://github.com/JWock82/Pynite"
  },
@@ -38580,7 +38632,7 @@
   "commits_year": 2483,
   "created": "2016-05-27",
   "description": "An object-oriented algebraic modeling language in Python for structured optimization problems.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.pyomo.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -38599,21 +38651,21 @@
    "tag": "6.11.0"
   },
   "repo": "Pyomo/pyomo",
-  "stars": 2590,
+  "stars": 2592,
   "tree_truncated": false,
   "url": "https://github.com/Pyomo/pyomo"
  },
  "pypsa": {
   "archived": false,
   "branch": null,
-  "commits_year": 365,
+  "commits_year": 367,
   "created": "2016-01-11",
   "description": "PyPSA: Python for Power System Analysis",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.pypsa.org",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -38628,21 +38680,21 @@
    "tag": "v1.4.0"
   },
   "repo": "PyPSA/PyPSA",
-  "stars": 2299,
+  "stars": 2303,
   "tree_truncated": false,
   "url": "https://github.com/PyPSA/PyPSA"
  },
  "pyradplan": {
   "archived": false,
   "branch": null,
-  "commits_year": 322,
+  "commits_year": 369,
   "created": "2025-02-14",
   "description": "An open-source radiotherapy treatment planning toolkit designed for interoperability with matRad developed @ DKFZ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.pyradplan.org",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
-  "last_commit": "2026-12-06",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -38653,8 +38705,8 @@
   "paid_licences": [],
   "people": 11,
   "release": {
-   "date": "2026-12-06",
-   "tag": "v0.10.2"
+   "date": "2026-12-26",
+   "tag": "v0.11.0"
   },
   "repo": "e0404/pyRadPlan",
   "stars": 62,
@@ -38667,7 +38719,7 @@
   "commits_year": 13,
   "created": "2013-12-16",
   "description": "System Dynamics Modeling in Python",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://pysd.readthedocs.org/",
   "host_licence": "MIT",
   "language": "Python",
@@ -38686,7 +38738,7 @@
    "tag": "v3.15.0"
   },
   "repo": "SDXorg/pysd",
-  "stars": 469,
+  "stars": 470,
   "tree_truncated": false,
   "url": "https://github.com/SDXorg/pysd"
  },
@@ -38696,7 +38748,7 @@
   "commits_year": 0,
   "created": "2022-10-01",
   "description": "The Second Incarnation of the Spectrometer project! ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -38718,10 +38770,11 @@
  },
  "qcad": {
   "archived": false,
-  "commits_year": 793,
+  "branch": null,
+  "commits_year": 783,
   "created": "2012-04-27",
   "description": "QCAD - The Open Source 2D CAD. QCAD is a cross-platform CAD solution for Windows, macOS and Linux. It supports the DXF format and optionally the DWG format (through a proprietary plugin).",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qcad.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -38737,16 +38790,17 @@
   "people": 37,
   "release": null,
   "repo": "qcad/qcad",
-  "stars": 1962,
+  "stars": 1964,
   "tree_truncated": false,
   "url": "https://github.com/qcad/qcad"
  },
  "qdrant": {
   "archived": false,
-  "commits_year": 2685,
+  "branch": null,
+  "commits_year": 2684,
   "created": "2020-05-30",
   "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qdrant.tech",
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -38765,20 +38819,21 @@
    "tag": "v1.21.0"
   },
   "repo": "qdrant/qdrant",
-  "stars": 36167,
+  "stars": 36195,
   "tree_truncated": false,
   "url": "https://github.com/qdrant/qdrant"
  },
  "qelectrotech": {
   "archived": false,
-  "commits_year": 5092,
+  "branch": null,
+  "commits_year": 5358,
   "created": "2019-07-03",
   "description": "Main QET repository, Bugtracker: https://qelectrotech.org/bugtracker/          Nightly Windows Builds : https://qelectrotech.github.io/qelectrotech-source-mirror/",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qelectrotech.org",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -38787,26 +38842,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 78,
+  "people": 79,
   "release": {
    "date": "2026-01-25",
    "tag": "0.100"
   },
   "repo": "qelectrotech/qelectrotech-source-mirror",
-  "stars": 694,
+  "stars": 696,
   "tree_truncated": false,
   "url": "https://github.com/qelectrotech/qelectrotech-source-mirror"
  },
  "qgis": {
   "archived": false,
-  "commits_year": 6681,
+  "branch": null,
+  "commits_year": 6662,
   "created": "2011-05-02",
   "description": "QGIS is a free, open source, cross platform (lin/win/mac) geographical information system (GIS)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qgis.org",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -38821,21 +38877,21 @@
    "tag": "final-3_44_17"
   },
   "repo": "qgis/QGIS",
-  "stars": 15044,
+  "stars": 15059,
   "tree_truncated": false,
   "url": "https://github.com/qgis/QGIS"
  },
  "qgroundcontrol": {
   "archived": false,
   "branch": null,
-  "commits_year": 1350,
+  "commits_year": 1351,
   "created": "2011-10-13",
   "description": "Cross-platform ground control station for drones (Android, iOS, Mac OS, Linux, Windows)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://qgroundcontrol.io",
   "host_licence": "Apache-2.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -38855,17 +38911,17 @@
    "tag": "v5.1.5"
   },
   "repo": "mavlink/qgroundcontrol",
-  "stars": 5215,
+  "stars": 5229,
   "tree_truncated": false,
   "url": "https://github.com/mavlink/qgroundcontrol"
  },
  "qlcplus": {
   "archived": false,
   "branch": null,
-  "commits_year": 866,
+  "commits_year": 857,
   "created": "2012-12-03",
   "description": "Q Light Controller Plus (QLC+) is a free and cross-platform software to control DMX or analog lighting systems like moving heads, dimmers, scanners etc. This project is a fork of the great QLC project written by Heikki Junnila that aims to continue the QLC development and to introduce new features.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "C++",
@@ -38884,16 +38940,17 @@
    "tag": "QLC+_5.3.1"
   },
   "repo": "mcallegari/qlcplus",
-  "stars": 1616,
+  "stars": 1619,
   "tree_truncated": false,
   "url": "https://github.com/mcallegari/qlcplus"
  },
  "qloapps": {
   "archived": false,
-  "commits_year": 1597,
+  "branch": null,
+  "commits_year": 1594,
   "created": "2015-11-02",
   "description": "QloApps is a Free and Open-source hotel management and reservation system to take a hotel business online. QloApps offers a Property Management System (PMS), a Booking Engine, and an attractive Hotel Website. Elevate hotel operations with QloApps to streamline processes and provide an enhanced experience for both hoteliers and guests.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qloapps.com",
   "host_licence": "OSL-3.0",
   "language": "PHP",
@@ -38912,21 +38969,21 @@
    "tag": "v1.8.0"
   },
   "repo": "Qloapps/QloApps",
-  "stars": 14694,
+  "stars": 14713,
   "tree_truncated": false,
   "url": "https://github.com/Qloapps/QloApps"
  },
  "qmk": {
   "archived": false,
   "branch": null,
-  "commits_year": 470,
+  "commits_year": 469,
   "created": "2014-12-08",
   "description": "Open-source keyboard firmware for Atmel AVR and Arm USB families",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qmk.fm",
   "host_licence": "GPL-2.0",
   "language": "C",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -38953,7 +39010,7 @@
   "people": 100,
   "release": null,
   "repo": "qmk/qmk_firmware",
-  "stars": 20883,
+  "stars": 20888,
   "tree_truncated": false,
   "url": "https://github.com/qmk/qmk_firmware"
  },
@@ -38963,7 +39020,7 @@
   "commits_year": 405,
   "created": "2020-10-24",
   "description": "Teleprompter software for all video creators. Built with ease of use, productivity, control accuracy, and smooth performance in mind.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qprompt.app",
   "host_licence": "GPL-3.0",
   "language": "QML",
@@ -38997,7 +39054,7 @@
   "commits_year": 0,
   "created": "2024-09-23",
   "description": "A Blender extension for an easy-to-use remesher that outputs good-quality quad topology",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://ksami.gumroad.com/l/QRemeshify",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -39016,20 +39073,21 @@
    "tag": "1.1.0"
   },
   "repo": "ksami/QRemeshify",
-  "stars": 1318,
+  "stars": 1324,
   "tree_truncated": false,
   "url": "https://github.com/ksami/QRemeshify"
  },
  "quackback": {
   "archived": false,
-  "commits_year": 4429,
+  "branch": null,
+  "commits_year": 4428,
   "created": "2025-12-02",
   "description": "Open-source customer support and feedback. An alternative to Intercom, Zendesk, Canny and UserVoice.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://quackback.io",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -39044,7 +39102,7 @@
    "tag": "v0.18.0"
   },
   "repo": "QuackbackIO/quackback",
-  "stars": 426,
+  "stars": 429,
   "tree_truncated": false,
   "url": "https://github.com/QuackbackIO/quackback"
  },
@@ -39054,7 +39112,7 @@
   "commits_year": 0,
   "created": "2017-12-17",
   "description": "QuadriFlow: A Scalable and Robust Method for Quadrangulation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://stanford.edu/~jingweih/papers/quadriflow/",
   "host_licence": "NOASSERTION",
   "language": "C++",
@@ -39073,20 +39131,21 @@
    "tag": "v1.0"
   },
   "repo": "hjwdzh/QuadriFlow",
-  "stars": 914,
+  "stars": 916,
   "tree_truncated": false,
   "url": "https://github.com/hjwdzh/QuadriFlow"
  },
  "qualcoder": {
   "archived": false,
-  "commits_year": 3027,
+  "branch": null,
+  "commits_year": 3029,
   "created": "2019-01-15",
   "description": "Qualitative data analysis for text, images, audio, video. Cross platform. ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qualcoder.wordpress.com/",
   "host_licence": "LGPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39101,16 +39160,17 @@
    "tag": "4.0"
   },
   "repo": "ccbogel/QualCoder",
-  "stars": 748,
+  "stars": 749,
   "tree_truncated": false,
   "url": "https://github.com/ccbogel/QualCoder"
  },
  "qualityscaler": {
   "archived": false,
+  "branch": null,
   "commits_year": 24,
   "created": "2022-04-03",
   "description": "QualityScaler - image/video AI upscaler app",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
@@ -39134,7 +39194,7 @@
    "tag": "2026.5"
   },
   "repo": "Djdefrag/QualityScaler",
-  "stars": 3273,
+  "stars": 3280,
   "tree_truncated": false,
   "url": "https://github.com/Djdefrag/QualityScaler"
  },
@@ -39144,7 +39204,7 @@
   "commits_year": 445,
   "created": "2018-02-02",
   "description": "Mirror of the Quantum ESPRESSO repository. Please do not post Issues or pull requests here. Use gitlab.com/QEF/q-e instead.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-2.0",
   "language": "Fortran",
@@ -39169,14 +39229,15 @@
  },
  "qucs-s": {
   "archived": false,
-  "commits_year": 448,
+  "branch": null,
+  "commits_year": 453,
   "created": "2017-07-02",
   "description": "Qucs-S is a circuit simulation program with Qt-based GUI",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://ra3xdh.github.io/",
   "host_licence": "GPL-2.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -39185,13 +39246,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 69,
+  "people": 70,
   "release": {
    "date": "2026-12-01",
    "tag": "26.2.0"
   },
   "repo": "ra3xdh/qucs_s",
-  "stars": 1543,
+  "stars": 1550,
   "tree_truncated": false,
   "url": "https://github.com/ra3xdh/qucs_s"
  },
@@ -39201,11 +39262,11 @@
   "commits_year": 908,
   "created": "2014-04-28",
   "description": "QuestDB is a high performance, open-source, time-series database",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://questdb.com",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39225,7 +39286,7 @@
    "tag": "10.4.0"
   },
   "repo": "questdb/questdb",
-  "stars": 17615,
+  "stars": 17618,
   "tree_truncated": false,
   "url": "https://github.com/questdb/questdb"
  },
@@ -39235,7 +39296,7 @@
   "commits_year": 677,
   "created": "2016-08-28",
   "description": "QuPath - Open-source bioimage analysis for research",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://qupath.github.io",
   "host_licence": "GPL-3.0",
   "language": "Java",
@@ -39259,20 +39320,21 @@
    "tag": "v0.7.1"
   },
   "repo": "qupath/qupath",
-  "stars": 1493,
+  "stars": 1496,
   "tree_truncated": false,
   "url": "https://github.com/qupath/qupath"
  },
  "r": {
   "archived": false,
-  "commits_year": 1626,
+  "branch": null,
+  "commits_year": 1628,
   "created": "2012-09-08",
   "description": "Read-only mirror of R source code from https://svn.r-project.org/R/, updated hourly. See the build instructions on the wiki page.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://github.com/wch/r-source/wiki/",
   "host_licence": "GPL-2.0",
   "language": "R",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -39291,14 +39353,14 @@
  "raceiq": {
   "archived": false,
   "branch": null,
-  "commits_year": 766,
+  "commits_year": 819,
   "created": "2026-03-18",
   "description": "Free open-source sim racing telemetry & lap analysis for iRacing, Le Mans Ultimate, Assetto Corsa Competizione, Assetto Corsa Evo, Automobilista 2, F1 25 & Forza Motorsport — live dashboard, lap comparison, 3D replay, AI coaching, tune catalog.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://getraceiq.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39313,7 +39375,7 @@
    "tag": "v0.29.0"
   },
   "repo": "SpeedHQ/RaceIQ",
-  "stars": 63,
+  "stars": 66,
   "tree_truncated": false,
   "url": "https://github.com/SpeedHQ/RaceIQ"
  },
@@ -39323,7 +39385,7 @@
   "commits_year": 16,
   "created": "2020-06-01",
   "description": "A Validated Lighting Simulation Tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.radiance-online.org",
   "host_licence": null,
   "language": "Shell",
@@ -39336,20 +39398,21 @@
    "tag": "rad6R0P4"
   },
   "repo": "LBNL-ETA/Radiance",
-  "stars": 203,
+  "stars": 204,
   "tree_truncated": false,
   "url": "https://github.com/LBNL-ETA/Radiance"
  },
  "rallly": {
   "archived": false,
-  "commits_year": 2104,
+  "branch": null,
+  "commits_year": 2133,
   "created": "2015-01-27",
   "description": "Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rallly.co",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39358,26 +39421,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 37,
+  "people": 39,
   "release": {
    "date": "2026-12-14",
    "tag": "v4.18.0"
   },
   "repo": "lukevella/rallly",
-  "stars": 5413,
+  "stars": 5416,
   "tree_truncated": false,
   "url": "https://github.com/lukevella/rallly"
  },
  "rancher": {
   "archived": false,
-  "commits_year": 1330,
+  "branch": null,
+  "commits_year": 1333,
   "created": "2014-11-07",
   "description": "Complete container management platform",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://rancher.com",
   "host_licence": "Apache-2.0",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -39392,20 +39456,21 @@
    "tag": "v2.16.0"
   },
   "repo": "rancher/rancher",
-  "stars": 26489,
+  "stars": 26498,
   "tree_truncated": false,
   "url": "https://github.com/rancher/rancher"
  },
  "rancher-desktop": {
   "archived": false,
-  "commits_year": 3402,
+  "branch": null,
+  "commits_year": 3440,
   "created": "2020-10-23",
   "description": "Container Management and Kubernetes on the Desktop",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rancherdesktop.io",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -39414,7 +39479,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 83,
+  "people": 84,
   "release": {
    "date": "2026-11-05",
    "tag": "v1.25.0"
@@ -39426,14 +39491,15 @@
  },
  "rapidraw": {
   "archived": false,
-  "commits_year": 2583,
+  "branch": null,
+  "commits_year": 2636,
   "created": "2025-06-13",
   "description": "A beautiful, non-destructive, and GPU-accelerated RAW image editor built with performance in mind.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://getrapidraw.com",
   "host_licence": "AGPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39448,21 +39514,21 @@
    "tag": "v1.7.4"
   },
   "repo": "CyberTimon/RapidRAW",
-  "stars": 11672,
+  "stars": 11725,
   "tree_truncated": false,
   "url": "https://github.com/CyberTimon/RapidRAW"
  },
  "ratgdo": {
   "archived": false,
   "branch": null,
-  "commits_year": 230,
+  "commits_year": 234,
   "created": "2023-10-25",
   "description": "A native HomeKit implementation of a Security+ 2.0 garage door controller based on ratgdo hardware",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://ratgdo.github.io/homekit-ratgdo/",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -39477,16 +39543,17 @@
    "tag": "v2.2.7"
   },
   "repo": "ratgdo/homekit-ratgdo",
-  "stars": 262,
+  "stars": 263,
   "tree_truncated": false,
   "url": "https://github.com/ratgdo/homekit-ratgdo"
  },
  "rawtherapee": {
   "archived": false,
-  "commits_year": 253,
+  "branch": null,
+  "commits_year": 250,
   "created": "2015-08-11",
   "description": "A powerful cross-platform raw photo processing program",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rawtherapee.com",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -39505,20 +39572,21 @@
    "tag": "5.13"
   },
   "repo": "RawTherapee/RawTherapee",
-  "stars": 4353,
+  "stars": 4362,
   "tree_truncated": false,
   "url": "https://github.com/RawTherapee/RawTherapee"
  },
  "rayforge": {
   "archived": false,
-  "commits_year": 4353,
+  "branch": null,
+  "commits_year": 4355,
   "created": "2025-02-04",
   "description": "A software for laser cutters and engravers",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rayforge.org",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -39533,7 +39601,7 @@
    "tag": "1.14.0"
   },
   "repo": "rayforge-org/rayforge",
-  "stars": 380,
+  "stars": 381,
   "tree_truncated": false,
   "url": "https://github.com/rayforge-org/rayforge"
  },
@@ -39543,11 +39611,11 @@
   "commits_year": 521,
   "created": "2013-05-12",
   "description": "The official sources for the RDKit library",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "BSD-3-Clause",
   "language": "HTML",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -39562,17 +39630,17 @@
    "tag": "Release_2026_09_3"
   },
   "repo": "rdkit/rdkit",
-  "stars": 3757,
+  "stars": 3762,
   "tree_truncated": false,
   "url": "https://github.com/rdkit/rdkit"
  },
  "reachy-mini": {
   "archived": false,
   "branch": null,
-  "commits_year": 1088,
+  "commits_year": 1066,
   "created": "2025-05-13",
   "description": "Reachy Mini's SDK",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://hf.co/reachy-mini",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -39591,20 +39659,21 @@
    "tag": "v1.16.0"
   },
   "repo": "pollen-robotics/reachy_mini",
-  "stars": 1738,
+  "stars": 1744,
   "tree_truncated": false,
   "url": "https://github.com/pollen-robotics/reachy_mini"
  },
  "reactive-resume": {
   "archived": false,
-  "commits_year": 2581,
+  "branch": null,
+  "commits_year": 2609,
   "created": "2020-03-25",
   "description": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rxresu.me",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39619,21 +39688,21 @@
    "tag": "v6.1.3"
   },
   "repo": "reactive-resume/reactive-resume",
-  "stars": 46858,
+  "stars": 46991,
   "tree_truncated": false,
   "url": "https://github.com/reactive-resume/reactive-resume"
  },
  "reactos": {
   "archived": false,
   "branch": null,
-  "commits_year": 2145,
+  "commits_year": 2171,
   "created": "2017-10-03",
   "description": "A free Windows-compatible Operating System",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://reactos.org/",
   "host_licence": "GPL-2.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39658,7 +39727,7 @@
    "tag": "0.4.16-release"
   },
   "repo": "reactos/reactos",
-  "stars": 18713,
+  "stars": 18729,
   "tree_truncated": false,
   "url": "https://github.com/reactos/reactos"
  },
@@ -39667,7 +39736,7 @@
   "commits_year": 50,
   "created": "2021-03-20",
   "description": "Readeck is a simple web application that lets you save the precious readable content of web pages you like and want to keep forever.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://readeck.org/",
   "host_licence": null,
   "language": "Go",
@@ -39683,21 +39752,21 @@
   "people": null,
   "release": null,
   "repo": "codeberg.org/readeck/readeck",
-  "stars": 1233,
+  "stars": 1236,
   "tree_truncated": false,
   "url": "https://codeberg.org/readeck/readeck"
  },
  "readest": {
   "archived": false,
   "branch": null,
-  "commits_year": 3279,
+  "commits_year": 3434,
   "created": "2024-10-12",
   "description": "Readest is a modern, feature-rich ebook reader designed for avid readers offering seamless cross-platform access, powerful tools, and an intuitive interface to elevate your reading experience.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://readest.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39712,21 +39781,21 @@
    "tag": "v0.12.26"
   },
   "repo": "readest/readest",
-  "stars": 27712,
+  "stars": 27814,
   "tree_truncated": false,
   "url": "https://github.com/readest/readest"
  },
  "readsb": {
   "archived": false,
   "branch": null,
-  "commits_year": 161,
+  "commits_year": 172,
   "created": "2021-01-02",
   "description": "ADS-B decoder swiss knife",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-15",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -39740,19 +39809,20 @@
    }
   ],
   "paid_licences": [],
-  "people": 26,
+  "people": 30,
   "release": null,
   "repo": "wiedehopf/readsb",
-  "stars": 727,
+  "stars": 728,
   "tree_truncated": false,
   "url": "https://github.com/wiedehopf/readsb"
  },
  "real-video-enhancer": {
   "archived": false,
-  "commits_year": 73,
+  "branch": null,
+  "commits_year": 69,
   "created": "2023-02-09",
   "description": "Interpolate, Upscale, Decompress, and Denoise videos easily on Linux/Windows/MacOS.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://discord.gg/mRReVBMQtN",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -39771,7 +39841,7 @@
    "tag": "RVE-2.4.1"
   },
   "repo": "TNTwise/REAL-Video-Enhancer",
-  "stars": 2531,
+  "stars": 2542,
   "tree_truncated": false,
   "url": "https://github.com/TNTwise/REAL-Video-Enhancer"
  },
@@ -39781,7 +39851,7 @@
   "commits_year": 761,
   "created": "2022-07-19",
   "description": "Receipt Wrangler application",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": null,
   "language": "Go",
@@ -39794,7 +39864,7 @@
    "tag": "v7.4.1"
   },
   "repo": "Receipt-Wrangler/receipt-wrangler",
-  "stars": 315,
+  "stars": 316,
   "tree_truncated": false,
   "url": "https://github.com/Receipt-Wrangler/receipt-wrangler"
  },
@@ -39804,7 +39874,7 @@
   "commits_year": 65,
   "created": "2026-10-28",
   "description": "Free, open-source file & photo recovery for Mac and Windows. Recover deleted or formatted photos, videos and files from SD cards, USB drives, hard drives, Android phones and iPhone backups. No paywall, no limits.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://recovme.app",
   "host_licence": "GPL-3.0",
   "language": "HTML",
@@ -39823,16 +39893,17 @@
    "tag": "v0.3.3"
   },
   "repo": "trevnedai/recovme",
-  "stars": 26,
+  "stars": 28,
   "tree_truncated": false,
   "url": "https://github.com/trevnedai/recovme"
  },
  "rectangle": {
   "archived": false,
+  "branch": null,
   "commits_year": 257,
   "created": "2019-06-21",
   "description": "Move and resize windows on macOS with keyboard shortcuts and snap areas",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rectangleapp.com",
   "host_licence": "NOASSERTION",
   "language": "Swift",
@@ -39851,7 +39922,7 @@
    "tag": "v2.0.7"
   },
   "repo": "rxhanson/Rectangle",
-  "stars": 30555,
+  "stars": 30572,
   "tree_truncated": false,
   "url": "https://github.com/rxhanson/Rectangle"
  },
@@ -39861,7 +39932,7 @@
   "commits_year": 2570,
   "created": "2015-02-04",
   "description": "Base environment for Red Eclipse and associated source files.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://redeclipse.net/",
   "host_licence": null,
   "language": "C",
@@ -39880,14 +39951,15 @@
  },
  "redash": {
   "archived": false,
-  "commits_year": 121,
+  "branch": null,
+  "commits_year": 122,
   "created": "2013-10-28",
   "description": "Make Your Company Data Driven. Connect to any data source, easily visualize, dashboard and share your data.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://redash.io/",
   "host_licence": "BSD-2-Clause",
   "language": "TypeScript",
-  "last_commit": "2026-12-01",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39907,20 +39979,21 @@
    "tag": "v26.9.0"
   },
   "repo": "getredash/redash",
-  "stars": 28929,
+  "stars": 28939,
   "tree_truncated": false,
   "url": "https://github.com/getredash/redash"
  },
  "redmine": {
   "archived": false,
-  "commits_year": 925,
+  "branch": null,
+  "commits_year": 944,
   "created": "2012-11-19",
   "description": "Mirror of redmine code source - Official Subversion repository is at https://svn.redmine.org/redmine - contact: @vividtone or maeda (at) farend (dot) jp",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.redmine.org",
   "host_licence": "NOASSERTION",
   "language": "Ruby",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39932,21 +40005,21 @@
   "people": 8,
   "release": null,
   "repo": "redmine/redmine",
-  "stars": 6121,
+  "stars": 6126,
   "tree_truncated": false,
   "url": "https://github.com/redmine/redmine"
  },
  "reef-pi": {
   "archived": false,
   "branch": null,
-  "commits_year": 1426,
+  "commits_year": 1450,
   "created": "2016-05-31",
   "description": " An opensource reef tank controller based on Raspberry Pi",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://reef-pi.com",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -39971,7 +40044,7 @@
   "commits_year": 38,
   "created": "2025-10-10",
   "description": "🌟 Open Source Referral and Affiliate Marketing Platform for SaaS Business Owners - Launch your referral program in minutes!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.refferq.com",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -39987,7 +40060,7 @@
   "people": 6,
   "release": null,
   "repo": "Refferq/Refferq",
-  "stars": 145,
+  "stars": 146,
   "tree_truncated": false,
   "url": "https://github.com/Refferq/Refferq"
  },
@@ -39997,7 +40070,7 @@
   "commits_year": 8,
   "created": "2025-02-23",
   "description": "🌟 Open Source Referral and Affiliate Marketing Platform - Launch your referral program in minutes!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://refref.ai",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -40013,7 +40086,7 @@
   "people": 5,
   "release": null,
   "repo": "amicalhq/refref",
-  "stars": 560,
+  "stars": 561,
   "tree_truncated": false,
   "url": "https://github.com/amicalhq/refref"
  },
@@ -40023,7 +40096,7 @@
   "commits_year": 0,
   "created": "2017-12-03",
   "description": "An open source VR headset with SteamVR supports for $200",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.relativty.com/",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -40042,7 +40115,7 @@
    "tag": "beta-r0"
   },
   "repo": "relativty/Relativty",
-  "stars": 7278,
+  "stars": 7283,
   "tree_truncated": false,
   "url": "https://github.com/relativty/Relativty"
  },
@@ -40052,7 +40125,7 @@
   "commits_year": 98,
   "created": "2017-01-26",
   "description": "Image-processing software for cryo-electron microscopy",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://relion.readthedocs.io/en/latest/",
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -40082,14 +40155,15 @@
  },
  "rembg": {
   "archived": false,
-  "commits_year": 99,
+  "branch": null,
+  "commits_year": 111,
   "created": "2020-08-10",
   "description": "Rembg is a tool to remove images background",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -40100,11 +40174,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v2.0.97"
+   "date": "2026-12-24",
+   "tag": "v2.0.98"
   },
   "repo": "danielgatis/rembg",
-  "stars": 26353,
+  "stars": 26426,
   "tree_truncated": false,
   "url": "https://github.com/danielgatis/rembg"
  },
@@ -40114,7 +40188,7 @@
   "commits_year": 599,
   "created": "2022-01-26",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Julia",
@@ -40139,10 +40213,11 @@
  },
  "reposilite": {
   "archived": false,
+  "branch": null,
   "commits_year": 166,
   "created": "2017-07-06",
   "description": "Lightweight and easy-to-use repository management software dedicated for the Maven-based artifacts in the JVM ecosystem 📦",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://reposilite.com",
   "host_licence": "Apache-2.0",
   "language": "Kotlin",
@@ -40161,17 +40236,17 @@
    "tag": "3.6.9"
   },
   "repo": "dzikoysk/reposilite",
-  "stars": 1932,
+  "stars": 1934,
   "tree_truncated": false,
   "url": "https://github.com/dzikoysk/reposilite"
  },
  "rerun": {
   "archived": false,
   "branch": null,
-  "commits_year": 3618,
+  "commits_year": 3617,
   "created": "2022-04-08",
   "description": "The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rerun.com",
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -40195,7 +40270,7 @@
    "tag": "0.47.0"
   },
   "repo": "rerun-io/rerun",
-  "stars": 12053,
+  "stars": 12055,
   "tree_truncated": false,
   "url": "https://github.com/rerun-io/rerun"
  },
@@ -40205,7 +40280,7 @@
   "commits_year": 387,
   "created": "2026-07-26",
   "description": "🎬 Open source, transcript-based video/audio editor that lives in the browser.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://getrescript.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -40224,21 +40299,21 @@
    "tag": "v1.2.6"
   },
   "repo": "wassgha/rescript",
-  "stars": 1169,
+  "stars": 1174,
   "tree_truncated": false,
   "url": "https://github.com/wassgha/rescript"
  },
  "resgrid": {
   "archived": false,
   "branch": null,
-  "commits_year": 1052,
+  "commits_year": 1060,
   "created": "2018-12-15",
   "description": "The Open Source Computer Aided Dispatch (CAD), Personnel, Shift Management, Automatic Vehicle Location (AVL) and Emergency Management Platform that powers Resgrid.com",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://resgrid.com",
   "host_licence": "Apache-2.0",
   "language": "C#",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -40249,8 +40324,8 @@
   "paid_licences": [],
   "people": 4,
   "release": {
-   "date": "2026-12-22",
-   "tag": "4.1141.0"
+   "date": "2026-12-25",
+   "tag": "4.1150.0"
   },
   "repo": "Resgrid/Core",
   "stars": 241,
@@ -40260,14 +40335,14 @@
  "resourcespace": {
   "archived": false,
   "branch": null,
-  "commits_year": 219,
+  "commits_year": 221,
   "created": "2026-01-19",
   "description": "Open source Digital Asset Management software for your organisation's digital assets such as photos, videos, illustrations and audio.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "PHP",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "unknown",
@@ -40279,20 +40354,21 @@
   "people": 0,
   "release": null,
   "repo": "resourcespace/resourcespace",
-  "stars": 106,
+  "stars": 107,
   "tree_truncated": false,
   "url": "https://github.com/resourcespace/resourcespace"
  },
  "restic": {
   "archived": false,
-  "commits_year": 666,
+  "branch": null,
+  "commits_year": 672,
   "created": "2014-04-27",
   "description": "Fast, secure, efficient backup program",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://restic.net",
   "host_licence": "BSD-2-Clause",
   "language": "Go",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -40307,7 +40383,7 @@
    "tag": "v0.20.0"
   },
   "repo": "restic/restic",
-  "stars": 38141,
+  "stars": 38261,
   "tree_truncated": false,
   "url": "https://github.com/restic/restic"
  },
@@ -40317,7 +40393,7 @@
   "commits_year": 1168,
   "created": "2018-04-04",
   "description": "The cryptography-based networking stack for building unstoppable networks with LoRa, Packet Radio, WiFi and everything in between.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://reticulum.network",
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -40336,21 +40412,21 @@
    "tag": "1.6.2"
   },
   "repo": "markqvist/Reticulum",
-  "stars": 7918,
+  "stars": 7931,
   "tree_truncated": false,
   "url": "https://github.com/markqvist/Reticulum"
  },
  "retroarch": {
   "archived": false,
   "branch": null,
-  "commits_year": 18247,
+  "commits_year": 18872,
   "created": "2010-05-27",
   "description": "Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.libretro.com",
   "host_licence": "GPL-3.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -40365,17 +40441,17 @@
    "tag": "v1.22.2"
   },
   "repo": "libretro/RetroArch",
-  "stars": 14906,
+  "stars": 14916,
   "tree_truncated": false,
   "url": "https://github.com/libretro/RetroArch"
  },
  "return-to-the-roots": {
   "archived": false,
   "branch": null,
-  "commits_year": 731,
+  "commits_year": 730,
   "created": "2013-07-07",
   "description": "Return To The Roots (Settlers II(R) Clone)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.rttr.info",
   "host_licence": "GPL-2.0",
   "language": "C++",
@@ -40400,10 +40476,11 @@
  },
  "revealjs": {
   "archived": false,
+  "branch": null,
   "commits_year": 108,
   "created": "2011-06-07",
   "description": "The HTML Presentation Framework",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://revealjs.com",
   "host_licence": "MIT",
   "language": "JavaScript",
@@ -40422,21 +40499,21 @@
    "tag": "6.0.2"
   },
   "repo": "hakimel/reveal.js",
-  "stars": 72818,
+  "stars": 72827,
   "tree_truncated": false,
   "url": "https://github.com/hakimel/reveal.js"
  },
  "revenuedot": {
   "archived": false,
   "branch": null,
-  "commits_year": 1093,
+  "commits_year": 1095,
   "created": "2026-09-30",
   "description": "Open-source RevenueCat alternative for iOS, Android & web. Keep the RevenueCat SDK (1-line switch). Paywalls, experiments, 43 charts. Free to $10K/mo, cap $999.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://revenuedot.app",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -40464,14 +40541,14 @@
  "revive-adserver": {
   "archived": false,
   "branch": null,
-  "commits_year": 394,
+  "commits_year": 393,
   "created": "2013-07-16",
   "description": "The world's most popular free, open source ad serving system. You can download the latest release at:",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://www.revive-adserver.com/download/",
   "host_licence": "GPL-2.0",
   "language": "PHP",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "unknown",
@@ -40488,21 +40565,21 @@
   "people": 67,
   "release": null,
   "repo": "revive-adserver/revive-adserver",
-  "stars": 1528,
+  "stars": 1529,
   "tree_truncated": false,
   "url": "https://github.com/revive-adserver/revive-adserver"
  },
  "rezvivo": {
   "archived": false,
   "branch": null,
-  "commits_year": 54,
+  "commits_year": 55,
   "created": "2026-09-25",
   "description": "Open-source Zwift alternative in alpha: train on a smart trainer or freely explore OpenStreetMap in 3D. Indoor cycling, interval workouts, walking, free flight and Dream Worlds.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rezvivo.com",
   "host_licence": "GPL-3.0",
   "language": "Pascal",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -40514,7 +40591,7 @@
   "people": 2,
   "release": null,
   "repo": "thpg/rezvivo",
-  "stars": 17,
+  "stars": 19,
   "tree_truncated": false,
   "url": "https://github.com/thpg/rezvivo"
  },
@@ -40524,7 +40601,7 @@
   "commits_year": 739,
   "created": "2026-10-13",
   "description": "Open-source 2D skeletal animation editor for games and film. AutoRig layered PSDs, animate with meshes, IK and physics, lip-sync from audio, render video, export JSON/.skel. JavaScript, Rust, Godot, Unity and more runtimes. Built-in MCP server for AI assistants. Docs: rigby2d.com/docs",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rigby2d.com",
   "host_licence": "Apache-2.0",
   "language": "JavaScript",
@@ -40548,17 +40625,17 @@
    "tag": "v0.6.2"
   },
   "repo": "jaisurya-dev-art/rigby2d",
-  "stars": 707,
+  "stars": 769,
   "tree_truncated": false,
   "url": "https://github.com/jaisurya-dev-art/rigby2d"
  },
  "rigs-of-rods": {
   "archived": false,
   "branch": null,
-  "commits_year": 248,
+  "commits_year": 240,
   "created": "2014-12-17",
   "description": "Main development repository for Rigs of Rods soft-body physics simulator",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.rigsofrods.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -40577,7 +40654,7 @@
    "tag": "2026.01"
   },
   "repo": "RigsOfRods/rigs-of-rods",
-  "stars": 1322,
+  "stars": 1324,
   "tree_truncated": false,
   "url": "https://github.com/RigsOfRods/rigs-of-rods"
  },
@@ -40587,7 +40664,7 @@
   "commits_year": 35,
   "created": "2014-08-12",
   "description": "A full-featured radio automation system targeted for use in professional broadcast and media environments",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": null,
   "language": "C++",
@@ -40628,10 +40705,10 @@
  "rms": {
   "archived": false,
   "branch": null,
-  "commits_year": 185,
+  "commits_year": 154,
   "created": "2015-05-10",
   "description": "RPi Meteor Station",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://globalmeteornetwork.org/",
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -40656,10 +40733,11 @@
  },
  "rnote": {
   "archived": false,
+  "branch": null,
   "commits_year": 121,
   "created": "2021-08-05",
   "description": "Sketch and take handwritten notes.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rnote.flxzt.net",
   "host_licence": "GPL-3.0",
   "language": "Rust",
@@ -40678,16 +40756,17 @@
    "tag": "v0.14.2"
   },
   "repo": "flxzt/rnote",
-  "stars": 12015,
+  "stars": 12029,
   "tree_truncated": false,
   "url": "https://github.com/flxzt/rnote"
  },
  "robotframework": {
   "archived": false,
+  "branch": null,
   "commits_year": 391,
   "created": "2014-06-27",
   "description": "Generic automation framework for acceptance testing and RPA",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://robotframework.org",
   "host_licence": "Apache-2.0",
   "language": "Python",
@@ -40711,7 +40790,7 @@
    "tag": "v7.5.1"
   },
   "repo": "robotframework/robotframework",
-  "stars": 12032,
+  "stars": 12034,
   "tree_truncated": false,
   "url": "https://github.com/robotframework/robotframework"
  },
@@ -40721,7 +40800,7 @@
   "commits_year": 604,
   "created": "2025-12-31",
   "description": "Roboto_origin Fully Open-Source DIY Humanoid Robot/萝博头原型机全开源手搓级人形机器人",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Python",
@@ -40742,36 +40821,37 @@
   "people": 16,
   "release": null,
   "repo": "Roboparty/roboto_origin",
-  "stars": 3057,
+  "stars": 3069,
   "tree_truncated": false,
   "url": "https://github.com/Roboparty/roboto_origin"
  },
  "rockbox": {
   "archived": false,
   "branch": null,
-  "commits_year": 2013,
+  "commits_year": 2033,
   "created": "2012-01-15",
   "description": "Read-only mirror of rockbox' main repository",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://git.rockbox.org/?p=rockbox.git;a=summary",
   "host_licence": null,
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [],
   "paid_licences": [],
   "people": 100,
   "release": null,
   "repo": "Rockbox/rockbox",
-  "stars": 802,
+  "stars": 807,
   "tree_truncated": false,
   "url": "https://github.com/Rockbox/rockbox"
  },
  "rocketchat": {
   "archived": false,
-  "commits_year": 2796,
+  "branch": null,
+  "commits_year": 2787,
   "created": "2015-05-19",
   "description": "Open-source, secure collaboration for defense and government.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rocketchat.com",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
@@ -40796,7 +40876,7 @@
    "tag": "9.1.2"
   },
   "repo": "RocketChat/Rocket.Chat",
-  "stars": 46772,
+  "stars": 46900,
   "tree_truncated": false,
   "url": "https://github.com/RocketChat/Rocket.Chat"
  },
@@ -40806,7 +40886,7 @@
   "commits_year": 154,
   "created": "2018-09-10",
   "description": "Next generation High-Power Rocketry 6-DOF Trajectory Simulation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.rocketpy.org/",
   "host_licence": "MIT",
   "language": "Python",
@@ -40825,21 +40905,21 @@
    "tag": "v1.14.0"
   },
   "repo": "RocketPy-Team/RocketPy",
-  "stars": 1206,
+  "stars": 1212,
   "tree_truncated": false,
   "url": "https://github.com/RocketPy-Team/RocketPy"
  },
  "rocknix": {
   "archived": false,
   "branch": null,
-  "commits_year": 6414,
+  "commits_year": 6392,
   "created": "2024-03-12",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rocknix.org",
   "host_licence": "NOASSERTION",
   "language": "Makefile",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -40854,21 +40934,21 @@
    "tag": "20261202"
   },
   "repo": "ROCKNIX/distribution",
-  "stars": 1715,
+  "stars": 1717,
   "tree_truncated": false,
   "url": "https://github.com/ROCKNIX/distribution"
  },
  "romm": {
   "archived": false,
   "branch": null,
-  "commits_year": 6026,
+  "commits_year": 6028,
   "created": "2023-03-08",
   "description": "A beautiful, powerful, self-hosted ROM manager and player.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://romm.app",
   "host_licence": "AGPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -40883,7 +40963,7 @@
    "tag": "5.5.2"
   },
   "repo": "rommapp/romm",
-  "stars": 14801,
+  "stars": 14825,
   "tree_truncated": false,
   "url": "https://github.com/rommapp/romm"
  },
@@ -40893,7 +40973,7 @@
   "commits_year": 28,
   "created": "2015-02-24",
   "description": "The Robot Operating System, is a meta operating system for robots.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.ros.org",
   "host_licence": null,
   "language": null,
@@ -40906,21 +40986,21 @@
    "tag": "release-lyrical-20260807"
   },
   "repo": "ros2/ros2",
-  "stars": 6534,
+  "stars": 6543,
   "tree_truncated": false,
   "url": "https://github.com/ros2/ros2"
  },
  "rpg-reactor": {
   "archived": false,
   "branch": null,
-  "commits_year": 1421,
+  "commits_year": 1484,
   "created": "2025-11-04",
   "description": "Open-source, cross-platform RPG editor and modern PIXI 8 + Three.js runtime for RPG Maker MV/MZ-compatible projects: map/event/database editing, MZ+MV plugin compatibility layers, in-editor asset Forges (animations, Effekseer effects, characters), and one-click cross-platform deployment.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rpgreactor.org",
   "host_licence": "NOASSERTION",
   "language": "JavaScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -40929,7 +41009,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 7,
+  "people": 12,
   "release": {
    "date": "2026-12-21",
    "tag": "v0.99.8.6"
@@ -40942,14 +41022,14 @@
  "rspamd": {
   "archived": false,
   "branch": null,
-  "commits_year": 2049,
+  "commits_year": 2215,
   "created": "2013-04-19",
   "description": "Rapid spam filtering system.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -40970,14 +41050,15 @@
  },
  "rudderstack": {
   "archived": false,
-  "commits_year": 589,
+  "branch": null,
+  "commits_year": 592,
   "created": "2019-07-19",
   "description": "Privacy and Security focused Segment-alternative, in Golang and React  ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.rudderstack.com/",
   "host_licence": "NOASSERTION",
   "language": "Go",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "restricted",
@@ -40998,21 +41079,21 @@
    "tag": "v1.97.2"
   },
   "repo": "rudderlabs/rudder-server",
-  "stars": 4525,
+  "stars": 4524,
   "tree_truncated": false,
   "url": "https://github.com/rudderlabs/rudder-server"
  },
  "rusefi": {
   "archived": false,
   "branch": null,
-  "commits_year": 6004,
+  "commits_year": 6054,
   "created": "2014-04-22",
   "description": "rusefi - GPL internal combustion engine control unit",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://rusefi.com",
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41021,26 +41102,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 89,
+  "people": 90,
   "release": {
    "date": "2026-08-13",
    "tag": "release_20260812"
   },
   "repo": "rusefi/rusefi",
-  "stars": 1241,
+  "stars": 1243,
   "tree_truncated": false,
   "url": "https://github.com/rusefi/rusefi"
  },
  "rustdesk": {
   "archived": false,
-  "commits_year": 986,
+  "branch": null,
+  "commits_year": 989,
   "created": "2020-09-28",
   "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rustdesk.com",
   "host_licence": "AGPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41055,21 +41137,21 @@
    "tag": "1.5.5"
   },
   "repo": "rustdesk/rustdesk",
-  "stars": 137307,
+  "stars": 137836,
   "tree_truncated": false,
   "url": "https://github.com/rustdesk/rustdesk"
  },
  "rustfs": {
   "archived": false,
   "branch": null,
-  "commits_year": 7428,
+  "commits_year": 7485,
   "created": "2023-11-23",
   "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rustfs.com/download/",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41084,16 +41166,17 @@
    "tag": "1.1.0"
   },
   "repo": "rustfs/rustfs",
-  "stars": 37528,
+  "stars": 37588,
   "tree_truncated": false,
   "url": "https://github.com/rustfs/rustfs"
  },
  "rybbit": {
   "archived": false,
-  "commits_year": 958,
+  "branch": null,
+  "commits_year": 957,
   "created": "2025-01-14",
   "description": "🐸 Rybbit - open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://rybbit.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
@@ -41112,21 +41195,21 @@
    "tag": "v2.10.0"
   },
   "repo": "rybbit-io/rybbit",
-  "stars": 13521,
+  "stars": 13530,
   "tree_truncated": false,
   "url": "https://github.com/rybbit-io/rybbit"
  },
  "ryzom-core": {
   "archived": false,
   "branch": null,
-  "commits_year": 4112,
+  "commits_year": 4479,
   "created": "2015-12-07",
   "description": "Ryzom Core is the open-source MMORPG framework built on the NeL engine, maintained by the Ryzom Core community. The commercial Ryzom game is developed by Ryzom Forge on a downstream fork at gitlab.com/ryzom",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://wiki.ryzom.dev",
   "host_licence": "AGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -41140,7 +41223,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 36,
+  "people": 37,
   "release": null,
   "repo": "ryzom/ryzomcore",
   "stars": 490,
@@ -41149,10 +41232,11 @@
  },
  "saber": {
   "archived": false,
+  "branch": null,
   "commits_year": 666,
   "created": "2022-07-22",
   "description": "The cross-platform open-source app built for handwriting",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://saber.adil.hanney.org",
   "host_licence": "GPL-3.0",
   "language": "Dart",
@@ -41171,7 +41255,7 @@
    "tag": "v1.38.0"
   },
   "repo": "saber-notes/saber",
-  "stars": 5209,
+  "stars": 5229,
   "tree_truncated": false,
   "url": "https://github.com/saber-notes/saber"
  },
@@ -41181,7 +41265,7 @@
   "commits_year": 140,
   "created": "2017-07-05",
   "description": "Safe Exam Browser for Windows.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.safeexambrowser.org/news_en.html",
   "host_licence": "MPL-2.0",
   "language": "C#",
@@ -41200,20 +41284,21 @@
    "tag": "v3.10.3"
   },
   "repo": "SafeExamBrowser/seb-win-refactoring",
-  "stars": 387,
+  "stars": 388,
   "tree_truncated": false,
   "url": "https://github.com/SafeExamBrowser/seb-win-refactoring"
  },
  "sagemath": {
   "archived": false,
-  "commits_year": 6063,
+  "branch": null,
+  "commits_year": 6316,
   "created": "2012-06-08",
   "description": "Main repository of SageMath",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.sagemath.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -41228,7 +41313,7 @@
    "tag": "11.0"
   },
   "repo": "sagemath/sage",
-  "stars": 2683,
+  "stars": 2687,
   "tree_truncated": false,
   "url": "https://github.com/sagemath/sage"
  },
@@ -41238,7 +41323,7 @@
   "commits_year": 9,
   "created": "2017-07-22",
   "description": "salabim - discrete event simulation",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.salabim.org",
   "host_licence": null,
   "language": "Python",
@@ -41251,16 +41336,17 @@
    "tag": "26.0.1"
   },
   "repo": "salabim/salabim",
-  "stars": 416,
+  "stars": 417,
   "tree_truncated": false,
   "url": "https://github.com/salabim/salabim"
  },
  "saleor": {
   "archived": false,
+  "branch": null,
   "commits_year": 474,
   "created": "2013-02-12",
   "description": "Saleor Core: the high performance, composable, headless commerce API.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://saleor.io",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
@@ -41279,7 +41365,7 @@
    "tag": "3.23.56"
   },
   "repo": "saleor/saleor",
-  "stars": 23678,
+  "stars": 23688,
   "tree_truncated": false,
   "url": "https://github.com/saleor/saleor"
  },
@@ -41289,7 +41375,7 @@
   "commits_year": 359,
   "created": "2013-01-10",
   "description": "System Advisor Model (SAM)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "BSD-3-Clause",
   "language": "C++",
@@ -41308,21 +41394,21 @@
    "tag": "2026.7.3.r0.ssc.308"
   },
   "repo": "NatLabRockies/SAM",
-  "stars": 510,
+  "stars": 511,
   "tree_truncated": false,
   "url": "https://github.com/NatLabRockies/SAM"
  },
  "samba": {
   "archived": false,
   "branch": null,
-  "commits_year": 2373,
+  "commits_year": 2376,
   "created": "2015-07-10",
   "description": "https://gitlab.com/samba-team/samba is the Official GitLab mirror of https://git.samba.org/samba.git   --   Merge requests should be made on GitLab (not on GitHub)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.samba.org",
   "host_licence": "GPL-3.0",
   "language": "C",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -41339,21 +41425,21 @@
   "people": 100,
   "release": null,
   "repo": "samba-team/samba",
-  "stars": 1171,
+  "stars": 1172,
   "tree_truncated": false,
   "url": "https://github.com/samba-team/samba"
  },
  "sandbox-2d": {
   "archived": false,
   "branch": null,
-  "commits_year": 211,
+  "commits_year": 206,
   "created": "2025-11-08",
   "description": "Sandbox-2D is an open-source 2D sandbox survival game where you can build, destroy and explore.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://acerx-amj.github.io/projects/sandbox2d.html",
   "host_licence": "MIT",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -41372,10 +41458,10 @@
  "satdump": {
   "archived": false,
   "branch": null,
-  "commits_year": 715,
+  "commits_year": 698,
   "created": "2021-02-14",
   "description": "A generic satellite data processing software.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.satdump.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -41394,16 +41480,16 @@
    "tag": "1.2.2"
   },
   "repo": "SatDump/SatDump",
-  "stars": 2660,
+  "stars": 2664,
   "tree_truncated": false,
   "url": "https://github.com/SatDump/SatDump"
  },
  "satnogs": {
   "archived": false,
-  "commits_year": 37,
+  "commits_year": 36,
   "created": "2017-08-08",
   "description": "Ground Station Client software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "agpl-3.0",
   "language": null,
@@ -41429,7 +41515,7 @@
   "commits_year": 522,
   "created": "2015-04-28",
   "description": "QT based cross platform canbus tool",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "C++",
@@ -41448,21 +41534,21 @@
    "tag": "V243_2"
   },
   "repo": "collin80/SavvyCAN",
-  "stars": 1996,
+  "stars": 2001,
   "tree_truncated": false,
   "url": "https://github.com/collin80/SavvyCAN"
  },
  "scikit-rf": {
   "archived": false,
   "branch": null,
-  "commits_year": 499,
+  "commits_year": 532,
   "created": "2012-01-19",
   "description": "RF and Microwave Engineering Scikit ",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://scikit-rf.org",
   "host_licence": "BSD-3-Clause",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41477,7 +41563,7 @@
    "tag": "v2.3.0"
   },
   "repo": "scikit-rf/scikit-rf",
-  "stars": 986,
+  "stars": 989,
   "tree_truncated": false,
   "url": "https://github.com/scikit-rf/scikit-rf"
  },
@@ -41486,11 +41572,11 @@
   "commits_year": 100,
   "created": "2017-05-18",
   "description": "Scilab is free and open source software for numerical computation providing a powerful computing environment for engineering and scientific applications.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": null,
   "language": null,
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-22",
   "licences": [],
   "paid_licences": [],
   "people": 24,
@@ -41502,14 +41588,15 @@
  },
  "scinote": {
   "archived": false,
-  "commits_year": 1809,
+  "branch": null,
+  "commits_year": 1817,
   "created": "2016-02-12",
   "description": "Open source electronic lab notebook (ELN) that helps you manage your laboratory work and stores all your experimental data in one place.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.scinote.net",
   "host_licence": "NOASSERTION",
   "language": "Ruby",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -41531,14 +41618,14 @@
  "scip": {
   "archived": false,
   "branch": null,
-  "commits_year": 1882,
+  "commits_year": 1893,
   "created": "2021-02-26",
   "description": "SCIP - Solving Constraint Integer Programs",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "C",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41553,21 +41640,21 @@
    "tag": "v10.1.1"
   },
   "repo": "scipopt/scip",
-  "stars": 694,
+  "stars": 695,
   "tree_truncated": false,
   "url": "https://github.com/scipopt/scip"
  },
  "scratch": {
   "archived": false,
   "branch": null,
-  "commits_year": 2436,
+  "commits_year": 2438,
   "created": "2023-06-07",
   "description": "Scratch editor mono-repo",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -41582,16 +41669,17 @@
    "tag": "v16.1.0"
   },
   "repo": "scratchfoundation/scratch-editor",
-  "stars": 338,
+  "stars": 342,
   "tree_truncated": false,
   "url": "https://github.com/scratchfoundation/scratch-editor"
  },
  "screenarc": {
   "archived": false,
+  "branch": null,
   "commits_year": 55,
   "created": "2025-09-30",
   "description": "ScreenArc – Cross-platform screen recorder & editor with automatic cinematic zooms, mouse tracking, and effortless video creation.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
@@ -41610,7 +41698,7 @@
    "tag": "v1.4.2"
   },
   "repo": "tamnguyenvan/screenarc",
-  "stars": 744,
+  "stars": 745,
   "tree_truncated": false,
   "url": "https://github.com/tamnguyenvan/screenarc"
  },
@@ -41620,7 +41708,7 @@
   "commits_year": 285,
   "created": "2026-05-24",
   "description": "Self-hosted parental controls for Linux. Define screen time schedules and daily limits per user profile. A systemd agent enforces rules on managed machines and locks sessions when time is up. Central server with REST API and web UI. Works offline. No cloud required.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://screenguard.cc",
   "host_licence": "AGPL-3.0",
   "language": "Rust",
@@ -41645,14 +41733,15 @@
  },
  "screenity": {
   "archived": false,
-  "commits_year": 61,
+  "branch": null,
+  "commits_year": 62,
   "created": "2020-11-01",
   "description": "The free and privacy-friendly screen recorder with no limits 🎥",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://screenity.io",
   "host_licence": "GPL-3.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -41663,8 +41752,8 @@
   "paid_licences": [],
   "people": 1,
   "release": {
-   "date": "2026-12-23",
-   "tag": "v4.8.3"
+   "date": "2026-12-24",
+   "tag": "v4.8.4"
   },
   "repo": "alyssaxuu/screenity",
   "stars": 19124,
@@ -41673,10 +41762,11 @@
  },
  "scriberr": {
   "archived": false,
-  "commits_year": 61,
+  "branch": null,
+  "commits_year": 60,
   "created": "2024-10-04",
   "description": "Self-hosted AI audio transcription",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://scriberr.app",
   "host_licence": "MIT",
   "language": "Go",
@@ -41695,20 +41785,21 @@
    "tag": "v1.2.0"
   },
   "repo": "rishikanthc/Scriberr",
-  "stars": 3187,
+  "stars": 3186,
   "tree_truncated": false,
   "url": "https://github.com/rishikanthc/Scriberr"
  },
  "scribus": {
   "archived": false,
-  "commits_year": 688,
+  "branch": null,
+  "commits_year": 692,
   "created": "2015-05-09",
   "description": "Community mirror of the official Scribus SVN svn://scribus.net.  Please submit PRs & Bugs to https://bugs.scribus.net .",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://scribus.net",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41726,14 +41817,15 @@
  },
  "sculta": {
   "archived": false,
-  "commits_year": 749,
+  "branch": null,
+  "commits_year": 757,
   "created": "2026-12-02",
   "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "Rust",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -41744,11 +41836,11 @@
   "paid_licences": [],
   "people": 46,
   "release": {
-   "date": "2026-12-24",
-   "tag": "v0.5.0"
+   "date": "2026-12-25",
+   "tag": "v0.5.1"
   },
   "repo": "wrong-nebula/sculta",
-  "stars": 37049,
+  "stars": 39924,
   "tree_truncated": false,
   "url": "https://github.com/wrong-nebula/sculta"
  },
@@ -41758,7 +41850,7 @@
   "commits_year": 134,
   "created": "2016-07-18",
   "description": "SDEverywhere translates System Dynamics models from Vensim and Stella to C, JavaScript, and WebAssembly",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://sdeverywhere.org/",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -41784,14 +41876,14 @@
  "sdrangel": {
   "archived": false,
   "branch": null,
-  "commits_year": 2173,
+  "commits_year": 2191,
   "created": "2015-08-30",
   "description": "SDR Rx/Tx software for Airspy, Airspy HF+, BladeRF, HackRF, LimeSDR, PlutoSDR, RTL-SDR, SDRplay and FunCube",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41806,7 +41898,7 @@
    "tag": "v8.4.0"
   },
   "repo": "f4exb/sdrangel",
-  "stars": 4249,
+  "stars": 4255,
   "tree_truncated": false,
   "url": "https://github.com/f4exb/sdrangel"
  },
@@ -41816,7 +41908,7 @@
   "commits_year": 58,
   "created": "2020-06-10",
   "description": "Cross-Platform SDR Software",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C++",
@@ -41835,20 +41927,21 @@
    "tag": "nightly"
   },
   "repo": "AlexandreRouma/SDRPlusPlus",
-  "stars": 6764,
+  "stars": 6776,
   "tree_truncated": false,
   "url": "https://github.com/AlexandreRouma/SDRPlusPlus"
  },
  "seafile": {
   "archived": false,
-  "commits_year": 62,
+  "branch": null,
+  "commits_year": 65,
   "created": "2016-08-18",
   "description": "Seafile Server Core",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -41863,20 +41956,21 @@
    "tag": "v7.1.1-server"
   },
   "repo": "haiwen/seafile-server",
-  "stars": 556,
+  "stars": 557,
   "tree_truncated": false,
   "url": "https://github.com/haiwen/seafile-server"
  },
  "seamly2d": {
   "archived": false,
-  "commits_year": 354,
+  "branch": null,
+  "commits_year": 363,
   "created": "2017-10-30",
   "description": "Open source parametric CAD patternmaking software to democratize fashion.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://seamly.io",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41892,25 +41986,25 @@
   "paid_licences": [],
   "people": 73,
   "release": {
-   "date": "2026-12-21",
-   "tag": "v2026.12.21.434"
+   "date": "2026-12-26",
+   "tag": "v2026.12.26.2009"
   },
   "repo": "FashionFreedom/Seamly2D",
-  "stars": 1093,
+  "stars": 1098,
   "tree_truncated": false,
   "url": "https://github.com/FashionFreedom/Seamly2D"
  },
  "seaweedfs": {
   "archived": false,
   "branch": null,
-  "commits_year": 10356,
+  "commits_year": 10537,
   "created": "2014-07-14",
   "description": "SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://seaweedfs.com",
   "host_licence": "Apache-2.0",
   "language": "Go",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -41925,21 +42019,21 @@
    "tag": "4.59"
   },
   "repo": "seaweedfs/seaweedfs",
-  "stars": 36753,
+  "stars": 36784,
   "tree_truncated": false,
   "url": "https://github.com/seaweedfs/seaweedfs"
  },
  "secretarybird": {
   "archived": false,
   "branch": null,
-  "commits_year": 73,
+  "commits_year": 87,
   "created": "2026-10-13",
   "description": "A small, lightweight replacement for Razer Synapse on Windows. Set your Razer mouse, keyboard and other peripherals: lighting, DPI, polling rate, button remapping and profiles, without Synapse's background services, account, ads, pop-ups or restart prompts.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://infinityinfinite.github.io/secbird/",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -41953,13 +42047,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 8,
+  "people": 9,
   "release": {
    "date": "2026-12-23",
    "tag": "v0.7.0"
   },
   "repo": "infinityInfinite/secbird",
-  "stars": 126,
+  "stars": 129,
   "tree_truncated": false,
   "url": "https://github.com/infinityInfinite/secbird"
  },
@@ -41969,7 +42063,7 @@
   "commits_year": 483,
   "created": "2024-04-22",
   "description": "Complete Control and Automation for Seestar S50",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "Python",
@@ -42009,10 +42103,11 @@
  },
  "selenium": {
   "archived": false,
-  "commits_year": 1911,
+  "branch": null,
+  "commits_year": 1903,
   "created": "2013-01-14",
   "description": "A browser automation framework and ecosystem.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://selenium.dev",
   "host_licence": "Apache-2.0",
   "language": "Java",
@@ -42031,21 +42126,21 @@
    "tag": "selenium-4.55.0"
   },
   "repo": "SeleniumHQ/selenium",
-  "stars": 34674,
+  "stars": 34679,
   "tree_truncated": false,
   "url": "https://github.com/SeleniumHQ/selenium"
  },
  "selfcontrol": {
   "archived": false,
-  "branch": "satendra/backend-servicce-integration",
-  "commits_year": 62,
+  "branch": "claude/project-thread-lfx0v1",
+  "commits_year": 66,
   "created": "2009-03-26",
   "description": ":skull: Mac app to block your own access to distracting websites etc for a predetermined period of time. It can not be undone by the app or by a restart – you must wait for the timer to run out.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "http://selfcontrolapp.com",
   "host_licence": "GPL-3.0",
   "language": "Objective-C",
-  "last_commit": "2026-06-26",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -42054,10 +42149,10 @@
    }
   ],
   "paid_licences": [],
-  "people": 31,
+  "people": 30,
   "release": null,
   "repo": "SelfControlApp/selfcontrol",
-  "stars": 4448,
+  "stars": 4449,
   "tree_truncated": false,
   "url": "https://github.com/SelfControlApp/selfcontrol"
  },
@@ -42067,7 +42162,7 @@
   "commits_year": 586,
   "created": "2026-03-12",
   "description": "Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://sellbird.ai",
   "host_licence": "AGPL-3.0",
   "language": "Python",
@@ -42086,16 +42181,17 @@
    "tag": "v0.5.0"
   },
   "repo": "ethanplusai/sellbird",
-  "stars": 12548,
+  "stars": 12870,
   "tree_truncated": false,
   "url": "https://github.com/ethanplusai/sellbird"
  },
  "semgrep": {
   "archived": false,
+  "branch": null,
   "commits_year": 985,
   "created": "2019-12-13",
   "description": "Lightweight static analysis for many languages. Find bug variants with patterns that look like source code.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://semgrep.dev",
   "host_licence": "LGPL-2.1",
   "language": "C",
@@ -42119,20 +42215,21 @@
    "tag": "v1.190.0"
   },
   "repo": "semgrep/semgrep",
-  "stars": 18463,
+  "stars": 18537,
   "tree_truncated": false,
   "url": "https://github.com/semgrep/semgrep"
  },
  "senaite": {
   "archived": false,
-  "commits_year": 284,
+  "branch": null,
+  "commits_year": 287,
   "created": "2016-02-16",
   "description": "Enterprise Open Source Laboratory System (LIMS)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://senaite.com",
   "host_licence": "GPL-2.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-21",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -42147,16 +42244,17 @@
    "tag": "v2.6.0"
   },
   "repo": "senaite/senaite.core",
-  "stars": 423,
+  "stars": 425,
   "tree_truncated": false,
   "url": "https://github.com/senaite/senaite.core"
  },
  "send": {
   "archived": false,
+  "branch": null,
   "commits_year": 20,
   "created": "2020-10-01",
   "description": ":mailbox_with_mail: Simple, private file sharing. Mirror of https://gitlab.com/timvisee/send",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://send.vis.ee",
   "host_licence": "MPL-2.0",
   "language": "JavaScript",
@@ -42172,20 +42270,21 @@
   "people": 100,
   "release": null,
   "repo": "timvisee/send",
-  "stars": 5991,
+  "stars": 5993,
   "tree_truncated": false,
   "url": "https://github.com/timvisee/send"
  },
  "sentry": {
   "archived": false,
-  "commits_year": 22600,
+  "branch": null,
+  "commits_year": 22594,
   "created": "2010-08-30",
   "description": "Developer-first error tracking and performance monitoring",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://sentry.io",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "restricted",
@@ -42200,16 +42299,17 @@
    "tag": "26.12.2"
   },
   "repo": "getsentry/sentry",
-  "stars": 46035,
+  "stars": 46054,
   "tree_truncated": false,
   "url": "https://github.com/getsentry/sentry"
  },
  "serpbear": {
   "archived": false,
+  "branch": null,
   "commits_year": 48,
   "created": "2022-11-24",
   "description": "Search Engine Position Rank Tracking App",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.serpbear.com/",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -42228,20 +42328,21 @@
    "tag": "v3.1.2"
   },
   "repo": "towfiqi/serpbear",
-  "stars": 2231,
+  "stars": 2236,
   "tree_truncated": false,
   "url": "https://github.com/towfiqi/serpbear"
  },
  "serpentine3d": {
   "archived": false,
-  "commits_year": 667,
+  "branch": null,
+  "commits_year": 669,
   "created": "2026-07-15",
   "description": "Open-source NURBS surface modeller — a Rhino-style freeform modeller on the OpenCASCADE kernel, with AI-native MCP integration",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://serpentine3d.com/",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-19",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -42256,7 +42357,7 @@
    "tag": "v0.17.1"
   },
   "repo": "chisomobanzi/Serpentine3D",
-  "stars": 204,
+  "stars": 207,
   "tree_truncated": false,
   "url": "https://github.com/chisomobanzi/Serpentine3D"
  },
@@ -42266,7 +42367,7 @@
   "commits_year": 10,
   "created": "2022-03-05",
   "description": "7-Zip",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": null,
   "language": "C++",
@@ -42279,20 +42380,21 @@
    "tag": "26.06"
   },
   "repo": "ip7z/7zip",
-  "stars": 4878,
+  "stars": 4907,
   "tree_truncated": false,
   "url": "https://github.com/ip7z/7zip"
  },
  "sfizz": {
   "archived": false,
-  "commits_year": 155,
+  "branch": null,
+  "commits_year": 198,
   "created": "2019-07-29",
   "description": "SFZ parser and synth c++ library, providing a JACK standalone client",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://sfztools.github.io/sfizz/",
   "host_licence": "BSD-2-Clause",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -42317,7 +42419,7 @@
   "commits_year": 5,
   "created": "2020-04-13",
   "description": "shapez is an open source base building game on Steam inspired by factorio!",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://get.shapez.io/gh",
   "host_licence": "GPL-3.0",
   "language": "JavaScript",
@@ -42342,14 +42444,15 @@
  },
  "sharex": {
   "archived": false,
-  "commits_year": 2031,
+  "branch": null,
+  "commits_year": 2441,
   "created": "2013-10-08",
   "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://getsharex.com",
   "host_licence": "GPL-3.0",
   "language": "C#",
-  "last_commit": "2026-11-30",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -42364,7 +42467,7 @@
    "tag": "v22.5.0"
   },
   "repo": "ShareX/ShareX",
-  "stars": 42628,
+  "stars": 42735,
   "tree_truncated": false,
   "url": "https://github.com/ShareX/ShareX"
  },
@@ -42374,7 +42477,7 @@
   "commits_year": 32,
   "created": "2026-05-29",
   "description": "Open-source shift planning software with AI assistance, real-time collaboration, and self-hosting",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -42397,10 +42500,10 @@
  "shinestacker": {
   "archived": false,
   "branch": null,
-  "commits_year": 799,
+  "commits_year": 746,
   "created": "2024-02-25",
   "description": "Focus stacking software with an interactive GUI and Python API for advanced image processing workflows",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://shinestacker.wordpress.com",
   "host_licence": "LGPL-3.0",
   "language": "Python",
@@ -42430,10 +42533,11 @@
  },
  "shlink": {
   "archived": false,
+  "branch": null,
   "commits_year": 246,
   "created": "2016-04-08",
   "description": "The definitive self-hosted URL shortener",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://shlink.io",
   "host_licence": "MIT",
   "language": "PHP",
@@ -42452,20 +42556,21 @@
    "tag": "v5.2.1"
   },
   "repo": "getshlink/shlink",
-  "stars": 5495,
+  "stars": 5503,
   "tree_truncated": false,
   "url": "https://github.com/getshlink/shlink"
  },
  "shotcut": {
   "archived": false,
-  "commits_year": 597,
+  "branch": null,
+  "commits_year": 608,
   "created": "2012-04-23",
   "description": "cross-platform (Qt), open-source (GPLv3) video editor",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.shotcut.org",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-22",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -42474,27 +42579,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 75,
+  "people": 76,
   "release": {
    "date": "2026-11-16",
    "tag": "v26.11.15"
   },
   "repo": "mltframework/shotcut",
-  "stars": 16038,
+  "stars": 16065,
   "tree_truncated": false,
   "url": "https://github.com/mltframework/shotcut"
  },
  "shramkogsfpv": {
   "archived": false,
   "branch": null,
-  "commits_year": 3861,
+  "commits_year": 3901,
   "created": "2026-09-24",
   "description": "Open-source browser FPV drone simulator for 3D Gaussian Splatting scans (SuperSplat): quadcopter physics with Betaflight rates and PID, swept voxel collision with real crashes, EdgeTX radio over WebHID, gamepad or touch. WebGPU + PlayCanvas. Fly: gsfpv.flyreelstudio.eu",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://gsfpv.flyreelstudio.eu",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -42519,7 +42624,7 @@
   "commits_year": 413,
   "created": "2020-05-07",
   "description": "Shuffle: A general purpose security automation platform. Our focus is on collaboration and resource sharing.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://shuffler.io",
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
@@ -42538,21 +42643,21 @@
    "tag": "v2.3.0"
   },
   "repo": "Shuffle/Shuffle",
-  "stars": 2538,
+  "stars": 2539,
   "tree_truncated": false,
   "url": "https://github.com/Shuffle/Shuffle"
  },
  "sigcurve": {
   "archived": false,
   "branch": null,
-  "commits_year": 39,
+  "commits_year": 59,
   "created": "2026-12-17",
   "description": "Open-source, local-first, AI-native biostatistics, nonlinear curve-fitting, and publication graphing replacement for GraphPad Prism (Desktop, Web, CLI, MCP)",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://jameshyojaelee.github.io/SigCurve/",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -42563,24 +42668,25 @@
   "paid_licences": [],
   "people": 3,
   "release": {
-   "date": "2026-12-22",
-   "tag": "v0.3.2"
+   "date": "2026-12-26",
+   "tag": "v0.3.4"
   },
   "repo": "jameshyojaelee/SigCurve",
-  "stars": 27,
+  "stars": 29,
   "tree_truncated": false,
   "url": "https://github.com/jameshyojaelee/SigCurve"
  },
  "signoz": {
   "archived": false,
-  "commits_year": 2262,
+  "branch": null,
+  "commits_year": 2269,
   "created": "2021-01-03",
   "description": "SigNoz is an open-source, OpenTelemetry-native observability platform for your team and their AI agents. Get logs, metrics, and traces in one tool with features like APM, distributed tracing, log management, infra monitoring, etc. Combined with SigNoz MCP and a native AI teammate (in SigNoz Cloud) it helps you build more resilient apps.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://signoz.io",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "mixed",
@@ -42601,20 +42707,21 @@
    "tag": "v0.157.2"
   },
   "repo": "SigNoz/signoz",
-  "stars": 32895,
+  "stars": 32906,
   "tree_truncated": false,
   "url": "https://github.com/SigNoz/signoz"
  },
  "silex": {
   "archived": false,
-  "commits_year": 790,
+  "branch": null,
+  "commits_year": 789,
   "created": "2013-09-29",
   "description": "Silex is an online tool for visually creating static sites with dynamic data. With the free/libre spirit of internet, together.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.silex.me",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-15",
+  "last_commit": "2026-12-27",
   "licences": [
    {
     "kind": "open",
@@ -42623,23 +42730,23 @@
    }
   ],
   "paid_licences": [],
-  "people": 45,
+  "people": 46,
   "release": {
    "date": "2026-12-04",
    "tag": "v3.10.1"
   },
   "repo": "silexlabs/Silex",
-  "stars": 3069,
+  "stars": 3071,
   "tree_truncated": false,
   "url": "https://github.com/silexlabs/Silex"
  },
  "sillytavern": {
   "archived": false,
   "branch": null,
-  "commits_year": 715,
+  "commits_year": 708,
   "created": "2023-02-09",
   "description": "LLM Frontend for Power Users.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://sillytavern.app",
   "host_licence": "AGPL-3.0",
   "language": "JavaScript",
@@ -42658,16 +42765,17 @@
    "tag": "1.20.1"
   },
   "repo": "SillyTavern/SillyTavern",
-  "stars": 37106,
+  "stars": 37171,
   "tree_truncated": false,
   "url": "https://github.com/SillyTavern/SillyTavern"
  },
  "silverbullet": {
   "archived": false,
+  "branch": null,
   "commits_year": 1868,
   "created": "2022-02-16",
   "description": "The malleable knowledge base for you and your team. Powered by Markdown and Lua.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://silverbullet.md",
   "host_licence": "MIT",
   "language": "TypeScript",
@@ -42686,17 +42794,17 @@
    "tag": "3.0.1"
   },
   "repo": "silverbulletmd/silverbullet",
-  "stars": 6885,
+  "stars": 6904,
   "tree_truncated": false,
   "url": "https://github.com/silverbulletmd/silverbullet"
  },
  "sim": {
   "archived": false,
   "branch": null,
-  "commits_year": 7783,
+  "commits_year": 7754,
   "created": "2025-01-05",
   "description": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://www.sim.ai",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
@@ -42721,17 +42829,17 @@
    "tag": "v0.9.91"
   },
   "repo": "simstudioai/sim",
-  "stars": 30361,
+  "stars": 30379,
   "tree_truncated": false,
   "url": "https://github.com/simstudioai/sim"
  },
  "simlin": {
   "archived": false,
   "branch": null,
-  "commits_year": 843,
+  "commits_year": 841,
   "created": "2018-05-19",
   "description": "system dynamics modeling",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://simlin.com",
   "host_licence": "Apache-2.0",
   "language": "Rust",
@@ -42757,7 +42865,7 @@
   "commits_year": 48,
   "created": "2019-03-04",
   "description": "Arduino FOC for BLDC and Stepper motors - Arduino Based Field Oriented Control Algorithm Library",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://docs.simplefoc.com",
   "host_licence": "MIT",
   "language": "C++",
@@ -42776,21 +42884,21 @@
    "tag": "v2.4.0"
   },
   "repo": "simplefoc/Arduino-FOC",
-  "stars": 3231,
+  "stars": 3236,
   "tree_truncated": false,
   "url": "https://github.com/simplefoc/Arduino-FOC"
  },
  "simulide": {
   "archived": false,
   "branch": null,
-  "commits_year": 303,
+  "commits_year": 324,
   "created": "2024-03-22",
   "description": "SimulIDE Circuit Simulator.",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://simulide.com",
   "host_licence": "AGPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-24",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "open",
@@ -42807,21 +42915,21 @@
   "people": 11,
   "release": null,
   "repo": "Arcachofo/SimulIDE-dev",
-  "stars": 349,
+  "stars": 350,
   "tree_truncated": false,
   "url": "https://github.com/Arcachofo/SimulIDE-dev"
  },
  "simutrans": {
   "archived": false,
   "branch": null,
-  "commits_year": 636,
+  "commits_year": 637,
   "created": "2022-06-25",
   "description": null,
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-26",
   "licences": [
    {
     "kind": "unknown",
@@ -42845,11 +42953,11 @@
   "commits_year": 100,
   "created": "2018-10-31",
   "description": "The Siril image processing software for amateur astronomy",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": null,
   "host_licence": "gpl-3.0",
   "language": null,
-  "last_commit": "2026-12-23",
+  "last_commit": "2026-12-25",
   "licences": [
    {
     "kind": "open",
@@ -42867,14 +42975,15 @@
  },
  "siyuan": {
   "archived": false,
-  "commits_year": 12015,
+  "branch": null,
+  "commits_year": 12474,
   "created": "2020-08-30",
   "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
-  "fetched": "2026-12-24",
+  "fetched": "2026-12-27",
   "homepage": "https://b3log.org/siyuan",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-10",
+  "last_commit": "2026-12-24",
   "licences": [
    {
     "kind": "open",
@@ -42885,11 +42994,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-10",
-   "tag": "v3.9.0"
+   "date": "2026-12-24",
+   "tag": "v3.9.1"
   },
   "repo": "siyuan-note/siyuan",
-  "stars": 47817,
+  "stars": 47863,
   "tree_truncated": false,
   "url": "https://github.com/siyuan-note/siyuan"
  },
