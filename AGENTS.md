@@ -142,5 +142,5 @@ here. Those in `.agents/` belong to the Invincible kit, so report them there. It
 imports `scripts/`. The tests do import `catalogue`, `licences` and `webpage`, by a path Alchemi doesn't
 follow. `fetch.py` and `site/public/app.js` really have no tests. Exit 1 before a PR blocks the change.
 
-See the [Alchemi setup guide](https://github.com/amiriteorg/alchemi/blob/851ae3a1ee49b1357f3e6c9b9a7e4250eb7a1f5d/docs/agent-flow.md)
+See the [Alchemi setup guide](https://github.com/amiriteorg/alchemi/blob/381ee9cbe440c79f16db340e95afc2e91262cfeb/docs/agent-flow.md)
 for installation and coverage limits.

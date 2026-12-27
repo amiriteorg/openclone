@@ -71,6 +71,7 @@ the catalogue. Tell the project's owner in private first.
 - No finding doesn't mean safe. Malware that is written to look normal gets through.
 - Only the current code is read, not the history, the released downloads or the packages it installs.
 - Alchemi's security rules cover JavaScript and TypeScript. For other languages only the other checks apply.
-- Alchemi can't read files over 2 MiB, or text it can't decode. They are set aside, and the summary counts them.
+- Alchemi can't read files over 2 MiB, text it can't decode, broken code, or code that takes over 1 GiB of memory to
+  read. They are set aside, and the summary counts them.
 - A project that keeps no list of exact versions can't be checked for known holes.
 - It is one look on one day. A project can change afterwards.

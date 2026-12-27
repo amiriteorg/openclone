@@ -45,11 +45,11 @@ build() {
     sed 's/ .*/  rustup-init/' | sha256sum -c --quiet
   chmod +x rustup-init; ./rustup-init -qy --profile minimal --default-toolchain none
   git clone -q https://github.com/amiriteorg/alchemi alchemi; cd alchemi
-  git checkout -q 851ae3a1ee49b1357f3e6c9b9a7e4250eb7a1f5d
+  git checkout -q 381ee9cbe440c79f16db340e95afc2e91262cfeb
   . /root/.cargo/env; cargo build -q --locked --release -p alchemi-cli
   install -m755 target/release/alchemi $TOOLS/bin/alchemi
   cd /root; rm -rf /root/alchemi /root/.cargo /root/.rustup /root/rustup-init /root/gitleaks.tgz
-  { alchemi --version; echo "alchemi 851ae3a1"; echo "gitleaks $(gitleaks version)"; osv-scanner --version | head -1
+  { alchemi --version; echo "alchemi 381ee9cb"; echo "gitleaks $(gitleaks version)"; osv-scanner --version | head -1
     echo "semgrep $(semgrep --version | tail -1)"; sha256sum $TOOLS/rules.yml; uname -r; } > $O/versions.txt
   # From now on a VM does one thing when it starts: the job on its disk.
   cat > /etc/systemd/system/vet.service <<'U'
@@ -124,13 +124,13 @@ check() { # check ID FOLDER: scan a copy the project can't influence, and note w
   HOME=/home/scan as_scan timeout 1800 semgrep scan --config $TOOLS/rules.yml --severity ERROR --metrics=off \
     --disable-version-check --disable-nosem --no-git-ignore --jobs 2 --timeout 10 --max-target-bytes 1000000 --json \
     --output "$o/semgrep.json" "$d" > /dev/null 2> "$o/semgrep.err"; echo "semgrep $?" >> "$o/status"
-  # Alchemi withholds the whole report when one file is over 2 MiB or can't be parsed, so set that file
-  # aside and say so.
+  # Alchemi withholds the whole report when one file is over 2 MiB, can't be parsed or takes too much memory
+  # to read, so set that file aside and say so.
   find "$d" -type f -size +2097152c -regextype posix-extended -regex '.*\.([cm]?[jt]s|[jt]sx|py|rs)' \
     -printf '%P\n' -delete > "$o/alchemi-unread.txt"
   while :; do
     as_scan timeout 600 alchemi scan "$d" > "$o/alchemi.json" 2> "$o/alchemi.err"; code=$?
-    f=$(sed -n 's/^alchemi: cannot [a-z]* "\(.*\)": .*/\1/p' "$o/alchemi.err" | head -1)
+    f=$(sed -nE 's/^alchemi: (cannot [a-z]+ )?"(.*)"(: | needs more than ).*/\2/p' "$o/alchemi.err" | head -1)
     [ $code = 2 ] && [ -n "$f" ] && [ -f "$d/$f" ] && [ $((left--)) -gt 0 ] || break
     echo "$f" >> "$o/alchemi-unread.txt"; rm -f "${d:?}/${f:?}"
   done

@@ -5,6 +5,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import shutil
 import signal
 import socket
@@ -331,6 +332,44 @@ class Reports(unittest.TestCase):
     def test_a_project_may_link_to_its_own_downloads(self):
         links = [{"file": "README.md", "what": f"{URL}/{path}"} for path in ("archive/main.zip", "releases/download/1/x.dmg")]
         self.assertEqual(vet.reasons(self.digest(signals_json={"code_lines": 5000, "readme_downloads": links}), URL), [])
+
+
+@unittest.skipUnless(shutil.which("bash") and os.name == "posix", "guest.sh only runs on Linux")
+class Unread(unittest.TestCase):
+    """One file that Alchemi can't read must not cost the project its whole report."""
+
+    def scan(self, says):
+        """The loop of guest.sh, with an Alchemi that says of each file what is in it, until only fine.js is left."""
+        guest = (VET / "guest.sh").read_text()
+        loop = guest[guest.index("  while :; do\n    as_scan timeout 600 alchemi scan"):]
+        loop = loop[:loop.index("\n  done\n")] + "\n  done\n"
+        alchemi = """as_scan() {
+          local file; file=$(find "$5" -type f ! -name fine.js | sort | head -1)
+          [ -z "$file" ] || { cat "$file" >&2; return 2; }
+          echo "[]"
+        }
+        """
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("project/sub", "out"):
+                (pathlib.Path(folder) / name).mkdir(parents=True)
+            for name, text in {"fine.js": "", **says}.items():
+                (pathlib.Path(folder) / "project" / name).write_text(text + "\n")
+            script = f"set -uo pipefail\nd={shlex.quote(folder)}/project o={shlex.quote(folder)}/out left=300\n{alchemi}{loop}exit $code"
+            code = subprocess.run(["bash", "-c", script], timeout=30).returncode
+            unread = pathlib.Path(folder, "out/alchemi-unread.txt")
+            return code, unread.read_text().splitlines() if unread.exists() else [], pathlib.Path(folder, "out/alchemi.json").read_text()
+
+    def test_a_file_is_set_aside_whatever_is_wrong_with_it(self):
+        says = {"a b.js": 'alchemi: cannot analyze "a b.js": syntax error or unsupported syntax\n'
+                          'cannot analyze "sub/c.js": syntax error or unsupported syntax',
+                "latin.ts": 'alchemi: cannot read "latin.ts": expected UTF-8: invalid utf-8 sequence of 1 bytes from index 11',
+                "sub/c.js": 'alchemi: cannot analyze "sub/c.js": syntax error or unsupported syntax',
+                "sub/huge.ts": 'alchemi: "sub/huge.ts" needs more than 1 GiB of memory to read'}
+        self.assertEqual(self.scan(says), (0, list(says), "[]\n"))
+
+    def test_an_error_that_names_no_file_ends_the_check_of_the_project(self):
+        for text in ("alchemi: cannot open the project", 'alchemi: cannot read "elsewhere.js": gone', "Killed"):
+            self.assertEqual(self.scan({"x.js": text}), (2, [], ""), text)
 
 
 class Isolation(unittest.TestCase):
