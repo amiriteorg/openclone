@@ -1,0 +1,72 @@
+name: Start check
+
+# Installs and starts the downloads in data/starts.toml on Windows and macOS. docs/trying.md says why.
+# They are strangers' programs: each gets a machine of its own that is thrown away, no secrets and no right to write.
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: One id from data/starts.toml, or empty for all
+        default: ''
+  pull_request:
+    paths: [data/starts.toml, scripts/try/start.py, .github/workflows/starts.yml]
+
+permissions: {}
+
+concurrency:
+  group: starts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    name: List the downloads
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      machines: ${{ steps.list.outputs.machines }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - id: list
+        env:
+          PROGRAM: ${{ inputs.program }}
+        run: |
+          machines=$(python3 scripts/try/start.py list "$PROGRAM")
+          echo "machines=$machines" >> "$GITHUB_OUTPUT"
+
+  start:
+    name: ${{ matrix.program }} on ${{ matrix.system }}
+    needs: list
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.list.outputs.machines) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+      - name: Install and start it
+        shell: bash
+        env:
+          PROGRAM: ${{ matrix.program }}
+          SYSTEM: ${{ matrix.system }}
+        run: python scripts/try/start.py run "$PROGRAM" "$SYSTEM"
+      - name: Keep the picture and the facts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.program }}-${{ matrix.system }}
+          path: starts
+          if-no-files-found: warn
+          retention-days: 14

@@ -88,3 +88,23 @@ Then `python3 scripts/try/page.py` writes the page in `site/public/photoshop`.
 
 Test pictures must be free for everybody: CC0, or a licence that allows changes and business use. Use no
 pictures of people.
+
+## Does it start on Windows and macOS?
+
+The ten jobs are done on Linux. For the other two, a smaller check starts the download that a new user would get:
+
+1. It compares the file with the checksum its makers publish.
+2. It installs the program and notes who signed it. On a Mac, it asks macOS whether it would let a new user open it.
+3. It starts the program and waits up to three minutes for a window that is big enough to work in.
+4. It waits 30 seconds more, checks that the window is still there, and takes a picture of the screen.
+
+```sh
+gh workflow run starts.yml -f program=krita    # or without -f, for all in data/starts.toml
+gh run download --name krita-macos             # the picture and the facts
+```
+
+It also runs on each pull request that changes `data/starts.toml`. A red one means that something went wrong, not that the
+program is bad. These machines have no real graphics card, and some programs can't work without one. So look at the
+picture, and find the reason, before you write anything about it.
+
+GitHub's machines are for work that belongs to a project here. So only add programs that openclone tries or helps.
