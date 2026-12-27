@@ -222,7 +222,7 @@ The best project is open except for paid parts. Take the open part, and build th
 | --- | --- | --- | --- | --- | --- |
 | **Zapier and Make** | 15 | 5 | 3 | [Activepieces](https://github.com/activepieces/activepieces) (paid parts) | Node-RED is open throughout but made for technical people. Activepieces is easy, with paid parts. |
 | **UpKeep and Fiix** | 12 | 3 | 2 | [Atlas CMMS](https://github.com/Grashjs/cmms) (paid parts) | Atlas CMMS has web and phone apps. Its advanced features need a paid key. |
-| **Optimizely and VWO** | 9 | 3 | 3 | [GrowthBook](https://github.com/growthbook/growthbook) (paid parts) |  |
+| **Optimizely and Wingify (VWO)** | 9 | 3 | 3 | [GrowthBook](https://github.com/growthbook/growthbook) (paid parts) |  |
 | **NinjaOne** | 9 | 3 | 3 | [Breeze](https://github.com/LanternOps/breeze) (paid parts, new) | Breeze is close, but parts of it need a paid licence. Tactical RMM isn't under an open source one. |
 | **Pendo and Appcues** | 9 | 3 | 3 | [Usertour](https://github.com/usertour/usertour) (paid parts) | Usertour does tours and checklists, and some features need a paid licence. Flinders is open and does tours only. |
 | **Jamf and Intune** | 8 | 4 | 4 | [Fleet](https://github.com/fleetdm/fleet) (paid parts) | Fleet manages Macs, Windows and phones. Several features need a paid licence. |

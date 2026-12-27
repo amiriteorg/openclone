@@ -109,7 +109,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Pendo and Appcues** | Missing: paid parts only | [Usertour](https://github.com/usertour/usertour) (paid parts) | MIT | Web browser | [Flinders](https://github.com/tartanunicorn/flinders) (quiet, new) | Usertour does tours and checklists, and some features need a paid licence. Flinders is open and does tours only. |
 | **Cookiebot** | Exists | [c15t](https://github.com/c15t/c15t) | Apache-2.0 | Web browser | [Klaro](https://github.com/kiprotect/klaro) (stopped) |  |
 | **Mentimeter and Slido** | Exists | [Claper](https://github.com/ClaperCo/Claper) | AGPL-3.0 | Web browser | [ClassQuiz](https://github.com/mawoka-myblock/ClassQuiz) |  |
-| **Optimizely and VWO** | Missing: paid parts only | [GrowthBook](https://github.com/growthbook/growthbook) (paid parts) | MIT | Web browser |  |  |
+| **Optimizely and Wingify (VWO)** | Missing: paid parts only | [GrowthBook](https://github.com/growthbook/growthbook) (paid parts) | MIT | Web browser |  |  |
 | **Bynder and Brandfolder** | Exists | [Phraseanet](https://github.com/alchemy-fr/Phraseanet) | GPL-3.0 | Web browser | [ResourceSpace](https://github.com/resourcespace/resourcespace) |  |
 | **Yodeck and ScreenCloud** | Exists | [Anthias](https://github.com/Screenly/Anthias) | GPL-2.0 | Web browser, Its own device | [Xibo](https://github.com/xibosignage/xibo-cms) |  |
 | **Brandwatch and Mention** | Missing: partly covered | [OpenMagpie](https://github.com/obris-dev/openmagpie) (paid parts, new) | Apache-2.0 | Web browser |  | OpenMagpie collects posts from a command line. Charts, alerts and a screen to work in are missing. |
@@ -372,7 +372,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Alteryx** | Exists | [Orange](https://github.com/biolab/orange3) | GPL-3.0 | Mac, Windows, Linux | [Apache Hop](https://github.com/apache/hop) |  |
 | **Crystal Reports** | Exists | [Eclipse BIRT](https://github.com/eclipse-birt/birt) | EPL-2.0 | Mac, Windows, Linux, Web browser |  |  |
 | **PRTG and SolarWinds** | Exists | [Zabbix](https://github.com/zabbix/zabbix) | AGPL-3.0 | Web browser | [LibreNMS](https://github.com/librenms/librenms) |  |
-| **Pingdom and Cronitor** | Exists | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | MIT | Web browser | [Gatus](https://github.com/TwiN/gatus), [Healthchecks](https://github.com/healthchecks/healthchecks) |  |
+| **Pingdom and Monitor.io (Cronitor)** | Exists | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | MIT | Web browser | [Gatus](https://github.com/TwiN/gatus), [Healthchecks](https://github.com/healthchecks/healthchecks) |  |
 | **Infoblox and Device42** | Exists | [NetBox](https://github.com/netbox-community/netbox) | Apache-2.0 | Web browser |  |  |
 | **Collibra and Alation** | Exists | [OpenMetadata](https://github.com/open-metadata/OpenMetadata) | Apache-2.0 | Web browser | [DataHub](https://github.com/datahub-project/datahub) |  |
 | **Hex and Deepnote** | Exists | [marimo](https://github.com/marimo-team/marimo) | Apache-2.0 | Mac, Windows, Linux, Web browser |  |  |
@@ -406,7 +406,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Rev and Trint** | Exists | [Buzz](https://github.com/chidiwilliams/buzz) | MIT | Mac, Windows, Linux | [Vibe](https://github.com/thewh1teagle/vibe) |  |
 | **Dragon and Wispr Flow** | Exists | [Handy](https://github.com/cjpais/Handy) | MIT | Mac, Windows, Linux |  |  |
 | **Vapi and Retell** | Exists | [Dograh](https://github.com/dograh-hq/dograh) | BSD-2-Clause | Web browser | [Pipecat](https://github.com/pipecat-ai/pipecat), [LiveKit Agents](https://github.com/livekit/agents) |  |
-| **NotebookLM Plus** | Exists | [Open Notebook](https://github.com/lfnovo/open-notebook) | MIT | Web browser | [SurfSense](https://github.com/MODSetter/SurfSense) |  |
+| **Gemini Notebook (NotebookLM)** | Exists | [Open Notebook](https://github.com/lfnovo/open-notebook) | MIT | Web browser | [SurfSense](https://github.com/MODSetter/SurfSense) |  |
 | **Character.AI** | Exists | [SillyTavern](https://github.com/SillyTavern/SillyTavern) | AGPL-3.0 | Mac, Windows, Linux, Web browser |  | The app is open. The model you connect may not be. |
 | **Labelbox** | Exists | [Label Studio](https://github.com/HumanSignal/label-studio) | Apache-2.0 | Web browser | [CVAT](https://github.com/cvat-ai/cvat) |  |
 
@@ -593,7 +593,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **NextDNS** | Exists | [Pi-hole](https://github.com/pi-hole/pi-hole) | EUPL-1.2 | Linux | [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) |  |
 | **Parsec** | Exists | [Sunshine](https://github.com/SunshineStream/Sunshine) | GPL-3.0 | Mac, Windows, Linux |  |  |
 | **Proofpoint and Mimecast** | Exists | [Proxmox Mail Gateway](https://github.com/proxmox/pmg-api) | AGPL-3.0 | Web browser, Its own device | [Rspamd](https://github.com/rspamd/rspamd) | Spam, viruses and quarantine are covered. Links aren't checked again when someone clicks. |
-| **CyberArk** | Exists | [JumpServer](https://github.com/jumpserver/jumpserver) | GPL-3.0 | Web browser |  |  |
+| **Idira (CyberArk)** | Exists | [JumpServer](https://github.com/jumpserver/jumpserver) | GPL-3.0 | Web browser |  |  |
 | **Microsoft Purview and Symantec DLP** | New, unproven | [BSC DLP Community](https://github.com/marianabsctba/BSC_DLP_Community) (new) | AGPL-3.0 | Windows, Linux | [Manara](https://github.com/PritrakSecurity/manara) (new) | BSC DLP watches Windows and Linux computers, and is from this year. Manara keeps some features paid. |
 | **Tines and Splunk SOAR** | Exists | [Shuffle](https://github.com/Shuffle/Shuffle) | AGPL-3.0 | Web browser |  |  |
 | **EnCase and FTK** | Exists | [Autopsy](https://github.com/sleuthkit/autopsy) | Apache-2.0 | Windows, Linux |  |  |

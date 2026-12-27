@@ -103,7 +103,7 @@ meetup = { name = "Meetup", pain = 2, effort = 1, full = ["mobilizon"] }
 pendo = { name = "Pendo and Appcues", pain = 3, effort = 3, full = ["usertour"], part = ["flinders"], note = "Usertour does tours and checklists, and some features need a paid licence. Flinders is open and does tours only." }
 cookiebot = { name = "Cookiebot", pain = 2, effort = 1, full = ["c15t", "klaro"] }
 mentimeter = { name = "Mentimeter and Slido", pain = 2, effort = 1, full = ["claper"], part = ["classquiz"] }
-optimizely = { name = "Optimizely and VWO", pain = 3, effort = 3, full = ["growthbook"] }
+optimizely = { name = "Optimizely and Wingify (VWO)", pain = 3, effort = 3, full = ["growthbook"] }
 bynder = { name = "Bynder and Brandfolder", pain = 3, effort = 2, full = ["resourcespace", "phraseanet"] }
 yodeck = { name = "Yodeck and ScreenCloud", pain = 2, effort = 1, full = ["xibo", "anthias"] }
 brandwatch = { name = "Brandwatch and Mention", pain = 3, effort = 4, part = ["openmagpie"], note = "OpenMagpie collects posts from a command line. Charts, alerts and a screen to work in are missing." }
@@ -357,7 +357,7 @@ control-m = { name = "Control-M and Astronomer", pain = 3, effort = 2, full = ["
 alteryx = { name = "Alteryx", pain = 3, effort = 2, full = ["orange", "hop"] }
 crystal-reports = { name = "Crystal Reports", pain = 2, effort = 1, full = ["birt"] }
 prtg = { name = "PRTG and SolarWinds", pain = 4, effort = 2, full = ["zabbix", "librenms"] }
-pingdom = { name = "Pingdom and Cronitor", pain = 2, effort = 1, full = ["uptime-kuma", "healthchecks", "gatus"] }
+pingdom = { name = "Pingdom and Monitor.io (Cronitor)", pain = 2, effort = 1, full = ["uptime-kuma", "healthchecks", "gatus"] }
 infoblox = { name = "Infoblox and Device42", pain = 2, effort = 2, full = ["netbox"] }
 collibra = { name = "Collibra and Alation", pain = 4, effort = 2, full = ["openmetadata", "datahub"] }
 hex = { name = "Hex and Deepnote", pain = 2, effort = 2, full = ["marimo"] }
@@ -390,7 +390,7 @@ weights-and-biases = { name = "Weights & Biases", pain = 2, effort = 2, full = [
 rev = { name = "Rev and Trint", pain = 2, effort = 1, full = ["buzz", "vibe"] }
 dragon = { name = "Dragon and Wispr Flow", pain = 3, effort = 1, full = ["handy"] }
 vapi = { name = "Vapi and Retell", pain = 3, effort = 2, full = ["dograh"], part = ["pipecat", "livekit-agents"] }
-notebooklm = { name = "NotebookLM Plus", pain = 3, effort = 2, full = ["open-notebook", "surfsense"] }
+notebooklm = { name = "Gemini Notebook (NotebookLM)", pain = 3, effort = 2, full = ["open-notebook", "surfsense"] }
 character-ai = { name = "Character.AI", pain = 2, effort = 1, full = ["sillytavern"], note = "The app is open. The model you connect may not be." }
 labelbox = { name = "Labelbox", pain = 2, effort = 1, full = ["label-studio", "cvat"] }
 
@@ -571,7 +571,7 @@ knowbe4 = { name = "KnowBe4", pain = 3, effort = 2, full = ["gophish"], note = "
 nextdns = { name = "NextDNS", pain = 1, effort = 1, full = ["adguard-home", "pi-hole"] }
 parsec = { name = "Parsec", pain = 1, effort = 1, full = ["sunshine"] }
 proofpoint = { name = "Proofpoint and Mimecast", pain = 4, effort = 3, full = ["proxmox-mail"], part = ["rspamd"], note = "Spam, viruses and quarantine are covered. Links aren't checked again when someone clicks." }
-cyberark = { name = "CyberArk", pain = 3, effort = 2, full = ["jumpserver"] }
+cyberark = { name = "Idira (CyberArk)", pain = 3, effort = 2, full = ["jumpserver"] }
 purview = { name = "Microsoft Purview and Symantec DLP", pain = 3, effort = 5, coming = ["bsc-dlp"], part = ["manara"], note = "BSC DLP watches Windows and Linux computers, and is from this year. Manara keeps some features paid." }
 splunk-soar = { name = "Tines and Splunk SOAR", pain = 3, effort = 2, full = ["shuffle"] }
 encase = { name = "EnCase and FTK", pain = 2, effort = 2, full = ["autopsy"] }
