@@ -43,6 +43,10 @@ class Jobs(unittest.TestCase):
         now = {"a": ["A", "a/a", "web"], "b": ["B", "b/b", "mac ios"], "moved": ["M", "m/new", "web"], "new": ["N", "n/n", "vr"]}
         self.assertEqual(vet.changed(before, now), ["moved", "new"])
 
+    def test_every_listed_project_can_be_checked(self):
+        facts = json.loads((VET.parent.parent / "data/facts.json").read_text(encoding="utf-8"))
+        self.assertEqual([key for key, fact in facts.items() if not vet.ADDRESS.fullmatch(fact["url"])], [])
+
     def test_the_vm_downloads_from_the_same_hosts(self):
         self.assertIn(vet.ADDRESS.pattern, (VET / "guest.sh").read_text())
         for host in ("gitlab.gnome.org", "gitea.wildfiregames.com"):
