@@ -2,16 +2,16 @@
 
 # Paid tools and their open alternatives
 
-872 paid tools, checked against 1742 open projects.
+873 paid tools, checked against 1751 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
 | Exists | 527 | An open project does the job and is at least a year old |
 | Exists, falls short | 14 | An open project covers the job, but something people pay for is missing or worse |
-| New, unproven | 111 | An open project does the job or aims to, but is new or unfinished |
+| New, unproven | 113 | An open project does the job or aims to, but is new or unfinished |
 | Exists, short of people | 17 | An open project does the job, but almost nobody works on it |
 | Missing: paid parts only | 7 | The best project keeps some features for paying customers |
-| Missing: partly covered | 186 | Open projects do some of the job |
+| Missing: partly covered | 185 | Open projects do some of the job |
 | Missing | 10 | Nothing open found |
 
 [method.md](method.md) explains how this is worked out and what nobody has tested.
@@ -171,8 +171,9 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Unity** | Exists, falls short | [Godot](https://github.com/godotengine/godot) | MIT | Mac, Windows, Linux, Android, Web browser | [GDevelop](https://github.com/4ian/GDevelop) | Games for PlayStation, Xbox and Switch go through another company until Godot's own route opens in 2027. ([source](https://godotengine.org/consoles/)) |
 | **GameMaker** | Exists | [Godot](https://github.com/godotengine/godot) | MIT | Mac, Windows, Linux, Android, Web browser | [GDevelop](https://github.com/4ian/GDevelop) |  |
 | **Meshy, Tripo and Rodin** | New, unproven | [Modly](https://github.com/lightningpixel/modly) (new) | MIT | Mac, Windows, Linux | [ComfyUI](https://github.com/Comfy-Org/ComfyUI), [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) (quiet), [Hunyuan3D 2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) (not open source, quiet) | Runs on your own graphics card. Each model has its own licence. |
+| **KeyShot** | New, unproven | [Kaamos](https://github.com/AtomiLabSlop/kaamos) (new) | AGPL-3.0 | Web browser | [FormShot](https://github.com/nodemode-dev/formshot) (new), [Rendre](https://github.com/philrenato/rendre-mac) (new), [Pathtråcer](https://github.com/gummianden/pathtraacer) (new), [Blender](https://github.com/blender/blender), [MuTracer](https://github.com/pissang/mutracer) (new) | Four projects aim at it, all started since October 2026. Kaamos opens CAD files in a browser. We are building Materialism there too, on MuTracer. |
 | **Marmoset Toolbag** | Missing: partly covered | [Blender](https://github.com/blender/blender) | GPL | Mac, Windows, Linux | [TextureCraft](https://github.com/storytold/texturecraft) (new) | Baking exists. Quick, good-looking presentation renders in one app do not. |
-| **RizomUV** | Missing: partly covered | [Blender](https://github.com/blender/blender) | GPL | Mac, Windows, Linux | [xatlas](https://github.com/jpcy/xatlas) (stopped) | Unwrapping exists. Fast, tidy packing for artists is behind. |
+| **RizomUV** | New, unproven | [EasyUV](https://github.com/lburdier/EasyUV) (new) | GPL-3.0 | Windows | [Blender](https://github.com/blender/blender), [foil](https://github.com/codepawl/foil) (new), [Intelligent UV Mapping](https://github.com/PieroFra/intelligent_uv) (new), [xatlas](https://github.com/jpcy/xatlas) (stopped), [UVgami](https://github.com/danielboxer/UVgami) (paid parts) | On an AI-made tank EasyUV cut about a quarter of the pieces Blender's automatic unwrap did. It packs them loosely, and it is for Windows only. |
 | **V-Ray and Octane** | Exists | [LuxCoreRender](https://github.com/LuxCoreRender/LuxCore) | Apache-2.0 | Mac, Windows, Linux | [Cycles](https://github.com/blender/cycles), [Blender](https://github.com/blender/blender) |  |
 | **Agisoft Metashape and RealityCapture** | Exists | [Meshroom](https://github.com/alicevision/Meshroom) | MPL-2.0 | Windows, Linux | [WebODM](https://github.com/WebODM/WebODM), [COLMAP](https://github.com/colmap/colmap) |  |
 | **Move AI and Rokoko** | Exists | [FreeMoCap](https://github.com/freemocap/freemocap) | AGPL-3.0 | Mac, Windows, Linux |  |  |

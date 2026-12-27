@@ -6683,6 +6683,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.keyshot.com/": {
+  "checked": "2026-12-27",
+  "ending": [],
+  "final": "https://www.keyshot.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.keysight.com/us/en/products/network-test/network-modeling.html": {
   "checked": "2026-12-27",
   "ending": [],
