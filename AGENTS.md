@@ -15,8 +15,8 @@
 
 ## Repository map
 
-- `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml` and `pages.toml`.
-  `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
+- `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml`, `pages.toml` and
+  `starts.toml`. `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions and the second AI's.
   `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly
@@ -24,7 +24,8 @@
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
-  the jobs, the steps and the results. `page.py` writes a page for each tool. See `docs/trying.md`.
+  the jobs, the steps and the results. `page.py` writes a page for each tool. `start.py` starts the Windows and Mac
+  downloads in `data/starts.toml`, on GitHub's machines. See `docs/trying.md`.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
   `tried.html` (ten jobs of one tool) and `public/`. The `index.html` files and `sitemap.xml` in `public/` are
@@ -35,7 +36,7 @@
   `docs/safety.md`, `docs/trying.md`, `docs/engines.md` and `docs/plan.md` are written by hand.
 - `tests/` is the whole test suite.
 - CI: `.github/workflows/tests.yml` runs the tests and the catalogue check on each pull request, on Linux, macOS and
-  Windows. `main` takes nothing without them. `alchemi.yml` reviews the code.
+  Windows. `main` takes nothing without them. `alchemi.yml` reviews the code. `starts.yml` is the start check.
 - `.github/workflows/daily.yml` commits fresh facts to `main` every day. Pull before you start.
 
 ## Work tracking
@@ -53,6 +54,7 @@
 - Check new projects before listing them: `python3 scripts/vet/vet.py root@machine --since origin/main`
 - Rebuild the pages with tried programs: `python3 scripts/try/page.py`
 - Do a program's ten jobs again: `python3 scripts/try/desk.py root@machine photoshop gimp repeat`
+- Start a program on Windows and macOS: `gh workflow run starts.yml -f program=krita`
 - What to build next: `python3 scripts/brief.py`
 - Security: `./.agents/bin/eng security`
 
@@ -68,8 +70,9 @@
 - Builds are clean room. Never use Craft Anything's deep mode on a paid product.
 - An engine saying "Ready" is not evidence. "When a release counts" in `README.md` decides.
 - An AI from another company checks every build. See `docs/engines.md`.
-- Don't download or run a new project's code outside those virtual machines. Reading single files on
-  GitHub is fine. Never publish a security problem or a leaked key that the check finds.
+- Don't download or run a new project's code outside those virtual machines. The one exception is the start check,
+  which only runs on GitHub's own Windows and Mac machines. Reading single files on GitHub is fine. Never publish a
+  security problem or a leaked key that the check finds.
 - Read a project's own page before adding it. Skip repositories that only hold installers for
   paid software.
 - No dependencies outside the Python standard library without a measured need.
