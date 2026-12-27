@@ -2,6 +2,8 @@
 # Read from KeyShot's public manual for 2026 on 27 December 2026. Its manual has far more: this is the way from a CAD file to
 # a finished picture, and what makes that useful for real products. Showing products on the web, VR and rendering
 # on many computers are paid extras there, and come later here.
+# `base` is about the first version of Materialism, on the same day. Each "yes" passes its own test, `npm run test:window`.
+# Nobody outside the project has done these jobs for real work yet.
 engine = "craft-anything"
 goal = """
 Materialism: a studio in the browser where a product designer opens a CAD or 3D file, puts real materials on its parts,
@@ -10,40 +12,50 @@ leave the computer."""
 
 [[jobs]]
 does = "Open a CAD or 3D file with its parts and names, and update it later without losing the materials."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/import.html"
 
 [[jobs]]
 does = "Drag a material onto a part, and change it on every part that shares it."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/assigning-materials.html"
 
 [[jobs]]
 does = "See the ray-traced picture sharpen while you work, on the graphics card."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/real-time-view.html"
 
 [[jobs]]
 does = "Light the product with a studio picture, and place a highlight by clicking the spot it should hit."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/hdri-editor-pins.html"
 
 [[jobs]]
 does = "Choose a lens, save camera angles, and blur what is behind the part you click."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html"
 
 [[jobs]]
 does = "Save a finished picture at print size, without noise, and with a transparent background if you want."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/still-image-output.html"
 
 [[jobs]]
 does = "Put a logo or label on a part, with a material of its own."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/labels.html"
 
 [[jobs]]
 does = "Change a material's colour, roughness, texture and finish, and keep it in your own library."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/material-library.html"
 
 [[jobs]]
 does = "Keep colours, versions and camera shots of one product together, and render them all at once."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/studios.html"
 
 [[jobs]]
 does = "Make a film of a turntable, moving parts or a product that comes apart."
+base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/part-animations.html"
