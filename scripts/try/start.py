@@ -23,18 +23,20 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 MACHINES = {"windows": "windows-2025", "macos": "macos-26"}
-PATIENCE = 180  # seconds for the first window: the first start is slow on these machines
+PATIENCE = 300  # seconds for the first window: the first start is slow on these machines
 STAYS = 30  # seconds the window has to stay open
-SMALLEST = (400, 300)  # anything smaller is a splash screen or a message
+SMALLEST = (400, 300)  # anything smaller is a message
+STYLE, FRAME = -16, 0x00C40000  # on Windows: GWL_STYLE, and WS_CAPTION or WS_THICKFRAME, which welcome pictures don't have
 
-# Every window on the screen. Names of owners need no permission, titles would.
+# Every window on the screen: its owner, the owner's name, its size, and whether it's an ordinary one. A welcome picture
+# can be as big as a window, but it lies on a higher layer. Names of owners need no permission, titles would.
 MAC_WINDOWS = """
 import CoreGraphics
 import Foundation
 let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
 let windows = all.map { w -> [Any] in
     let size = w["kCGWindowBounds"] as? [String: Any] ?? [:]
-    return [w["kCGWindowOwnerPID"] ?? 0, w["kCGWindowOwnerName"] ?? "", size["Width"] ?? 0, size["Height"] ?? 0]
+    return [w["kCGWindowOwnerPID"] ?? 0, w["kCGWindowOwnerName"] ?? "", size["Width"] ?? 0, size["Height"] ?? 0, w["kCGWindowLayer"] as? Int == 0]
 }
 print(String(data: try! JSONSerialization.data(withJSONObject: windows), encoding: .utf8)!)
 """
@@ -119,19 +121,22 @@ class Windows:
         """The program where its installer put it, and who signed that installer."""
         ask = ("$s = Get-AuthenticodeSignature -LiteralPath $env:FILE; "
                "ConvertTo-Json @{ status = [string]$s.Status; who = [string]$s.SignerCertificate.Subject }")
-        roots = [pathlib.Path(os.environ[key]) for key in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")]
+        places = [pathlib.Path(os.environ[key]) for key in ("ProgramFiles", "ProgramFiles(x86)")]
+        places.append(pathlib.Path(os.environ["LOCALAPPDATA"], "Programs"))
+        old = {folder for place in places if place.exists() for folder in place.iterdir()}
         if file.suffix == ".zip":
-            roots = [work / "unpacked"]
+            places = [work]
             with zipfile.ZipFile(file) as box:
-                box.extractall(roots[0])
+                box.extractall(work / "unpacked")
         else:
             command = (["msiexec", "/i", str(file), "/qn", "/norestart"] if file.suffix == ".msi" else [str(file), *download["quiet"]])
             fine, words = said(*command)
             if not fine:
                 raise SystemExit(f"{file.name} doesn't install: {words}")
-        found = [path for root in roots for path in root.rglob(download["run"])]
+        new = [folder for place in places if place.exists() for folder in place.iterdir() if folder not in old and folder.is_dir()]
+        found = [path for folder in new for path in folder.rglob(download["run"])]
         if not found:
-            raise SystemExit(f"no {download['run']} after installing {file.name}")
+            raise SystemExit(f"no {download['run']} in {[str(folder) for folder in new]} after installing {file.name}")
         checked = found[0] if file.suffix == ".zip" else file
         words = json.loads(said("powershell", "-NoProfile", "-Command", ask, env=os.environ | {"FILE": str(checked)})[1])
         return [str(found[0])], {"trusted": words["status"] == "Valid", "signature": f"{words['status']} {words['who']}".strip()}
@@ -146,7 +151,8 @@ class Windows:
                 user.GetWindowThreadProcessId(ctypes.c_void_p(window), ctypes.byref(owner))
                 user.GetWindowTextW(ctypes.c_void_p(window), title, 200)
                 user.GetWindowRect(ctypes.c_void_p(window), size)
-                found.append((owner.value, title.value, size[2] - size[0], size[3] - size[1]))
+                framed = user.GetWindowLongW(ctypes.c_void_p(window), STYLE) & FRAME
+                found.append((owner.value, title.value, size[2] - size[0], size[3] - size[1], framed != 0))
             return True
 
         user.EnumWindows(each, None)
@@ -159,7 +165,7 @@ class Windows:
 def new_windows(system, before):
     """The windows that weren't there before the start, and are big enough to work in."""
     known = {owner for owner, *_ in before}
-    return [w for w in system.windows() if w[0] not in known and w[2] >= SMALLEST[0] and w[3] >= SMALLEST[1]]
+    return [w for w in system.windows() if w[0] not in known and w[2] >= SMALLEST[0] and w[3] >= SMALLEST[1] and w[4]]
 
 
 def run(key, name):
@@ -184,7 +190,7 @@ def run(key, name):
     ended = started.poll() if name == "windows" else None
     facts = {"program": key, "version": program["version"], "system": platform.platform(), "file": file.name,
              "day": time.strftime("%Y-%m-%d", time.gmtime()), "opened": bool(seen), "stayed": bool(stayed), "ended": ended,
-             "windows": [list(w[1:]) for w in stayed or seen], **facts}
+             "windows": [list(w[1:4]) for w in stayed or seen], **facts}
     (out / f"{key}-{name}.json").write_text(json.dumps(facts, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(facts, indent=1))
     if not stayed:

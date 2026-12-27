@@ -95,7 +95,8 @@ The ten jobs are done on Linux. For the other two, a smaller check starts the do
 
 1. It compares the file with the checksum its makers publish.
 2. It installs the program and notes who signed it. On a Mac, it asks macOS whether it would let a new user open it.
-3. It starts the program and waits up to three minutes for a window that is big enough to work in.
+3. It starts the program and waits up to five minutes for a window that is big enough to work in. The picture that some
+   programs show while they load doesn't count.
 4. It waits 30 seconds more, checks that the window is still there, and takes a picture of the screen.
 
 ```sh

@@ -80,9 +80,10 @@ class Screen:
 
 
 class Starting(unittest.TestCase):
-    DESKTOP = (1, "Desktop", 1920, 1080)
-    SPLASH = (7, "Krita", 300, 200)
-    WINDOW = (7, "Krita", 1200, 900)
+    DESKTOP = (1, "Desktop", 1920, 1080, True)
+    MESSAGE = (7, "Krita", 300, 200, True)
+    WELCOME = (7, "Krita", 960, 480, False)
+    WINDOW = (7, "Krita", 1200, 900, True)
 
     def start(self, *shown):
         with (tempfile.TemporaryDirectory() as folder, unittest.mock.patch.dict(os.environ, HOSTED | {"RUNNER_TEMP": folder}),
@@ -101,13 +102,13 @@ class Starting(unittest.TestCase):
             return stopped, json.loads(pathlib.Path(folder, "starts/krita-windows.json").read_text(encoding="utf-8"))
 
     def test_a_window_that_stays_is_a_start(self):
-        stopped, facts = self.start([self.DESKTOP], [self.DESKTOP, self.SPLASH], [self.DESKTOP, self.WINDOW])
+        stopped, facts = self.start([self.DESKTOP], [self.DESKTOP, self.WELCOME], [self.DESKTOP, self.WINDOW])
         self.assertIsNone(stopped)
         self.assertEqual((facts["opened"], facts["stayed"], facts["windows"]), (True, True, [["Krita", 1200, 900]]))
         self.assertEqual(facts["version"], start.plan()["krita"]["version"])
 
-    def test_a_splash_screen_or_the_desktop_is_not_a_start(self):
-        stopped, facts = self.start([self.DESKTOP], [self.DESKTOP, self.SPLASH])
+    def test_a_welcome_picture_or_a_message_is_not_a_start(self):
+        stopped, facts = self.start([self.DESKTOP], [self.DESKTOP, self.WELCOME, self.MESSAGE])
         self.assertEqual(stopped, "Krita has no window")
         self.assertFalse(facts["opened"])
 
