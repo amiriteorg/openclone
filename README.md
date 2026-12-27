@@ -34,6 +34,8 @@ First up, six projects to help:
 
 The first one we start ourselves is [Kaputnik](https://github.com/amiriteorg/kaputnik), a desktop game like Kerbal Space Program. An open one for the browser, [Starwright](https://github.com/jsmith0475/Starwright), turned up while we planned it. Kaputnik goes on only if its first playable version offers something Starwright can't.
 
+The second is [Materialism](https://materialism.app), a KeyShot alternative that runs in the browser: open a CAD or 3D file, put materials on it and save a ray-traced picture. It is new, and it hasn't met the five conditions below yet.
+
 ## How it builds
 
 openclone builds software with [Craft Anything](https://github.com/storytold/craft-anything) and hardware with [Bonkbuild](https://bonklabs.org). What it adds is the catalogue, a spec of what each alternative has to do, and the rules below. [How to start a build](docs/engines.md).

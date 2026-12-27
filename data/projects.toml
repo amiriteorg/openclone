@@ -320,6 +320,7 @@ formshot = ["FormShot", "nodemode-dev/formshot", "mac windows linux"]
 rendre = ["Rendre", "philrenato/rendre-mac", "mac"]
 kaamos = ["Kaamos", "AtomiLabSlop/kaamos", "web"]
 pathtraacer = ["Pathtråcer", "gummianden/pathtraacer", "web"]
+materialism = ["Materialism", "amiriteorg/materialism", "web"]
 
 # Engineering, CAD, making
 freecad = ["FreeCAD", "FreeCAD/FreeCAD", "mac windows linux"]
