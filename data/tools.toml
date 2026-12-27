@@ -163,7 +163,7 @@ unity = { name = "Unity", pain = 4, effort = 4, full = ["godot"], part = ["gdeve
 gamemaker = { name = "GameMaker", pain = 2, effort = 2, full = ["godot", "gdevelop"] }
 meshy = { name = "Meshy, Tripo and Rodin", pain = 3, effort = 2, full = ["modly"], part = ["trellis", "comfyui", "hunyuan3d"], note = "Runs on your own graphics card. Each model has its own licence." }
 marmoset = { name = "Marmoset Toolbag", pain = 1, effort = 2, part = ["blender", "texturecraft"], note = "Baking exists. Quick, good-looking presentation renders in one app do not." }
-rizomuv = { name = "RizomUV", pain = 2, effort = 3, part = ["blender", "xatlas"], note = "Unwrapping exists. Fast, tidy packing for artists is behind." }
+rizomuv = { name = "RizomUV", pain = 2, effort = 3, coming = ["easyuv"], part = ["blender", "xatlas", "foil", "intelligent-uv", "uvgami"], note = "On an AI-made tank EasyUV cut about a quarter of the pieces Blender's automatic unwrap did. It packs them loosely, and it is for Windows only." }
 v-ray = { name = "V-Ray and Octane", pain = 3, effort = 2, full = ["cycles", "luxcore"], part = ["blender"] }
 metashape = { name = "Agisoft Metashape and RealityCapture", pain = 2, effort = 2, full = ["meshroom", "webodm"], part = ["colmap"] }
 motion-capture = { name = "Move AI and Rokoko", pain = 2, effort = 2, full = ["freemocap"] }

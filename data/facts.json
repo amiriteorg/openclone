@@ -10282,6 +10282,35 @@
   "tree_truncated": false,
   "url": "https://github.com/EasyRPG/Player"
  },
+ "easyuv": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 27,
+  "created": "2026-10-21",
+  "description": "Smart automatic UV unwrapping in Rust: Windows app, CLI and Blender add-on (LSCM + ARAP, texel density, checker).",
+  "fetched": "2026-12-27",
+  "homepage": null,
+  "host_licence": "GPL-3.0",
+  "language": "Rust",
+  "last_commit": "2026-10-27",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": {
+   "date": "2026-10-24",
+   "tag": "v0.3.9"
+  },
+  "repo": "lburdier/EasyUV",
+  "stars": 3,
+  "tree_truncated": false,
+  "url": "https://github.com/lburdier/EasyUV"
+ },
  "ecubus-pro": {
   "archived": false,
   "branch": null,
@@ -12769,6 +12798,35 @@
   "stars": 688,
   "tree_truncated": false,
   "url": "https://github.com/PetteriAimonen/focus-stack"
+ },
+ "foil": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 17,
+  "created": "2026-12-07",
+  "description": "Automatic UV unwrapping in Rust and WebAssembly. Hides seams, keeps stretch low and packs one tight atlas.",
+  "fetched": "2026-12-27",
+  "homepage": null,
+  "host_licence": "MIT",
+  "language": "Rust",
+  "last_commit": "2026-12-25",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": {
+   "date": "2026-12-20",
+   "tag": "v0.2.0"
+  },
+  "repo": "codepawl/foil",
+  "stars": 335,
+  "tree_truncated": false,
+  "url": "https://github.com/codepawl/foil"
  },
  "fonoster": {
   "archived": false,
@@ -18289,6 +18347,35 @@
   "stars": 9235,
   "tree_truncated": false,
   "url": "https://github.com/CoreBunch/Instatic"
+ },
+ "intelligent-uv": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 101,
+  "created": "2026-10-23",
+  "description": "Automated UV unwrapping for Blender 4.2-5.2 LTS: VSA shape clustering, curvature seams, global texel density, UDIM & texture sets, and RizomUV bridge.",
+  "fetched": "2026-12-27",
+  "homepage": null,
+  "host_licence": "GPL-3.0",
+  "language": "Python",
+  "last_commit": "2026-12-16",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": {
+   "date": "2026-12-16",
+   "tag": "v1.2.2"
+  },
+  "repo": "PieroFra/intelligent_uv",
+  "stars": 4,
+  "tree_truncated": false,
+  "url": "https://github.com/PieroFra/intelligent_uv"
  },
  "intellij": {
   "archived": false,
@@ -48038,6 +48125,35 @@
   "stars": 37577,
   "tree_truncated": false,
   "url": "https://github.com/utmapp/UTM"
+ },
+ "uvgami": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 503,
+  "created": "2023-01-08",
+  "description": "Automatic UV unwrapping add-on for Blender",
+  "fetched": "2026-12-27",
+  "homepage": "https://uvgami.com",
+  "host_licence": "GPL-3.0",
+  "language": "Python",
+  "last_commit": "2026-12-21",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 3,
+  "release": {
+   "date": "2026-12-21",
+   "tag": "v2.7.0"
+  },
+  "repo": "danielboxer/UVgami",
+  "stars": 331,
+  "tree_truncated": false,
+  "url": "https://github.com/danielboxer/UVgami"
  },
  "uxplay": {
   "archived": false,

@@ -106,7 +106,6 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Qustodio and Bark** | 6 | 3 | 4 |  | ScreenGuard is for Linux. Children mostly use phones, and the Android project has stopped. |
 | **Labster and Gizmos** | 6 | 3 | 4 |  | AfriLab has 29 experiments and is new. PhET's lessons are free to use, but their current code is no longer public. ([source](https://github.com/phetsims/phet-info)) |
 | **Pantone Connect** | 6 | 3 | 4 |  | The HLC Colour Atlas gives open values for colours in print and on screen. An app for it, and printers who agree on it, are missing. ([source](https://www.freiefarbe.de/en/thema-farbe/hlc-colour-atlas/)) |
-| **RizomUV** | 6 | 2 | 3 |  | Unwrapping exists. Fast, tidy packing for artists is behind. |
 | **CenarioVR and other VR training** | 6 | 2 | 3 |  |  |
 | **Google Earth** | 6 | 2 | 3 |  | Sharp pictures of the whole world are the part that's missing. |
 | **Elite Dangerous and EVE Online** | 6 | 2 | 3 |  | Each is for one player. A galaxy that players share is missing. |
@@ -342,6 +341,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **exocad and 3Shape** | 6 | 3 | 4 | [Apex DentalCraft](https://github.com/amengarci/Apex-DentalCraft) (new) |  |
 | **Farming Simulator** | 6 | 3 | 4 | [OpenAcre](https://github.com/OpenAcre-Project/OpenAcre) (new) | OpenAcre is a very early game about living off a farm. |
 | **StreamYard** | 6 | 2 | 3 | [CastDeck Local](https://github.com/aloproducao2/castdeck-local) (new) | Both invite guests by link and stream to several sites at once, from your own computer. They are months old. |
+| **RizomUV** | 6 | 2 | 3 | [EasyUV](https://github.com/lburdier/EasyUV) (new) | On an AI-made tank EasyUV cut about a quarter of the pieces Blender's automatic unwrap did. It packs them loosely, and it is for Windows only. |
 | **Life360** | 6 | 2 | 3 | [Paralino](https://github.com/paralino/paralino) (new) |  |
 | **RPG Maker** | 6 | 2 | 3 | [RPG Reactor](https://github.com/Psychronic-Games/RPGReactor) | RPG Reactor opens RPG Maker projects and is unfinished. GB Studio needs no code and makes games like those of the first Game Boy. |
 | **Riverside** | 6 | 2 | 3 | [Tapry](https://github.com/tapry/tapry) (new) | Tapry records each guest on their own machine. One person has built it in weeks. |

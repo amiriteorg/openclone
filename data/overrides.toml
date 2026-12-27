@@ -125,6 +125,12 @@ licence = "LGPL-2.1"
 why = "The licence is stated in the README."
 source = "https://github.com/helge17/tuxguitar/blob/master/README.md"
 
+[uvgami]
+grade = "open-core"
+licence = "GPL-3.0"
+why = "The Blender add-on is GPL. The engine it downloads is under a closed licence that forbids passing it on."
+source = "https://uvgami.com/engine/LICENSE.txt"
+
 [zrythm]
 grade = "clean"
 licence = "AGPL-3.0"
