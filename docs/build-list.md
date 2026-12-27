@@ -19,6 +19,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 
 | Paid tool | Score | Pain | Effort | Start from | Note |
 | --- | --- | --- | --- | --- | --- |
+| **KeyShot** | 13 | 4 | 4 |  | Four projects aim at it, all started since October 2026. Kaamos opens CAD files in a browser. We are building Materialism there too, on MuTracer. |
 | **Patreon and Ko-fi** | 12 | 4 | 3 |  | Liberapay takes regular gifts. Members' posts and downloads tied to payments are missing. |
 | **Audible** | 12 | 4 | 3 |  | It plays the audiobooks you have. Buying new ones is missing. |
 | **Nest and ecobee thermostats** | 12 | 4 | 3 |  | OTGateway controls boilers that speak OpenTherm. A finished thermostat is missing. |

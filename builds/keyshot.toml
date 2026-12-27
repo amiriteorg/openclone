@@ -1,0 +1,49 @@
+# What an open alternative to KeyShot has to do. docs/engines.md explains the fields.
+# Read from KeyShot's public manual for 2026 on 27 December 2026. Its manual has far more: this is the way from a CAD file to
+# a finished picture, and what makes that useful for real products. Showing products on the web, VR and rendering
+# on many computers are paid extras there, and come later here.
+engine = "craft-anything"
+goal = """
+Materialism: a studio in the browser where a product designer opens a CAD or 3D file, puts real materials on its parts,
+lights it, sees a ray-traced picture right away, and saves pictures and turntables. Nothing to install, and the files never
+leave the computer."""
+
+[[jobs]]
+does = "Open a CAD or 3D file with its parts and names, and update it later without losing the materials."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/import.html"
+
+[[jobs]]
+does = "Drag a material onto a part, and change it on every part that shares it."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/assigning-materials.html"
+
+[[jobs]]
+does = "See the ray-traced picture sharpen while you work, on the graphics card."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/real-time-view.html"
+
+[[jobs]]
+does = "Light the product with a studio picture, and place a highlight by clicking the spot it should hit."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/hdri-editor-pins.html"
+
+[[jobs]]
+does = "Choose a lens, save camera angles, and blur what is behind the part you click."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html"
+
+[[jobs]]
+does = "Save a finished picture at print size, without noise, and with a transparent background if you want."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/still-image-output.html"
+
+[[jobs]]
+does = "Put a logo or label on a part, with a material of its own."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/labels.html"
+
+[[jobs]]
+does = "Change a material's colour, roughness, texture and finish, and keep it in your own library."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/material-library.html"
+
+[[jobs]]
+does = "Keep colours, versions and camera shots of one product together, and render them all at once."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/studios.html"
+
+[[jobs]]
+does = "Make a film of a turntable, moving parts or a product that comes apart."
+source = "https://manuals.keyshot.com/kss2026/en-us/manual/part-animations.html"

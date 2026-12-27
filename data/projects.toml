@@ -315,6 +315,11 @@ hesiod = ["Hesiod", "ottolink-dev/Hesiod", "mac windows linux"]
 ez-tree = ["EZ-Tree", "dgreenheck/ez-tree", "web"]
 cycles = ["Cycles", "blender/cycles", "mac windows linux"]
 luxcore = ["LuxCoreRender", "LuxCoreRender/LuxCore", "mac windows linux"]
+mutracer = ["MuTracer", "pissang/mutracer", "web"]
+formshot = ["FormShot", "nodemode-dev/formshot", "mac windows linux"]
+rendre = ["Rendre", "philrenato/rendre-mac", "mac"]
+kaamos = ["Kaamos", "AtomiLabSlop/kaamos", "web"]
+pathtraacer = ["Pathtråcer", "gummianden/pathtraacer", "web"]
 
 # Engineering, CAD, making
 freecad = ["FreeCAD", "FreeCAD/FreeCAD", "mac windows linux"]

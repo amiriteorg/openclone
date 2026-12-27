@@ -13061,6 +13061,35 @@
   "tree_truncated": false,
   "url": "https://github.com/formbricks/formbricks"
  },
+ "formshot": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 2387,
+  "created": "2026-12-02",
+  "description": "FormShot - instead of KeyShot: the 3D product renderer from the FormAI family of apps. Drag & drop materials, HDRI & studio lighting & a live path-traced viewport on CPU & GPU, w/ stills, turntables & variants; agents render over MCP. Runs locally, no account. Free & open-source under Apache-2.0.",
+  "fetched": "2026-12-27",
+  "homepage": "https://formai.tools/download/?utm_source=github",
+  "host_licence": "Apache-2.0",
+  "language": "Rust",
+  "last_commit": "2026-12-23",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "Apache-2.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 2,
+  "release": {
+   "date": "2026-12-24",
+   "tag": "v0.34.1"
+  },
+  "repo": "nodemode-dev/formshot",
+  "stars": 9,
+  "tree_truncated": false,
+  "url": "https://github.com/nodemode-dev/formshot"
+ },
  "frame": {
   "archived": false,
   "branch": null,
@@ -19383,6 +19412,32 @@
   "stars": 32623,
   "tree_truncated": false,
   "url": "https://github.com/grafana/k6"
+ },
+ "kaamos": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 26,
+  "created": "2026-10-25",
+  "description": "Browser-based 3D product rendering studio",
+  "fetched": "2026-12-27",
+  "homepage": "https://atomilab.fi/kaamos/",
+  "host_licence": "AGPL-3.0",
+  "language": "TypeScript",
+  "last_commit": "2026-11-25",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": null,
+  "repo": "AtomiLabSlop/kaamos",
+  "stars": 78,
+  "tree_truncated": false,
+  "url": "https://github.com/AtomiLabSlop/kaamos"
  },
  "kafka": {
   "archived": false,
@@ -26118,6 +26173,35 @@
   "stars": 3412,
   "tree_truncated": false,
   "url": "https://github.com/pichenettes/eurorack"
+ },
+ "mutracer": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 1359,
+  "created": "2026-10-08",
+  "description": "WebGPU physically based path tracer",
+  "fetched": "2026-12-27",
+  "homepage": "https://mutracer.meimu-studio.com/",
+  "host_licence": "MIT",
+  "language": "TypeScript",
+  "last_commit": "2026-12-15",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": {
+   "date": "2026-11-18",
+   "tag": "v0.4.0"
+  },
+  "repo": "pissang/mutracer",
+  "stars": 284,
+  "tree_truncated": false,
+  "url": "https://github.com/pissang/mutracer"
  },
  "mvt": {
   "archived": false,
@@ -35672,6 +35756,32 @@
   "tree_truncated": false,
   "url": "https://github.com/passbolt/passbolt_api"
  },
+ "pathtraacer": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 37,
+  "created": "2026-12-22",
+  "description": "Free, open source 3D product renderer in your browser. Path tracing for STL, 3MF, GLB and OBJ.",
+  "fetched": "2026-12-27",
+  "homepage": "https://gummianden.github.io/pathtraacer/",
+  "host_licence": "MIT",
+  "language": "JavaScript",
+  "last_commit": "2026-12-27",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 3,
+  "release": null,
+  "repo": "gummianden/pathtraacer",
+  "stars": 0,
+  "tree_truncated": false,
+  "url": "https://github.com/gummianden/pathtraacer"
+ },
  "payload": {
   "archived": false,
   "branch": null,
@@ -40268,6 +40378,32 @@
   "stars": 26426,
   "tree_truncated": false,
   "url": "https://github.com/danielgatis/rembg"
+ },
+ "rendre": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 12,
+  "created": "2026-12-06",
+  "description": "Rendre for Mac: a path-traced product renderer (Swift, Metal). Apple silicon and Intel, macOS 14+.",
+  "fetched": "2026-12-27",
+  "homepage": "https://renato.design/rendre/",
+  "host_licence": "NOASSERTION",
+  "language": "Swift",
+  "last_commit": "2026-12-27",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 1,
+  "release": null,
+  "repo": "philrenato/rendre-mac",
+  "stars": 0,
+  "tree_truncated": false,
+  "url": "https://github.com/philrenato/rendre-mac"
  },
  "reopt": {
   "archived": false,
