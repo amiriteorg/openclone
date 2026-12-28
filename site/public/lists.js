@@ -1,5 +1,5 @@
 // The search on the page for AI agents. Without this script the page is the same list.
-import { plain } from "./find.js";
+import { fits, words } from "./find.js";
 
 const $ = (selector) => document.querySelector(selector);
 const form = $("form");
@@ -7,7 +7,6 @@ const search = $("#search");
 const bar = $(".find");
 const buttons = [...bar.querySelectorAll("button")];
 const found = $(".find p");
-const words = (text) => ` ${plain(text).replaceAll("email", "mail")}`; // the same thing to most people
 const parts = [...document.querySelectorAll(".part, #own")].map((part) => ({
   part,
   title: words(part.querySelector("h2").textContent),
@@ -17,27 +16,17 @@ const parts = [...document.querySelectorAll(".part, #own")].map((part) => ({
     text: words(`${row.textContent} ${row.dataset.words ?? ""}`),
   })),
 }));
-// Said in many ways, and true of everything here.
-const AROUND = "a an the my to for of on in with and mcp server servers skill skills agent agents ai use make write".split(" ");
 let kind = "";
 
 function update() {
-  const typed = words(search.value).split(" ").filter((word) => word && !AROUND.includes(word));
-  const said = (text) => typed.every((word) => text.includes(` ${word}`));
-  // A whole part fits by its title only when nothing says it better: "video" is in the title of maps and music too.
-  const wide = !parts.some(({ rows }) => rows.some(({ kind: is, text }) => (!kind || kind === is) && said(text)));
   let total = 0;
-  for (const { part, title, rows } of parts) {
-    let shown = 0;
-    for (const { row, kind: is, text } of rows) {
-      const fits = (!kind || kind === is) && (said(text) || (wide && said(title)));
-      row.hidden = !fits;
-      shown += fits;
-    }
-    part.hidden = !shown;
-    total += shown;
-  }
-  const narrowed = kind !== "" || typed.length > 0;
+  fits(parts, search.value, kind).forEach((shown, at) => {
+    shown.forEach((fit, place) => { parts[at].rows[place].row.hidden = !fit; });
+    const some = shown.filter(Boolean).length;
+    parts[at].part.hidden = !some;
+    total += some;
+  });
+  const narrowed = kind !== "" || search.value.trim() !== "";
   $(".jump").hidden = narrowed;
   found.textContent = !narrowed ? "" : total ? `${total} found` : "Nothing found. Try another word.";
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.kind === kind));

@@ -1,8 +1,11 @@
 """The servers and skills for AI agents, and the page that shows where help is needed."""
 
 import copy
+import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 from html import unescape
@@ -91,6 +94,28 @@ class Pages(unittest.TestCase):
         rows = dict(re.findall(r'<tr id="([^"]+)" data-kind="[a-z]+" data-words="([^"]*)"', self.agents))
         self.assertIn(words["gimp"], unescape(rows["gimp-mcp"]))
         self.assertIn("spreadsheet", rows["excel-mcp"].split())
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_the_search_finds_the_job_and_not_the_whole_part(self):
+        parts = []
+        for part in re.findall(r'<section class="part".*?</section>|<section class="fields" id="own">.*?</section>', self.agents, re.DOTALL):
+            rows = [{"kind": kind or "server", "name": name, "text": unescape(re.sub("<[^>]+>", "", row) + " " + (words or ""))} for kind, words, row, name in
+                    re.findall(r'<(?:tr id="[^"]+" data-kind="([a-z]+)"|li)(?: data-words="([^"]*)")?>((?:<th scope="row">)?<a [^>]*>(.*?)</a>.*?)</(?:tr|li)>', part)]
+            parts.append({"title": re.search("<h2>(.*?)</h2>", part)[1], "rows": rows})
+        self.assertEqual(sum(len(part["rows"]) for part in parts), len(agents.entries(self.data)) + len(self.data["own"]["at"]))
+        asked = [["make slides", ""], ["e-mail", ""], ["email", ""], ["email server", "skill"], ["mcp", ""], ["maps", ""], ["zzzz", ""], ["", "skill"]]
+        run = subprocess.run([shutil.which("node"), str(pathlib.Path(__file__).resolve().parent / "lists.mjs")],
+                             input=json.dumps({"parts": parts, "asked": asked}).encode(), capture_output=True, check=True, timeout=60)
+        slides, dash, email, by_title, everything, maps, nothing, skills = (
+            [row["name"] for part, fit in zip(parts, fits, strict=True) for row, yes in zip(part["rows"], fit, strict=True) if yes] for fits in json.loads(run.stdout))
+        self.assertIn("PPT Master", slides)
+        self.assertIn("Thunderbird MCP", email)
+        self.assertLess(len(email), 40)
+        self.assertNotIn("Ableton MCP", maps)
+        self.assertEqual((dash, nothing, len(everything)), (email, [], sum(len(part["rows"]) for part in parts)))
+        self.assertIn("Marketing Skills", by_title)  # no skill says mail, so the ones in "Mail, chat and planning"
+        self.assertNotIn("Blender skills", by_title)
+        self.assertEqual(len(skills), sum(entry["kind"] == "skill" for entry in agents.entries(self.data).values()))
 
     def test_the_field_that_misses_most_comes_first_and_its_bar_adds_up(self):
         fields = re.search(r'<table class="fielded">.*?<tbody>(.*?)</tbody>', self.gaps, re.DOTALL).group(1)

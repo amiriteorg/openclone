@@ -107,3 +107,16 @@ function fitting(tools, words) {
   if (!fits.length) tools.forEach((tool, at) => has(tool.text) && fits.push({ at, rank: 15, like: "", guess: false }));
   return fits.sort(order);
 }
+
+/* The search on the page for AI agents, which lists.js shows. parts are { title, rows: [{ kind, text }] }, with the texts
+   through words(). For each row of each part: does it fit? */
+export const words = (text) => ` ${plain(text).replace(/\be ?mail/g, "mail")}`; // the same thing to most people
+const ANY = "a an the my to for of on in with and mcp server servers skill skills agent agents ai use make write".split(" "); // true of everything there
+export function fits(parts, typed, kind = "") {
+  const asked = words(typed).split(" ").filter((word) => word && !ANY.includes(word));
+  const said = (text) => asked.every((word) => text.includes(` ${word}`));
+  const right = (row) => !kind || kind === row.kind;
+  // A whole part fits by its title only when nothing says it better: "video" is in the title of maps and music too.
+  const wide = !parts.some(({ rows }) => rows.some((row) => right(row) && said(row.text)));
+  return parts.map(({ title, rows }) => rows.map((row) => right(row) && (said(row.text) || (wide && said(title)))));
+}
