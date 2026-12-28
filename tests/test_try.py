@@ -657,12 +657,12 @@ class Page(unittest.TestCase):
                 (pathlib.Path(folder) / name).touch()
             text = page.render(PLAN, results, pathlib.Path(folder))
         first = text.split('<section class="job" id="one"')[1].split("</section>")[0]
-        self.assertIn('<ol class="alone">', first)
+        self.assertIn('<ol class="solo">', first)
         self.assertEqual(re.findall('<h3>([^<]+)</h3><a class="shot" href="([^"]+)"', first), [("Result", "one-result-a.webp"), ("Enlarged", "one-near-a.webp")])
         self.assertEqual(first.count('class="verdict"'), 1)
         self.assertIn(" in A&amp;A</h1>", text)
         self.assertNotIn("open programs</h1>", text)
-        self.assertEqual(self.render().count('class="alone"'), 0)
+        self.assertEqual(self.render().count('class="solo"'), 0)
         self.assertIn(" in open programs</h1>", self.render())
 
     def test_a_film_has_a_still_picture_for_people_who_asked_for_less_motion(self):

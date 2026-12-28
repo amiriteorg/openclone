@@ -20,11 +20,11 @@ thead th, tbody td { inline-size: 19%; }
 .job ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; margin-block-start: 1.75rem; }
 .job li { display: grid; grid-template-rows: auto auto 1fr; gap: .7rem; }
 /* One program: its first picture is large, and the others stand next to it. */
-.job .alone { grid-auto-flow: row; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-.job .alone li { align-content: start; }
-.job .alone li:first-child { grid-row: 1 / span 3; }
-.job .alone li:only-child { grid-column: 1 / -1; }
-.job .alone p { max-inline-size: 46rem; }
+.job .solo { grid-auto-flow: row; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.job .solo li { align-content: start; }
+.job .solo li:first-child { grid-row: 1 / span 3; }
+.job .solo li:only-child { grid-column: 1 / -1; }
+.job .solo p { max-inline-size: 46rem; }
 .job h3 { font-size: 1.125rem; letter-spacing: -.02em; }
 .shot { display: block; overflow: clip; border-radius: .5rem; background: var(--raised); outline: 1px solid transparent; outline-offset: -1px; transition: outline-color .15s; }
 .shot:hover { outline-color: var(--lamp); }
@@ -48,12 +48,17 @@ dialog div button[aria-pressed="true"] { border-color: var(--lamp); color: var(-
 @media (max-width: 62rem) {
   .score, .job header { grid-template-columns: 1fr; }
   .job ol { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-  .job .alone { grid-template-columns: 1fr 1fr; }
-  .job .alone li:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .job .solo { grid-template-columns: 1fr 1fr; }
+  .job .solo li:first-child { grid-row: auto; grid-column: 1 / -1; }
+}
+/* With four pictures, the first one gets the whole width, and the others stand below it. */
+@media (min-width: 34.01rem) {
+  .job .solo:has(> li:nth-child(4)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .job .solo:has(> li:nth-child(4)) li:first-child { grid-row: auto; grid-column: 1 / -1; }
 }
 /* On a phone each job gets a line of its own, with the answers below it. */
 @media (max-width: 34rem) {
-  .job ol, .job .alone { grid-template-columns: 1fr; }
+  .job ol, .job .solo { grid-template-columns: 1fr; }
   dialog .who { justify-content: start; padding-inline: 0 3rem; }
   dialog div button { padding-inline: .7rem; font-size: .95rem; }
   thead tr, tbody tr { display: flex; flex-wrap: wrap; column-gap: .75rem; }

@@ -82,7 +82,7 @@ def section(job, plan, results, folder):
     names = {key: plan["programs"][key]["name"] for key in results["programs"]}
     shape = ""
     if len(names) == 1:
-        shape = ' class="alone"'
+        shape = ' class="solo"'
         figures = alone(job, *next(iter(names.items())), seen, results, folder)
     else:
         names = {"before": results["before"].get(job["id"], {}).get("name", "Before")} | names

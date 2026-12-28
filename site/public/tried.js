@@ -9,7 +9,7 @@ const views = (job) => Object.entries(job.dataset).map(([key, value]) => {
   return { key, name, who: who.split(" ") };
 });
 // When only one program was tried, each of its pictures has a place of its own, and there is nobody to switch to.
-const alone = (job) => job.querySelector("ol").classList.contains("alone");
+const alone = (job) => job.querySelector("ol").classList.contains("solo");
 const people = (job) => alone(job) ? [] : [...job.querySelectorAll("li")].flatMap((li) => {
   const shot = li.querySelector(".shot");
   return shot ? [{ key: shot.dataset.who, name: li.querySelector("h3").textContent }] : [];
