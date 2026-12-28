@@ -217,6 +217,35 @@
   "tree_truncated": false,
   "url": "https://github.com/ahujasid/ableton-mcp"
  },
+ "absentmotion": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 1399,
+  "created": "2026-10-18",
+  "description": "The free and Open-source Alight Motion and Capcut Alternative!",
+  "fetched": "2026-12-28",
+  "homepage": "https://comett1225.github.io/AbsentMotion/",
+  "host_licence": "Apache-2.0",
+  "language": "Kotlin",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "Apache-2.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 5,
+  "release": {
+   "date": "2026-12-28",
+   "tag": "v6.1.0"
+  },
+  "repo": "Comett1225/AbsentMotion",
+  "stars": 274,
+  "tree_truncated": false,
+  "url": "https://github.com/Comett1225/AbsentMotion"
+ },
  "accessibility-insights": {
   "archived": false,
   "branch": null,
@@ -3014,6 +3043,35 @@
   "tree_truncated": false,
   "url": "https://github.com/AstroImageJ/astroimagej"
  },
+ "asyar": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 2446,
+  "created": "2025-02-18",
+  "description": "The power of Raycast. The speed of Alfred. Privacy by design.",
+  "fetched": "2026-12-28",
+  "homepage": "https://asyar.org/",
+  "host_licence": "GPL-3.0",
+  "language": "Rust",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 33,
+  "release": {
+   "date": "2026-11-21",
+   "tag": "v0.1.2"
+  },
+  "repo": "Xoshbin/asyar",
+  "stars": 1237,
+  "tree_truncated": false,
+  "url": "https://github.com/Xoshbin/asyar"
+ },
  "atlas-cmms": {
   "archived": false,
   "branch": null,
@@ -4115,6 +4173,35 @@
   "stars": 105,
   "tree_truncated": false,
   "url": "https://github.com/AllYarnsAreBeautiful/ayab-desktop"
+ },
+ "ayatsuri": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 995,
+  "created": "2026-09-08",
+  "description": "操り２DーReal-time 2D puppet animation and rigging. A cross-platform open alternative to Live2D Cubism, with full end to end moc3 support from v3 to v5.3",
+  "fetched": "2026-12-28",
+  "homepage": "https://ayatsuri-2d.org",
+  "host_licence": "GPL-3.0",
+  "language": "Rust",
+  "last_commit": "2026-12-25",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 4,
+  "release": {
+   "date": "2026-12-21",
+   "tag": "v0.6.6"
+  },
+  "repo": "Ayatsuri2D/ayatsuri_2d",
+  "stars": 52,
+  "tree_truncated": false,
+  "url": "https://github.com/Ayatsuri2D/ayatsuri_2d"
  },
  "azerothcore": {
   "archived": false,
@@ -7190,6 +7277,35 @@
   "stars": 358,
   "tree_truncated": false,
   "url": "https://github.com/eclipse-capella/capella"
+ },
+ "capod": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 750,
+  "created": "2022-01-20",
+  "description": "A companion app for AirPods on Android.",
+  "fetched": "2026-12-28",
+  "homepage": "https://play.google.com/store/apps/details?id=eu.darken.capod",
+  "host_licence": "GPL-3.0",
+  "language": "Kotlin",
+  "last_commit": "2026-12-20",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 15,
+  "release": {
+   "date": "2026-12-11",
+   "tag": "v5.8.0-rc1"
+  },
+  "repo": "d4rken-org/capod",
+  "stars": 1288,
+  "tree_truncated": false,
+  "url": "https://github.com/d4rken-org/capod"
  },
  "captable": {
   "archived": true,
@@ -11580,6 +11696,35 @@
   "tree_truncated": false,
   "url": "https://github.com/DesignWeaver3D/Detessellate"
  },
+ "detour": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 339,
+  "created": "2026-10-23",
+  "description": "Open-source SSH client and Termius alternative for desktop and mobile (iOS, Android beta). Sync hosts and credentials through Git or shared folders, end-to-end encrypted for you or your team. Includes SFTP and a desktop MCP server.",
+  "fetched": "2026-12-28",
+  "homepage": "https://detourssh.com",
+  "host_licence": "AGPL-3.0",
+  "language": "Rust",
+  "last_commit": "2026-12-13",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 2,
+  "release": {
+   "date": "2026-12-13",
+   "tag": "v0.7.3"
+  },
+  "repo": "INotSleep/Detour",
+  "stars": 120,
+  "tree_truncated": false,
+  "url": "https://github.com/INotSleep/Detour"
+ },
  "dev-browser": {
   "archived": false,
   "branch": null,
@@ -14510,6 +14655,35 @@
   "stars": 14,
   "tree_truncated": false,
   "url": "https://github.com/espocrm/ext-mcp"
+ },
+ "espuino": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 334,
+  "created": "2020-01-31",
+  "description": "RFID-controlled musicplayer powered by ESP32",
+  "fetched": "2026-12-28",
+  "homepage": "https://forum.espuino.de",
+  "host_licence": "GPL-3.0",
+  "language": "C++",
+  "last_commit": "2026-11-29",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 49,
+  "release": {
+   "date": "2026-11-29",
+   "tag": "v3.3"
+  },
+  "repo": "biologist79/ESPuino",
+  "stars": 455,
+  "tree_truncated": false,
+  "url": "https://github.com/biologist79/ESPuino"
  },
  "etterna": {
   "archived": false,
@@ -21315,6 +21489,35 @@
   "tree_truncated": false,
   "url": "https://github.com/goharbor/harbor"
  },
+ "harly": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 1580,
+  "created": "2026-05-22",
+  "description": "Open-source, self-hosted Applicant Tracking System (ATS) — an alternative to Ashby, Greenhouse, and Workable.",
+  "fetched": "2026-12-28",
+  "homepage": "https://harly.dev",
+  "host_licence": "MIT",
+  "language": "TypeScript",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 6,
+  "release": {
+   "date": "2026-12-28",
+   "tag": "v0.6.5"
+  },
+  "repo": "Vytral/harly",
+  "stars": 30,
+  "tree_truncated": false,
+  "url": "https://github.com/Vytral/harly"
+ },
  "harness-designer": {
   "archived": false,
   "branch": null,
@@ -27635,6 +27838,35 @@
   "tree_truncated": false,
   "url": "https://github.com/LibrePlan/libreplan"
  },
+ "librepods": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 165,
+  "created": "2024-09-26",
+  "description": "AirPods liberated from Apple's ecosystem.",
+  "fetched": "2026-12-28",
+  "homepage": null,
+  "host_licence": "GPL-3.0",
+  "language": "Kotlin",
+  "last_commit": "2026-10-16",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 56,
+  "release": {
+   "date": "2026-10-16",
+   "tag": "v1.0.4"
+  },
+  "repo": "librepods-org/librepods",
+  "stars": 31470,
+  "tree_truncated": false,
+  "url": "https://github.com/librepods-org/librepods"
+ },
  "libresign": {
   "archived": false,
   "branch": null,
@@ -29647,6 +29879,35 @@
   "tree_truncated": false,
   "url": "https://github.com/RTimothyEdwards/magic"
  },
+ "magicmirror": {
+  "archived": false,
+  "branch": "develop",
+  "commits_year": 100,
+  "created": "2014-02-19",
+  "description": "MagicMirror² is an open source modular smart mirror platform. With a growing list of installable modules, the MagicMirror² allows you to convert your hallway or bathroom mirror into your personal assistant.",
+  "fetched": "2026-12-28",
+  "homepage": "https://magicmirror.builders",
+  "host_licence": "MIT",
+  "language": "JavaScript",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE.md"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": {
+   "date": "2026-10-01",
+   "tag": "v2.38.0"
+  },
+  "repo": "MagicMirrorOrg/MagicMirror",
+  "stars": 24335,
+  "tree_truncated": false,
+  "url": "https://github.com/MagicMirrorOrg/MagicMirror"
+ },
  "magistrala": {
   "archived": false,
   "branch": null,
@@ -31234,6 +31495,35 @@
   "stars": 33727,
   "tree_truncated": false,
   "url": "https://github.com/Zackriya-Solutions/meetily"
+ },
+ "meeting-transcriber": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 2894,
+  "created": "2026-03-08",
+  "description": "On-device meeting transcriber for macOS — auto-records Teams/Zoom/Webex, transcribes & separates speakers locally. No cloud. Open-source alternative to Otter/Granola/Fireflies.",
+  "fetched": "2026-12-28",
+  "homepage": "https://meetingtranscriber.app",
+  "host_licence": "MIT",
+  "language": "Swift",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 31,
+  "release": {
+   "date": "2026-12-18",
+   "tag": "v0.11.0"
+  },
+  "repo": "pasrom/meeting-transcriber",
+  "stars": 301,
+  "tree_truncated": false,
+  "url": "https://github.com/pasrom/meeting-transcriber"
  },
  "meilisearch": {
   "archived": false,
@@ -35696,6 +35986,35 @@
   "tree_truncated": false,
   "url": "https://github.com/nuxeo/nuxeo"
  },
+ "nuzky": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 1478,
+  "created": "2026-10-06",
+  "description": "Free, open source video editor for Reels, TikTok and Shorts. A CapCut alternative for Mac, Windows and Linux with local Whisper captions and AI agents over MCP.",
+  "fetched": "2026-12-28",
+  "homepage": "https://nuzky.app",
+  "host_licence": "GPL-3.0",
+  "language": "Rust",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 3,
+  "release": {
+   "date": "2026-12-25",
+   "tag": "v0.1.22-alpha"
+  },
+  "repo": "nuzkyapp/nuzky",
+  "stars": 49,
+  "tree_truncated": false,
+  "url": "https://github.com/nuzkyapp/nuzky"
+ },
  "nvda": {
   "archived": false,
   "branch": null,
@@ -38203,6 +38522,35 @@
   "stars": 9849,
   "tree_truncated": false,
   "url": "https://github.com/openbao/openbao"
+ },
+ "openbar": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 878,
+  "created": "2026-10-26",
+  "description": "OpenBar — The best open-source native TradingView alternative for Windows & macOS. Built with Go + MyGo (no Electron, login, or API key): crypto, CME futures, forex & stocks, Pine Script v5/v6, 41 layouts, price alerts & bar replay.",
+  "fetched": "2026-12-28",
+  "homepage": "https://margbug01.github.io/OpenBar/",
+  "host_licence": "MIT",
+  "language": "Go",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 22,
+  "release": {
+   "date": "2026-12-28",
+   "tag": "v0.20.11"
+  },
+  "repo": "margbug01/OpenBar",
+  "stars": 1129,
+  "tree_truncated": false,
+  "url": "https://github.com/margbug01/OpenBar"
  },
  "openbb": {
   "archived": false,
@@ -43715,6 +44063,35 @@
   "tree_truncated": false,
   "url": "https://github.com/overte-org/overte"
  },
+ "owlluna": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 256,
+  "created": "2024-06-08",
+  "description": "Free, open-source handwritten notes for iPad, built with PencilKit and SwiftUI. A Notability/GoodNotes alternative with no subscriptions, ads or tracking.",
+  "fetched": "2026-12-28",
+  "homepage": "https://owaisazmal.github.io/OwlLuna/",
+  "host_licence": "MIT",
+  "language": "Swift",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 2,
+  "release": {
+   "date": "2026-12-22",
+   "tag": "v1.0.0"
+  },
+  "repo": "owaisazmal/OwlLuna",
+  "stars": 82,
+  "tree_truncated": false,
+  "url": "https://github.com/owaisazmal/OwlLuna"
+ },
  "owncast": {
   "archived": false,
   "branch": null,
@@ -44912,6 +45289,35 @@
   "stars": 307,
   "tree_truncated": false,
   "url": "https://github.com/OpenPHDGuiding/phd2"
+ },
+ "phoniebox": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 30,
+  "created": "2017-02-02",
+  "description": "A Raspberry Pi jukebox, playing local music, podcasts, web radio and streams triggered by RFID cards, web app or home automation. All plug and play via USB. GPIO scripts available.",
+  "fetched": "2026-12-28",
+  "homepage": "http://phoniebox.de",
+  "host_licence": "MIT",
+  "language": "PHP",
+  "last_commit": "2026-11-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": {
+   "date": "2026-02-23",
+   "tag": "v2.9.0"
+  },
+  "repo": "MiczFlor/RPi-Jukebox-RFID",
+  "stars": 1856,
+  "tree_truncated": false,
+  "url": "https://github.com/MiczFlor/RPi-Jukebox-RFID"
  },
  "phosh": {
   "archived": false,
@@ -49077,6 +49483,40 @@
   "stars": 11725,
   "tree_truncated": false,
   "url": "https://github.com/CyberTimon/RapidRAW"
+ },
+ "rare": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 192,
+  "created": "2020-11-06",
+  "description": "Rare is an open source alternative for Epic Games Launcher, using Legendary.",
+  "fetched": "2026-12-28",
+  "homepage": "https://raredevs.github.io/Rare/",
+  "host_licence": "GPL-3.0",
+  "language": "Python",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   },
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE.rtf"
+   }
+  ],
+  "paid_licences": [],
+  "people": 28,
+  "release": {
+   "date": "2026-12-28",
+   "tag": "1.12.0.247"
+  },
+  "repo": "RareDevs/Rare",
+  "stars": 943,
+  "tree_truncated": false,
+  "url": "https://github.com/RareDevs/Rare"
  },
  "ratgdo": {
   "archived": false,
@@ -53465,6 +53905,35 @@
   "tree_truncated": false,
   "url": "https://github.com/pchev/skychart"
  },
+ "skylite-ux": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 197,
+  "created": "2025-03-31",
+  "description": "Life, Organized.",
+  "fetched": "2026-12-28",
+  "homepage": "https://wetzel402.github.io/Skylite-UX/",
+  "host_licence": "AGPL-3.0",
+  "language": "TypeScript",
+  "last_commit": "2026-12-15",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE.md"
+   }
+  ],
+  "paid_licences": [],
+  "people": 3,
+  "release": {
+   "date": "2026-12-08",
+   "tag": "2026.12.0"
+  },
+  "repo": "Wetzel402/Skylite-UX",
+  "stars": 108,
+  "tree_truncated": false,
+  "url": "https://github.com/Wetzel402/Skylite-UX"
+ },
  "skypilot": {
   "archived": false,
   "branch": null,
@@ -54820,6 +55289,35 @@
   "stars": 192,
   "tree_truncated": false,
   "url": "https://github.com/StardustXR/server"
+ },
+ "starquix": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 327,
+  "created": "2026-11-18",
+  "description": "Visual editor for Astro websites and agentic harness. Design by hand or with Claude Code and Codex, in the same Astro + Tailwind files. Free, open source, an alternative to Webflow and Framer.",
+  "fetched": "2026-12-28",
+  "homepage": "https://starquix.app",
+  "host_licence": "MIT",
+  "language": "TypeScript",
+  "last_commit": "2026-12-25",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 2,
+  "release": {
+   "date": "2026-12-01",
+   "tag": "v0.3.0"
+  },
+  "repo": "Mayhopar/Starquix",
+  "stars": 77,
+  "tree_truncated": false,
+  "url": "https://github.com/Mayhopar/Starquix"
  },
  "starwright": {
   "archived": false,
@@ -56952,6 +57450,35 @@
   "tree_truncated": false,
   "url": "https://github.com/teableio/teable"
  },
+ "teddycloud": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 305,
+  "created": "2023-01-06",
+  "description": "teddyCloud is an open source server replacement for the Boxine Cloud",
+  "fetched": "2026-12-28",
+  "homepage": "https://toniebox-reverse-engineering.github.io/docs/tools/teddycloud/",
+  "host_licence": "GPL-2.0",
+  "language": "C",
+  "last_commit": "2026-11-02",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-2.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 38,
+  "release": {
+   "date": "2026-11-02",
+   "tag": "tc_v0.7.1"
+  },
+  "repo": "toniebox-reverse-engineering/teddycloud",
+  "stars": 1180,
+  "tree_truncated": false,
+  "url": "https://github.com/toniebox-reverse-engineering/teddycloud"
+ },
  "telegram-mcp": {
   "archived": false,
   "branch": null,
@@ -57646,6 +58173,35 @@
   "stars": 4177,
   "tree_truncated": false,
   "url": "https://github.com/tolgee/tolgee-platform"
+ },
+ "tonuino": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 144,
+  "created": "2022-10-13",
+  "description": "The new, \"official\" TonUINO Firmware. TonUINO is an Arduino based music player supporting RFID and arcade buttons as it's UI",
+  "fetched": "2026-12-28",
+  "homepage": null,
+  "host_licence": "GPL-3.0",
+  "language": "C++",
+  "last_commit": "2026-12-14",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 11,
+  "release": {
+   "date": "2026-12-14",
+   "tag": "V3.4.0_2026.12.14"
+  },
+  "repo": "tonuino/TonUINO-TNG",
+  "stars": 224,
+  "tree_truncated": false,
+  "url": "https://github.com/tonuino/TonUINO-TNG"
  },
  "toolhive": {
   "archived": false,
@@ -60818,6 +61374,35 @@
   "tree_truncated": false,
   "url": "https://github.com/VoronDesign/Voron-Trident"
  },
+ "vorssaint": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 2530,
+  "created": "2026-06-12",
+  "description": "Free and open-source macOS menu bar toolkit.",
+  "fetched": "2026-12-28",
+  "homepage": "https://vorssaint.com",
+  "host_licence": "GPL-3.0",
+  "language": "Swift",
+  "last_commit": "2026-12-21",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": {
+   "date": "2026-12-21",
+   "tag": "v3.4.7"
+  },
+  "repo": "vorssaint/vorssaint-utils",
+  "stars": 40349,
+  "tree_truncated": false,
+  "url": "https://github.com/vorssaint/vorssaint-utils"
+ },
  "votingworks": {
   "archived": false,
   "branch": null,
@@ -62435,6 +63020,35 @@
   "stars": 593,
   "tree_truncated": false,
   "url": "https://github.com/codergautam/worldguessr"
+ },
+ "wox": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 3111,
+  "created": "2013-12-19",
+  "description": "A cross-platform launcher that simply works",
+  "fetched": "2026-12-28",
+  "homepage": "https://woxlauncher.com",
+  "host_licence": "GPL-3.0",
+  "language": "Go",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": {
+   "date": "2026-12-23",
+   "tag": "v2.5.4"
+  },
+  "repo": "Wox-launcher/Wox",
+  "stars": 27874,
+  "tree_truncated": false,
+  "url": "https://github.com/Wox-launcher/Wox"
  },
  "writefreely": {
   "archived": false,

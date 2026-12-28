@@ -272,24 +272,25 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** | 21 | 4 | 2 | [Meshwright Studio](https://github.com/GeekatplayStudio/Meshwright) (new) | Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step. |
 | **Adobe Illustrator** | 20 | 5 | 3 | [VectorCraft](https://github.com/storytold/vectorcraft) (new) | Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine. ([source](https://inkscape.org/learn/faq/)) |
 | **Adobe Substance 3D Painter** | 17 | 4 | 3 | [TextureCraft](https://github.com/storytold/texturecraft) (new) | TextureCraft works most like Painter and is a few months old. ArmorPaint has been around for years. |
-| **Otter and Fireflies** | 16 | 4 | 2 | [Meetily](https://github.com/Zackriya-Solutions/meetily) | Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid. ([source](https://github.com/Zackriya-Solutions/meetily/issues/226)) |
+| **Otter and Fireflies** | 16 | 4 | 2 | [Meetily](https://github.com/Zackriya-Solutions/meetily) | Yogurt and Meeting Transcriber show who said what. Both are less than a year old, and Meeting Transcriber is for the Mac only. Meetily shows it only in its paid edition. Anarlog, formerly Hyprnote, shows it as well, and keeps some other features paid. ([source](https://github.com/Zackriya-Solutions/meetily#meetily-pro)) |
 | **Logitech Options+** | 16 | 4 | 2 | [OpenLogi](https://github.com/AprilNEA/OpenLogi) (new) | OpenLogi and Mouser are both less than a year old, and OpenLogi says it may still change a lot. Solaar is older and for Linux. |
-| **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF edits the text in a PDF but has no Mac version. PdfCraft has one and calls itself alpha. |
+| **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF and Inkvolt edit the text in a PDF. KillerPDF has no Mac version. Inkvolt has one, and is a few months old. |
 | **Canva Pro** | 15 | 5 | 3 | [Canvix](https://github.com/mir-ashiq/canvix) (new) | Three young projects do this. None has the template library people pay Canva for. |
 | **Adobe Premiere Pro** | 15 | 5 | 4 | [FilmCraft](https://github.com/storytold/filmcraft) (new) | Colour deeper than 8 bits, and playback on the graphics card throughout, are still on Kdenlive's plan. ([source](https://kdenlive.org/roadmap/)) |
-| **CapCut Pro** | 12 | 4 | 3 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) | OpenReel does captions and recording. OpenCut is being rewritten. Phone apps are missing. |
+| **CapCut Pro** | 12 | 4 | 3 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) | OpenReel does captions and recording. AbsentMotion is an app for Android and computers. On an iPhone you have to install it from a file, because it isn't in the App Store. OpenCut is being rewritten. |
 | **Square and Lightspeed** | 12 | 4 | 3 | [Open Source POS](https://github.com/opensourcepos/opensourcepos) | Open Source Point of Sale isn't connected to card machines. You type in that a card was used. ([source](https://github.com/opensourcepos/opensourcepos/issues/4456)) |
 | **JFrog Artifactory** | 12 | 4 | 3 | [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) (new) |  |
-| **Webflow** | 12 | 4 | 3 | [Instatic](https://github.com/CoreBunch/Instatic) (new) | Instatic is open and is from this year. Webstudio is older, and its animation engine is under a closed licence. ([source](https://github.com/webstudio-is/webstudio/blob/main/packages/sdk-components-animation/LICENSE)) |
+| **Webflow** | 12 | 4 | 3 | [Instatic](https://github.com/CoreBunch/Instatic) (new) | Instatic and Starquix are open and are from this year. Webstudio is older, and its animation engine is under a closed licence. ([source](https://github.com/webstudio-is/webstudio/blob/main/packages/sdk-components-animation/LICENSE)) |
 | **Grammarly** | 12 | 4 | 3 | [GemType](https://github.com/riponcm/GemType) (new) | GemType works everywhere you type and sends the text to Google. Meboki keeps it on your Mac. |
 | **Outreach and Apollo** | 12 | 4 | 3 | [Sellbird](https://github.com/ethanplusai/sellbird) (new) | Sellbird finds leads and writes to them. It is less than a year old. The contact data still comes from a provider. |
-| **HP Smart and other printer apps** | 12 | 4 | 3 | [Inkvolt](https://github.com/gabandres/inkvolt) (new) | Inkvolt shows ink, scans and copies with any brand, on Windows. It is months old. |
+| **HP Smart and other printer apps** | 12 | 4 | 3 | [Inkvolt](https://github.com/gabandres/inkvolt) (new) | Inkvolt shows ink, scans and copies with most brands, on Windows and Mac. It is a few months old. |
 | **Plex and Tulip** | 12 | 4 | 3 | [OpenMES](https://github.com/Mes-Open/OpenMes) (new) | Carbon runs planning, the shop floor and quality, with some paid parts. OpenMES is open throughout and new. |
 | **ServiceTitan and Jobber** | 12 | 4 | 3 | [OpenFieldService](https://github.com/clawnify/OpenFieldService) (new) | Three young projects aim at all of it. |
 | **Meshy, Tripo and Rodin** | 12 | 3 | 2 | [Modly](https://github.com/lightningpixel/modly) (new) | Runs on your own graphics card. Each model has its own licence. |
 | **Camtasia** | 12 | 3 | 2 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) |  |
+| **Apple AirPods** | 12 | 3 | 2 | [LibrePods](https://github.com/librepods-org/librepods) | LibrePods gives an Android phone or a Linux computer most of what an iPhone does with them. Many Android phones need root access for it. CAPod does less and needs none. ([source](https://github.com/librepods-org/librepods/blob/main/android/README.md)) |
 | **HoneyBook and Dubsado** | 12 | 3 | 2 | [Clientra](https://github.com/redmonkin/core-client-hub) (new) | Clientra joins clients, contracts and invoices, and is less than a year old. |
-| **Greenhouse and Lever** | 12 | 3 | 2 | [OpenATS](https://github.com/chamals3n4/OpenATS) (new) | OpenATS covers the whole hiring flow. It is a small project under a year old. |
+| **Greenhouse and Lever** | 12 | 3 | 2 | [OpenATS](https://github.com/chamals3n4/OpenATS) (new) | OpenATS covers the whole hiring flow. It is a small project under a year old. Harly is a public beta. |
 | **Vuforia and Wikitude** | 12 | 3 | 2 | [8th Wall](https://github.com/8thwall/8thwall) (new) |  |
 | **OpenTable and Resy** | 12 | 3 | 2 | [OpenResto](https://github.com/karanshukla/openresto) (new) | OpenResto takes the booking. Diners still find restaurants through the big sites. |
 | **Disk Drill and EaseUS Data Recovery** | 12 | 3 | 2 | [RecovMe](https://github.com/trevnedai/recovme) (new) | Both show what they found and let you save it. They are months old. |
@@ -311,12 +312,11 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **SketchUp Pro** | 9 | 3 | 3 | [IngeTrazo](https://github.com/ingelibre/ingetrazo) (new) | IngeTrazo opens SketchUp files. It is a few months old. |
 | **Elicit and Consensus** | 9 | 3 | 3 | [Qurious](https://github.com/QuriousAI/qurious) | PaperQA2 and STORM answer from papers you give them or from the web. |
 | **Ironclad** | 9 | 3 | 3 | [draftLegal](https://github.com/AniketTati/draft-legal) (new) |  |
-| **Goodnotes** | 9 | 3 | 3 | [Saber](https://github.com/saber-notes/saber) | Saber can't read your handwriting, so you can't search your notes. ([source](https://github.com/saber-notes/saber/issues/711)) |
 | **Simply Piano and Yousician** | 9 | 3 | 3 | [Orfeo](https://github.com/Squarebow/Orfeo) (new) |  |
 | **OpenAI Skydive** | 9 | 3 | 3 | [DeskDive](https://github.com/lymvista/DeskDive) (new) | The app is open. The model you connect may not be. |
 | **Razer Synapse and Corsair iCUE** | 9 | 3 | 3 | [Secretarybird](https://github.com/infinityInfinite/secbird) (new) | Two new projects set buttons, macros and lights on Razer devices. For Corsair, buttons and macros work on Linux only. |
 | **Mindbody and Fresha** | 9 | 3 | 3 | [Openfront Gym](https://github.com/openshiporg/openfront-gym) | Several young projects aim at all of it, for gyms, studios and salons. |
-| **TradingView** | 9 | 3 | 3 | [DegenView](https://github.com/degenview/degenview) (new) | DegenView runs Pine Script on your own computer. It is a few months old. |
+| **TradingView** | 9 | 3 | 3 | [OpenBar](https://github.com/margbug01/OpenBar) (new) | DegenView and OpenBar run Pine Script on your own computer. Both are a few months old. In OpenBar, futures and some stock prices come 10 to 30 minutes late. |
 | **TI-84 and Casio graphing calculators** | 9 | 3 | 3 | [NeoCalculator](https://github.com/El-EnderJ/NeoCalculator) (new) | NumWorks shows its code and keeps all rights to it. NeoCalculator is a new one you build. |
 | **Descript** | 9 | 3 | 3 | [TalkCut](https://github.com/iamspyder/talkcut) (quiet, new) | TalkCut is months old. Rescript forbids business use. |
 | **Bluebeam Revu** | 9 | 3 | 3 | [Open PDF Studio](https://github.com/OpenAEC-Foundation/open-pdf-studio) (new) |  |
@@ -342,7 +342,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Photo Mechanic and Aftershoot** | 8 | 2 | 2 | [Facet](https://github.com/ncoevoet/facet) (new) |  |
 | **Jackbox Party Pack** | 8 | 2 | 2 | [OpenPartyGames](https://github.com/asaf-shitrit/openpartygames) (new) | Both are new and have only a few games. |
 | **Duolingo Max** | 6 | 3 | 4 | [FreeLingo](https://github.com/artcc/freelingo) (new) | FreeLingo writes its lessons with AI. Nobody has checked how well they teach. |
-| **ZBrush** | 6 | 3 | 4 | [OxyBrush](https://github.com/crisprintsstuff/OxyBrush) (new) | Very dense models and automatic retopology are behind. |
+| **ZBrush** | 6 | 3 | 4 | [OxyBrush](https://github.com/crisprintsstuff/OxyBrush) (new) | OxyBrush opens ZBrush's own files. Its automatic retopology is unfinished, and adding detail as you sculpt slows down at about a million triangles. ([source](https://github.com/crisprintsstuff/OxyBrush/blob/main/docs/ROADMAP.md)) |
 | **Perforce Helix Core** | 6 | 3 | 4 | [Lore](https://github.com/EpicGames/lore) (new) | Lore comes from Epic Games and is a few months old. |
 | **Discord Nitro** | 6 | 3 | 4 | [Fluxer](https://github.com/fluxerapp/fluxer) (new) |  |
 | **Procreate** | 6 | 3 | 4 | [Capy Canvas](https://github.com/capyatelier/capycanvas) (new) | Capy Canvas runs on the iPad and is a few months old. |
@@ -361,7 +361,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **CorelDRAW** | 6 | 2 | 3 | [Inkscape](https://gitlab.com/inkscape/inkscape) | Inkscape can't export in CMYK, the colours print shops use. ([source](https://inkscape.org/learn/faq/)) |
 | **Cricut Design Space and Silhouette Studio** | 6 | 2 | 3 | [StencilCraft](https://github.com/storytold/stencilcraft) (new) |  |
 | **Tabletop Simulator** | 6 | 2 | 3 | [Tabletop Club](https://github.com/drwhut/tabletop-club) |  |
-| **Live2D Cubism** | 6 | 2 | 3 | [Umamo](https://github.com/umamoorg/umamo) (new) | Umamo works with Live2D files. The young ones are busy, and Inochi Creator has paused. |
+| **Live2D Cubism** | 6 | 2 | 3 | [Ayatsuri2D](https://github.com/Ayatsuri2D/ayatsuri_2d) (new) | Ayatsuri2D opens Live2D files and exports models for VTube Studio. It is a few months old. Umamo works with Live2D files too, and Inochi Creator has paused. ([source](https://github.com/Ayatsuri2D/ayatsuri_2d)) |
 | **PlanSwift and Xactimate** | 6 | 2 | 3 | [OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff) (new) |  |
 | **OBDeleven and VCDS** | 6 | 2 | 3 | [Caruspex](https://github.com/SenseiIssei/Caruspex) (new) | Caruspex says it covers every brand. It is a few months old. |
 | **TeamSnap and SportsEngine** | 6 | 2 | 3 | [OpenSport](https://github.com/TheRealPress1/opensport) (new) | OpenSport is from this year and holds one team per installation. |

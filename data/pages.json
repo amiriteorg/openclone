@@ -154,7 +154,7 @@
   "status": 200
  },
  "https://ansys.synopsys.com/products/optics/ansys-zemax-opticstudio": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-28",
   "ending": [],
   "final": "https://ansys.synopsys.com/products/optics/ansys-zemax-opticstudio",
   "named": true,
@@ -665,6 +665,13 @@
   "named": false,
   "status": 200
  },
+ "https://dakboard.com/site": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://dakboard.com/site",
+  "named": true,
+  "status": 200
+ },
  "https://dayoneapp.com/": {
   "checked": "2026-12-28",
   "ending": [],
@@ -673,7 +680,7 @@
   "status": 200
  },
  "https://dbdiagram.io/home": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-28",
   "ending": [],
   "final": "https://dbdiagram.io/home",
   "named": true,
@@ -1390,13 +1397,6 @@
   "named": false,
   "status": 200
  },
- "https://github.com/Zackriya-Solutions/meetily/issues/226": {
-  "checked": "2026-12-25",
-  "ending": [],
-  "final": "https://github.com/Zackriya-Solutions/meetily/issues/226",
-  "named": false,
-  "status": 200
- },
  "https://github.com/airgradienthq/arduino/blob/master/LICENSE": {
   "checked": "2026-12-25",
   "ending": [],
@@ -1870,13 +1870,6 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://github.com/ros2/rclcpp/blob/rolling/LICENSE",
-  "named": false,
-  "status": 200
- },
- "https://github.com/saber-notes/saber/issues/711": {
-  "checked": "2026-12-26",
-  "ending": [],
-  "final": "https://github.com/saber-notes/saber/issues/711",
   "named": false,
   "status": 200
  },
@@ -2873,6 +2866,13 @@
   "named": true,
   "status": 200
  },
+ "https://myskylight.com/products/skylight-calendar/": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://myskylight.com/products/skylight-calendar/",
+  "named": true,
+  "status": 200
+ },
  "https://nationbuilder.com/": {
   "checked": "2026-12-26",
   "ending": [],
@@ -3138,6 +3138,13 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://playfab.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://plex.rockwellautomation.com/en-us.html": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://plex.rockwellautomation.com/en-us.html",
   "named": true,
   "status": 200
  },
@@ -3979,6 +3986,13 @@
   "named": true,
   "status": 200
  },
+ "https://tonies.com/": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://tonies.com/en-eu/",
+  "named": true,
+  "status": 200
+ },
  "https://trakt.tv/": {
   "checked": "2026-12-28",
   "ending": [],
@@ -4001,7 +4015,7 @@
   "status": 200
  },
  "https://tulip.co/": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-28",
   "ending": [],
   "final": "https://tulip.co/",
   "named": true,
@@ -4068,6 +4082,13 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://us.tobiidynavox.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://us.yotoplay.com/": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://us.yotoplay.com/",
   "named": true,
   "status": 200
  },
@@ -4700,6 +4721,13 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://www.appfolio.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.apple.com/airpods/": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://www.apple.com/airpods/",
   "named": true,
   "status": 200
  },
@@ -7243,24 +7271,24 @@
   "named": true,
   "status": 200
  },
- "https://www.keysight.com/us/en/products/network-test/network-modeling.html": {
-  "checked": "2026-12-27",
+ "https://www.keysight.com/us/en/products/design-engineering-software/electronic-design-automation/advanced-design-system-ads.html": {
+  "checked": "2026-12-28",
   "ending": [],
-  "final": "https://www.keysight.com/us/en/products/network-test/network-modeling.html",
+  "final": "https://www.keysight.com/us/en/products/design-engineering-software/electronic-design-automation/advanced-design-system-ads.html",
   "named": false,
   "status": 403
  },
- "https://www.keysight.com/us/en/products/software/optical-solutions-software/optical-design-solutions/codev.html": {
-  "checked": "2026-12-27",
+ "https://www.keysight.com/us/en/products/design-engineering-software/optical-design-engineering/optical-design-software-code-v.html": {
+  "checked": "2026-12-28",
   "ending": [],
-  "final": "https://www.keysight.com/us/en/products/software/optical-solutions-software/optical-design-solutions/codev.html",
+  "final": "https://www.keysight.com/us/en/products/design-engineering-software/optical-design-engineering/optical-design-software-code-v.html",
   "named": false,
   "status": 403
  },
- "https://www.keysight.com/us/en/products/software/pathwave-design-software/pathwave-advanced-design-system.html": {
-  "checked": "2026-12-27",
+ "https://www.keysight.com/us/en/products/security-attack-emulation/security-attack-emulation-software/cyber-security.html": {
+  "checked": "2026-12-28",
   "ending": [],
-  "final": "https://www.keysight.com/us/en/products/software/pathwave-design-software/pathwave-advanced-design-system.html",
+  "final": "https://www.keysight.com/us/en/products/security-attack-emulation/security-attack-emulation-software/cyber-security.html",
   "named": false,
   "status": 403
  },
@@ -8636,13 +8664,6 @@
   "named": true,
   "status": 200
  },
- "https://www.plex.com/": {
-  "checked": "2026-12-27",
-  "ending": [],
-  "final": "https://www.plex.com/",
-  "named": false,
-  "status": "SSLCertVerificationError"
- },
  "https://www.plex.tv/plex-pass/": {
   "checked": "2026-12-27",
   "ending": [],
@@ -8790,10 +8811,10 @@
   "named": true,
   "status": 200
  },
- "https://www.quest.com/erwin/": {
-  "checked": "2026-12-27",
+ "https://www.quest.com/products/erwin-data-modeler": {
+  "checked": "2026-12-28",
   "ending": [],
-  "final": "https://www.quest.com/erwin/",
+  "final": "https://www.quest.com/products/erwin-data-modeler",
   "named": false,
   "status": 202
  },
