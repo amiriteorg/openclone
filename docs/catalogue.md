@@ -2,11 +2,11 @@
 
 # Paid tools and their open alternatives
 
-949 paid tools, checked against 1981 open projects.
+950 paid tools, checked against 1985 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
-| Exists | 585 | An open project does the job and is at least a year old |
+| Exists | 586 | An open project does the job and is at least a year old |
 | Exists, falls short | 16 | An open project covers the job, but something people pay for is missing or worse |
 | New, unproven | 116 | An open project does the job or aims to, but is new or unfinished |
 | Exists, short of people | 20 | An open project does the job, but almost nobody works on it |
@@ -313,7 +313,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **WideOrbit and other radio station software** | Exists | [AzuraCast](https://github.com/AzuraCast/AzuraCast) | AGPL-3.0 | Web browser | [LibreTime](https://github.com/libretime/libretime), [Rivendell](https://github.com/ElvishArtisan/rivendell) |  |
 | **LALAL.AI and Moises** | Exists | [StemRoller](https://github.com/stemrollerapp/stemroller) | MIT | Mac, Windows | [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) (quiet), [Demucs](https://github.com/adefossez/demucs) (quiet) |  |
 | **Max/MSP** | Exists | [plugdata](https://github.com/plugdata-team/plugdata) | GPL-3.0 | Mac, Windows, Linux, iOS | [Pure Data](https://github.com/pure-data/pure-data), [SuperCollider](https://github.com/supercollider/supercollider) |  |
-| **Bandcamp and SoundCloud** | Exists | [Mirlo](https://github.com/funmusicplace/mirlo) | AGPL-3.0 | Web browser |  |  |
+| **Bandcamp and SoundCloud** | Exists | [Mirlo](https://github.com/funmusicplace/mirlo) | AGPL-3.0 | Web browser | [Faircamp](https://codeberg.org/simonrepp/faircamp) |  |
 
 ## Developer tools
 
@@ -739,7 +739,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Instagram** | Exists | [Pixelfed](https://github.com/pixelfed/pixelfed) | AGPL-3.0 | iOS, Android, Web browser |  | The software does the job. Fewer people are there. |
 | **Snapchat** | Exists | [twonly](https://github.com/twonlyapp/twonly-app) | AGPL-3.0 | iOS, Android |  |  |
 | **X and Threads** | Exists | [Mastodon](https://github.com/mastodon/mastodon) | AGPL-3.0 | iOS, Android, Web browser | [Bluesky](https://github.com/bluesky-social/social-app), [Misskey](https://github.com/misskey-dev/misskey) |  |
-| **Reddit** | Exists | [Lemmy](https://github.com/LemmyNet/lemmy) | AGPL-3.0 | Web browser | [Mbin](https://github.com/MbinOrg/mbin) |  |
+| **Reddit** | Exists | [Lemmy](https://github.com/LemmyNet/lemmy) | AGPL-3.0 | Web browser | [Mbin](https://github.com/MbinOrg/mbin), [PieFed](https://codeberg.org/rimu/pyfedi) |  |
 | **TikTok** | Exists | [Loops](https://github.com/joinloops/loops-server) | AGPL-3.0 | iOS, Android, Web browser |  | The software does the job. Fewer people are there. |
 | **YouTube Premium** | Exists | [NewPipe](https://github.com/TeamNewPipe/NewPipe) | GPL-3.0 | Android | [Invidious](https://github.com/iv-org/invidious), [FreeTube](https://github.com/FreeTubeApp/FreeTube), [LibreTube](https://github.com/libre-tube/LibreTube), [Yattee](https://github.com/yattee/yattee), [PeerTube](https://github.com/Chocobozzz/PeerTube), [Tube Archivist](https://github.com/tubearchivist/tubearchivist) | Most of these play YouTube's own videos. PeerTube is a place for your own. |
 | **Spotify and Apple Music** | Missing: partly covered | [Navidrome](https://github.com/navidrome/navidrome) | GPL-3.0 | Web browser | [Jellyfin](https://github.com/jellyfin/jellyfin), [Spotube](https://github.com/team-spotube/spotube), [Nuclear](https://github.com/nukeop/nuclear), [Koel](https://github.com/koel/koel), [Feishin](https://github.com/jeffvli/feishin), [Finamp](https://github.com/finamp-app/finamp) | The music is the gap, and that takes contracts, not code. These play your own files or what is free online. |
@@ -747,9 +747,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Letterboxd and Trakt** | Exists | [Yamtrack](https://github.com/FuzzyGrim/Yamtrack) | AGPL-3.0 | Web browser | [NeoDB](https://github.com/neodb-social/neodb), [Movary](https://github.com/leepeuker/movary) |  |
 | **Shazam** | Missing: partly covered | [SongRec](https://github.com/marin-m/SongRec) | GPL-3.0 | Linux | [Audile](https://github.com/AudileTeam/Audile), [SeekTune](https://github.com/cgzirim/seek-tune) (stopped) | SongRec and Audile ask a closed service which song it is. SeekTune only knows songs you give it. An open collection of songs is the gap. |
 | **Pocket Casts and Overcast** | Exists | [Audiobookshelf](https://github.com/audiobookshelf/audiobookshelf) | GPL-3.0 | iOS, Android, Web browser | [AntennaPod](https://github.com/AntennaPod/AntennaPod), [gPodder](https://github.com/gpodder/gpodder) |  |
-| **Google Maps and Waze** | Exists, falls short | [Organic Maps](https://github.com/organicmaps/organicmaps) | Apache-2.0 | iOS, Android | [OsmAnd](https://github.com/osmandapp/OsmAnd) (paid parts), [Headway](https://github.com/headwaymaps/headway) | Live traffic is missing. ([source](https://github.com/organicmaps/organicmaps/issues/1160)) |
+| **Google Maps and Waze** | Exists, falls short | [Organic Maps](https://github.com/organicmaps/organicmaps) | Apache-2.0 | iOS, Android | [CoMaps](https://codeberg.org/comaps/comaps), [OsmAnd](https://github.com/osmandapp/OsmAnd) (paid parts), [Headway](https://github.com/headwaymaps/headway) | Live traffic is missing. ([source](https://github.com/organicmaps/organicmaps/issues/1160)) |
 | **Tinder and Bumble** | Exists, short of people | [Alovoa](https://github.com/Alovoa/alovoa) (quiet) | AGPL-3.0 | Android, Web browser |  | The software does the job. Fewer people are there. |
 | **Airbnb** | Missing: partly covered | [QloApps](https://github.com/Qloapps/QloApps) | OSL-3.0 | Web browser | [Couchers](https://github.com/Couchers-org/couchers), [Trustroots](https://github.com/Trustroots/trustroots), [BeWelcome](https://github.com/BeWelcome/rox) | The first three are for free stays with people, and QloApps is for one hotel. Nothing open found where many owners rent out homes. |
+| **Craigslist and Facebook Marketplace** | Exists | [flohmarkt](https://codeberg.org/flohmarkt/flohmarkt) | AGPL-3.0 | Web browser |  | The software does the job. Fewer people are there. |
 | **Uber and Lyft** | Exists, falls short | [Namma Yatri](https://github.com/nammayatri/nammayatri) | AGPL-3.0 | iOS, Android |  | Its own service runs in cities in India. Anywhere else someone has to run it and find the drivers. ([source](https://github.com/nammayatri/nammayatri)) |
 | **DoorDash and Uber Eats** | Missing: partly covered | [Fleetbase](https://github.com/fleetbase/fleetbase) | AGPL-3.0 | iOS, Android, Web browser | [CoopCycle](https://github.com/coopcycle/coopcycle-web) (not open source), [TastyIgniter](https://github.com/tastyigniter/TastyIgniter) | CoopCycle does it all, but only companies owned by their workers may use it. TastyIgniter takes orders for one restaurant. |
 | **Streaks and Habitify** | Exists | [Habitica](https://github.com/HabitRPG/habitica) | GPL | iOS, Android, Web browser | [Loop Habit Tracker](https://github.com/iSoron/uhabits), [Beaver Habit Tracker](https://github.com/daya0576/beaverhabits) |  |

@@ -215,7 +215,10 @@ def from_gitea(address):
     api = f"https://{host}/api/v1/repos/{path}"
     data = json.loads(get(api))
     branch = data["default_branch"]
-    paths = [i["path"] for i in json.loads(get(f"{api}/contents?ref={branch}")) if i["type"] == "file"]
+    listing = json.loads(get(f"{api}/contents?ref={branch}"))
+    if any(i["path"] == "LICENSES" and i["type"] == "dir" for i in listing):
+        listing += json.loads(get(f"{api}/contents/LICENSES?ref={branch}"))
+    paths = [i["path"] for i in listing if i["type"] == "file"]
     root, paid = read_licences(paths, lambda p: get(f"{api}/raw/{urllib.parse.quote(p)}?ref={branch}"))
     commits = json.loads(get(f"{api}/commits?limit=50&stat=false&verification=false&files=false"))
     dates = [c["commit"]["committer"]["date"][:10] for c in commits]

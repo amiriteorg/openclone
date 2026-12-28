@@ -5771,6 +5771,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.craigslist.org/about/": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://www.craigslist.org/about/",
+  "named": true,
+  "status": 200
+ },
  "https://www.crowdstrike.com/en-us/platform/": {
   "checked": "2026-12-26",
   "ending": [],
@@ -6346,6 +6353,13 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://www.fabfilter.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.facebook.com/marketplace/": {
+  "checked": "2026-12-28",
+  "ending": [],
+  "final": "https://www.facebook.com/marketplace/",
   "named": true,
   "status": 200
  },

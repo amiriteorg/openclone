@@ -52,5 +52,32 @@ class Limits(unittest.TestCase):
         slept.assert_not_called()
 
 
+class Codeberg(unittest.TestCase):
+    def facts(self, files, texts):
+        """What fetch.py works out for a repository with these files and folders."""
+        api = "https://codeberg.org/api/v1/repos/someone/thing"
+        commits = [{"commit": {"committer": {"date": f"{fetch.TODAY}T10:00:00Z"}}}]
+        pages = {
+            api: json.dumps({"default_branch": "main", "html_url": "https://codeberg.org/someone/thing", "description": "",
+                             "stars_count": 1, "archived": False, "language": "Rust", "created_at": "2021-02-07T00:00:00Z", "website": ""}),
+            f"{api}/commits?limit=50&stat=false&verification=false&files=false": json.dumps(commits),
+            **{f"{api}/contents{folder}?ref=main": json.dumps([{"path": path, "type": kind} for path, kind in inside])
+               for folder, inside in files.items()},
+            **{f"{api}/raw/{path}?ref=main": text for path, text in texts.items()},
+        }
+        with mock.patch.object(fetch, "get", side_effect=pages.__getitem__):
+            return fetch.from_codeberg("someone/thing")
+
+    def test_a_licence_in_the_licenses_folder_is_found(self):
+        facts = self.facts({"": [("README.md", "file"), ("LICENSES", "dir")],
+                            "/LICENSES": [("LICENSES/AGPL-3.0-or-later.txt", "file")]},
+                           {"LICENSES/AGPL-3.0-or-later.txt": "GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3"})
+        self.assertEqual(facts["licences"], [{"path": "LICENSES/AGPL-3.0-or-later.txt", "kind": "open", "name": "AGPL-3.0"}])
+
+    def test_a_licence_in_the_top_folder_is_enough(self):
+        facts = self.facts({"": [("LICENSE", "file"), ("src", "dir")]}, {"LICENSE": "GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3"})
+        self.assertEqual([found["path"] for found in facts["licences"]], ["LICENSE"])
+
+
 if __name__ == "__main__":
     unittest.main()

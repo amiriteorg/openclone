@@ -300,7 +300,7 @@ kemper = { name = "Kemper and Neural DSP", pain = 3, effort = 1, full = ["neural
 wideorbit = { name = "WideOrbit and other radio station software", pain = 2, effort = 1, full = ["azuracast", "rivendell", "libretime"] }
 moises = { name = "LALAL.AI and Moises", pain = 3, effort = 2, full = ["uvr", "stemroller"], part = ["demucs"] }
 max-msp = { name = "Max/MSP", pain = 2, effort = 1, full = ["plugdata", "pure-data"], part = ["supercollider"] }
-bandcamp = { name = "Bandcamp and SoundCloud", pain = 3, effort = 2, full = ["mirlo"] }
+bandcamp = { name = "Bandcamp and SoundCloud", pain = 3, effort = 2, full = ["mirlo"], part = ["faircamp"] }
 
 [development]
 title = "Developer tools"
@@ -714,7 +714,7 @@ facebook = { name = "Facebook", pain = 4, effort = 5, full = ["friendica", "dias
 instagram = { name = "Instagram", pain = 4, effort = 4, full = ["pixelfed"], note = "The software does the job. Fewer people are there." }
 snapchat = { name = "Snapchat", pain = 3, effort = 3, full = ["twonly"] }
 x-twitter = { name = "X and Threads", pain = 4, effort = 4, full = ["mastodon", "bluesky", "misskey"] }
-reddit = { name = "Reddit", pain = 3, effort = 3, full = ["lemmy", "mbin"] }
+reddit = { name = "Reddit", pain = 3, effort = 3, full = ["lemmy", "mbin", "piefed"] }
 tiktok = { name = "TikTok", pain = 4, effort = 4, full = ["loops"], note = "The software does the job. Fewer people are there." }
 youtube = { name = "YouTube Premium", pain = 4, effort = 4, full = ["freetube", "newpipe", "libretube", "yattee", "invidious"], part = ["tubearchivist", "peertube"], note = "Most of these play YouTube's own videos. PeerTube is a place for your own." }
 spotify = { name = "Spotify and Apple Music", pain = 5, effort = 5, part = ["navidrome", "jellyfin", "koel", "feishin", "finamp", "spotube", "nuclear"], do = "help", base = ["navidrome"], note = "The music is the gap, and that takes contracts, not code. These play your own files or what is free online." }
@@ -722,9 +722,10 @@ netflix = { name = "Netflix and Disney+", pain = 5, effort = 5, part = ["jellyfi
 letterboxd = { name = "Letterboxd and Trakt", pain = 2, effort = 1, full = ["yamtrack", "neodb"], part = ["movary"] }
 shazam = { name = "Shazam", pain = 2, effort = 4, part = ["songrec", "audile", "seek-tune"], note = "SongRec and Audile ask a closed service which song it is. SeekTune only knows songs you give it. An open collection of songs is the gap." }
 pocket-casts = { name = "Pocket Casts and Overcast", pain = 2, effort = 1, full = ["antennapod", "audiobookshelf"], part = ["gpodder"] }
-google-maps = { name = "Google Maps and Waze", pain = 4, effort = 5, full = ["organicmaps", "osmand"], part = ["headway"], short = true, note = "Live traffic is missing.", source = "https://github.com/organicmaps/organicmaps/issues/1160" }
+google-maps = { name = "Google Maps and Waze", pain = 4, effort = 5, full = ["organicmaps", "osmand", "comaps"], part = ["headway"], short = true, note = "Live traffic is missing.", source = "https://github.com/organicmaps/organicmaps/issues/1160" }
 tinder = { name = "Tinder and Bumble", pain = 3, effort = 4, full = ["alovoa"], note = "The software does the job. Fewer people are there." }
 airbnb = { name = "Airbnb", pain = 3, effort = 4, part = ["couchers", "trustroots", "bewelcome", "qloapps"], note = "The first three are for free stays with people, and QloApps is for one hotel. Nothing open found where many owners rent out homes." }
+craigslist = { name = "Craigslist and Facebook Marketplace", pain = 3, effort = 2, full = ["flohmarkt"], note = "The software does the job. Fewer people are there." }
 uber = { name = "Uber and Lyft", pain = 4, effort = 5, full = ["namma-yatri"], short = true, note = "Its own service runs in cities in India. Anywhere else someone has to run it and find the drivers.", source = "https://github.com/nammayatri/nammayatri" }
 doordash = { name = "DoorDash and Uber Eats", pain = 4, effort = 5, full = ["coopcycle"], part = ["tastyigniter", "fleetbase"], note = "CoopCycle does it all, but only companies owned by their workers may use it. TastyIgniter takes orders for one restaurant." }
 streaks = { name = "Streaks and Habitify", pain = 2, effort = 1, full = ["loop-habits", "habitica", "beaver-habits"] }
