@@ -15,7 +15,7 @@ export function prepare({ name, words, like, open, text, pain }) {
     whole, names, words: said, like: others,
     tails: names.flatMap(tails),
     wordTails: said.flatMap(tails),
-    spelled: [...new Set([...parts, ...others.map((other) => other.tails[0])])].filter((text) => text.length > 3).map(sound),
+    spelled: [...new Set([...parts, ...others.map((other) => other.tails[0]), ...open.map(plain).map(tight)])].filter((text) => text.length > 3).map(sound),
     open: open.map(plain),
     text: plain(text),
     pain,
@@ -38,7 +38,7 @@ function slips(typed, name) {
 }
 
 const LIKE = 7; // the place in the ranks below of an unlisted tool that a listed one can stand in for
-const LOOSE = 12; // from here on, a spelling mistake explains it better
+const LOOSE = 13; // from here on, a spelling mistake explains it better
 
 // What people write around the thing they want: "free alternative to Photoshop", "best app for my notes".
 const AROUND = ("a an the my to for of on in with like instead similar alternative alternatives replacement replace best good free open source "
@@ -85,9 +85,10 @@ function fitting(tools, words) {
       has(tool.whole) || tool.tails.some((text) => text.startsWith(short)),
       like,
       starts(tool.words[0]),
+      tool.open.some(same), // "firefox" is the browser before it is Firefox Relay
       tool.words.some(starts),
       tool.words.some(has) || tool.wordTails.some((text) => text.startsWith(short)),
-      tool.open.some(same) || tool.open.some(exact),
+      tool.open.some(exact),
       tool.open.some(starts) || tool.open.some(has),
       has([tool.whole, ...tool.words, ...tool.open].join(" ")),
     ].findIndex(Boolean);
@@ -98,13 +99,13 @@ function fitting(tools, words) {
     const said = sound(short);
     const near = tools.map((tool, at) => {
       const close = tool.spelled.filter((text) => text[0] === said[0] && Math.abs(text.length - said.length) <= most);
-      return { at, rank: 14, like: "", guess: true, slips: Math.min(...close.map((text) => slips(said, text))) };
+      return { at, rank: 15, like: "", guess: true, slips: Math.min(...close.map((text) => slips(said, text))) };
     });
     const fewest = Math.min(...near.map((fit) => fit.slips));
     if (fewest <= most) return near.filter((fit) => fit.slips === fewest).sort(order);
   }
   // Notes and places are read last, because nearly every one of them says "Mac".
-  if (!fits.length) tools.forEach((tool, at) => has(tool.text) && fits.push({ at, rank: 15, like: "", guess: false }));
+  if (!fits.length) tools.forEach((tool, at) => has(tool.text) && fits.push({ at, rank: 16, like: "", guess: false }));
   return fits.sort(order);
 }
 

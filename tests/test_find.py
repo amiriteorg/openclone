@@ -75,7 +75,7 @@ class Find(unittest.TestCase):
 
     def test_a_spelling_mistake_finds_the_tool_and_says_that_it_is_a_guess(self):
         self.first({"fotoshop": "Adobe Photoshop", "ilustrator": "Adobe Illustrator", "exel": "Microsoft 365", "figam": "Figma",
-                    "salesfroce": "Salesforce"})
+                    "salesfroce": "Salesforce", "firefx": "Google Chrome and Microsoft Edge", "singal": "WhatsApp and Telegram"})
         self.assertTrue(self.ask("figam")[0][0]["guess"])
         self.assertFalse(self.ask("figma")[0][0]["guess"])
 
@@ -89,6 +89,11 @@ class Find(unittest.TestCase):
 
     def test_an_open_project_finds_the_tools_it_can_replace(self):
         self.assertIn("Adobe Photoshop", [fit["name"] for fit in self.ask("krita")[0]])
+        # Its full name says more than the start of another tool's words, like "firefox relay" or "microgrid".
+        self.first({"firefox": "Google Chrome and Microsoft Edge", "signal": "WhatsApp and Telegram", "n8n": "Zapier and Make",
+                    "microg": "iOS and Google's Android"})
+        # Ordinary words that are a project's name too.
+        self.first({"macro": "Keyboard Maestro and BetterTouchTool", "elementary": "macOS"})
 
     def test_words_match_from_their_start_and_signs_alone_find_nothing(self):
         tool = {"name": "Vault", "words": ["Password store"], "like": [], "open": [], "text": "", "pain": 1}
