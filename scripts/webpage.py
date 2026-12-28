@@ -11,6 +11,7 @@ SITE = ROOT / "site"
 DRAWINGS = ROOT / "brand" / "drawings"
 PUBLIC = SITE / "public"
 ADDRESS = "https://openclone.sh/"
+TOOLMAKER = "https://github.com/storytold/"  # they make Craft Anything, which we build with, and projects on the list
 # The site shows three states, which is what a reader can take in. The catalogue page keeps all seven.
 STATES = {"covered": ("Covered", "open, looked after, over a year old"),
           "almost": ("Almost covered", "open, but new, short of a main part, or hardly looked after"),
@@ -250,7 +251,7 @@ def site(projects, categories, rows, queue, tag, creative, names):
     changed = max(p["fetched"] for p in projects.values())
     made = {PUBLIC / "index.html": render(projects, categories, rows, queue, tag, names),
             PUBLIC / "about" / "index.html": fill("about.html", projects=f"{len(projects):,}", checked=day(changed),
-                                                    tried=tried(rows)),
+                                                    tried=tried(rows), theirs=sum(p["url"].startswith(TOOLMAKER) for p in projects.values())),
             PUBLIC / "sitemap.xml": sitemap(categories, changed)}
     for key in categories:
         made[PUBLIC / path(key).strip("/") / "index.html"] = field(key, categories, inside, projects, tag)

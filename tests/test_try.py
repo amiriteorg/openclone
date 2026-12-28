@@ -30,7 +30,7 @@ import desk  # noqa: E402
 import page  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
-PLAN = {"tool": "x", "title": "Two jobs",
+PLAN = {"tool": "x", "title": "Two jobs", "ties": "We know the makers of <B>.",
         "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],
         "programs": {"a": {"name": "A&A", "version": "1"}, "b": {"name": "B", "version": "2"}},
@@ -628,6 +628,13 @@ class Page(unittest.TestCase):
         made = {"a": {"by": "Ann", "page": "https://example.org/a"}}
         for material, said in ((made, 'Test pictures: <a href="https://example.org/a">Ann</a>.'), ({}, "We made the test files ourselves.")):
             self.assertIn(f"<p>{said}</p>", page.render({**PLAN, "material": material}, RESULTS, pathlib.Path("none")))
+
+    def test_the_page_says_who_is_close_to_us_next_to_the_score(self):
+        top = self.render().split("<table>")[0]
+        self.assertIn("<p>We know the makers of &lt;B&gt;.</p>", top)
+        for ties in ("", None):
+            plan = {key: value for key, value in PLAN.items() if key != "ties"} | ({"ties": ties} if ties is not None else {})
+            self.assertTrue(list(page.problems(plan, RESULTS)))
 
     def test_only_pictures_that_exist_are_shown(self):
         text = self.render("one-result-a.webp", "one-near-a.webp", "one-near-before.webp")

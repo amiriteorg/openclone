@@ -3,6 +3,8 @@
 # The test model is a tin robot. model.py makes it, and look.py takes the same picture of every result.
 tool = "substance-painter"
 title = "Ten Substance Painter jobs"
+# Which makers are close to us. It stands next to the score.
+ties = "TextureCraft's makers also make Craft Anything, which openclone builds software with. We have also offered them repairs for TextureCraft."
 
 [[jobs]]
 id = "open"

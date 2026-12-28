@@ -121,6 +121,12 @@ class Page(unittest.TestCase):
             self.assertEqual((webpage.SITE / "public" / name).read_bytes(),
                              (webpage.ROOT / "brand" / name).read_bytes(), name)
 
+    def test_the_about_page_says_how_many_projects_come_from_the_makers_of_our_tool(self):
+        about = self.site[webpage.PUBLIC / "about" / "index.html"]
+        count = sum(p["url"].startswith("https://github.com/storytold/") for p in self.projects.values())
+        self.assertGreater(count, 1)
+        self.assertIn(f"{count} of the projects on this list", about)
+
     def test_nothing_inline_that_the_security_policy_would_block(self):
         for file, page in self.site.items():
             self.assertNotRegex(page, r"<style|<script(?! src=)|\sstyle=|\son[a-z]+=", file)

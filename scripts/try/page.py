@@ -88,7 +88,7 @@ def credits(plan):
 def render(plan, results, folder):
     names = [f'{plan["programs"][key]["name"]} {plan["programs"][key]["version"]}' for key in results["programs"]]
     return string.Template((ROOT / "site/tried.html").read_text()).substitute(
-        shapes=webpage.shapes([]), title=escape(plan["title"]), said=escape(results["said"]), score=score(plan, results),
+        shapes=webpage.shapes([]), title=escape(plan["title"]), said=escape(results["said"]), ties=escape(plan["ties"]), score=score(plan, results),
         jobs="\n".join(section(job, plan, results, folder) for job in plan["jobs"]), tool=plan["tool"],
         versions=escape(webpage.listing(names)), day=f'{results["day"].day} {results["day"]:%B %Y}', credits=credits(plan))
 
@@ -96,6 +96,8 @@ def render(plan, results, folder):
 def problems(plan, results):
     """What is missing, or can't be right."""
     jobs = [job["id"] for job in plan["jobs"]]
+    if not plan.get("ties"):
+        yield "the plan doesn't say which makers are close to us"
     for key, came in results["programs"].items():
         if key not in plan["programs"]:
             yield f"{key} isn't in the plan"
