@@ -400,7 +400,7 @@ mulesoft = { name = "MuleSoft and Boomi", pain = 4, effort = 3, full = ["camel",
 [ai]
 title = "AI tools"
 [ai.tools]
-chatgpt-team = { name = "ChatGPT Business", pain = 5, effort = 2, full = ["librechat", "anything-llm", "open-webui"], part = ["jan", "cherry-studio"], note = "The app is open. The model you connect may not be." }
+chatgpt-team = { name = "ChatGPT Business", pain = 5, effort = 2, full = ["librechat", "anything-llm", "open-webui"], part = ["jan"], note = "The app is open. The model you connect may not be." }
 perplexity = { name = "Perplexity Pro", pain = 3, effort = 2, full = ["perplexica"] }
 lovable = { name = "Lovable and Bolt", pain = 4, effort = 3, full = ["dyad", "bolt-diy"] }
 otter = { name = "Otter and Fireflies", pain = 4, effort = 2, full = ["meetily", "hyprnote"], coming = ["yogurt"], part = ["scriberr", "whispercpp"], short = true, note = "Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid.", source = "https://github.com/Zackriya-Solutions/meetily/issues/226" }
@@ -416,13 +416,13 @@ character-ai = { name = "Character.AI", pain = 2, effort = 1, full = ["sillytave
 labelbox = { name = "Labelbox", pain = 2, effort = 1, full = ["label-studio", "cvat"] }
 openai-api = { name = "OpenAI API and Amazon Bedrock", pain = 5, effort = 3, full = ["ollama", "vllm", "llama-cpp", "sglang", "localai"], part = ["gpustack", "ramalama"], note = "These run open models on your own machine." }
 openrouter = { name = "OpenRouter and Portkey", pain = 3, effort = 2, full = ["bifrost", "new-api"], part = ["litellm", "portkey-gateway"], note = "The gateway is open. The models behind it may not be." }
-sagemaker = { name = "Amazon SageMaker", pain = 4, effort = 3, full = ["kubeflow", "clearml", "zenml"], part = ["mlflow", "metaflow", "ray"] }
+sagemaker = { name = "Amazon SageMaker", pain = 4, effort = 3, full = ["clearml", "zenml"], part = ["mlflow", "metaflow", "ray"] }
 runpod = { name = "RunPod and Modal", pain = 3, effort = 3, full = ["skypilot", "dstack"], part = ["microsandbox", "e2b"], note = "These find and run machines at the cheapest cloud, or use your own. The machines still cost money." }
 lindy = { name = "Lindy and Relevance AI", pain = 3, effort = 2, full = ["langflow", "activepieces"], part = ["sim", "crewai", "autogpt"] }
 manus-agent = { name = "Manus and Devin", pain = 4, effort = 3, full = ["openhands", "openclaw", "hermes-agent", "deer-flow", "agent-zero", "eigent"], coming = ["opencomputer", "useagent", "suparagent", "nanobot", "nanoclaw"], note = "The app is open. The model you connect may not be." }
 comet = { name = "Comet and ChatGPT Atlas", pain = 3, effort = 3, full = ["browseros"], part = ["nanobrowser", "aipex", "browser-operator"], note = "The browser is open. The model you connect may not be." }
 skydive = { name = "OpenAI Skydive", pain = 3, effort = 3, full = ["deskdive"], coming = ["openskydive", "zero-agent"], part = ["agent-s"], note = "The app is open. The model you connect may not be." }
-apify = { name = "Apify and Browserbase", pain = 3, effort = 2, full = ["firecrawl", "maxun", "steel-browser", "skyvern"], part = ["crawl4ai", "crawlee", "scrapling", "browser-use", "stagehand", "lightpanda"] }
+apify = { name = "Apify and Browserbase", pain = 3, effort = 2, full = ["firecrawl", "maxun", "skyvern"], part = ["crawl4ai", "crawlee", "scrapling", "browser-use", "stagehand", "lightpanda"] }
 elicit = { name = "Elicit and Consensus", pain = 3, effort = 3, coming = ["qurious"], part = ["paperqa", "gpt-researcher", "storm"], note = "PaperQA2 and STORM answer from papers you give them or from the web." }
 
 [business]

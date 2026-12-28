@@ -8026,35 +8026,6 @@
   "tree_truncated": false,
   "url": "https://github.com/ComPlat/chemotion_ELN"
  },
- "cherry-studio": {
-  "archived": false,
-  "branch": null,
-  "commits_year": 7583,
-  "created": "2024-05-24",
-  "description": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.",
-  "fetched": "2026-12-28",
-  "homepage": "https://cherryai.com",
-  "host_licence": "AGPL-3.0",
-  "language": "TypeScript",
-  "last_commit": "2026-12-28",
-  "licences": [
-   {
-    "kind": "open",
-    "name": "AGPL-3.0",
-    "path": "LICENSE"
-   }
-  ],
-  "paid_licences": [],
-  "people": 100,
-  "release": {
-   "date": "2026-12-25",
-   "tag": "v2.2.12"
-  },
-  "repo": "CherryHQ/cherry-studio",
-  "stars": 54875,
-  "tree_truncated": false,
-  "url": "https://github.com/CherryHQ/cherry-studio"
- },
  "chevereto": {
   "archived": false,
   "branch": null,
@@ -26618,35 +26589,6 @@
   "stars": 300,
   "tree_truncated": false,
   "url": "https://github.com/KDE/kstars"
- },
- "kubeflow": {
-  "archived": false,
-  "branch": null,
-  "commits_year": 17,
-  "created": "2017-11-30",
-  "description": "The Cloud Native AI Platform",
-  "fetched": "2026-12-28",
-  "homepage": "https://www.kubeflow.org/",
-  "host_licence": "Apache-2.0",
-  "language": null,
-  "last_commit": "2026-09-30",
-  "licences": [
-   {
-    "kind": "open",
-    "name": "Apache-2.0",
-    "path": "LICENSE"
-   }
-  ],
-  "paid_licences": [],
-  "people": 100,
-  "release": {
-   "date": "2026-04-29",
-   "tag": "redirect"
-  },
-  "repo": "kubeflow/kubeflow",
-  "stars": 16027,
-  "tree_truncated": false,
-  "url": "https://github.com/kubeflow/kubeflow"
  },
  "kubernetes-mcp": {
   "archived": false,
@@ -54961,35 +54903,6 @@
   "stars": 8050,
   "tree_truncated": false,
   "url": "https://github.com/turbot/steampipe"
- },
- "steel-browser": {
-  "archived": false,
-  "branch": null,
-  "commits_year": 109,
-  "created": "2024-11-01",
-  "description": "🔥 Open Source Browser API for AI Agents & Apps. Steel Browser is a batteries-included browser sandbox that lets you automate the web without worrying about infrastructure.",
-  "fetched": "2026-12-28",
-  "homepage": "https://steel.dev",
-  "host_licence": "Apache-2.0",
-  "language": "TypeScript",
-  "last_commit": "2026-12-22",
-  "licences": [
-   {
-    "kind": "open",
-    "name": "Apache-2.0",
-    "path": "LICENSE"
-   }
-  ],
-  "paid_licences": [],
-  "people": 32,
-  "release": {
-   "date": "2026-12-04",
-   "tag": "v0.5.7-beta"
-  },
-  "repo": "steel-dev/steel-browser",
-  "stars": 8161,
-  "tree_truncated": false,
-  "url": "https://github.com/steel-dev/steel-browser"
  },
  "stellarium": {
   "archived": false,

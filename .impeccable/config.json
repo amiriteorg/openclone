@@ -54,6 +54,15 @@
         ],
         "createdAt": "2026-12-28T06:43:44.650Z",
         "reason": "Agent decision, not user confirmed: false positive. CesiumJS's own description of itself, quoted from GitHub"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "site/public/personal/index.html"
+        ],
+        "createdAt": "2026-12-28T08:04:21.954Z",
+        "reason": "Agent decision, not user confirmed: false positive. Couchers' and Namma Yatri's own descriptions of themselves, quoted from GitHub"
       }
     ]
   }
