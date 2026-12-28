@@ -6,6 +6,7 @@ import sys
 import tomllib
 import unittest
 import xml.etree.ElementTree
+from html import unescape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -68,7 +69,10 @@ class Page(unittest.TestCase):
             self.assertEqual(webpage.runs(places.split(), catalogue.PLACES), text)
 
     def test_the_filter_knows_every_place_and_so_does_the_style_sheet(self):
-        self.assertEqual(re.findall(r'<option value="([^"]+)"', self.html), list(catalogue.PLACES))
+        menus = dict(re.findall(r'<select name="(on|field)">(.*?)</select>', self.html, re.DOTALL))
+        self.assertEqual(re.findall(r'<option value="([^"]+)"', menus["on"]), list(catalogue.PLACES))
+        self.assertEqual(set(re.findall(r'<option value="([^"]+)"', menus["field"])), set(re.findall(r'<details data-field="([^"]+)"', self.html)))
+        self.assertEqual(set(re.findall(r'<option value="([^"]+)"', menus["field"])), set(self.categories))
         style = (webpage.SITE / "public" / "styles.css").read_text()
         for place in catalogue.PLACES:
             self.assertIn(f'body[data-on="{place}"] a[data-on]:not([data-on~="{place}"])', style)
@@ -157,6 +161,56 @@ class Page(unittest.TestCase):
         count = sum(p["url"].startswith("https://github.com/storytold/") for p in self.projects.values())
         self.assertGreater(count, 1)
         self.assertIn(f"{count} of the projects on this list", about)
+
+    def test_every_tool_says_what_it_is(self):
+        search = tomllib.loads(webpage.SEARCH.read_text())
+        for page in self.site.values():
+            for tool, what in re.findall(r'<li id="([^"]+)" data-state=.*?<h3>.*? <small>(.*?)</small></h3>', page):
+                self.assertEqual(unescape(what), search["is"][tool][0])
+
+    def test_words_for_the_search_that_lead_nowhere_are_refused(self):
+        tools = [{"id": "a"}, {"id": "b"}]
+        good = {"is": {"a": ["A thing", "x"], "b": ["Another"]}, "like": {"Other": ["b"]}}
+        self.assertEqual(webpage.told(tools, good), [{"id": "a", "is": "A thing", "words": ["x"], "like": []},
+                                                     {"id": "b", "is": "Another", "words": [], "like": ["Other"]}])
+        for wrong in ({"is": {"a": ["A thing"]}}, {"is": good["is"] | {"c": ["Gone"]}}, {"like": {"Other": ["c"]}}, {"like": {"Other": []}},
+                      {"is": good["is"] | {"a": ["x" * (webpage.LONGEST + 1)]}}, {"is": good["is"] | {"a": [""]}}, {"is": good["is"] | {"a": ["A", "x|y"]}}):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                webpage.told(tools, good | wrong)
+
+    def test_a_field_compares_every_project_and_the_front_page_leads_there(self):
+        for tool in self.rows:
+            page = self.site[webpage.PUBLIC / webpage.path(tool["category"]).strip("/") / "index.html"]
+            row = re.search(rf'<li id="{re.escape(tool["id"])}" .*?</li>', page, re.DOTALL).group()
+            with self.subTest(tool=tool["id"]):
+                self.assertEqual(row.count('<th scope="row">'), len(tool["matches"]))
+                self.assertEqual(f'<a href="{webpage.path(tool["category"])}#{tool["id"]}">' in self.html, bool(tool["matches"]))
+                if tool["today"]:  # the one to try is on top
+                    self.assertIn(webpage.link(self.projects[tool["today"]]), row.split('<th scope="row">')[1])
+
+    def test_a_project_that_falls_short_is_not_said_to_do_the_whole_job(self):
+        project = self.projects["gimp"] | {"creative": False}
+        tool = {"id": "x", "name": "X", "matches": [("gimp", "full")], "today": "gimp", "status": "exists"}
+        self.assertIn(">The whole job<", webpage.compare(tool, {"gimp": project}, catalogue.tag, catalogue.PLACES))
+        table = webpage.compare(tool | {"status": "behind"}, {"gimp": project}, catalogue.tag, catalogue.PLACES)
+        self.assertIn(">Most of it<", table)
+        self.assertNotIn(">The whole job<", table)
+
+    def test_what_a_project_says_about_itself_is_cut_to_what_helps_a_reader(self):
+        for text, short in (("Read-only mirror of https://gitlab.example/x", ""), (None, ""), ("Demo", ""),
+                            ("Demo: a photo editor", "a photo editor"), ("\U0001f525 Fast notes :rocket: for teams", "Fast notes for teams"),
+                            ("Video mapping - https://x.example", "Video mapping"), ("A [good](https://x.example) tool", "A good tool"),
+                            ("Draws maps. See https://x.example for help. Please send pull requests.", "Draws maps."),
+                            ("开源白板工具，一体化白板", ""), ("Word " * 60, "Word " * 29 + "Word…")):
+            with self.subTest(text=text):
+                self.assertEqual(webpage.about("Demo", text), short)
+        project = self.projects["gimp"] | {"creative": False, "description": "Edits <script>alert(1)</script> photos"}
+        tool = {"id": "x", "name": "X", "matches": [("gimp", "part")], "today": None, "status": "partial"}
+        self.assertNotIn("<script", webpage.compare(tool, {"gimp": project}, catalogue.tag, catalogue.PLACES))
+
+    def test_stars_are_rounded(self):
+        self.assertEqual([webpage.many(n) for n in (0, 71, 433, 999, 1000, 1240, 9949, 9950, 11058, 134856)],
+                         ["0", "71", "430", "1k", "1k", "1.2k", "9.9k", "10k", "11k", "135k"])
 
     def test_nothing_inline_that_the_security_policy_would_block(self):
         for file, page in self.site.items():

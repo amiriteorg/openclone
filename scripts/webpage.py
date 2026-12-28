@@ -5,6 +5,7 @@ import pathlib
 import re
 import string
 import tomllib
+import unicodedata
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -13,6 +14,8 @@ DRAWINGS = ROOT / "brand" / "drawings"
 PUBLIC = SITE / "public"
 ADDRESS = "https://openclone.sh/"
 NEWS = ROOT / "data" / "news.toml"
+SEARCH = ROOT / "data" / "search.toml"
+LONGEST = 44  # letters in what a tool is, so that it stays on one line
 TOOLMAKER = "https://github.com/storytold/"  # they make Craft Anything, which we build with, and projects on the list
 # The site shows three states, which is what a reader can take in. The catalogue page keeps all seven.
 STATES = {"covered": ("Covered", "open, looked after, over a year old"),
@@ -45,6 +48,11 @@ MARKS = {"covered": '<circle cx="8" cy="8" r="5"/>',
          "missing": '<circle cx="8" cy="8" r="4.4" class="ring"/>'}
 WHERE = {"mac": "on Mac", "windows": "on Windows", "linux": "on Linux", "ios": "on iOS", "android": "on Android",
          "vr": "in VR", "web": "in the browser", "device": "as a device or system of its own"}
+# How much of the paid tool's job a project does. Our judgement, from data/tools.toml.
+DOES = {"full": "The whole job", "coming": "Aims for all of it", "part": "Part of it"}
+# Sentences that are about the repository and not about the software.
+HOUSEKEEPING = re.compile(r"\bmirror\b|pull requests?\b|\bissue tracker\b|bugtracker|\bhiring\b|\bjoin (us|our)\b|moved to|://"
+                          r"|^(see|please|visit|for more|check out)\b|\b(this|official|main|git|github|public|core)\W(\w+\W){0,2}repo(sitory)?\b", re.I)
 LINES = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"'
 START = "photoshop"  # the tool that is open when the page loads
 TRIED = {file.parent.name for file in (ROOT / "tried").glob("*/results.toml")}  # scripts/try/page.py writes their pages
@@ -72,6 +80,50 @@ def runs(places, names):
     if "device" in places:
         return "Its own device or system" + (f", with software for {listing(where)}" if where else "")
     return "Runs " + (f"on {listing(where)}" if systems else "in the browser")
+
+
+def told(tools, search):
+    """The tools with what each one is, the other words people use for it, and the unlisted tools it can stand in for."""
+    known = {t["id"] for t in tools}
+    if set(search["is"]) != known:
+        raise ValueError(f"data/search.toml: [is] and tools.toml differ in {', '.join(sorted(set(search['is']) ^ known))}")
+    for name, others in search["like"].items():
+        if not others or not set(others) <= known:
+            raise ValueError(f"data/search.toml: {name} leads to a tool that isn't listed")
+    for key, (what, *_) in search["is"].items():
+        if not what or len(what) > LONGEST:
+            raise ValueError(f"data/search.toml: say what {key} is in 1 to {LONGEST} letters")
+    if any("|" in word for word in [*search["like"], *(word for words in search["is"].values() for word in words)]):
+        raise ValueError("data/search.toml: | separates the words on the page, so none can have one")
+    return [t | {"is": search["is"][t["id"]][0], "words": search["is"][t["id"]][1:],
+                 "like": [name for name, others in search["like"].items() if t["id"] in others]} for t in tools]
+
+
+def about(name, text, most=150):
+    """What a project says about itself, for a table. Pictures, addresses and notes about the repository are left out."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", re.sub(r":[a-z0-9_+-]+:", " ", text or ""))  # [words](address) and :rocket:
+    text = "".join(c for c in text if unicodedata.category(c) not in ("So", "Sk", "Cf", "Cn", "Co", "Cs") and c != "\ufe0f")
+    kept = ""
+    for part in re.split(r"(?<=[.!?])\s+|\s+[•|]\s+|\s*\n\s*", text):
+        said = " ".join(re.sub(r"[\s(\[–—-]*https?://\S+", " ", part).split()).strip(" -–—|•·")
+        cut = "://" in part and re.search(r"(\b(of|at|from|here|see|visit|and|for|in|on|to|use|version)|\W)$", said)
+        if cut or said.endswith(":") or HOUSEKEEPING.search(said) or kept and len(kept) + len(said) >= most:
+            break  # what follows is seldom about the software again
+        if " " in said:
+            kept += (" " if kept.endswith((".", "!", "?")) else ". " if kept else "") + said
+    kept = re.sub(rf"^{re.escape(name)}\s*[:|–—-]\s*", "", kept, flags=re.I)
+    kept = re.sub(r"(?<!\.)\.\.(?!\.)", ".", kept).rstrip(" -+=*#")
+    letters = [c for c in kept if c.isalpha()]
+    if kept.casefold() in name.casefold() or not letters or sum("LATIN" in unicodedata.name(c, "") for c in letters) < .8 * len(letters):
+        return ""  # our readers read English
+    return kept if len(kept) <= most else kept[:most].rsplit(" ", 1)[0].rstrip(" ,.;:-–—(") + "…"
+
+
+def many(number):
+    """11058 as 11k. Rounded, so that a page only changes when it says something new."""
+    if number < 995:
+        return str(number if number < 100 else round(number, -1))
+    return f"{number / 1000:.1f}".removesuffix(".0") + "k" if number < 9950 else f"{number / 1000:.0f}k"
 
 
 def tried(tools):
@@ -133,8 +185,30 @@ def starred(project):
             'title="A Creative Commons licence">*</a>') if project["creative"] else ""
 
 
-def answer(tool, projects, tag):
-    """What to use instead, and what is wrong with it."""
+def compare(tool, projects, tag, names):
+    """Every open project for a tool, side by side. The one to try comes first."""
+    if not tool["matches"]:
+        return ""
+    names = names | {"web": "browser", "device": "its own device"}
+    body = []
+    for key, fit in sorted(tool["matches"], key=lambda match: match[0] != tool["today"]):
+        project = projects[key]
+        words = about(project["name"], project["description"])
+        does = "Most of it" if fit == "full" and tool["status"] == "behind" else DOES[fit]
+        cells = {"Does": does, "Runs on": ", ".join(names[place] for place in project["places"]),
+                 "Licence": project["licence"] or "see its page",
+                 "Last change": f"{datetime.date.fromisoformat(project['last_commit']):%b %Y}", "Stars": many(project["stars"])}
+        cells["Runs on"] = cells["Runs on"][0].upper() + cells["Runs on"][1:]
+        body.append(f'<tr><th scope="row">{link(project)}{starred(project)}{escape(tag(project))}'
+                    + (f"<small>{escape(words)}</small>" if words else "") + "</th>"
+                    + "".join(f'<td data-is="{name}">{escape(cell)}</td>' for name, cell in cells.items()) + "</tr>")
+    head = "".join(f'<th scope="col">{name}</th>' for name in ("Open project", "Does", "Runs on", "Licence", "Last change", "Stars"))
+    return (f'<table><caption class="spoken">Open projects for {escape(tool["name"])}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>\n" + "\n".join(body) + "\n</tbody></table>")
+
+
+def answer(tool, projects, tag, table=False):
+    """What to use instead, and what is wrong with it. With a table below it, the other projects aren't named here."""
     names = [p for p, _ in tool["matches"]]
     first = tool["today"] or (names[0] if names else None)
     text = []
@@ -143,9 +217,12 @@ def answer(tool, projects, tag):
         about = escape(tag(projects[first]))
         text.append(f"{lead} {choice(projects[first])}{about}, {escape(projects[first]['licence'])}"
                     f"{starred(projects[first])}. {projects[first]['runs']}")
+    more = f'<a href="{path(tool["category"])}#{tool["id"]}">'
+    if first and len(names) == 1 and not table:
+        text[0] += f". {more}More\u00a0about\u00a0it</a>"
     others = [choice(projects[p]) + starred(projects[p]) + escape(tag(projects[p])) for p in names if p != first]
-    if others:
-        text.append("Also " + ", ".join(others))
+    if others and not table:
+        text.append("Also " + ", ".join(others) + f". {more}Compare\u00a0all\u00a0{len(names)}</a>")
     if plan(tool, projects):
         text.append("Our plan: " + plan(tool, projects))
     if tool["id"] in TRIED:
@@ -156,10 +233,14 @@ def answer(tool, projects, tag):
     return f"<div>{note}{lines}</div>"
 
 
-def row(tool, projects, tag):
+def row(tool, projects, tag, table=""):
+    """One tool in a list. The front page gets the words its search looks for, a field's page the table."""
     state = STATE_OF[tool["status"]]
-    return (f'<li id="{tool["id"]}" data-state="{state}" data-on="{" ".join(tool["places"])}">{mark(state)}<h3>{escape(tool["name"])}</h3>'
-            f'<span class="state">{said(tool)}</span>{answer(tool, projects, tag)}</li>')
+    words = "" if table else "".join(f' data-{key}="{escape("|".join(tool[key]))}"' for key in ("words", "like") if tool[key])
+    pain = "" if table else f' data-pain="{tool["pain"]}"'
+    return (f'<li id="{tool["id"]}" data-state="{state}" data-on="{" ".join(tool["places"])}"{pain}{words}>{mark(state)}'
+            f'<h3>{escape(tool["name"])} <small>{escape(tool["is"])}</small></h3>'
+            f'<span class="state">{said(tool)}</span>{answer(tool, projects, tag, bool(table))}{table}</li>')
 
 
 def gaps(tools):
@@ -179,7 +260,7 @@ def group(key, title, tools, projects, tag):
     exist = sum(t["status"] == "exists" for t in tools)
     rows = "\n".join(row(t, projects, tag) for t in tools)
     alone = f'<a class="alone" href="{path(key)}">Open this list on its own page</a>'
-    return (f'<details data-short="{SHORT[key]}"><summary><span class="count">{exist} of {len(tools)}</span>'
+    return (f'<details data-field="{key}" data-short="{SHORT[key]}"><summary><span class="count">{exist} of {len(tools)}</span>'
             f"{drawing(key, share(tools))}<h2>{escape(title)}</h2>"
             f'<span class="gaps">{gaps(tools)}</span></summary>\n<ul>\n{rows}\n</ul>\n{alone}</details>')
 
@@ -188,8 +269,8 @@ def picked(tool, title, tools, projects, tag):
     state = STATE_OF[tool["status"]]
     return (f'<div class="figure">{drawing(tool["category"], share(tools))}</div>\n'
             f'<div class="about"><p class="where">{mark(state)}{said(tool)} '
-            f"<span>{escape(title)}</span></p>\n<h2>{escape(tool['name'])}</h2>\n"
-            f"{answer(tool, projects, tag)}\n"
+            f"<span>{escape(title)}</span></p>\n<h2 tabindex=\"-1\">{escape(tool['name'])}</h2>\n"
+            f"<p class=\"is\">{escape(tool['is'])}</p>\n{answer(tool, projects, tag)}\n"
             '<p class="step" hidden><button type="button" aria-label="Previous tool">'
             '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>'
             '<button type="button" aria-label="Next tool">'
@@ -219,7 +300,7 @@ def summary(tools):
     return text + (f" {', and '.join(more)}." if more else "")
 
 
-def field(key, categories, inside, projects, tag):
+def field(key, categories, inside, projects, tag, names):
     """One category on a page of its own, which a search engine can find."""
     tools = inside[key]
     used = [projects[p] for t in tools for p, _ in t["matches"]]
@@ -228,11 +309,11 @@ def field(key, categories, inside, projects, tag):
     others = [f'<li><a href="{path(k)}">{escape(title)}</a> <span>{sum(t["status"] == "exists" for t in inside[k])} of '
               f"{len(inside[k])}</span></li>" for k, title in categories.items() if k != key]
     # People search for one product, so a title takes the first of "SolidWorks and Fusion".
-    names = [re.split(", | and ", t["name"])[0] for t in sorted(tools, key=lambda t: -t["pain"]) if "(" not in t["name"]]
-    return fill("field.html", title=escape(f"Open source alternatives to {', '.join(names[:3])} and more"),
+    known = [re.split(", | and ", t["name"])[0] for t in sorted(tools, key=lambda t: -t["pain"]) if "(" not in t["name"]]
+    return fill("field.html", title=escape(f"Open source alternatives to {', '.join(known[:3])} and more"),
                 heading=escape(categories[key]), summary=summary(tools),
                 address=ADDRESS.rstrip("/") + path(key), shapes=shapes([key]), drawing=drawing(key, share(tools)),
-                rows="\n".join(row(t, projects, tag) for t in tools), since=day(min(read)), checked=day(max(read)),
+                rows="\n".join(row(t, projects, tag, compare(t, projects, tag, names) or " ") for t in tools), since=day(min(read)), checked=day(max(read)),
                 creative=f'<p id="creative-commons">{star}</p>' if any(p["creative"] for p in used) else "",
                 others="\n".join(others))
 
@@ -266,6 +347,7 @@ def site(projects, categories, rows, queue, tag, creative, names):
     """Every page that is made from the catalogue, by the file it goes in. queue is every tool with work to do, best
     first. tag says what to know about a project, creative whether its licence is a Creative Commons one, and names has
     the places a project can run."""
+    rows = told(rows, tomllib.loads(SEARCH.read_text()))
     projects = {key: p | {"creative": creative(p), "runs": runs(p["places"], names)} for key, p in projects.items()}
     inside = {key: [t for t in rows if t["category"] == key] for key in categories}
     changed = max(p["fetched"] for p in projects.values())
@@ -275,7 +357,7 @@ def site(projects, categories, rows, queue, tag, creative, names):
             PUBLIC / "feed.xml": feed(tomllib.loads(NEWS.read_text())["news"]),
             PUBLIC / "sitemap.xml": sitemap(categories, changed)}
     for key in categories:
-        made[PUBLIC / path(key).strip("/") / "index.html"] = field(key, categories, inside, projects, tag)
+        made[PUBLIC / path(key).strip("/") / "index.html"] = field(key, categories, inside, projects, tag, names)
     return made
 
 
@@ -298,10 +380,11 @@ def render(projects, categories, rows, queue, tag, names):
                f"{mark(state)}{label} <span>{counts[state]}</span></button>"
                for state, (label, meaning) in STATES.items()]
     places = [f'<option value="{place}" data-about="{WHERE[place]}">{name}</option>' for place, name in names.items()]
+    fields = [f'<option value="{key}">{escape(title)}</option>' for key, title in sorted(categories.items(), key=lambda c: c[1].lower())]
     start = next(t for t in rows if t["id"] == START)
     return fill(
         "template.html", tried=tried(rows), tools=len(rows), projects=f"{len(projects):,}", covered=counts["covered"],
         checked=day(max(p["fetched"] for p in projects.values())), shapes=shapes(dict.fromkeys([*categories, *map(picture, starts)])),
-        filters="\n".join(filters), places="\n".join(places),
+        filters="\n".join(filters), places="\n".join(places), fields="\n".join(fields),
         pick=picked(start, categories[start["category"]], inside[start["category"]], projects, tag),
         groups="\n".join(groups), first="\n".join(first), after="\n".join(after))
