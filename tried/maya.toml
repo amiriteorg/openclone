@@ -99,7 +99,7 @@ processors = 8  # it draws its pictures on them, because there is no graphics ca
 # The last picture needs what the jobs before it made, so they share a desk.
 desks = [
   ["start; build", "start; sculpt", "start robot; water", "start; fur", "start robot; fire", "start fire; picture"],
-  ["start; tin", "start robot; walk"], ["start; tin", "start robot; plants"], ["start; tin", "start robot; cloth"], ["start; tin", "start robot; fall"],
+  ["start; tin", "start robot; walk"], ["start; tin", "start robot; plants"], ["start; tin", "start robot; cloth", "start cloth; wool"], ["start; tin", "start robot; fall"],
 ]
 
 [material]

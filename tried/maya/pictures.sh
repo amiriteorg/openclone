@@ -28,7 +28,7 @@ picture cloth-end cloth-still/0250.png
 film water-result water water-still/0170.png 60
 picture water-end water-still/0170.png
 film fire-result fire fire-still/0100.png 60
-picture fire-near fire-still/0100.png
+picture fire-out fire-out/0100.png
 picture fur-result fur/0001.png
 picture fur-near fur-near/0001.png
 film walk-result walk walk-still/0009.png 60
@@ -40,5 +40,6 @@ film fall-result fall fall-hit/0016.png 60
 picture fall-hit fall-hit/0016.png
 picture fall-end fall-still/0500.png
 picture picture-result picture/0100.png
-picture picture-near picture/0100.png 1500x1000+0+500
+picture picture-near picture/0100.png 1200x800+120+380
+picture picture-glass picture/0100.png 1200x800+1250+1000
 for job in build sculpt cloth water fire fur walk plants fall picture; do picture $job-window shots/$job.jpg; done

@@ -310,21 +310,24 @@ shell() { # one closed copy of the whole robot, for what falls on it, with few f
 }
 obstacle() { click 1332 599; still; click 1470 321; still; }          # cloth can't go through what is open
 cloth() {
-  shell; pick shell; obstacle; click 1579 123; still
+  shell; pick shell; obstacle; put 1505 832 60; click 1579 123; still                              # rough, so that the blanket doesn't slide for ever
   floor; obstacle
   op "add grid"; at 640 600; key F9; still; put 850 649 130 130 2.6; key Escape; still; name blanket; place 0.05 -0.03 2.26  2 -2 24
   click 1332 599; still; click 1470 343; still
-  low; click 1366 912; still; low; put 1505 649 4; put 1505 708 0.015; click 1394 806; still; put 1505 859 0.006
-  high; put 1505 515 8
-  local at; for at in "90 2" "120 25"; do frame ${at% *}; put 1505 620 ${at#* }; at 1505 620; key i; still; done; frame 1        # the air is thicker once it hangs, so that no fold goes on swinging
-  low; click 1366 568; still; low; put 1513 357 250; click 1470 453; still; steady 3000
-  save cloth; frame 240; export_obj cloth almost; frame 250; export_obj cloth end; seen 1; key Home; still; shot cloth
-  # Now the wool: finer, a centimetre thick, and red and white
-  pick blanket; op "shade smooth"; modifier "subdivision surface"; modifier solidify
+  low; click 1366 912; still; low; put 1505 649 8; put 1505 708 0.015; click 1394 806; still; put 1505 859 0.006
+  # It looks 16 times in each picture where the threads touch. With 8 times, a few folds go on trembling. And the air gets thicker once the blanket hangs, so that no fold goes on swinging
+  high; put 1505 515 16
+  local at; for at in "90 2" "130 300"; do frame ${at% *}; put 1505 620 ${at#* }; at 1505 620; key i; still; done; frame 1
+  low; click 1366 568; still; low; put 1513 357 250; click 1470 453; still; steady 6600
+  save cloth; frame 240; export_obj cloth almost; frame 250; export_obj cloth end
+  measure cloth
+}
+wool() { # what the blanket is made of: finer threads, a centimetre thick, and red and white. And its film
+  pick blanket; frame 60; seen 1; key KP_Decimal; still; click 1332 599; still; high; shot cloth; frame 1
+  op "shade smooth"; modifier "subdivision surface"; modifier solidify
   click 1332 683; still; high; click 1476 384; still; put 1424 384 wool; click 1457 510; still; click 1027 576; still
   colour 1509 559 b02a20; colour 1509 584 efe3c8; put 1509 609 24; put 1509 659 0.95
   cycles 0.05 64; lights; eye 2.3 -5.9 1.7  0 0 1.13  58; save cloth; film cloth 1 90 900 600; film cloth-still 250 250 1500 1000
-  measure cloth
 }
 
 rock() { # rock stone-1 0.7 0 0.1  0 0 40  .2 .16 .13  3: a stone with its name, its place, how it is turned, how large it is, and which one of many random shapes
@@ -364,9 +367,10 @@ fire() {
   pick smoke; click 1332 599; still; high; put 1505 602 160; low                                 # how fine it is: 160 steps along the longest side, and even finer details added to that
   click 1394 608; still; put 1504 782 120; click 1504 835; still; key a; still; low
   put 1504 477 1 3 0.1; click 1380 600; still; put 1503 629 .45 .6 .7; click 1380 600; still; low                    # how it rises, how fast it burns, how much smoke it makes and how it whirls
-  click 1470 857; sleep 5; steady 1800; unseen flame; frame 90; seen 1; key Home; still; shot fire; frame 1
+  click 1470 857; sleep 5; steady 1800; unseen flame
   cycles 0.04 96; pick smoke; click 1332 683; still; high; click 1366 507; still; put 1510 621 3; put 1510 771 28       # how thick the smoke is, and how strongly the fire glows
   sky 2a4a66 1.2; eye 1 -6.3 2.1  .2 .2 1.05  46; save fire
+  pick smoke; click 1332 599; still; high; frame 90; at 640 500; key KP_0; still; shot fire; frame 1
   film fire 60 119 900 600; cycles 0.015 384; film fire-still 100 100 1500 1000
   unseen smoke; film fire-out 100 100 1500 1000; unseen smoke                                 # the same without the fire, to see how much light it gives
   measure fire
@@ -450,8 +454,7 @@ fall() {
   floor; click 1332 599; still; click 1470 431; still; click 1505 516; still; key p; still
   click 1332 359; still; click 1366 580; still; put 1505 759 20 20; click 1380 812; still; put 1517 861 500; click 1470 898; sleep 3; steady 1200   # it looks twenty times in each picture, and then works everything out
   save fall; frame 1; export_obj fall start; frame 490; export_obj fall almost; frame 500; export_obj fall end; frame 1
-  frame 16; seen 1; key Home; still; shot fall; frame 1
-  cycles 0.05 64; lights; eye 3.6 -7.8 2.1  -0.1 0.1 1.42  44; save fall
+  cycles 0.05 64; lights; eye 3.6 -7.8 2.1  -0.1 0.1 1.42  44; save fall; frame 16; at 640 500; key KP_0; still; shot fall; frame 1
   film fall 1 100 900 600; film fall-hit 16 16 1500 1000; film fall-still 500 500 1500 1000
   measure fall
 }
@@ -471,6 +474,7 @@ groom() {
   comb 0 90 1; stroke "590 700 1" "590 549 1"; stroke "590 484 1" "590 287 1"
   seen 1; stroke "590 400 1" "590 620 1"; stroke "557 540 1" "550 750 1"; stroke "520 640 1" "500 750 1"; stroke "570 300 1" "520 330 1"
   comb 4 110 0.3; stroke "590 270 1" "590 310 1"; stroke "590 440 1" "590 560 1"; seen 3; stroke "500 290 1" "560 260 1"; stroke "700 560 1" "760 620 1"   # and where it lies flat on the skin, up a little
+  shot fur
 }
 dress() { # the colours of the fox, painted on its skin: orange, and then a darker back, a white front and tail, black feet and ears
   pick fox; click 1332 683; still; high; click 1476 384; still; put 1424 384 fur; click 103 57; still; click 90 193; still
@@ -553,7 +557,7 @@ plants() {
   pick hill; tiles 2; material earth 5a4a3a 0 0.9; image forrest_ground_01_diff_1k.jpg
   stand robot hill; place -0.43 -3.25 6  0 0 -8                 # where the path is almost flat
   forest; cycles 0.05 128; sun 8 ffe0b0 50 0 40; eye 1.4 -8.4 2.6  -0.2 -3 0.4  32; save plants
-  film plants 1 1 1500 1000; unseen path; export_usd plants before; unseen path; seen 1; key Home; still; shot plants
+  film plants 1 1 1500 1000; unseen path; export_usd plants before; unseen path; pick field; click 1332 543; still; high; at 640 500; key KP_0; still; shot plants
   # From above, and then the path moves by three metres
   look 0 -0.01 24  0 0 0  36; place . . . 0 0 90; film plants-above 1 1 1500 1000
   pick path; place 3; unseen path; export_usd plants after; unseen path; pick camera; film plants-moved 1 1 1500 1000
@@ -628,7 +632,7 @@ boardwalk() { # wooden planks, and behind them a rope with a small lamp every 60
 }
 walk() {
   export_obj walk straight; rig; stride
-  local at; for at in 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33; do frame $at; export_obj walk step-$at; done; frame 1
+  local at; for at in 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33; do frame $at; export_obj walk step-$at; done; frame 9; seen 1; key Home; still; key KP_4 KP_4 KP_4 KP_8 alt+z; still; shot walk; key alt+z; still; frame 1        # alt+z shows the bones through the tin
   boardwalk; floor; place 0 0 -.4;
   cycles 0.05 64; lights; sky 16283a 0.6; eye 4.6 -3.4 1.5  0 -.05 1.08  52 1.6 5.6; save walk
   at 640 500; key alt+a; also camera key side back "far*"; at 640 500; key i; still; frame 33; at 640 500; key g; key y; say -.6; key Return; still; key i; still; steady_pace; frame 1; save walk    # camera and lights walk along
