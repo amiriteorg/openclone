@@ -2,15 +2,15 @@
 
 import copy
 import json
-import pathlib
 import re
 import shutil
 import subprocess
 import sys
 import unittest
 from html import unescape
+from pathlib import Path
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import agents
 import catalogue
@@ -95,19 +95,23 @@ class Pages(unittest.TestCase):
         self.assertIn(words["gimp"], unescape(rows["gimp-mcp"]))
         self.assertIn("spreadsheet", rows["excel-mcp"].split())
 
+    def page(self, parts, asked=(), address=""):
+        """What lists.js shows when the page opens, and after each thing that is typed and pressed."""
+        run = subprocess.run([shutil.which("node"), str(Path(__file__).resolve().parent / "lists.mjs")],
+                             input=json.dumps({"parts": parts, "asked": asked, "address": address}).encode(), capture_output=True, check=True, timeout=60)
+        return json.loads(run.stdout)
+
     @unittest.skipUnless(shutil.which("node"), "needs Node")
     def test_the_search_finds_the_job_and_not_the_whole_part(self):
         parts = []
         for part in re.findall(r'<section class="part".*?</section>|<section class="fields" id="own">.*?</section>', self.agents, re.DOTALL):
-            rows = [{"kind": kind or "server", "name": name, "text": unescape(re.sub("<[^>]+>", "", row) + " " + (words or ""))} for kind, words, row, name in
+            rows = [{"kind": kind or None, "name": name, "text": unescape(re.sub("<[^>]+>", "", row) + " " + (words or ""))} for kind, words, row, name in
                     re.findall(r'<(?:tr id="[^"]+" data-kind="([a-z]+)"|li)(?: data-words="([^"]*)")?>((?:<th scope="row">)?<a [^>]*>(.*?)</a>.*?)</(?:tr|li)>', part)]
             parts.append({"title": re.search("<h2>(.*?)</h2>", part)[1], "rows": rows})
         self.assertEqual(sum(len(part["rows"]) for part in parts), len(agents.entries(self.data)) + len(self.data["own"]["at"]))
         asked = [["make slides", ""], ["e-mail", ""], ["email", ""], ["email server", "skill"], ["mcp", ""], ["maps", ""], ["zzzz", ""], ["", "skill"]]
-        run = subprocess.run([shutil.which("node"), str(pathlib.Path(__file__).resolve().parent / "lists.mjs")],
-                             input=json.dumps({"parts": parts, "asked": asked}).encode(), capture_output=True, check=True, timeout=60)
         slides, dash, email, by_title, everything, maps, nothing, skills = (
-            [row["name"] for part, fit in zip(parts, fits, strict=True) for row, yes in zip(part["rows"], fit, strict=True) if yes] for fits in json.loads(run.stdout))
+            [row["name"] for part, fit in zip(parts, fits, strict=True) for row, yes in zip(part["rows"], fit, strict=True) if yes] for fits in (state["shown"] for state in self.page(parts, asked)[1:]))
         self.assertIn("PPT Master", slides)
         self.assertIn("Thunderbird MCP", email)
         self.assertLess(len(email), 40)
@@ -116,6 +120,21 @@ class Pages(unittest.TestCase):
         self.assertIn("Marketing Skills", by_title)  # no skill says mail, so the ones in "Mail, chat and planning"
         self.assertNotIn("Blender skills", by_title)
         self.assertEqual(len(skills), sum(entry["kind"] == "skill" for entry in agents.entries(self.data).values()))
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_the_page_shows_what_it_was_asked_and_keeps_it_in_the_address(self):
+        parts = [{"title": "Pictures", "rows": [{"kind": "server", "text": "GIMP MCP"}, {"kind": "skill", "text": "GIMP skills"}]},
+                 {"title": "Music", "rows": [{"kind": "tool", "text": "Ardour"}]}, {"title": "Their own", "rows": [{"kind": None, "text": "Krita"}]}]
+        opened, gimp, skill, nothing, all_again = self.page(parts, [["gimp", ""], ["gimp", "skill"], ["zzzz", ""], ["", ""]])
+        whole = {"shown": [[True, True], [True], [True]], "parts": [True] * 3, "found": "", "jump": True, "ready": True, "typed": "", "pressed": [""]}
+        self.assertEqual({**opened, "pressed": [""]}, whole)
+        self.assertEqual(all_again, {**whole, "url": "/agents/"})
+        self.assertEqual(gimp, {**whole, "shown": [[True, True], [False], [False]], "parts": [True, False, False], "found": "2 found",
+                                "jump": False, "typed": "gimp", "url": "?q=gimp"})
+        self.assertEqual((skill["shown"][0], skill["found"], skill["pressed"], skill["url"]), ([False, True], "1 found", ["skill"], "?q=gimp&kind=skill"))
+        self.assertEqual((nothing["parts"], nothing["found"]), ([False] * 3, "Nothing found. Try another word."))
+        self.assertEqual(self.page(parts, address="?q=gimp&kind=skill")[0], skill)
+        self.assertEqual(self.page(parts, address="?kind=server")[0]["shown"], [[True, False], [False], [True]])
 
     def test_the_field_that_misses_most_comes_first_and_its_bar_adds_up(self):
         fields = re.search(r'<table class="fielded">.*?<tbody>(.*?)</tbody>', self.gaps, re.DOTALL).group(1)
