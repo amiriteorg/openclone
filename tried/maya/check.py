@@ -115,7 +115,10 @@ def whole(points, faces, real):
 
 
 def build():
-    parts, sharper = ({name: rest for name, *rest in shapes(OUT / f"build/{file}.obj") if not name.startswith("a-")} for file in ("robot", "robot-sharper"))
+    parts, sharper = ({name: rest for name, *rest in shapes(OUT / f"build/{file}.obj")} for file in ("robot", "robot-sharper"))
+    left = [name for name in parts if name.startswith("a-")]
+    if left:
+        sys.exit(f"What cuts the holes is still there: {', '.join(left)}")
     count = rivets = 0
     wrong = []
     for name, part in parts.items():

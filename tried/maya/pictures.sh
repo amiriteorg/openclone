@@ -15,7 +15,7 @@ web() { # web FILE NAME [part of the picture, as ImageMagick writes it]
 picture() { web "$2" "$1-$WHO" "${3:-}"; }           # picture NAME FILE [part]
 film() { # film NAME FOLDER STILL QUALITY: 24 pictures a second, again and again. And one picture for people who don't want things to move
   [ -d "$FROM/$2" ] || { echo "$WHO has no $2"; return; }
-  img2webp -loop 0 -lossy -q "$4" -m 6 -d 42 "$FROM/$2"/0*.png -o "$1-$WHO.webp" > "$WORK/said"
+  img2webp -loop 0 -lossy -q "$4" -m 6 -d 42 "$FROM/$2"/0*.png -o "$1-$WHO.webp" 2> "$WORK/said" || { cat "$WORK/said"; exit 1; }
   web "$3" "$1-$WHO-still"
 }
 
@@ -31,12 +31,12 @@ film fire-result fire fire-still/0100.png 60
 picture fire-out fire-out/0100.png
 picture fur-result fur/0001.png
 picture fur-near fur-near/0001.png
-film walk-result walk walk-still/0009.png 60
+film walk-result walk walk-still/0009.png 75
 picture walk-near walk-still/0009.png
 picture plants-result plants/0001.png
 picture plants-above plants-above/0001.png
 picture plants-moved plants-moved/0001.png
-film fall-result fall fall-hit/0016.png 60
+film fall-result fall fall-hit/0016.png 66
 picture fall-hit fall-hit/0016.png
 picture fall-end fall-still/0500.png
 picture picture-result picture/0100.png

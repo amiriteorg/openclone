@@ -73,7 +73,12 @@ smooth() { op "shade auto smooth"; }
 ring() { # ring neck rubber 0 0 1.4 .1 .02 90: its name, material and place, how large, how thick, and turned upright or not
   op "add torus"; at 640 600; key F9; still; put 850 754 "$6" "$7" "$3" "$4" "$5" "${8:-0}" 0 0; key Escape; still; name "$1"; op "shade smooth"; wear "$2"
 }
-hidden() { pick "$1"; click 1579 123; click 1558 123; still; put 1480 57 ""; }                       # a cutter isn't seen in pictures and not on the screen
+sign() { # click on a small sign at the end of a line in that list, until it looks different. A click that got lost once left what cuts the holes in the robot
+  local before try; at 640 500; still; before=$(field "$1" "$2")
+  for try in 1 2 3; do click "$1" "$2"; at 640 500; still; [ "$(field "$1" "$2")" = "$before" ] || return 0; done
+  echo "The sign at $1 $2 doesn't change."; exit 1
+}
+hidden() { pick "$1"; sign 1579 123; sign 1558 123; put 1480 57 ""; }                       # a cutter isn't seen in pictures and not on the screen
 
 file() { # answer Blender's file window, which opens a little lower each time: the folder, the name, and the button. file work robot.blend
   local i X Y WIDTH HEIGHT WINDOW SCREEN
@@ -310,7 +315,7 @@ shell() { # one closed copy of the whole robot, for what falls on it, with few f
 }
 obstacle() { click 1332 599; still; click 1470 321; still; }          # cloth can't go through what is open
 cloth() {
-  shell; pick shell; obstacle; put 1505 832 60; click 1579 123; still                              # rough, so that the blanket doesn't slide for ever
+  shell; pick shell; obstacle; put 1505 832 60; sign 1579 123                              # rough, so that the blanket doesn't slide for ever
   floor; obstacle
   op "add grid"; at 640 600; key F9; still; put 850 649 130 130 2.6; key Escape; still; name blanket; place 0.05 -0.03 2.26  2 -2 24
   click 1332 599; still; click 1470 343; still
@@ -519,7 +524,7 @@ hills() { # 26 metres of hilly ground, and a path that winds over it
   op "add grid"; at 640 600; key F9; still; put 850 649 3 90 1; key Escape; still; name path; place 0 0 0  0 0 0  .8 30 1; at 640 600; key ctrl+a; still; key s; still
   modifier displace; click 1494 362; still; clouds 7 1; click 1504 425; still; key x; still; put 1504 481 7; fold 0
   modifier shrinkwrap; click 1504 387; still; key p; still; click 1542 489; still; click 1453 511; still; click 1500 608; still; choose hill; fold 1    # it lies on the hill, wherever it is
-  pick path; click 1579 123; still                                                         # and it isn't in the pictures. Only the plants know about it
+  pick path; sign 1579 123                                                         # and it isn't in the pictures. Only the plants know about it
 }
 clouds() { click 1332 719; still; click 1498 359; still; key c; still; put 1504 715 "$1" "$2"; click 1332 543; still; }   # clouds 5 1: a cloudy pattern, how large it is and how fine
 choose() { say "$1"; still; key Return; still; }                      # out of a list that is open
@@ -536,7 +541,7 @@ apart() { # apart 1 path 0.05 0.4: how far each point of the open thing is from 
   modifier "vertex weight proximity"; click 1500 $((394 + m)); still; choose Group; click 1500 $((419 + m)); still; choose "$2"; click 1500 $((455 + m)); still; key g; still
   click 1541 $((479 + m)); still; put 1503 $((505 + m)) "$3" "$4"; fold "$1"
 }
-unseen() { pick "$1"; click 1579 123; still; }                     # out of the pictures, or into them again. Only what is in them goes into a USD file
+unseen() { pick "$1"; sign 1579 123; }                     # out of the pictures, or into them again. Only what is in them goes into a USD file
 sow() { # sow grass 40 1 2: the same for another kind, how many of them stand on a square metre, how large they are, and a number for the dice. Two more numbers, as in "apart", keep it further from the path
   pick field; at 640 500; key shift+d; still; key Escape; still; name "field-$1"; click 1332 543; still; high; put 1493 $((471 + PLANTED)) "$2"; put 1493 $((571 + PLANTED)) "$4"; click 1480 $((651 + PLANTED)); still; choose "$1"
   low; put 1493 590 "$3" "$3" "$3"; high
