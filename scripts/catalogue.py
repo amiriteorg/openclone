@@ -11,6 +11,8 @@ import sqlite3
 import sys
 import tomllib
 
+import agents
+import gaps
 import webpage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -195,8 +197,8 @@ def sort_queue(tools):
                   key=lambda t: (-t["score"], -t["pain"], -t["stars"], t["name"]))
 
 
-def problems(projects, tools, overrides, facts, makers):
-    """Everything a person has to fix before the catalogue can be trusted."""
+def problems(projects, tools, overrides, facts, makers, helpers):
+    """Everything a person has to fix before the catalogue can be trusted. helpers is data/agents.toml."""
     found, seen = [], set()
     for key in projects:
         places = projects[key][2].split() if len(projects[key]) == 3 else []
@@ -245,13 +247,14 @@ def problems(projects, tools, overrides, facts, makers):
                 found.append(f"{key}: unknown field {', '.join(sorted(unknown))}")
     used = {p for g in tools.values() for t in g["tools"].values()
             for fit in FITS for p in t.get(fit, [])}
-    found += [f"{key}: project not used by any tool" for key in projects if key not in used]
-    return found
+    listed = agents.entries(helpers)
+    found += [f"{key}: project not used by any tool" for key in projects if key not in used and key not in listed]
+    return found + agents.problems(helpers, projects, used)
 
 
 def catalogue():
     projects, tools, overrides, facts, makers = load()
-    issues = problems(projects, tools, overrides, facts, makers)
+    issues = problems(projects, tools, overrides, facts, makers, agents.load())
     if issues:
         sys.exit("\n".join(issues))
     described = describe(projects, overrides, facts)
@@ -277,6 +280,10 @@ CREATE TABLE tool (
 CREATE TABLE alternative (
   tool TEXT NOT NULL REFERENCES tool(id), project TEXT NOT NULL REFERENCES project(id),
   fit TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (tool, project));
+CREATE TABLE agent_tool (
+  project TEXT PRIMARY KEY REFERENCES project(id), kind TEXT NOT NULL, topic TEXT NOT NULL, does TEXT NOT NULL, needs TEXT);
+CREATE TABLE agent_way (
+  project TEXT NOT NULL REFERENCES project(id), name TEXT NOT NULL, address TEXT NOT NULL, PRIMARY KEY (project, address));
 CREATE TABLE start_from (
   tool TEXT NOT NULL REFERENCES tool(id), project TEXT NOT NULL REFERENCES project(id),
   PRIMARY KEY (tool, project));
@@ -304,6 +311,11 @@ def write_database(path, projects, categories, rows):
         db.executemany("INSERT INTO alternative VALUES (?, ?, ?, ?)", [
             (t["id"], p, fit, place) for place, (p, fit) in enumerate(t["matches"], 1)])
         db.executemany("INSERT INTO start_from VALUES (?, ?)", [(t["id"], p) for p in t["base"]])
+    helpers = agents.load()
+    db.executemany("INSERT INTO agent_tool VALUES (?, ?, ?, ?, ?)", [
+        (key, entry["kind"], entry["group"], entry["does"], entry.get("needs")) for key, entry in agents.entries(helpers).items()])
+    db.executemany("INSERT INTO agent_way VALUES (?, ?, ?)", [
+        (key, name, address) for key, found in agents.ways(helpers, projects).items() for name, address in found])
     db.commit()
     db.close()
 
@@ -342,7 +354,7 @@ def table(headings, rows):
 def catalogue_page(projects, categories, rows):
     counts = {status: sum(t["status"] == status for t in rows) for status in STATUS}
     out = [GENERATED, "# Paid tools and their open alternatives", "",
-           f"{len(rows)} paid tools, checked against {len(projects)} open projects.", "",
+           f"{len(rows)} paid tools, checked against {len({p for t in rows for p, _ in t['matches']})} open projects.", "",
            table(["Status", "Tools", "Meaning"],
                  [(STATUS[s], n, MEANING[s]) for s, n in counts.items() if n]), "",
            "[method.md](method.md) explains how this is worked out and what nobody has tested.",
@@ -386,19 +398,29 @@ def build_page(projects, rows):
             "Open throughout and useful to a tool in the catalogue, but archived, or with fewer than "
             f"{ACTIVE_COMMITS} commits in the last year on any branch. Some are simply finished. Ask "
             "the owners before taking anything over.", ""]
-    tired = sorted((p for p in projects.values()
-                    if p["grade"] == "clean" and p["health"] != "active"), key=lambda p: -p["stars"])
-    uses = {p["id"]: [t["name"] for t in rows if p["id"] in dict(t["matches"])] for p in tired}
+    uses = {}
+    for tool in rows:
+        for project, _ in tool["matches"]:
+            uses.setdefault(project, []).append(tool["name"])
+    tired = sorted((p for p in projects.values() if p["id"] in uses
+                    and p["grade"] == "clean" and p["health"] != "active"), key=lambda p: -p["stars"])
     out += [table(["Project", "Last commit", "Commits in a year", "Archived", "Stars", "Useful for"],
                   [(link(p), p["last_commit"], p["commits_year"] or "0", p["archived"] and "yes",
                     f"{p['stars']:,}", ", ".join(uses[p["id"]])) for p in tired]), ""]
     return "\n".join(out)
 
 
+def site(projects, categories, rows):
+    """Every page of openclone.sh, by the file it goes in."""
+    helpers, queue = agents.load(), sort_queue(rows)
+    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)),
+            webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
+            webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag)}
+
+
 def pages(projects, categories, rows):
     return {DOCS / "catalogue.md": catalogue_page(projects, categories, rows),
-            DOCS / "build-list.md": build_page(projects, rows),
-            **webpage.site(projects, categories, rows, sort_queue(rows), tag, creative, PLACES)}
+            DOCS / "build-list.md": build_page(projects, rows), **site(projects, categories, rows)}
 
 
 def main(command):

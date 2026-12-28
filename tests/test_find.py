@@ -61,14 +61,15 @@ class Find(unittest.TestCase):
     def test_what_a_tool_is_for(self):
         self.first({"photo editor": "Adobe Photoshop", "photo edi": "Adobe Photoshop", "video editor": "Adobe Premiere Pro", "password manager": "1Password and LastPass",
                     "to do list": "Todoist Pro", "website builder": "Squarespace and Wix", "3d printer": "Bambu Lab and Prusa 3D printers",
-                    "vpn": "Tailscale", "ocr": "ABBYY FineReader"})
+                    "vpn": "NordVPN and ExpressVPN", "mesh vpn": "Tailscale", "ocr": "ABBYY FineReader", "local ai": "OpenAI API and Amazon Bedrock"})
 
     def test_the_words_around_a_name_are_left_out_when_they_find_nothing(self):
         self.first({"free alternative to photoshop": "Adobe Photoshop", "photoshop al": "Adobe Photoshop", "free excel": "Microsoft 365",
-                    "photoshop online": "Adobe Photoshop", "best app for my notes": "Evernote", "local ai": "ChatGPT Business",
-                    "davinci resolve alternative": "Adobe Premiere Pro", "free exel": "Microsoft 365"})
+                    "photoshop online": "Adobe Photoshop", "best app for my notes": "Evernote", "private ai": "ChatGPT Business",
+                    "davinci resolve alternative": "Adobe Premiere Pro", "free exel": "Microsoft 365", "spotify alternative": "Spotify and Apple Music",
+                    "facebook for mac": "Facebook", "windows 11": "Microsoft Windows"})
         self.assertEqual(self.ask("open source crm")[0], self.ask("crm")[0])
-        self.assertEqual(self.ask("alternative", "spotify alternative", "facebook for mac"), [[], [], []])
+        self.assertEqual(self.ask("alternative", "tripadvisor alternative", "tripadvisor for mac"), [[], [], []])
         # They stay where they belong to the name.
         self.first({"to do app": "Todoist Pro", "app store": "App Store and Google Play", "source control": "GitHub Team", "pro tools": "Pro Tools"})
 
@@ -79,7 +80,7 @@ class Find(unittest.TestCase):
         self.assertFalse(self.ask("figma")[0][0]["guess"])
 
     def test_no_wild_guesses(self):
-        for typed, fits in zip(("spotify", "facebook", "uber", "linkedin", "zzzz"), self.ask("spotify", "facebook", "uber", "linkedin", "zzzz"), strict=True):
+        for typed, fits in zip(("tripadvisor", "glassdoor", "taskrabbit", "yelp", "zzzz"), self.ask("tripadvisor", "glassdoor", "taskrabbit", "yelp", "zzzz"), strict=True):
             self.assertEqual(fits, [], typed)
 
     def test_an_unlisted_tool_leads_to_one_that_does_the_same_work(self):

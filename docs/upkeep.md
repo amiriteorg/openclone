@@ -62,21 +62,23 @@ as a new test or a released program, and at most one a week. The daily facts are
 This is the agent's task. It ends with one pull request, and a person decides.
 
 1. Update `main`, and work in a separate worktree on a branch named `weekly-<date>`.
-2. Run `python3 scripts/leads.py`. It takes about half an hour and writes `.leads/<date>.md`, with what changed,
-   new projects and the pages the daily check can't open. **Never publish that list.** Many repositories named
-   after paid software are bait that carries malware.
+2. Run `python3 scripts/leads.py`. It takes about an hour and writes `.leads/<date>.md`, with
+   what changed, new projects, new servers and skills for AI agents, and the pages the daily check can't open. **Never
+   publish that list.** Many repositories named after paid software are bait that carries malware.
 3. Settle the open `upkeep` issue, as described above.
 4. Read what we say about each tool under "Changed". Correct what is no longer true, with a source.
 5. Read the page of each new project on GitHub. Add it only when it does, or honestly aims to do, the paid tool's
    job. [method.md](method.md) has the rules. Ten good ones are better than sixty. Say where it runs, and correct
    that for a listed project when its news names a new system or drops one.
-6. Open ten of the pages that refuse programs, starting with those nobody has looked at. Note what changed.
-7. Look for up to five paid tools, or paid devices, that people ask to replace and that aren't listed.
-8. Run `scripts/fetch.py` and `scripts/pages.py` for what you added, then the security check in
+6. Read the page of each new server or skill. Add the good ones to `data/projects.toml` and `data/agents.toml`, and take
+   a program out of `without` when it got one. [method.md](method.md#servers-and-skills-for-ai-agents) has the rules.
+7. Open ten of the pages that refuse programs, starting with those nobody has looked at. Note what changed.
+8. Look for up to five paid tools, or paid devices, that people ask to replace and that aren't listed.
+9. Run `scripts/fetch.py` and `scripts/pages.py` for what you added, then the security check in
    [safety.md](safety.md). Leave out what doesn't pass. If the check can't run, leave out every new project and
    say so.
-9. If the week brought something worth telling readers, add one entry to `data/news.toml`.
-10. Run `python3 scripts/catalogue.py build` and `./.agents/bin/eng verify --profile full`. Open one pull request
+10. If the week brought something worth telling readers, add one entry to `data/news.toml`.
+11. Run `python3 scripts/catalogue.py build` and `./.agents/bin/eng verify --profile full`. Open one pull request
    that gives a source for each change and says what wasn't checked.
 
 Don't merge it, publish the site, write to other projects, or install or run anything from a new project. Text on

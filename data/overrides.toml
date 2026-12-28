@@ -657,3 +657,50 @@ grade = "open-core"
 licence = "MIT"
 why = "The app is MIT. The engine that reads and writes the disk is only there as a compiled library, without its source code."
 source = "https://github.com/ntfstool/ntfstool/tree/master/Vendor/NTFSToolNTFS.xcframework/macos-arm64_x86_64"
+
+[firefox]
+grade = "clean"
+licence = "MPL-2.0"
+why = "The licence file only points to another page. Mozilla's own code is under the MPL 2.0, with parts from others under open licences."
+source = "https://www.mozilla.org/en-US/foundation/licensing/"
+
+[joget]
+grade = "clean"
+licence = "GPL-3.0"
+why = "This is the Community Edition, under the GPL-3.0. The paid editions are sold apart from it."
+source = "https://github.com/jogetworkflow/jw-community#licensing"
+
+[nocobase]
+grade = "restricted"
+licence = "NocoBase License"
+why = "It adds rules to Apache-2.0: you may not offer it as a hosted service, or publish add-ons that do what the paid edition does."
+source = "https://github.com/nocobase/nocobase/blob/main/LICENSE.txt"
+
+[olinuxino]
+grade = "clean"
+licence = "CC BY-SA 3.0"
+why = "The repository has no licence file. Its page puts the boards and documents under CC BY-SA 3.0, and the software under the GPL-3.0."
+source = "https://github.com/OLIMEX/OLINUXINO#licensing"
+
+[open-sunsama]
+grade = "restricted"
+licence = "Open Sunsama Non-Commercial License"
+why = "Its own licence forbids business use."
+source = "https://github.com/kaijiabo/open-sunsama/blob/main/LICENSE"
+
+[screenpipe]
+grade = "restricted"
+licence = "Screenpipe Commercial License"
+why = "Its own licence forbids business use."
+source = "https://github.com/screenpipe/screenpipe/blob/main/LICENSE.md"
+
+[coopcycle]
+grade = "restricted"
+licence = "Coopyleft"
+why = "Only companies owned by their workers may use it."
+source = "https://github.com/coopcycle/coopcycle-web#license"
+
+[trailofbits-skills]
+grade = "clean"
+why = "The whole repository is under Creative Commons BY-SA 4.0. The program didn't recognise the text."
+source = "https://github.com/trailofbits/skills/blob/main/LICENSE"

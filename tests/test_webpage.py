@@ -19,8 +19,7 @@ class Page(unittest.TestCase):
     def setUpClass(cls):
         cls.projects, categories, cls.rows = catalogue.catalogue()
         cls.categories = categories
-        cls.site = webpage.site(cls.projects, categories, cls.rows, catalogue.sort_queue(cls.rows), catalogue.tag,
-                                catalogue.creative, catalogue.PLACES)
+        cls.site = catalogue.site(cls.projects, categories, cls.rows)
         cls.html = cls.site[webpage.PUBLIC / "index.html"]
 
     def test_project_names_are_escaped(self):
@@ -57,7 +56,7 @@ class Page(unittest.TestCase):
         self.assertEqual({webpage.PUBLIC / page / "index.html" for page in listed},
                          {file for file in self.site if file.suffix == ".html"} | tried)
         for file, page in [*self.site.items(), *((file, file.read_text()) for file in tried)]:
-            for link in re.findall(r'(?:href|src)="/([^"#]*)[^"]*"', page):
+            for link in re.findall(r'(?:href|src)="/([^"#?]*)[^"]*"', page):
                 target = webpage.PUBLIC / link
                 self.assertTrue(target.is_file() or target / "index.html" in [*self.site, *tried], f"{file}: /{link}")
 
@@ -78,6 +77,14 @@ class Page(unittest.TestCase):
             self.assertIn(f'body[data-on="{place}"] a[data-on]:not([data-on~="{place}"])', style)
         for tool, places in re.findall(r'<li id="([^"]+)" data-state="[a-z]+" data-on="([^"]*)"', self.html):
             self.assertLessEqual(set(places.split()), set(catalogue.PLACES), tool)
+
+    def test_the_chart_keeps_the_space_it_will_need(self):
+        """Worked out by hand from layout() in app.js: a phone, a tablet and a wide screen."""
+        style = webpage.room([10, 4, 4, 13, 1, 1])
+        self.assertEqual(re.findall(r"calc\((.*?)\)\);", style.replace(" }", "")),
+                         ["160px + 10 * min(13px, 100cqi / 7", "214px + 8 * min(13px, 100cqi / 9", "142px + 7 * min(13px, 100cqi / 14"])
+        shown = [part.count("<li id=") for part in self.html.split("<details data-field=")[1:]]
+        self.assertEqual(self.site[webpage.PUBLIC / "chart.css"], webpage.room(shown))
 
     def test_every_asterisk_leads_to_the_explanation(self):
         self.assertIn('class="star" href="#creative-commons"', self.html)

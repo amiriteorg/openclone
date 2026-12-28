@@ -1,8 +1,10 @@
 """The weekly reading list: what changed, and which new projects are worth a look."""
 
+import datetime
 import pathlib
 import sys
 import unittest
+import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]  # the scripts import each other by their own names
@@ -52,6 +54,25 @@ class Worth(unittest.TestCase):
                 ("3ds Max", "The free 3DS Max alternative", True)]:
             repo = found(description=text)
             self.assertEqual(leads.worth(repo, name, "2026-12-17", set()), expected, text)
+
+
+class Helpers(unittest.TestCase):
+    def test_it_names_the_program_and_people_like_it(self):
+        good = found(full_name="acme/gimp-mcp", description="MCP server for GIMP", stargazers_count=40)
+        self.assertTrue(leads.handy(good, "GIMP", set()))
+        for change in ({"stargazers_count": 3}, {"license": None}, {"description": "Plugins for GIMP", "full_name": "acme/gimp"},
+                       {"description": "MCP server for GIMPS", "full_name": "acme/primes"}, {"description": "GIMP skill, full version free download"}):
+            self.assertFalse(leads.handy(good | change, "GIMP", set()), change)
+        self.assertFalse(leads.handy(good, "GIMP", {"acme/gimp-mcp"}))
+
+    def test_programs_that_had_none_come_first(self):
+        replies = {"topic:mcp-server": [found(full_name="a/known", stargazers_count=9000), found(full_name="a/liked", stargazers_count=500)],
+                   '"GIMP" mcp': [found(full_name="b/gimp-mcp", description="An MCP server for GIMP", stargazers_count=30)]}
+        search = lambda query, sort: next((reply for start, reply in replies.items() if query.startswith(start)), [])
+        with unittest.mock.patch.object(leads, "search", search), \
+             unittest.mock.patch.object(leads.agents, "load", lambda: {"without": {"programs": ["gimp"]}}):
+            used = leads.helpers(datetime.date(2026, 12, 28), {"gimp": ("GIMP", "gnome/gimp", "mac")}, {"a/known"})
+        self.assertEqual([(repo, entry["for"]) for repo, entry in used.items()], [("b/gimp-mcp", "GIMP"), ("a/liked", "")])
 
 
 class News(unittest.TestCase):

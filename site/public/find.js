@@ -44,6 +44,9 @@ const LOOSE = 12; // from here on, a spelling mistake explains it better
 const AROUND = ("a an the my to for of on in with like instead similar alternative alternatives replacement replace best good free open source "
   + "opensource local offline online private self hosted selfhosted app apps software program programs tool tools").split(" ");
 
+// A system says where it has to run. The filter does that better, so these are left out when nothing fits with them.
+const SYSTEMS = "mac macos macbook windows pc linux iphone ipad ios android phone".split(" ");
+
 /* The tools that fit, best first: { at, rank, like, guess }. at is the tool's place in the list, like the unlisted tool that
    was meant, and guess is true when only a spelling mistake explains it. */
 export function find(tools, typed) {
@@ -51,6 +54,7 @@ export function find(tools, typed) {
   const core = asked.filter((word, at) => !AROUND.includes(word) || (word === "to" && asked[at + 1] === "do"));
   const ways = [asked, core];
   if (AROUND.some((word) => word.startsWith(core.at(-1)))) ways.push(core.slice(0, -1)); // still typing "alternative"
+  ways.push(core.filter((word) => !SYSTEMS.includes(word)));
   let best = [];
   for (const words of ways) {
     const fits = words.length ? fitting(tools, words) : [];

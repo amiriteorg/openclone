@@ -14,6 +14,7 @@ import math
 import pathlib
 import sys
 
+import agents
 import catalogue
 import fetch
 import pages
@@ -106,7 +107,7 @@ def statuses(projects, tools, overrides, facts):
 
 def main(folder):
     projects, tools, overrides, facts, makers = catalogue.load()
-    issues = catalogue.problems(projects, tools, overrides, facts, makers)
+    issues = catalogue.problems(projects, tools, overrides, facts, makers, agents.load())
     if issues:
         sys.exit("\n".join(issues))
     before = statuses(projects, tools, overrides, facts)
