@@ -198,7 +198,8 @@ def cloth():
     start = {name: (points, faces) for name, points, faces, _ in shapes(OUT / "cloth/almost.obj")}
     end = {name: (points, faces) for name, points, faces, _ in shapes(OUT / "cloth/end.obj")}
     points, faces = end["blanket"]
-    print(f"the blanket: {len(points)} points. In the last ten pictures one of them moved by at most {numpy.linalg.norm(points - start['blanket'][0], axis=1).max():.4f}")
+    crept = numpy.linalg.norm(points - start['blanket'][0], axis=1)
+    print(f"the blanket: {len(points)} points. In the last ten pictures one of them moved by at most {crept.max():.4f}, and 99 of 100 by less than {numpy.percentile(crept, 99):.4f}")
     print(f"it is {numpy.ptp(points[:, 0]):.2f} by {numpy.ptp(points[:, 1]):.2f} wide, and between {points[:, 2].min():.4f} and {points[:, 2].max():.4f} above the ground")
     lines = edges(faces)[0]
     print(f"threads that go through the blanket itself: {len(through(points, lines, points, faces, own=True))}")

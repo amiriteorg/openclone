@@ -319,12 +319,12 @@ cloth() {
   floor; obstacle
   op "add grid"; at 640 600; key F9; still; put 850 649 130 130 2.6; key Escape; still; name blanket; place 0.05 -0.03 2.26  2 -2 24
   click 1332 599; still; click 1470 343; still
-  low; click 1366 912; still; low; put 1505 649 8; put 1505 708 0.015; click 1394 806; still; put 1505 859 0.006
-  # It looks 16 times in each picture where the threads touch. With 8 times, a few folds go on trembling. And the air gets thicker once the blanket hangs, so that no fold goes on swinging
-  high; put 1505 515 16
-  local at; for at in "90 2" "130 300"; do frame ${at% *}; put 1505 620 ${at#* }; at 1505 620; key i; still; done; frame 1
-  low; click 1366 568; still; low; put 1513 357 250; click 1470 453; still; steady 6600
-  save cloth; frame 240; export_obj cloth almost; frame 250; export_obj cloth end
+  low; click 1366 912; still; low; put 1505 649 4; put 1505 708 0.015; click 1394 806; still; put 1505 859 0.006
+  # It looks 12 times in each picture where the threads touch. With 8 times, a few folds go on trembling. And the air gets thicker once the blanket hangs, so that no fold goes on swinging
+  high; put 1505 515 12
+  local at; for at in "90 2" "130 150"; do frame ${at% *}; put 1505 620 ${at#* }; at 1505 620; key i; still; done; frame 1
+  low; click 1366 568; still; low; put 1513 357 400; click 1470 453; still; steady 6600
+  save cloth; frame 390; export_obj cloth almost; frame 400; export_obj cloth end
   measure cloth
 }
 wool() { # what the blanket is made of: finer threads, a centimetre thick, and red and white. And its film
@@ -332,7 +332,7 @@ wool() { # what the blanket is made of: finer threads, a centimetre thick, and r
   op "shade smooth"; modifier "subdivision surface"; modifier solidify
   click 1332 683; still; high; click 1476 384; still; put 1424 384 wool; click 1457 510; still; click 1027 576; still
   colour 1509 559 b02a20; colour 1509 584 efe3c8; put 1509 609 24; put 1509 659 0.95
-  cycles 0.05 64; lights; eye 2.3 -5.9 1.7  0 0 1.13  58; save cloth; film cloth 1 90 900 600; film cloth-still 250 250 1500 1000
+  cycles 0.05 64; lights; eye 2.3 -5.9 1.7  0 0 1.13  58; save cloth; film cloth 1 120 900 600; film cloth-still 400 400 1500 1000
 }
 
 rock() { # rock stone-1 0.7 0 0.1  0 0 40  .2 .16 .13  3: a stone with its name, its place, how it is turned, how large it is, and which one of many random shapes

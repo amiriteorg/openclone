@@ -23,8 +23,8 @@ picture build-result build/0001.png
 picture build-sharper build-sharper/0001.png
 picture sculpt-result sculpt/0001.png
 picture sculpt-clay sculpt-clay/0001.png
-film cloth-result cloth cloth-still/0250.png 60
-picture cloth-end cloth-still/0250.png
+film cloth-result cloth cloth-still/0400.png 60
+picture cloth-end cloth-still/0400.png
 film water-result water water-still/0170.png 60
 picture water-end water-still/0170.png
 film fire-result fire fire-still/0100.png 60
