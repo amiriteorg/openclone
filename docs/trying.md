@@ -13,7 +13,9 @@ of their jobs in the open programs and look at what comes out.
 4. **Use it as it is downloaded,** without plug-ins.
 5. **Measure with other software.** `check.py` reads the saved files. A program doesn't judge its own work.
 6. **Do it twice.** The steps are written down and run again from a fresh start. The pictures come from that run.
-7. **Look before you say no.** Try up to three ways, and link the page that confirms it.
+7. **Say who is close to us.** `ties` in the plan names the makers we work with or whose tools we use. It stands next to
+   the score.
+8. **Look before you say no.** Try up to three ways, and link the page that confirms it.
 
 | Verdict | Means |
 | --- | --- |

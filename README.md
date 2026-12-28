@@ -58,6 +58,7 @@ Everything is free, with no paid edition.
 
 - [How the catalogue works](docs/method.md): what is measured, what is a judgement and how to change it
 - [How it stays up to date](docs/upkeep.md): the daily check and the weekly reading
+- [News feed](https://openclone.sh/feed.xml): what is new, for a feed reader
 - [Project plan](docs/plan.md): architecture, roadmap, funding and risks
 - [Brand kit](brand/README.md): logo, colours, type and the drawings
 
@@ -65,6 +66,8 @@ To suggest a tool, point out a project we've missed or correct a mistake, [open 
 
 ## Licence
 
-[AGPL-3.0](LICENSE) for this repository. Upstream projects keep their own licences.
+The list is free for any use, without asking or naming us: everything in [`data/`](data), and the two pages made from it, [docs/catalogue.md](docs/catalogue.md) and [docs/build-list.md](docs/build-list.md), are under [CC0](data/LICENSE). What projects say about themselves, such as the descriptions in `data/facts.json`, belongs to them.
+
+The rest of this repository is under the [AGPL-3.0](LICENSE). Upstream projects keep their own licences.
 
 openclone is not affiliated with or endorsed by the companies whose products are named here. Product names are trademarks of their owners and are used only to say what each project is an alternative to.

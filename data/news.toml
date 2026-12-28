@@ -1,0 +1,30 @@
+# What is new on openclone.sh, newest first. scripts/webpage.py makes the news feed from it, site/public/feed.xml.
+# Only for something worth a reader's time, and at most once a week. Never change an id: readers would see it twice.
+
+[[news]]
+id = "free-list"
+day = 2026-12-28
+title = "The list is free for any use"
+text = "Copy it, change it, sell it or build your own site with it. You don't have to ask, and you don't have to name us."
+link = "https://openclone.sh/about/#reuse"
+
+[[news]]
+id = "materialism"
+day = 2026-12-27
+title = "Materialism, our own alternative to KeyShot"
+text = "It opens a CAD or 3D file in the browser, puts materials on it and saves a ray-traced picture. It is new and unproven."
+link = "https://openclone.sh/3d/#keyshot"
+
+[[news]]
+id = "ten-jobs"
+day = 2026-12-26
+title = "Ten Photoshop jobs in open programs"
+text = "An AI did the same ten jobs in PhotoCraft, GIMP and Krita. The pictures are next to each other, so you can judge them yourself. Substance Painter has a page like it."
+link = "https://openclone.sh/photoshop/"
+
+[[news]]
+id = "online"
+day = 2026-12-24
+title = "openclone.sh is online"
+text = "A list of paid tools, with the open source projects to try instead, and a plain word where nothing open is good enough yet."
+link = "https://openclone.sh/"

@@ -9,6 +9,8 @@ const canvas = $("canvas");
 const found = $(".found");
 const pick = $(".pick");
 const list = $(".groups");
+const note = $(".filters p");
+const dots = note.textContent;
 const suggest = $(".suggest");
 const suggestUrl = suggest.href;
 const explain = found.textContent;
@@ -132,28 +134,31 @@ function dot(tool, near) {
 function draw() {
   pen.clearRect(0, 0, width, height);
   const opening = swept !== Infinity;
+  const lit = opening || matches.length > 0; // a search that finds nothing puts the lamp out
   const x = opening ? swept : lampX;
   // The lamp: a thin line, and the light it throws.
   const base = opening ? bands.at(-1).base : picked.group.base;
   const { top } = opening ? bands[0] : bands.find((band) => band.base === base);
   const tall = base - top;
-  const light = pen.createRadialGradient(0, 0, 0, 0, 0, 1);
-  light.addColorStop(0, `${LAMP}38`);
-  light.addColorStop(0.45, `${LAMP}14`);
-  light.addColorStop(1, `${LAMP}00`);
-  pen.save();
-  pen.beginPath();
-  pen.rect(x - 90, top, 180, tall);
-  pen.clip();
-  pen.translate(x, base);
-  pen.scale(90, tall);
-  pen.globalAlpha = 1;
-  pen.fillStyle = light;
-  pen.fillRect(-1, -1, 2, 1);
-  pen.restore();
-  pen.fillStyle = LAMP;
-  pen.globalAlpha = 0.85;
-  pen.fillRect(Math.round(x) - 0.5, top, 1, opening ? tall : Math.max(0, picked.y - pitch * 0.6 - top));
+  if (lit) {
+    const light = pen.createRadialGradient(0, 0, 0, 0, 0, 1);
+    light.addColorStop(0, `${LAMP}38`);
+    light.addColorStop(0.45, `${LAMP}14`);
+    light.addColorStop(1, `${LAMP}00`);
+    pen.save();
+    pen.beginPath();
+    pen.rect(x - 90, top, 180, tall);
+    pen.clip();
+    pen.translate(x, base);
+    pen.scale(90, tall);
+    pen.globalAlpha = 1;
+    pen.fillStyle = light;
+    pen.fillRect(-1, -1, 2, 1);
+    pen.restore();
+    pen.fillStyle = LAMP;
+    pen.globalAlpha = 0.85;
+    pen.fillRect(Math.round(x) - 0.5, top, 1, opening ? tall : Math.max(0, picked.y - pitch * 0.6 - top));
+  }
 
   for (const { base: ground, names } of bands) {
     pen.globalAlpha = 1;
@@ -164,17 +169,17 @@ function draw() {
     pen.textAlign = "center";
     for (const group of groups) {
       if (group.base !== ground) continue;
-      pen.fillStyle = group === picked.group ? LAMP : "#85858c";
+      pen.fillStyle = lit && group === picked.group ? LAMP : "#85858c";
       const half = pen.measureText(group.short).width / 2;
       pen.fillText(group.short, Math.min(width - half, Math.max(half, group.x + (pitch * across) / 2)), ground + 20);
     }
   }
   for (const tool of tools) {
-    const inLight = opening || tool.group.base === base; // the other rows of stacks stay dark
+    const inLight = lit && (opening || tool.group.base === base); // the other rows of stacks stay dark
     dot(tool, inLight ? Math.max(0, 1 - Math.abs(tool.x - x) / 70) : 0);
   }
 
-  if (opening) return;
+  if (opening || !lit) return;
   pen.globalAlpha = 1;
   pen.font = '15px "Host Grotesk", sans-serif';
   const said = picked.said.split(":")[0];
@@ -310,6 +315,8 @@ function update() {
   else if (total) found.textContent = `${total} tools${which}${about ? `: ${about}` : ""}${other}`;
   else if (anywhere) found.textContent = `Nothing for “${typed}” with these filters. ${anywhere === 1 ? "1 tool matches" : `${anywhere} tools match`} without them.`;
   else found.textContent = `“${typed}” isn't on the list.`;
+  note.textContent = total ? dots : "Nothing matches";
+  pick.hidden = !total; // it would show a tool nobody asked for
   suggest.href = typed && !anywhere ? `${suggestUrl}?title=${encodeURIComponent(`Add ${typed}`)}` : suggestUrl;
   if (narrowed && total && (words.length || !picked.match)) choose(matches[0]);
   wake();

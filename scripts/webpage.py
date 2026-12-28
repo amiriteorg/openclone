@@ -4,6 +4,7 @@ import datetime
 import pathlib
 import re
 import string
+import tomllib
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -11,6 +12,8 @@ SITE = ROOT / "site"
 DRAWINGS = ROOT / "brand" / "drawings"
 PUBLIC = SITE / "public"
 ADDRESS = "https://openclone.sh/"
+NEWS = ROOT / "data" / "news.toml"
+TOOLMAKER = "https://github.com/storytold/"  # they make Craft Anything, which we build with, and projects on the list
 # The site shows three states, which is what a reader can take in. The catalogue page keeps all seven.
 STATES = {"covered": ("Covered", "open, looked after, over a year old"),
           "almost": ("Almost covered", "open, but new, short of a main part, or hardly looked after"),
@@ -241,6 +244,24 @@ def sitemap(categories, changed):
             + "</urlset>\n")
 
 
+def feed(news):
+    """What is new, for people who follow the site in a feed reader. The newest comes first."""
+    if len({item["id"] for item in news}) < len(news) or any(a["day"] < b["day"] for a, b in zip(news, news[1:])):
+        raise ValueError("data/news.toml: an id is used twice, or the newest isn't first")
+    entries = []
+    for item in news:
+        if not item["link"].startswith("https://"):
+            raise ValueError(f"{item['id']}: not an https link")
+        # Readers know an entry by its id, so changing one shows the entry to everybody again.
+        entries.append(f"<entry><id>tag:openclone.sh,{item['day']}:{escape(item['id'])}</id><title>{escape(item['title'])}</title>"
+                       f"<updated>{item['day']}T00:00:00Z</updated><link href=\"{escape(item['link'])}\"/>"
+                       f"<summary>{escape(item['text'])}</summary></entry>\n")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+            f"<id>{ADDRESS}</id><title>New on openclone</title><updated>{news[0]['day']}T00:00:00Z</updated>\n"
+            f'<link href="{ADDRESS}"/><link rel="self" href="{ADDRESS}feed.xml"/><author><name>Amirite</name></author>\n'
+            + "".join(entries) + "</feed>\n")
+
+
 def site(projects, categories, rows, queue, tag, creative, names):
     """Every page that is made from the catalogue, by the file it goes in. queue is every tool with work to do, best
     first. tag says what to know about a project, creative whether its licence is a Creative Commons one, and names has
@@ -250,7 +271,8 @@ def site(projects, categories, rows, queue, tag, creative, names):
     changed = max(p["fetched"] for p in projects.values())
     made = {PUBLIC / "index.html": render(projects, categories, rows, queue, tag, names),
             PUBLIC / "about" / "index.html": fill("about.html", projects=f"{len(projects):,}", checked=day(changed),
-                                                    tried=tried(rows)),
+                                                    tried=tried(rows), theirs=sum(p["url"].startswith(TOOLMAKER) for p in projects.values())),
+            PUBLIC / "feed.xml": feed(tomllib.loads(NEWS.read_text())["news"]),
             PUBLIC / "sitemap.xml": sitemap(categories, changed)}
     for key in categories:
         made[PUBLIC / path(key).strip("/") / "index.html"] = field(key, categories, inside, projects, tag)
