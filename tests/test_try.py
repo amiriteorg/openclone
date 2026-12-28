@@ -30,8 +30,8 @@ import desk  # noqa: E402
 import page  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
-PLAN = {"tool": "x", "title": "Two jobs", "ties": "We know the makers of <B>.",
-        "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1"},
+PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
+        "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1", "maker": "Somebody else"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],
         "programs": {"a": {"name": "A&A", "version": "1"}, "b": {"name": "B", "version": "2"}},
         "material": {"m": {"by": "Somebody, CC0", "page": "https://example.org/m"}}}
@@ -635,6 +635,14 @@ class Page(unittest.TestCase):
         for ties in ("", None):
             plan = {key: value for key, value in PLAN.items() if key != "ties"} | ({"ties": ties} if ties is not None else {})
             self.assertTrue(list(page.problems(plan, RESULTS)))
+
+    def test_each_job_names_the_maker_whose_page_it_links_to(self):
+        text = self.render()
+        self.assertIn('<a href="https://example.org/1">Somebody else on this job</a>', text)
+        self.assertIn('<a href="https://example.org/2">M&amp;M on this job</a>', text)
+        self.assertNotIn("Adobe", text)
+        plan = {key: value for key, value in PLAN.items() if key != "maker"}
+        self.assertEqual(list(page.problems(plan, RESULTS)), ["two: the plan doesn't say whose page the link goes to"])
 
     def test_only_pictures_that_exist_are_shown(self):
         text = self.render("one-result-a.webp", "one-near-a.webp", "one-near-before.webp")

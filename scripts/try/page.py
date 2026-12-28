@@ -53,13 +53,18 @@ def figure(job, who, name, seen, results):
     return f'<li><h3>{escape(name)}</h3>{shown}<div>{text}</div></li>'
 
 
+def maker(job, plan):
+    """Who made the paid tool that the job is from. A plan about tools of several makers names one for each job."""
+    return job.get("maker") or plan.get("maker")
+
+
 def section(job, plan, results, folder):
     seen = views(job, results, folder)
     names = {"before": results["before"].get(job["id"], {}).get("name", "Before")} | {key: plan["programs"][key]["name"] for key in results["programs"]}
     figures = "\n".join(filter(None, (figure(job, who, name, seen, results) for who, name in names.items())))
     choices = " ".join(f'data-{key}="{escape(name)}|{" ".join(who)}"' for key, (name, who) in seen.items())
     return (f'<section class="job" id="{job["id"]}" {choices}>\n<header><h2>{escape(job["does"])}</h2>'
-            f'<p>{escape(job["done"])} <a href="{escape(job["source"])}">Adobe on this job</a></p></header>\n'
+            f'<p>{escape(job["done"])} <a href="{escape(job["source"])}">{escape(maker(job, plan))} on this job</a></p></header>\n'
             f"<ol>\n{figures}\n</ol>\n</section>")
 
 
@@ -98,6 +103,9 @@ def problems(plan, results):
     jobs = [job["id"] for job in plan["jobs"]]
     if not plan.get("ties"):
         yield "the plan doesn't say which makers are close to us"
+    for job in plan["jobs"]:
+        if not maker(job, plan):
+            yield f"{job['id']}: the plan doesn't say whose page the link goes to"
     for key, came in results["programs"].items():
         if key not in plan["programs"]:
             yield f"{key} isn't in the plan"
