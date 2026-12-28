@@ -14,11 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts
 import webpage
 
 NODE = shutil.which("node")
-ASK = """
-const { tools, asked } = JSON.parse(require("fs").readFileSync(0, "utf8"));
-const known = tools.map(prepare);
-console.log(JSON.stringify(asked.map((typed) => find(known, typed).map((fit) => ({ ...fit, name: tools[fit.at].name })))));
-"""
+ASK = pathlib.Path(__file__).resolve().parent / "find.mjs"
 
 
 def on_the_page():
@@ -42,8 +38,7 @@ class Find(unittest.TestCase):
         cls.tools = on_the_page()
 
     def ask(self, *asked, tools=None):
-        script = (webpage.PUBLIC / "find.js").read_text(encoding="utf-8") + ASK
-        run = subprocess.run([NODE, "-e", script], input=json.dumps({"tools": tools or self.tools, "asked": asked}).encode(),
+        run = subprocess.run([NODE, str(ASK)], input=json.dumps({"tools": tools or self.tools, "asked": asked}).encode(),
                              capture_output=True, check=True, timeout=60)
         return json.loads(run.stdout)
 

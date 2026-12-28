@@ -1,11 +1,11 @@
-// How well each tool fits what somebody typed. app.js shows the answer, and tests/test_find.py runs this file on its own.
-const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+// How well each tool fits what somebody typed. app.js shows the answer, and tests/find.mjs asks it without a page.
+export const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const tight = (text) => text.replaceAll(" ", ""); // "chat gpt" is ChatGPT
 const tails = (text) => text.split(" ").map((_, at, words) => words.slice(at).join("")); // "light room" is in "adobe lightroom"
 const sound = (text) => text.replaceAll("ph", "f").replaceAll("ck", "k"); // "fotoshop"
 
 // Once for each tool, so that a search only compares.
-function prepare({ name, words, like, open, text, pain }) {
+export function prepare({ name, words, like, open, text, pain }) {
   const whole = plain(name);
   const names = name.split(/, | and |[()]/).map(plain).filter(Boolean); // "Maya, 3ds Max and Cinema 4D" is three names
   const said = words.map(plain);
@@ -46,7 +46,7 @@ const AROUND = ("a an the my to for of on in with like instead similar alternati
 
 /* The tools that fit, best first: { at, rank, like, guess }. at is the tool's place in the list, like the unlisted tool that
    was meant, and guess is true when only a spelling mistake explains it. */
-function find(tools, typed) {
+export function find(tools, typed) {
   const asked = plain(typed).split(" ").filter(Boolean);
   const core = asked.filter((word, at) => !AROUND.includes(word) || (word === "to" && asked[at + 1] === "do"));
   const ways = [asked, core];

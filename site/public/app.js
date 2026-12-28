@@ -1,4 +1,6 @@
 // The chart, search and filter. Without this script the page is the same list, opened by hand.
+import { find, plain, prepare } from "./find.js";
+
 const $ = (selector, inside = document) => inside.querySelector(selector);
 const form = $("form");
 const search = $("#search");
