@@ -9435,6 +9435,31 @@
   "tree_truncated": false,
   "url": "https://github.com/tahnok/colmi_r02_client"
  },
+ "comaps": {
+  "archived": false,
+  "commits_year": 50,
+  "created": "2025-04-13",
+  "description": "The main code repository of the navigation app CoMaps, a community-led fork of Organic Maps.\r\nReinforced with commitment to transparency, privacy and being not-for-profit.",
+  "fetched": "2026-12-28",
+  "homepage": "https://www.comaps.app/",
+  "host_licence": null,
+  "language": "C++",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "Apache-2.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": null,
+  "release": null,
+  "repo": "codeberg.org/comaps/comaps",
+  "stars": 2343,
+  "tree_truncated": false,
+  "url": "https://codeberg.org/comaps/comaps"
+ },
  "comfyui": {
   "archived": false,
   "branch": null,
@@ -15110,6 +15135,46 @@
   "tree_truncated": false,
   "url": "https://github.com/ncoevoet/facet"
  },
+ "faircamp": {
+  "archived": false,
+  "commits_year": 50,
+  "created": "2021-02-07",
+  "description": "A static site generator for audio producers",
+  "fetched": "2026-12-28",
+  "homepage": "https://faircamp.org",
+  "host_licence": null,
+  "language": "Rust",
+  "last_commit": "2026-11-09",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSES/AGPL-3.0-or-later.txt"
+   },
+   {
+    "kind": "unknown",
+    "name": null,
+    "path": "LICENSES/CC-BY-4.0.txt"
+   },
+   {
+    "kind": "open",
+    "name": "CC0-1.0",
+    "path": "LICENSES/CC0-1.0.txt"
+   },
+   {
+    "kind": "open",
+    "name": "MIT",
+    "path": "LICENSES/OFL-1.1.txt"
+   }
+  ],
+  "paid_licences": [],
+  "people": null,
+  "release": null,
+  "repo": "codeberg.org/simonrepp/faircamp",
+  "stars": 438,
+  "tree_truncated": false,
+  "url": "https://codeberg.org/simonrepp/faircamp"
+ },
  "fantasy-map-generator": {
   "archived": false,
   "branch": null,
@@ -16442,6 +16507,31 @@
   "stars": 100,
   "tree_truncated": false,
   "url": "https://github.com/floe-audio/Floe"
+ },
+ "flohmarkt": {
+  "archived": false,
+  "commits_year": 50,
+  "created": "2023-03-10",
+  "description": "federated decentral classified ad software using activitypub",
+  "fetched": "2026-12-28",
+  "homepage": null,
+  "host_licence": null,
+  "language": "Python",
+  "last_commit": "2026-10-29",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": null,
+  "release": null,
+  "repo": "codeberg.org/flohmarkt/flohmarkt",
+  "stars": 364,
+  "tree_truncated": false,
+  "url": "https://codeberg.org/flohmarkt/flohmarkt"
  },
  "flopy": {
   "archived": false,
@@ -45751,6 +45841,31 @@
   "stars": 398,
   "tree_truncated": false,
   "url": "https://github.com/PicPeak/picpeak"
+ },
+ "piefed": {
+  "archived": false,
+  "commits_year": 50,
+  "created": "2023-07-28",
+  "description": "Project background: https://join.piefed.social. Flagship instance: https://piefed.social",
+  "fetched": "2026-12-28",
+  "homepage": "https://join.piefed.social",
+  "host_licence": null,
+  "language": "Python",
+  "last_commit": "2026-12-28",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": null,
+  "release": null,
+  "repo": "codeberg.org/rimu/pyfedi",
+  "stars": 275,
+  "tree_truncated": false,
+  "url": "https://codeberg.org/rimu/pyfedi"
  },
  "pifinder": {
   "archived": false,
