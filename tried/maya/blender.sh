@@ -436,11 +436,12 @@ can() { # one tin can: a painted cylinder with steel edges
 tired() { low; put 1505 "$1" 0.1 0.7; click 1394 $(($1 + 53)); still; high; }                    # tired 910, which is where these settings are: how fast its way and its turning wear off, and what hardly moves is let to rest
 coat_of() { click 1366 423; still; say "$1"; still; key Return; still; }                       # the same as "wear", for something with two materials
 stack() { # 105 cans in 14 rows, each a copy of the one before, moved with the keyboard. Every row has its own colour
+  # Blender keeps 1 mm around everything, so there are 2 mm between two rows. Without them the whole tower jumped up before the ball came
   local row n x=0 z=0 to_x to_z first=1 colours=(mint white red white brass white mint white red white brass white mint red)
   for row in $(seq 0 13); do for n in $(seq 0 $((13 - row))); do
-    to_x=$((row * 1025 + n * 2050)); to_z=$((row * 24))
+    to_x=$((row * 1025 + n * 2050)); to_z=$((row * 242))
     if [ $first = 1 ]; then first=0; else
-      at 640 500; key shift+d; say "$(python3 -c "print(($to_x - $x) / 10000)")"; key Tab Tab; say "$(python3 -c "print(($to_z - $z) / 100)")"; key Return; still
+      at 640 500; key shift+d; say "$(python3 -c "print(($to_x - $x) / 10000)")"; key Tab Tab; say "$(python3 -c "print(($to_z - $z) / 1000)")"; key Return; still
       [ "$n" != 0 ] || { click 1332 683; still; click 1455 304; still; coat_of "${colours[$row]}"; }
     fi
     x=$to_x z=$to_z
@@ -448,8 +449,8 @@ stack() { # 105 cans in 14 rows, each a copy of the one before, moved with the k
 }
 fall() {
   at 640 500; key a; key g; say -2.9; key Tab; say 2.4; key Return; still                      # the robot watches from behind
-  can; place -1.33 0 .12  0 0 0  1 1 1
-  click 1332 599; still; click 1470 431; still; click 1380 790; still; click 1453 820; still; put 1505 842 0.001   # without a gap of its own around it
+  can; place -1.33 0 .121  0 0 0  1 1 1
+  click 1332 599; still; click 1470 431; still; click 1380 790; still; click 1453 820; still; put 1505 842 0.001   # it keeps a gap of only a millimetre around itself
   click 1380 897; still; tired 910                                                                           # on a floor without any roughness a can would roll for ever, so its turning wears off
   stack
   op "add uv sphere"; name ball; place 0.15 -4.4 .75  0 0 0  .34 .34 .34; at 640 600; key ctrl+a; still; key s; still; op "shade smooth"; wear steel

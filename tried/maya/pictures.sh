@@ -27,7 +27,7 @@ film cloth-result cloth cloth-still/0400.png 60
 picture cloth-end cloth-still/0400.png
 film water-result water water-still/0170.png 60
 picture water-end water-still/0170.png
-film fire-result fire fire-still/0100.png 60
+film fire-result fire fire-still/0100.png 82
 picture fire-out fire-out/0100.png
 picture fur-result fur/0001.png
 picture fur-near fur-near/0001.png
@@ -37,7 +37,6 @@ picture plants-result plants/0001.png
 picture plants-above plants-above/0001.png
 picture plants-moved plants-moved/0001.png
 film fall-result fall fall-hit/0016.png 66
-picture fall-hit fall-hit/0016.png
 picture fall-end fall-still/0500.png
 picture picture-result picture/0100.png
 picture picture-near picture/0100.png 1200x800+120+380
