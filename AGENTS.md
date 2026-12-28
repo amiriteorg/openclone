@@ -16,7 +16,8 @@
 ## Repository map
 
 - `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml`, `pages.toml`,
-  `starts.toml` and `news.toml`, which becomes the feed. `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
+  `starts.toml`, `news.toml`, which becomes the feed, and `search.toml`, which says what each paid tool is and which
+  other words find it. `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions and the second AI's.
   `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly
@@ -140,7 +141,7 @@ inputs". Say so in the PR, and check the diff, links and examples yourself.
 `alchemi-flow start` exits 1 when it has leads to investigate, and it has some in code that is already
 here. Those in `.agents/` belong to the Invincible kit, so report them there. It also says that no test
 imports `scripts/`. The tests do import `catalogue`, `licences` and `webpage`, by a path Alchemi doesn't
-follow. `fetch.py` and `site/public/app.js` really have no tests. Exit 1 before a PR blocks the change.
+follow. `fetch.py` and `site/public/app.js` really have no tests. The search rules in `site/public/find.js` do, and need Node. Exit 1 before a PR blocks the change.
 
 See the [Alchemi setup guide](https://github.com/amiriteorg/alchemi/blob/381ee9cbe440c79f16db340e95afc2e91262cfeb/docs/agent-flow.md)
 for installation and coverage limits.

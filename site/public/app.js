@@ -1,12 +1,18 @@
 // The chart, search and filter. Without this script the page is the same list, opened by hand.
+import { find, plain, prepare } from "./find.js";
+
 const $ = (selector, inside = document) => inside.querySelector(selector);
 const form = $("form");
 const search = $("#search");
 const chart = $(".chart");
-const buttons = [...chart.querySelectorAll("button")];
-const system = $("select", chart);
+const buttons = [...chart.querySelectorAll("[data-state]")];
+const system = $("[name=on]", chart);
+const field = $("[name=field]", chart);
+const clear = $(".clear", chart);
+const offers = $("#offers");
 const canvas = $("canvas");
 const found = $(".found");
+const back = $(".tally button");
 const pick = $(".pick");
 const list = $(".groups");
 const note = $(".filters p");
@@ -15,24 +21,31 @@ const suggest = $(".suggest");
 const suggestUrl = suggest.href;
 const explain = found.textContent;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+const touch = matchMedia("(pointer: coarse)");
 
 // Inside a stack, what's covered is at the bottom and what's missing is on top.
 const FORMS = ["covered", "almost", "missing"];
 const groups = [...document.querySelectorAll("details")].map((element) => {
-  const group = { element, title: $("h2", element).textContent, short: element.dataset.short };
+  const group = { element, key: element.dataset.field, title: $("h2", element).textContent, short: element.dataset.short };
   group.tools = [...element.querySelectorAll("li")].map((row) => ({
     row,
     group,
     state: row.dataset.state,
     on: row.dataset.on.split(" "), // where what earned that state runs
-    name: $("h3", row).textContent,
+    name: $("h3", row).firstChild.textContent.trim(),
+    is: $("small", row).textContent,
     said: $(".state", row).textContent,
-    text: ` ${row.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")}`,
+    open: [...row.querySelectorAll("a[data-on]")].map((link) => link.textContent),
     match: true,
   })).sort((a, b) => FORMS.indexOf(a.state) - FORMS.indexOf(b.state));
   return group;
 });
 const tools = groups.flatMap((group) => group.tools);
+const known = tools.map(({ name, is, open, row }) => prepare({
+  name, open, text: row.textContent, pain: Number(row.dataset.pain),
+  words: [is, ...(row.dataset.words?.split("|") ?? [])], like: row.dataset.like?.split("|") ?? [],
+}));
+const order = groups.map(({ element }) => ({ element, rows: [...element.querySelectorAll("li")] })); // before a search sorts them
 let state = "";
 let narrowed = false;
 let matches = tools; // in the order the arrow buttons step through
@@ -169,7 +182,7 @@ function draw() {
     pen.textAlign = "center";
     for (const group of groups) {
       if (group.base !== ground) continue;
-      pen.fillStyle = lit && group === picked.group ? LAMP : "#85858c";
+      pen.fillStyle = lit && group === picked.group ? LAMP : QUIET;
       const half = pen.measureText(group.short).width / 2;
       pen.fillText(group.short, Math.min(width - half, Math.max(half, group.x + (pitch * across) / 2)), ground + 20);
     }
@@ -268,66 +281,151 @@ function choose(tool) {
   const where = $(".where", pick);
   where.replaceChildren($(".mark", tool.row).cloneNode(true), `${tool.said} `, Object.assign(document.createElement("span"), { textContent: tool.group.title }));
   $("h2", pick).textContent = tool.name;
+  $(".is", pick).textContent = tool.is;
   $(".about > div", pick).replaceWith($("div", tool.row).cloneNode(true));
   wake();
 }
 
+// The best matches first, in the list as well. Without a search everything goes back to its place.
+function sort(fits) {
+  if (!fits.length) {
+    for (const { element, rows } of order) {
+      $("ul", element).append(...rows);
+      suggest.before(element);
+    }
+    return;
+  }
+  for (const fit of fits) $("ul", tools[fit.at].group.element).append(tools[fit.at].row);
+  suggest.before(...new Set(fits.map((fit) => tools[fit.at].group.element)));
+}
+
+function count(some) {
+  return `${some} ${some === 1 ? "tool" : "tools"}`;
+}
+
+let typed = "";
+let fits = []; // what fits the words, before the filters
 function update() {
-  const typed = search.value.trim();
-  const words = typed.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (search.value.trim() !== typed) {
+    typed = search.value.trim();
+    fits = find(known, typed);
+    sort(fits);
+  }
+  const looking = plain(typed) !== "";
   const place = system.value;
-  narrowed = words.length > 0 || state !== "" || place !== "";
+  narrowed = looking || state !== "" || place !== "" || field.value !== "";
   document.body.dataset.on = place; // the style sheet dims the projects that don't run there
-  let anywhere = 0;
+  const fitting = new Map(fits.map((fit) => [tools[fit.at], fit]));
   for (const { element, tools: inside } of groups) {
     let shown = 0;
     for (const tool of inside) {
-      // Match from the start of a word, so "word" doesn't find "password".
-      const said = words.every((word) => tool.text.includes(` ${word}`));
-      tool.match = said && (!state || tool.state === state) && (!place || tool.on.includes(place));
-      anywhere += said;
+      tool.match = (!looking || fitting.has(tool)) && (!state || tool.state === state) && (!place || tool.on.includes(place)) && (!field.value || tool.group.key === field.value);
       tool.row.hidden = !tool.match;
       shown += tool.match;
     }
     element.hidden = shown === 0;
     element.open = narrowed;
   }
-  matches = tools.filter((tool) => tool.match);
+  matches = (looking ? [...fitting.keys()] : tools).filter((tool) => tool.match);
   // The panel already shows a single match in full.
   if (matches.length === 1) matches[0].group.element.hidden = true;
-  list.classList.toggle("narrowed", narrowed);
-  if (words.length) {
-    // A paid tool with this name comes before one whose text mentions it.
-    const rank = ({ name }) => {
-      const plain = ` ${name.toLowerCase()}`;
-      return plain.startsWith(` ${words[0]}`) ? 0 : plain.includes(` ${words[0]}`) ? 1 : 2;
-    };
-    matches.sort((a, b) => rank(a) - rank(b));
-  }
+  list.parentElement.classList.toggle("narrowed", narrowed);
   const total = matches.length;
   const { about } = buttons.find((button) => button.dataset.state === state).dataset;
   const where = system.selectedOptions[0].dataset.about;
   // Nothing does the whole job of a missing tool, so what runs there is something smaller.
   const which = where ? `${state === "missing" ? " with something smaller" : state ? "" : " with something open"} ${where}` : "";
+  const inside = field.value ? ` in “${field.selectedOptions[0].textContent}”` : "";
   const other = ["mac", "windows", "linux", "ios", "android"].includes(place) ? ". What runs in a browser is under Web browser." : "";
+  const best = total ? fitting.get(matches[0]) : undefined;
+  const several = total && / and |, /.test(matches[0].name); // one entry can name two tools
   if (!narrowed) found.textContent = explain;
+  else if (!total && fits.length) found.textContent = `Nothing for “${typed}” with these filters. ${count(fits.length)} ${fits.length === 1 ? "matches" : "match"} without them.`;
+  else if (!total && looking) found.textContent = `“${typed}” isn't on the list.`;
+  else if (!total) found.textContent = "Nothing matches these filters.";
+  else if (best?.guess) found.textContent = `“${typed}” isn't on the list. ${total === 1 ? `${matches[0].name} ${several ? "come" : "comes"} closest.` : "These come closest."}`;
+  else if (best?.like) found.textContent = `${best.like} isn't on the list. ${total === 1 ? `${matches[0].name} ${several ? "do" : "does"}` : "These do"} the same kind of work.`;
   else if (total === 1) found.textContent = `Only ${matches[0].name} matches.`;
-  else if (total) found.textContent = `${total} tools${which}${about ? `: ${about}` : ""}${other}`;
-  else if (anywhere) found.textContent = `Nothing for “${typed}” with these filters. ${anywhere === 1 ? "1 tool matches" : `${anywhere} tools match`} without them.`;
-  else found.textContent = `“${typed}” isn't on the list.`;
+  else found.textContent = `${count(total)}${looking ? ` for “${typed}”` : ""}${inside}${which}${about ? `: ${about}` : ""}${other}`;
   note.textContent = total ? dots : "Nothing matches";
   pick.hidden = !total; // it would show a tool nobody asked for
-  suggest.href = typed && !anywhere ? `${suggestUrl}?title=${encodeURIComponent(`Add ${typed}`)}` : suggestUrl;
-  if (narrowed && total && (words.length || !picked.match)) choose(matches[0]);
+  clear.hidden = back.hidden = !narrowed;
+  suggest.href = looking && !fits.length ? `${suggestUrl}?title=${encodeURIComponent(`Add ${typed}`)}` : suggestUrl;
+  if (narrowed && total && (looking || !picked.match)) choose(matches[0]);
+  keep();
   wake();
+}
+
+/* The address remembers the search, so it can be shared, and Back returns to it. */
+let waiting;
+function keep() {
+  clearTimeout(waiting);
+  waiting = setTimeout(() => {
+    const asked = new URLSearchParams(Object.entries({ q: typed, show: state, on: system.value, field: field.value }).filter(([, value]) => value));
+    history.replaceState(null, "", narrowed ? `?${asked}` : location.pathname + location.hash);
+  }, 300); // a browser refuses too many changes in a row
+}
+
+/* The best matches right under the search box: arrow keys or a click choose one. */
+const MOST = 6;
+let at = -1;
+function offer() {
+  const some = plain(typed) ? matches.slice(0, MOST) : [];
+  at = -1;
+  offers.replaceChildren(...some.map((tool, place) => {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    const use = document.createElement("span");
+    const { like } = fits.find((fit) => tools[fit.at] === tool);
+    name.append(tool.name, Object.assign(document.createElement("small"), { textContent: like ? `${tool.is}, like ${like}` : tool.is }));
+    use.className = "use";
+    use.textContent = !tool.open.length ? "Nothing open yet" : `${tool.state === "missing" ? "Closest:" : "Try"} ${tool.open[0]}`;
+    row.append($(".mark", tool.row).cloneNode(true), name, use);
+    row.tool = tool;
+    row.id = `offer-${place}`;
+    return row;
+  }));
+  if (matches.length > MOST && some.length) offers.append(Object.assign(document.createElement("li"), { id: "offer-all", textContent: `See all ${matches.length}` }));
+  for (const row of offers.children) row.setAttribute("role", "option");
+  point(-1);
+  offers.hidden = !some.length;
+  search.setAttribute("aria-expanded", String(some.length > 0));
+}
+
+function point(next) {
+  at = next;
+  [...offers.children].forEach((row, place) => row.setAttribute("aria-selected", String(place === at)));
+  if (at < 0) return search.removeAttribute("aria-activedescendant");
+  search.setAttribute("aria-activedescendant", offers.children[at].id);
+  offers.children[at].scrollIntoView({ block: "nearest" });
+}
+
+function close() {
+  offers.hidden = true;
+  search.setAttribute("aria-expanded", "false");
+  point(-1);
+}
+
+// To what was found, which starts below the chart. The keyboard and a screen reader go there too.
+function go(tool) {
+  close();
+  if (tool) choose(tool);
+  const alone = tool || matches.length === 1;
+  (alone ? pick : list.parentElement).scrollIntoView();
+  if (alone) $("h2", pick).focus({ preventScroll: true });
 }
 
 function filter(next) {
   state = next;
-  const there = tools.filter((tool) => !system.value || tool.on.includes(system.value));
+  const there = tools.filter((tool) => (!system.value || tool.on.includes(system.value)) && (!field.value || tool.group.key === field.value));
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.state === state));
   for (const button of buttons) $("span", button).textContent = there.filter((tool) => !button.dataset.state || tool.state === button.dataset.state).length;
   update();
+}
+
+function reset() {
+  search.value = system.value = field.value = "";
+  filter("");
 }
 
 // A link to a tool has to open its group, and undo a search that hides it.
@@ -335,26 +433,57 @@ function show() {
   const tool = tools.find(({ row }) => row.id && row.id === decodeURIComponent(location.hash.slice(1)));
   if (!tool) return;
   if (tool.row.hidden || tool.group.element.hidden) {
-    search.value = "";
-    system.value = "";
-    filter("");
+    reset();
   }
   tool.group.element.open = true;
   choose(tool);
   tool.row.scrollIntoView();
 }
 
-search.addEventListener("input", update);
+search.addEventListener("input", () => {
+  update();
+  offer();
+});
+search.addEventListener("keydown", (event) => {
+  const open = !offers.hidden;
+  if (event.key === "Escape" && open) {
+    event.preventDefault(); // the first press closes the matches, the second empties the box
+    close();
+  } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && typed) {
+    event.preventDefault();
+    if (!open) return offer();
+    const size = offers.children.length + 1; // one place is the box itself
+    point(((at + 1 + (event.key === "ArrowDown" ? 1 : -1) + size) % size) - 1);
+  }
+});
+search.addEventListener("blur", close);
+// A phone's keyboard would cover the matches, so the search box goes to the top when the keyboard opens.
+visualViewport?.addEventListener("resize", () => {
+  if (touch.matches && document.activeElement === search) form.scrollIntoView({ behavior: "instant" });
+});
+offers.addEventListener("pointerdown", (event) => event.preventDefault()); // keep the box active until the click
+offers.addEventListener("click", (event) => {
+  const row = event.target.closest("li");
+  if (row) go(row.tool);
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  (matches.length === 1 ? pick : $(".list")).scrollIntoView();
+  if (matches.length) go(offers.children[at]?.tool);
 });
 chart.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
+  const button = event.target.closest("[data-state]");
   if (button) filter(button.dataset.state);
 });
-system.addEventListener("change", () => filter(state));
-function point(event) {
+for (const menu of [system, field]) menu.addEventListener("change", () => filter(state));
+clear.addEventListener("click", () => {
+  reset();
+  search.focus();
+});
+back.addEventListener("click", () => {
+  search.focus({ preventScroll: true });
+  scrollTo({ top: 0 });
+});
+function light(event) {
   const box = canvas.getBoundingClientRect();
   const x = event.clientX - box.left;
   const y = event.clientY - box.top;
@@ -366,8 +495,8 @@ function point(event) {
   }
   if (swept === Infinity) choose(best);
 }
-canvas.addEventListener("pointermove", point);
-canvas.addEventListener("pointerdown", point);
+canvas.addEventListener("pointermove", light);
+canvas.addEventListener("pointerdown", light);
 $(".step").addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button || !matches.length) return;
@@ -393,5 +522,11 @@ new ResizeObserver(() => {
   if (canvas.clientWidth !== width) layout();
 }).observe(canvas);
 document.fonts.ready.then(wake);
-if (search.value || system.value) filter(state); // a browser may keep both when the page is loaded again
+const asked = new URLSearchParams(location.search);
+if (asked.size) {
+  search.value = asked.get("q") ?? "";
+  for (const menu of [system, field]) menu.value = [...menu.options].some(({ value }) => value === asked.get(menu.name)) ? asked.get(menu.name) : "";
+  state = buttons.find((button) => button.dataset.state === asked.get("show"))?.dataset.state ?? "";
+}
+if (search.value || system.value || field.value || state) filter(state); // a browser may keep them when the page is loaded again
 show();

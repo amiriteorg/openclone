@@ -139,6 +139,7 @@ Those are left out.
 ```sh
 # 1. Add the project to data/projects.toml and use it in data/tools.toml.
 #    A new paid tool needs its maker's page in data/pages.toml too, and python3 scripts/pages.py <tool-id>
+#    Say what it is, and what else people call it, in data/search.toml.
 python3 scripts/fetch.py <project-id>     # needs the gh command, signed in
 python3 scripts/vet/vet.py root@machine <project-id>     # security check, see safety.md
 python3 scripts/catalogue.py build        # writes the pages and data/openclone.db
