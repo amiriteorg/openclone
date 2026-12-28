@@ -5,6 +5,8 @@ tool = "maya"
 title = "Ten Maya, 3ds Max and Cinema 4D jobs"
 # Which makers are close to us. It stands next to the score.
 ties = "We have no ties to Blender's makers. Blender is the only program we tried here, because no other open program on our list covers what these three do."
+# What the page says before the names of those whose files we used.
+borrowed = "Plants, textures and light"
 
 [[jobs]]
 id = "build"
@@ -20,7 +22,7 @@ does = "Shape a stone toad from a ball"
 done = "A ball becomes a toad with two eyes, a wide mouth, four legs and warts. It is shaped with a pen, and a harder press goes deeper. Both sides match, because they are shaped at once. In the end it is one closed surface with at least 300,000 faces."
 maker = "Maxon"
 source = "https://help.maxon.net/c4d/en-us/Content/html/49923.html"
-uses = ["mossy-rock-diff", "mossy-rock-nor-gl", "mossy-rock-rough"]
+uses = ["mossy-rock-diff"]
 
 [[jobs]]
 id = "cloth"
@@ -44,7 +46,7 @@ does = "Light a campfire"
 done = "Logs burn with flames and smoke. The smoke rises, and the wind takes it to one side. The fire lights the stones around it by itself, without an extra lamp, and it moves in a film of at least two seconds."
 maker = "Maxon"
 source = "https://help.maxon.net/c4d/en-us/Content/html/GETTING_STARTED_WITH_PYRO_OVERVIEW.html"
-uses = ["bark-brown-02-diff", "bark-brown-02-nor-gl", "mossy-rock-diff", "mossy-rock-nor-gl"]
+uses = ["bark-brown-02-diff", "mossy-rock-diff", "forrest-ground-01-diff"]
 
 [[jobs]]
 id = "fur"
@@ -69,7 +71,7 @@ done = "At least 10,000 plants of five kinds stand on hilly ground, and none of 
 maker = "Maxon"
 source = "https://help.maxon.net/c4d/en-us/Content/html/OMOGRAPH_FXSCATTER.html"
 # Each .gltf file brings its shape and its three pictures along.
-uses = ["grass-medium-01-gltf", "fern-02-gltf", "dandelion-01-gltf", "shrub-sorrel-01-gltf", "fir-sapling-gltf", "forrest-ground-01-diff", "forrest-ground-01-nor-gl", "forrest-ground-01-arm", "forest-slope"]
+uses = ["grass-medium-01-gltf", "fern-02-gltf", "dandelion-01-gltf", "shrub-sorrel-01-gltf", "fir-sapling-gltf", "forrest-ground-01-diff", "forest-slope"]
 
 [[jobs]]
 id = "fall"
@@ -87,18 +89,24 @@ maker = "Maxon"
 source = "https://www.maxon.net/en/redshift"
 uses = ["forest-slope"]
 
-[programs]
+[programs.blender]
+name = "Blender"
+version = "5.3.1"
+start = "blender-5.3.1-linux-x64.tar.xz"
+files = [{ name = "blender-5.3.1-linux-x64.tar.xz", sha256 = "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe", url = "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz" }]
+packages = ["xz-utils", "libsm6", "libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgomp1"]
+processors = 8  # it draws its pictures on them, because there is no graphics card
+# The last picture needs what the jobs before it made, so they share a desk.
+desks = [
+  ["start; build", "start; sculpt", "start robot; water", "start; fur", "start robot; fire", "start fire; picture"],
+  ["start; tin", "start robot; walk"], ["start; tin", "start robot; plants"], ["start; tin", "start robot; cloth"], ["start; tin", "start robot; fall"],
+]
 
 [material]
 forest-slope = { file = "forest_slope_2k.hdr", by = "Poly Haven (Andreas Mischok), CC0", page = "https://polyhaven.com/a/forest_slope", url = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/forest_slope_2k.hdr", sha256 = "aa76871c301a2ea5977043e48036b53bb3f26eff0d96fa833789a7738569c279" }
 forrest-ground-01-diff = { file = "forrest_ground_01_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/forrest_ground_01", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg", sha256 = "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800" }
-forrest-ground-01-nor-gl = { file = "forrest_ground_01_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/forrest_ground_01", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg", sha256 = "32528a7cdee962cc0b248ee4023a74d0df175737ea90e1eb425122351e0bdab4" }
-forrest-ground-01-arm = { file = "forrest_ground_01_arm_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/forrest_ground_01", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_arm_1k.jpg", sha256 = "22eb09a2ed951377f339c08be9f1665f0db7391ed9ba0b0e91e55aea2dbef315" }
 bark-brown-02-diff = { file = "bark_brown_02_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/bark_brown_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg", sha256 = "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a" }
-bark-brown-02-nor-gl = { file = "bark_brown_02_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/bark_brown_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg", sha256 = "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857" }
 mossy-rock-diff = { file = "mossy_rock_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/mossy_rock", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_diff_1k.jpg", sha256 = "4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540" }
-mossy-rock-nor-gl = { file = "mossy_rock_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/mossy_rock", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_nor_gl_1k.jpg", sha256 = "232cdd6a9fdfd01bb8bb1f8f604c53dbca79fa0d3d7995edf85c9945757aa8df" }
-mossy-rock-rough = { file = "mossy_rock_rough_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/mossy_rock", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_rough_1k.jpg", sha256 = "0a18bdeb08444b730170b0477f13940ce6cd4d82d06137df661f96d1e2a6a66e" }
 grass-medium-01-gltf = { file = "grass_medium_01_1k.gltf", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_medium_01/grass_medium_01_1k.gltf", sha256 = "3e5e2a314c94e16de54fd7c28e41709731fbd2b1613ab539f1544f622ddb6a85" }
 grass-medium-01-nor-gl = { file = "grass_medium_01_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_nor_gl_1k.jpg", sha256 = "cae298d3d1d7ff7c7e210ad8ac772b96706e356f9315a6b04fde373ce01ccf1e" }
 grass-medium-01-diff = { file = "grass_medium_01_diff_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_diff_1k.jpg", sha256 = "71495bd6a11fddcab0aaff38246fea1a7b802a705483f1c7cbca53955daa8050" }
