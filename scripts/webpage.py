@@ -1,11 +1,13 @@
 """Write the pages of openclone.sh from the catalogue. catalogue.py calls this."""
 
 import datetime
+import math
 import pathlib
 import re
 import string
 import tomllib
 import unicodedata
+import urllib.parse
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -197,7 +199,7 @@ def compare(tool, projects, tag, names):
         does = "Most of it" if fit == "full" and tool["status"] == "behind" else DOES[fit]
         cells = {"Does": does, "Runs on": ", ".join(names[place] for place in project["places"]),
                  "Licence": project["licence"] or "see its page",
-                 "Last change": f"{datetime.date.fromisoformat(project['last_commit']):%b %Y}", "Stars": many(project["stars"])}
+                 "Last change": month(project["last_commit"]), "Stars": many(project["stars"])}
         cells["Runs on"] = cells["Runs on"][0].upper() + cells["Runs on"][1:]
         body.append(f'<tr><th scope="row">{link(project)}{starred(project)}{escape(tag(project))}'
                     + (f"<small>{escape(words)}</small>" if words else "") + "</th>"
@@ -205,6 +207,14 @@ def compare(tool, projects, tag, names):
     head = "".join(f'<th scope="col">{name}</th>' for name in ("Open project", "Does", "Runs on", "Licence", "Last change", "Stars"))
     return (f'<table><caption class="spoken">Open projects for {escape(tool["name"])}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>\n" + "\n".join(body) + "\n</tbody></table>")
+
+
+def agent(project):
+    """How an AI agent can use a project, as a sentence. The first way is its own server, when it has one."""
+    ways = [f'<a href="{escape(address)}">{escape(name)}</a>' for name, address in project["ways"]]
+    rest = f'/agents/?{urllib.parse.urlencode({"q": project["name"]})}'
+    more = " or ".join(ways[:2]) + (f', and <a href="{escape(rest)}">{len(ways) - 2} more</a>' if len(ways) > 2 else "")
+    return f"AI agents can use {escape(project['name'])} through {more}" if ways else ""
 
 
 def answer(tool, projects, tag, table=False):
@@ -223,6 +233,8 @@ def answer(tool, projects, tag, table=False):
     others = [choice(projects[p]) + starred(projects[p]) + escape(tag(projects[p])) for p in names if p != first]
     if others and not table:
         text.append("Also " + ", ".join(others) + f". {more}Compare\u00a0all\u00a0{len(names)}</a>")
+    if first and projects[first]["ways"]:
+        text.append(agent(projects[first]))
     if plan(tool, projects):
         text.append("Our plan: " + plan(tool, projects))
     if tool["id"] in TRIED:
@@ -282,6 +294,10 @@ def day(date):
     return f"{date.day} {date:%B %Y}"
 
 
+def month(date):
+    return f"{datetime.date.fromisoformat(date):%b %Y}"
+
+
 def fill(name, **values):
     return string.Template((SITE / name).read_text()).substitute(values)
 
@@ -319,7 +335,7 @@ def field(key, categories, inside, projects, tag, names):
 
 
 def sitemap(categories, changed):
-    pages = ["/", "/about/", *(f"/{tool}/" for tool in sorted(TRIED)), *map(path, categories)]
+    pages = ["/", "/about/", "/agents/", "/gaps/", *(f"/{tool}/" for tool in sorted(TRIED)), *map(path, categories)]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{ADDRESS.rstrip('/')}{page}</loc><lastmod>{changed}</lastmod></url>\n" for page in pages)
             + "</urlset>\n")
@@ -343,17 +359,36 @@ def feed(news):
             + "".join(entries) + "</feed>\n")
 
 
-def site(projects, categories, rows, queue, tag, creative, names):
-    """Every page that is made from the catalogue, by the file it goes in. queue is every tool with work to do, best
-    first. tag says what to know about a project, creative whether its licence is a Creative Commons one, and names has
-    the places a project can run."""
+def best_covered(inside):
+    """The fields in the order of the front page."""
+    return sorted(inside, key=lambda key: -share(inside[key]))
+
+
+def room(sizes):
+    """The height that the chart will get, so that the page doesn't jump while it opens. These are the sums of layout() in
+    app.js. sizes has the number of dots in each field, in the order of the page."""
+    def rule(bands, across, below):  # rows of fields, dots side by side in one field, and the space under each row
+        each = math.ceil(len(sizes) / bands)
+        high = sum(math.ceil(max(sizes[start:start + each]) / across) for start in range(0, len(sizes), each))
+        fixed = 24 + bands * (16 + below) + (bands - 1) * 26
+        return f"canvas {{ block-size: calc({fixed}px + {high} * min(13px, 100cqi / {each * (across + 1) - 1})); }}"
+
+    return (f"/* Written by scripts/catalogue.py: how high the chart will be. */\n@media (scripting: enabled) {{\n  {rule(3, 3, 12)}\n"
+            f"  @container (min-width: 600px) {{ {rule(3, 4, 30)} }}\n  @container (min-width: 1000px) {{ {rule(2, 4, 30)} }}\n}}\n")
+
+
+def site(projects, categories, rows, queue, tag, creative, names, ways):
+    """The pages with the paid tools, by the file they go in. queue is every tool with work to do, best first. tag says
+    what to know about a project, creative whether its licence is a Creative Commons one, names has the places a project
+    can run, and ways how an AI agent can use it."""
     rows = told(rows, tomllib.loads(SEARCH.read_text()))
-    projects = {key: p | {"creative": creative(p), "runs": runs(p["places"], names)} for key, p in projects.items()}
+    projects = {key: p | {"creative": creative(p), "runs": runs(p["places"], names), "ways": ways.get(key, [])} for key, p in projects.items()}
     inside = {key: [t for t in rows if t["category"] == key] for key in categories}
     changed = max(p["fetched"] for p in projects.values())
     made = {PUBLIC / "index.html": render(projects, categories, rows, queue, tag, names),
             PUBLIC / "about" / "index.html": fill("about.html", projects=f"{len(projects):,}", checked=day(changed),
                                                     tried=tried(rows), theirs=sum(p["url"].startswith(TOOLMAKER) for p in projects.values())),
+            PUBLIC / "chart.css": room([len(inside[key]) for key in best_covered(inside)]),
             PUBLIC / "feed.xml": feed(tomllib.loads(NEWS.read_text())["news"]),
             PUBLIC / "sitemap.xml": sitemap(categories, changed)}
     for key in categories:
@@ -365,8 +400,7 @@ def render(projects, categories, rows, queue, tag, names):
     """The front page."""
     counts = {state: sum(STATE_OF[t["status"]] == state for t in rows) for state in STATES}
     inside = {key: [t for t in rows if t["category"] == key] for key in categories}
-    order = sorted(categories, key=lambda key: -share(inside[key]))  # best covered first
-    groups = [group(key, categories[key], inside[key], projects, tag) for key in order]
+    groups = [group(key, categories[key], inside[key], projects, tag) for key in best_covered(inside)]
     starts = sorted((t for t in rows if t["first"]), key=lambda t: t["first"])
     first = [f"<li>{drawing(picture(t), DONE[STATE_OF[t['status']]])}<h3>{escape(t['name'])}</h3>"
              f"<p>{plan(t, projects)}</p><p>{escape(t['why'])}</p></li>" for t in starts]

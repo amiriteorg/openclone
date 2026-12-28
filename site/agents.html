@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Written by scripts/catalogue.py. Edit site/agents.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open servers and skills for AI agents | openclone</title>
+<meta name="description" content="$count open source servers, skills and tools that let AI agents use other programs, with their licence and when they last changed.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/agents/">
+<meta property="og:title" content="Open servers and skills for AI agents">
+<meta property="og:description" content="$count open source servers, skills and tools that let AI agents use other programs, with their licence and when they last changed.">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/agents/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lists.css">
+<script src="/lists.js" type="module"></script>
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/" aria-current="page">AI agents</a><a href="/gaps/">What's missing</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+<div class="offer">
+<div>
+<h1>Servers and skills for AI agents</h1>
+<p>$count open source ways to let an AI agent work in Blender, your mail, a database or your home. Most agents can use them, such as Claude Code, Codex and Goose.</p>
+</div>
+<form role="search" hidden>
+<label for="search">What should your agent do?</label>
+<input id="search" name="q" type="search" placeholder="Blender, or make slides" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+</form>
+</div>
+</header>
+<main>
+<div class="terms">
+<p><b>A server</b> connects an agent to one program. Its technical name is an MCP server. There are $servers here.</p>
+<p><b>A skill</b> is a written guide that teaches an agent a job. There are $skills here.</p>
+<p><b>Before you install one:</b> it can read, change and delete what you can. Start with read-only access, or with a copy. Each one here passed our <a href="https://github.com/amiriteorg/openclone/blob/main/docs/safety.md">security check</a>, which can't prove that it is safe.</p>
+</div>
+<div class="find" hidden>
+<div class="filters" role="group" aria-label="Show">
+<button type="button" data-kind="" aria-pressed="true">All <span>$count</span></button>
+<button type="button" data-kind="server" aria-pressed="false">Servers <span>$servers</span></button>
+<button type="button" data-kind="skill" aria-pressed="false">Skills <span>$skills</span></button>
+<button type="button" data-kind="tool" aria-pressed="false">Tools <span>$tools</span></button>
+<p role="status"></p>
+</div>
+</div>
+<section class="fields jump">
+<h2>Jump to</h2>
+<ul>
+$jump
+<li><a href="#own">Programs with a server of their own</a> <span>$built</span></li>
+</ul>
+</section>
+$parts
+<section class="fields" id="own">
+<h2>Programs with a server of their own</h2>
+<p>You don't need anything extra for these $built open programs, but you may have to switch the server on. We found it in their own code or pages on $day, so in some it may only be in the newest version. Next to each is the paid tool it can stand in for, wholly or in part.</p>
+<ul>
+$own
+</ul>
+</section>
+<section class="method">
+<h2>How we know</h2>
+<div>
+<p>We searched GitHub for a server or a skill for the open programs on our list, and for the best known ones that do other work. Licences, dates and stars come from their own repositories, last on $checked. We read their pages, but we haven't tried them.</p>
+<p>Some good programs still have nothing. <a href="/gaps/#agents">See which</a>, or <a href="https://github.com/amiriteorg/openclone/issues">tell us what we missed</a>.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>The list is <a href="/about/#reuse">free for any use</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

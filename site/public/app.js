@@ -13,6 +13,7 @@ const offers = $("#offers");
 const canvas = $("canvas");
 const found = $(".found");
 const back = $(".tally button");
+const helpers = $(".tally a"); // to the list for AI agents
 const pick = $(".pick");
 const list = $(".groups");
 const note = $(".filters p");
@@ -350,6 +351,8 @@ function update() {
   note.textContent = total ? dots : "Nothing matches";
   pick.hidden = !total; // it would show a tool nobody asked for
   clear.hidden = back.hidden = !narrowed;
+  helpers.hidden = !/\b(mcp|skills?|agents?)\b/.test(plain(typed));
+  helpers.href = `/agents/?q=${encodeURIComponent(typed)}`;
   suggest.href = looking && !fits.length ? `${suggestUrl}?title=${encodeURIComponent(`Add ${typed}`)}` : suggestUrl;
   if (narrowed && total && (looking || !picked.match)) choose(matches[0]);
   keep();

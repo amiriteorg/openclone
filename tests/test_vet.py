@@ -338,7 +338,7 @@ class Reports(unittest.TestCase):
 class Unread(unittest.TestCase):
     """One file that Alchemi can't read must not cost the project its whole report."""
 
-    def scan(self, says):
+    def scan(self, says, hours=1):
         """The loop of guest.sh, with an Alchemi that says of each file what is in it, until only fine.js is left."""
         guest = (VET / "guest.sh").read_text()
         loop = guest[guest.index("  while :; do\n    as_scan timeout 600 alchemi scan"):]
@@ -354,7 +354,7 @@ class Unread(unittest.TestCase):
                 (pathlib.Path(folder) / name).mkdir(parents=True)
             for name, text in {"fine.js": "", **says}.items():
                 (pathlib.Path(folder) / "project" / name).write_text(text + "\n")
-            script = f"set -uo pipefail\nd={shlex.quote(folder)}/project o={shlex.quote(folder)}/out left=300\n{alchemi}{loop}exit $code"
+            script = f"set -uo pipefail\nd={shlex.quote(folder)}/project o={shlex.quote(folder)}/out left=300 end=$((SECONDS + {hours} * 3600))\n{alchemi}{loop}exit $code"
             code = subprocess.run(["bash", "-c", script], timeout=30).returncode
             unread = pathlib.Path(folder, "out/alchemi-unread.txt")
             return code, unread.read_text().splitlines() if unread.exists() else [], pathlib.Path(folder, "out/alchemi.json").read_text()
@@ -370,6 +370,10 @@ class Unread(unittest.TestCase):
     def test_an_error_that_names_no_file_ends_the_check_of_the_project(self):
         for text in ("alchemi: cannot open the project", 'alchemi: cannot read "elsewhere.js": gone', "Killed"):
             self.assertEqual(self.scan({"x.js": text}), (2, [], ""), text)
+
+    def test_a_project_with_too_many_of_them_does_not_keep_the_others_waiting(self):
+        broken = {f"{name}.js": f'alchemi: cannot analyze "{name}.js": syntax error' for name in ("a", "b", "c")}
+        self.assertEqual(self.scan(broken, hours=0), (2, [], ""))  # 2 is "alchemi didn't finish" in the report
 
 
 class Isolation(unittest.TestCase):

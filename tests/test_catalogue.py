@@ -3,6 +3,7 @@
 import pathlib
 import sys
 import unittest
+import unittest.mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -129,11 +130,14 @@ class Queue(unittest.TestCase):
         self.assertEqual(catalogue.score({"pain": 4, "effort": 2, "asked": True}), 21)
 
 
+HELPERS = {"groups": {}, "own": {"at": {}}, "without": {"programs": []}}  # no servers or skills for AI agents
+
+
 class Problems(unittest.TestCase):
     def find(self, tool, overrides=None, page="https://t.example/", project=("A", "a/a", "mac web")):
         tools = {"x": {"title": "X", "tools": {"t": {"name": "T", "pain": 1, "effort": 1, **tool}}}}
         return catalogue.problems({"a": project}, tools, overrides or {}, {"a": facts()},
-                                  {"t": [page]} if page else {})
+                                  {"t": [page]} if page else {}, HELPERS)
 
     def test_every_tool_needs_its_makers_page(self):
         for page in (None, "http://t.example/"):
@@ -159,6 +163,12 @@ class Problems(unittest.TestCase):
                      {"full": ["a"], "do": "fork"}, {"full": ["a"], "typo": 1}, {"full": ["a"], "first": 1},
                      {}):
             self.assertTrue(self.find(tool), tool)
+
+    def test_every_project_is_used_by_a_paid_tool_or_an_agent(self):
+        self.assertIn("a: project not used by any tool", self.find({}))
+        for_agents = {"g": {"title": "G", "items": {"a": {"kind": "server", "does": "Something"}}}}
+        with unittest.mock.patch.dict(HELPERS, groups=for_agents):
+            self.assertEqual(self.find({}), [])
 
     def test_correction_needs_a_source(self):
         self.assertTrue(self.find({"full": ["a"]}, {"a": {"grade": "clean", "why": "Because."}}))

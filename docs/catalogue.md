@@ -2,16 +2,16 @@
 
 # Paid tools and their open alternatives
 
-873 paid tools, checked against 1752 open projects.
+946 paid tools, checked against 1960 open projects.
 
 | Status | Tools | Meaning |
 | --- | --- | --- |
-| Exists | 527 | An open project does the job and is at least a year old |
-| Exists, falls short | 14 | An open project covers the job, but something people pay for is missing or worse |
-| New, unproven | 113 | An open project does the job or aims to, but is new or unfinished |
-| Exists, short of people | 17 | An open project does the job, but almost nobody works on it |
+| Exists | 582 | An open project does the job and is at least a year old |
+| Exists, falls short | 16 | An open project covers the job, but something people pay for is missing or worse |
+| New, unproven | 116 | An open project does the job or aims to, but is new or unfinished |
+| Exists, short of people | 20 | An open project does the job, but almost nobody works on it |
 | Missing: paid parts only | 7 | The best project keeps some features for paying customers |
-| Missing: partly covered | 185 | Open projects do some of the job |
+| Missing: partly covered | 195 | Open projects do some of the job |
 | Missing | 10 | Nothing open found |
 
 [method.md](method.md) explains how this is worked out and what nobody has tested.
@@ -63,6 +63,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Overleaf Premium** | Exists | [Overleaf Community Edition](https://github.com/overleaf/overleaf) | AGPL-3.0 | Web browser | [Typst](https://github.com/typst/typst) |  |
 | **EndNote** | Exists | [Zotero](https://github.com/zotero/zotero) | AGPL-3.0 | Mac, Windows, Linux, iOS | [JabRef](https://github.com/JabRef/jabref) |  |
 | **Quizlet Plus** | Exists | [Anki](https://github.com/ankitects/anki) | AGPL-3.0 | Mac, Windows, Linux, iOS, Android |  |  |
+| **Stack Internal (Stack Overflow for Teams)** | Exists | [Apache Answer](https://github.com/apache/answer) | Apache-2.0 | Web browser | [Scoold](https://github.com/Erudika/scoold), [QPixel](https://github.com/codidact/qpixel) |  |
 
 ## Email, chat and calls
 
@@ -81,6 +82,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Loom** | Exists | [Cap](https://github.com/CapSoftware/Cap) | AGPL-3.0 | Mac, Windows, Linux, Web browser | [OBS Studio](https://github.com/obsproject/obs-studio), [Screenity](https://github.com/alyssaxuu/screenity) |  |
 | **WeTransfer Pro** | Exists | [Send](https://github.com/timvisee/send) | MPL-2.0 | Web browser |  |  |
 | **TeamSpeak** | Exists | [Mumble](https://github.com/mumble-voip/mumble) | BSD | Mac, Windows, Linux |  |  |
+| **WhatsApp and Telegram** | Exists | [Signal](https://github.com/signalapp/Signal-Android) | AGPL-3.0 | Mac, Windows, Linux, iOS, Android | [SimpleX Chat](https://github.com/simplex-chat/simplex-chat), [Element Web](https://github.com/element-hq/element-web), [Delta Chat](https://github.com/deltachat/deltachat-desktop), [Session](https://github.com/session-foundation/session-desktop) | The people you write to have to switch too. |
 
 ## Marketing, websites and publishing
 
@@ -116,6 +118,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **AppsFlyer and Branch** | Missing: partly covered | [LinkForty](https://github.com/LinkForty/core) | AGPL-3.0 | iOS, Android, Web browser |  | Links into an app are covered. Counting which advert led to an install is not. |
 | **Google Ad Manager 360** | Exists | [Revive Adserver](https://github.com/revive-adserver/revive-adserver) | GPL-2.0 | Web browser |  |  |
 | **Patreon and Ko-fi** | Missing: partly covered | [Ghost](https://github.com/TryGhost/Ghost) | MIT | Web browser | [Liberapay](https://github.com/liberapay/liberapay.com)\*, [Open Collective](https://github.com/opencollective/opencollective-frontend) | Liberapay takes regular gifts. Members' posts and downloads tied to payments are missing. |
+| **Kickstarter and GoFundMe** | Exists | [Goteo](https://github.com/GoteoFoundation/goteo) | AGPL-3.0 | Web browser | [Liberapay](https://github.com/liberapay/liberapay.com)\*, [Open Collective](https://github.com/opencollective/opencollective-frontend) |  |
+| **Screaming Frog SEO Spider** | Exists | [LibreCrawl](https://github.com/PhialsBasement/LibreCrawl) | MIT | Mac, Windows, Linux | [SEOnaut](https://github.com/StJudeWasHere/seonaut), [Open SEO Crawler](https://github.com/puneetindersingh/open-seo-crawler) (new) |  |
+| **Datawrapper and Flourish** | Missing: partly covered | [Apache Superset](https://github.com/apache/superset) | Apache-2.0 | Web browser | [RAWGraphs](https://github.com/rawgraphs/rawgraphs-app) | RAWGraphs saves a picture of the chart. Charts that readers can use in an article are the gap. |
+| **Buzzsprout and Libsyn** | Exists | [Castopod](https://github.com/ad-aures/castopod) | AGPL-3.0 | Web browser |  |  |
 
 ## Projects, tasks and time
 
@@ -133,6 +139,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Canny** | Exists | [Fider](https://github.com/getfider/fider) | AGPL-3.0 | Web browser | [LogChimp](https://github.com/logchimp/logchimp) (paid parts) |  |
 | **Atlassian Statuspage** | Exists | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | MIT | Web browser | [OpenStatus](https://github.com/openstatusHQ/openstatus), [Cachet](https://github.com/cachethq/cachet) (not open source), [Gatus](https://github.com/TwiN/gatus) |  |
 | **Miro** | New, unproven | [HyCanvas](https://github.com/hyscaler/HyCanvas) (new) | AGPL-3.0 | Web browser | [Excalidraw](https://github.com/excalidraw/excalidraw), [Drawnix](https://github.com/plait-board/drawnix), [WBO](https://github.com/lovasoa/whitebophir), [Nextcloud Whiteboard](https://github.com/nextcloud/whiteboard), [AFFiNE](https://github.com/toeverything/AFFiNE) (paid parts), [tldraw](https://github.com/tldraw/tldraw) (not open source) | HyCanvas has sticky notes, a timer and voting, and is a few months old. |
+| **Motion and Sunsama** | Exists | [FluidCalendar](https://github.com/dotnetfactory/fluid-calendar) | MIT | Web browser | [Super Productivity](https://github.com/super-productivity/super-productivity), [Open Sunsama](https://github.com/kaijiabo/open-sunsama) (not open source, new) |  |
 
 ## Images and design
 
@@ -274,6 +281,8 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Stagetimer** | Exists | [Ontime](https://github.com/cpvalente/ontime) | GPL-3.0 | Mac, Windows, Linux, Web browser |  |  |
 | **dslrBooth** | Exists | [photobooth-app](https://github.com/photobooth-app/photobooth-app) | MIT | Windows, Linux, Web browser |  |  |
 | **Capture and WYSIWYG** | Missing: partly covered | [BlenderDMX](https://github.com/open-stage/blender-dmx) | GPL-3.0 | Mac, Windows, Linux |  | It works inside Blender. Libraries of real lamps and paperwork for the crew are thinner. |
+| **Opus Clip** | Exists | [AutoClip](https://github.com/zhouxiaoka/autoclip) | MIT | Mac, Windows, Web browser | [AI YouTube Shorts Generator](https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator), [Clips Kitty](https://github.com/ColinGPT9/clips-studio) (new) |  |
+| **Twitch** | Exists | [Owncast](https://github.com/owncast/owncast) | MIT | Web browser |  | Owncast is a channel of your own. People have to find you without Twitch's front page. |
 
 ## Music and audio
 
@@ -302,6 +311,9 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Krisp** | New, unproven | [NoNoise Mac](https://github.com/ivalsaraj/NoNoise-Mac) (new) | MIT | Mac | [Getsu](https://github.com/skttr87/getsu) (paid parts, new), [Noise suppression for voice](https://github.com/werman/noise-suppression-for-voice), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (quiet), [Lull](https://github.com/psanders/lull) (quiet, new), [NoiseTorch](https://github.com/noisetorch/NoiseTorch) (stopped) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows. Both are months old. Getsu installs VB-CABLE, a free driver that is closed source. |
 | **Kemper and Neural DSP** | Exists | [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerPlugin) | MIT | Mac, Windows, Linux | [AIDA-X](https://github.com/AidaDSP/AIDA-X), [Guitarix](https://github.com/brummer10/guitarix) |  |
 | **WideOrbit and other radio station software** | Exists | [AzuraCast](https://github.com/AzuraCast/AzuraCast) | AGPL-3.0 | Web browser | [LibreTime](https://github.com/libretime/libretime), [Rivendell](https://github.com/ElvishArtisan/rivendell) |  |
+| **LALAL.AI and Moises** | Exists | [StemRoller](https://github.com/stemrollerapp/stemroller) | MIT | Mac, Windows | [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) (quiet), [Demucs](https://github.com/adefossez/demucs) (quiet) |  |
+| **Max/MSP** | Exists | [plugdata](https://github.com/plugdata-team/plugdata) | GPL-3.0 | Mac, Windows, Linux, iOS | [Pure Data](https://github.com/pure-data/pure-data), [SuperCollider](https://github.com/supercollider/supercollider) |  |
+| **Bandcamp and SoundCloud** | Exists | [Mirlo](https://github.com/funmusicplace/mirlo) | AGPL-3.0 | Web browser |  |  |
 
 ## Developer tools
 
@@ -310,7 +322,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **GitHub Team** | Exists | [Gitea](https://github.com/go-gitea/gitea) | MIT | Web browser | [Forgejo](https://codeberg.org/forgejo/forgejo), [GitLab](https://gitlab.com/gitlab-org/gitlab) (paid parts) |  |
 | **GitHub Copilot** | Exists | [Cline](https://github.com/cline/cline) | Apache-2.0 | Mac, Windows, Linux | [Continue](https://github.com/continuedev/continue), [Tabby](https://github.com/TabbyML/tabby) (paid parts, stopped) | The tools are open. The model you connect may not be. |
 | **Cursor** | Exists | [Zed](https://github.com/zed-industries/zed) | GPL-3.0-or-later | Mac, Windows, Linux | [Cline](https://github.com/cline/cline), [Continue](https://github.com/continuedev/continue), [VSCodium](https://github.com/VSCodium/vscodium) | The editor is open. The model you connect may not be. |
-| **Terminal coding agents** | Exists | [OpenCode](https://github.com/anomalyco/opencode) | MIT | Mac, Windows, Linux | [Goose](https://github.com/aaif-goose/goose), [Aider](https://github.com/Aider-AI/aider) | The tools are open. The model you connect may not be. |
+| **Terminal coding agents** | Exists | [OpenCode](https://github.com/anomalyco/opencode) | MIT | Mac, Windows, Linux | [Codex CLI](https://github.com/openai/codex), [Goose](https://github.com/aaif-goose/goose), [Aider](https://github.com/Aider-AI/aider), [Qwen Code](https://github.com/QwenLM/qwen-code) | The tools are open. The model you connect may not be. |
 | **JetBrains IDEs** | Exists | [VSCodium](https://github.com/VSCodium/vscodium) | MIT | Mac, Windows, Linux | [IntelliJ IDEA Open Source](https://github.com/JetBrains/intellij-community), [Zed](https://github.com/zed-industries/zed) |  |
 | **Sublime Text** | Exists | [Zed](https://github.com/zed-industries/zed) | GPL-3.0-or-later | Mac, Windows, Linux | [VSCodium](https://github.com/VSCodium/vscodium) |  |
 | **Postman** | Exists | [Hoppscotch](https://github.com/hoppscotch/hoppscotch) | MIT | Mac, Windows, Linux, Web browser | [Bruno](https://github.com/usebruno/bruno), [Insomnia](https://github.com/Kong/insomnia), [Yaak](https://github.com/mountain-loop/yaak) |  |
@@ -336,6 +348,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Crowdin and Lokalise** | Exists | [Weblate](https://github.com/WeblateOrg/weblate) | GPL-3.0 | Web browser | [Pontoon](https://github.com/mozilla/pontoon), [Tolgee](https://github.com/tolgee/tolgee-platform) (paid parts) |  |
 | **MadCap Flare and RoboHelp** | Missing: partly covered | [Docusaurus](https://github.com/meta/docusaurus) | MIT | Mac, Windows, Linux | [DITA Open Toolkit](https://github.com/dita-ot/dita-ot) | Publishing one text in many forms works. The editor a technical writer needs is missing. |
 | **NVIDIA CUDA** | Missing: partly covered | [ZLUDA](https://github.com/vosen/ZLUDA) | Apache-2.0 | Windows, Linux | [AdaptiveCpp](https://github.com/AdaptiveCpp/AdaptiveCpp) | ZLUDA runs programs made for CUDA on other chips. Not every program works yet. ([source](https://github.com/vosen/ZLUDA)) |
+| **GitHub Codespaces** | Exists | [Eclipse Che](https://github.com/eclipse-che/che) | EPL-2.0 | Web browser | [Coder](https://github.com/coder/coder) (paid parts), [code-server](https://github.com/coder/code-server) |  |
+| **Port and Cortex** | Exists | [Backstage](https://github.com/backstage/backstage) | Apache-2.0 | Web browser |  |  |
+| **Bubble and Glide** | Exists | [Saltcorn](https://github.com/saltcorn/saltcorn) | MIT | Web browser | [Budibase](https://github.com/Budibase/budibase) (paid parts), [NocoBase](https://github.com/nocobase/nocobase) (not open source) |  |
+| **Power Apps, OutSystems and Mendix** | Exists | [Corteza](https://github.com/cortezaproject/corteza) | Apache-2.0 | Web browser | [Joget DX](https://github.com/jogetworkflow/jw-community), [Budibase](https://github.com/Budibase/budibase) (paid parts), [Appsmith](https://github.com/appsmithorg/appsmith), [Lowdefy](https://github.com/lowdefy/lowdefy), [ToolJet](https://github.com/ToolJet/ToolJet) (paid parts), [NocoBase](https://github.com/nocobase/nocobase) (not open source) |  |
 
 ## Hosting, data and operations
 
@@ -391,6 +407,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **F5 BIG-IP and NetScaler** | Exists | [HAProxy](https://github.com/haproxy/haproxy) | GPL-2.0 | Linux |  |  |
 | **AWS IoT and Blynk** | Exists | [OpenRemote](https://github.com/openremote/core) | AGPL-3.0 | Web browser | [ESPHome](https://github.com/esphome/esphome), [Mosquitto](https://github.com/eclipse-mosquitto/mosquitto), [Magistrala](https://github.com/absmach/magistrala) |  |
 | **Ericsson and Nokia mobile networks** | Exists | [Open5GS](https://github.com/open5gs/open5gs) | AGPL-3.0 | Linux | [free5GC](https://github.com/free5gc/free5gc), [OCUDU](https://gitlab.com/ocudu/ocudu) | Open5GS is the core and OCUDU the radio side. A network for a whole country needs far more. |
+| **Cloudflare and Akamai** | Missing: partly covered | [BunkerWeb](https://github.com/bunkerity/bunkerweb) | AGPL-3.0 | Linux, Web browser | [SafeLine](https://github.com/chaitin/SafeLine), [Apache Traffic Server](https://github.com/apache/trafficserver) | These protect and speed up your own servers. A network of machines around the world is the gap, and that isn't software. |
+| **Ansible Automation Platform and Puppet Enterprise** | Exists | [Semaphore UI](https://github.com/semaphoreui/semaphore) | MIT | Web browser | [Foreman](https://github.com/theforeman/foreman), [OpenVox](https://github.com/OpenVoxProject/openvox), [AWX](https://github.com/ansible/awx), [Rundeck](https://github.com/rundeck/rundeck) |  |
+| **Hightouch** | Exists, short of people |  |  |  | [Grouparoo](https://github.com/grouparoo/grouparoo) (stopped), [RudderStack](https://github.com/rudderlabs/rudder-server) (not open source) |  |
+| **MuleSoft and Boomi** | Exists | [Apache Camel](https://github.com/apache/camel) | Apache-2.0 | Mac, Windows, Linux | [WSO2 Integrator: MI](https://github.com/wso2/product-integrator-mi), [Apache NiFi](https://github.com/apache/nifi), [Apache Hop](https://github.com/apache/hop), [Kaoto](https://github.com/KaotoIO/kaoto) |  |
 
 ## AI tools
 
@@ -399,7 +419,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **ChatGPT Business** | Exists | [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | MIT | Mac, Windows, Linux, Android, Web browser | [LibreChat](https://github.com/LibreChat-AI/LibreChat), [Open WebUI](https://github.com/open-webui/open-webui) (not open source), [Jan](https://github.com/janhq/jan) | The app is open. The model you connect may not be. |
 | **Perplexity Pro** | Exists | [Vane (was Perplexica)](https://github.com/ItzCrazyKns/Vane) | MIT | Web browser |  |  |
 | **Lovable and Bolt** | Exists | [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | MIT | Mac, Windows, Linux, Web browser | [Dyad](https://github.com/dyad-sh/dyad) (paid parts) |  |
-| **Otter and Fireflies** | Exists, falls short | [Meetily](https://github.com/Zackriya-Solutions/meetily) | MIT | Mac, Windows, Linux | [Anarlog (was Hyprnote)](https://github.com/fastrepl/anarlog) (paid parts), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), [Scriberr](https://github.com/rishikanthc/Scriberr) | Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid. ([source](https://github.com/Zackriya-Solutions/meetily/issues/226)) |
+| **Otter and Fireflies** | Exists, falls short | [Meetily](https://github.com/Zackriya-Solutions/meetily) | MIT | Mac, Windows, Linux | [Anarlog (was Hyprnote)](https://github.com/fastrepl/anarlog) (paid parts), [Yogurt](https://github.com/FrigadeHQ/yogurt) (new), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), [Scriberr](https://github.com/rishikanthc/Scriberr) | Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid. ([source](https://github.com/Zackriya-Solutions/meetily/issues/226)) |
 | **LangSmith** | Exists | [Opik](https://github.com/comet-ml/opik) | Apache-2.0 | Web browser | [Langfuse](https://github.com/langfuse/langfuse) (paid parts) |  |
 | **Glean** | Exists | [Fess](https://github.com/codelibs/fess) | Apache-2.0 | Web browser | [Xyne](https://github.com/xynehq/xyne), [Onyx](https://github.com/onyx-dot-app/onyx) (paid parts) |  |
 | **Pinecone** | Exists | [Qdrant](https://github.com/qdrant/qdrant) | Apache-2.0 | Mac, Windows, Linux | [Weaviate](https://github.com/weaviate/weaviate) |  |
@@ -410,6 +430,16 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Gemini Notebook (NotebookLM)** | Exists | [Open Notebook](https://github.com/lfnovo/open-notebook) | MIT | Web browser | [SurfSense](https://github.com/MODSetter/SurfSense) |  |
 | **Character.AI** | Exists | [SillyTavern](https://github.com/SillyTavern/SillyTavern) | AGPL-3.0 | Mac, Windows, Linux, Web browser |  | The app is open. The model you connect may not be. |
 | **Labelbox** | Exists | [Label Studio](https://github.com/HumanSignal/label-studio) | Apache-2.0 | Web browser | [CVAT](https://github.com/cvat-ai/cvat) |  |
+| **OpenAI API and Amazon Bedrock** | Exists | [Ollama](https://github.com/ollama/ollama) | MIT | Mac, Windows, Linux | [llama.cpp](https://github.com/ggml-org/llama.cpp), [vLLM](https://github.com/vllm-project/vllm), [LocalAI](https://github.com/mudler/LocalAI), [SGLang](https://github.com/sgl-project/sglang), [GPUStack](https://github.com/gpustack/gpustack), [RamaLama](https://github.com/containers/ramalama) | These run open models on your own machine. |
+| **OpenRouter and Portkey** | Exists | [New API](https://github.com/QuantumNous/new-api) | AGPL-3.0 | Web browser | [Bifrost](https://github.com/maximhq/bifrost), [Portkey Gateway](https://github.com/Portkey-AI/gateway), [LiteLLM](https://github.com/BerriAI/litellm) (paid parts) | The gateway is open. The models behind it may not be. |
+| **Amazon SageMaker** | Exists | [ClearML](https://github.com/clearml/clearml) | Apache-2.0 | Mac, Windows, Linux, Web browser | [ZenML](https://github.com/zenml-io/zenml), [Ray](https://github.com/ray-project/ray), [MLflow](https://github.com/mlflow/mlflow), [Metaflow](https://github.com/Netflix/metaflow) |  |
+| **RunPod and Modal** | Exists | [SkyPilot](https://github.com/skypilot-org/skypilot) | Apache-2.0 | Mac, Linux | [dstack](https://github.com/dstackai/dstack), [microsandbox](https://github.com/superradcompany/microsandbox), [E2B Runtime](https://github.com/e2b-dev/runtime) | These find and run machines at the cheapest cloud, or use your own. The machines still cost money. |
+| **Lindy and Relevance AI** | Exists | [Langflow](https://github.com/langflow-ai/langflow) | MIT | Mac, Windows, Linux, Web browser | [Activepieces](https://github.com/activepieces/activepieces) (paid parts), [CrewAI](https://github.com/crewAIInc/crewAI), [Sim](https://github.com/simstudioai/sim) (paid parts), [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) (not open source) |  |
+| **Manus and Devin** | Exists | [OpenClaw](https://github.com/openclaw/openclaw) | MIT | Mac, Windows, Linux, iOS, Android | [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenHands](https://github.com/OpenHands/OpenHands), [DeerFlow](https://github.com/bytedance/deer-flow), [Agent Zero](https://github.com/agent0ai/agent-zero), [Eigent](https://github.com/eigent-ai/eigent), [Suparagent](https://github.com/Anil-matcha/suparagent), [OpenComputer](https://github.com/diggerhq/opencomputer), [nanobot](https://github.com/HKUDS/nanobot) (new), [NanoClaw](https://github.com/nanocoai/nanoclaw) (new), [UseAgent](https://github.com/useagenthq/useagent) (new) | The app is open. The model you connect may not be. |
+| **Comet and ChatGPT Atlas** | Exists | [BrowserOS](https://github.com/browseros-ai/BrowserOS) | AGPL-3.0 | Mac, Windows, Linux | [Nanobrowser](https://github.com/nanobrowser/nanobrowser), [AIPex](https://github.com/AIPexStudio/AIPex), [Browser Operator](https://github.com/BrowserOperator/browser-operator-core) | The browser is open. The model you connect may not be. |
+| **OpenAI Skydive** | New, unproven | [DeskDive](https://github.com/lymvista/DeskDive) (new) | Apache-2.0 | Mac, Windows, Linux | [OpenSkydive](https://github.com/UllrAI/OpenSkydive) (new), [Zero](https://github.com/tasirm/zero) (new), [Agent S](https://github.com/simular-ai/Agent-S) | The app is open. The model you connect may not be. |
+| **Apify and Browserbase** | Exists | [Firecrawl](https://github.com/firecrawl/firecrawl) | AGPL-3.0 | Web browser | [Skyvern](https://github.com/Skyvern-AI/skyvern), [Maxun](https://github.com/getmaxun/maxun), [Browser Use](https://github.com/browser-use/browser-use), [Scrapling](https://github.com/D4Vinci/Scrapling), [Crawl4AI](https://github.com/unclecode/crawl4ai), [Lightpanda](https://github.com/lightpanda-io/browser), [Crawlee](https://github.com/apify/crawlee), [Stagehand](https://github.com/browserbase/stagehand) |  |
+| **Elicit and Consensus** | New, unproven | [Qurious](https://github.com/QuriousAI/qurious) | MIT | Web browser | [GPT Researcher](https://github.com/assafelovic/gpt-researcher), [PaperQA2](https://github.com/Future-House/paper-qa), [STORM](https://github.com/stanford-oval/storm) (stopped) | PaperQA2 and STORM answer from papers you give them or from the web. |
 
 ## Sales, finance and running a business
 
@@ -471,6 +501,11 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Sharetribe and Mirakl** | Exists | [Mercur](https://github.com/mercurjs/mercur) | MIT | Web browser |  |  |
 | **Persefoni and Watershed** | New, unproven | [CarbonInk](https://github.com/lxzxl/carbonink) (new) | MIT | Mac, Windows | [openLCA](https://github.com/GreenDelta/olca-app) |  |
 | **ChargePoint and other charging networks** | Exists | [SteVe](https://github.com/steve-community/steve) | GPL-3.0 | Web browser | [CitrineOS](https://github.com/citrineos/citrineos-core), [EVerest](https://github.com/EVerest/EVerest) |  |
+| **PayPal and Venmo** | Missing: partly covered | [BTCPay Server](https://github.com/btcpayserver/btcpayserver) | MIT | Web browser | [Hyperswitch](https://github.com/juspay/hyperswitch) | Sending ordinary money takes a bank. BTCPay Server does it with Bitcoin, and Hyperswitch joins other payment services. |
+| **Gumroad and Lemon Squeezy** | Exists | [Polar](https://github.com/polarsource/polar) | Apache-2.0 | Web browser | [Gumroad](https://github.com/antiwork/gumroad) | Gumroad published its own code. You still need a payment service such as Stripe. |
+| **LinkedIn Premium** | Exists | [vutuv](https://github.com/wintermeyer/vutuv) | MIT | Web browser |  | The software does the job. Fewer people are there. |
+| **Coinbase and Binance** | Exists | [Bisq](https://github.com/bisq-network/bisq) | AGPL-3.0 | Mac, Windows, Linux | [Bisq 2](https://github.com/bisq-network/bisq2), [RoboSats](https://github.com/RoboSats/robosats) | People trade with each other here, so it is slower than an exchange. |
+| **Upwork and Fiverr** | Missing: partly covered | [Freelancezero](https://github.com/freelancezero/freelancezero) (quiet, new) | MIT | Web browser |  |  |
 
 ## Clinics, trades and local businesses
 
@@ -526,6 +561,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **MyLab Math, ALEKS and WebAssign** | Exists | [Numbas](https://github.com/numbas/Numbas) | Apache-2.0 | Web browser | [WeBWorK](https://github.com/openwebwork/webwork2), [IMathAS](https://github.com/drlippman/IMathAS) |  |
 | **IXL and Edmentum** | Missing: partly covered | [Kolibri](https://github.com/learningequality/kolibri) | MIT | Mac, Windows, Linux, Android |  | Kolibri brings free lessons to schools without internet. Practice that adapts to each child is missing. |
 | **Duxbury Braille Translator** | Exists | [BrailleBlaster](https://github.com/aphtech/brailleblaster) | GPL-3.0 | Mac, Windows, Linux |  |  |
+| **LingQ** | Exists | [Lute](https://github.com/LuteOrg/lute-v3) | MIT | Mac, Windows, Linux | [LinguaCafe](https://github.com/simjanos-dev/LinguaCafe) |  |
 
 ## Science, statistics and maps
 
@@ -570,6 +606,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Parallels Desktop** | New, unproven | [BoxCraft](https://github.com/storytold/boxcraft) (new) | Apache-2.0 | Mac, Windows, Linux | [UTM](https://github.com/utmapp/UTM) | Fast 3D graphics in Windows is the gap. |
 | **Unraid** | Exists | [openmediavault](https://github.com/openmediavault/openmediavault) | GPL-3.0 | Web browser, Its own device | [TrueNAS](https://github.com/truenas/middleware) |  |
 | **WinRAR** | Exists | [PeaZip](https://github.com/peazip/PeaZip) | LGPL-3.0 | Mac, Windows, Linux | [7-Zip](https://github.com/ip7z/7zip) (quiet) |  |
+| **Microsoft SharePoint** | Exists | [Nextcloud](https://github.com/nextcloud/server) | AGPL-3.0 | Mac, Windows, Linux, iOS, Android, Web browser | [Nuxeo](https://github.com/nuxeo/nuxeo), [Alfresco](https://github.com/Alfresco/alfresco-community-repo) |  |
 
 ## Security and remote access
 
@@ -585,7 +622,7 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Norton and Malwarebytes** | Missing: partly covered | [ClamAV](https://github.com/Cisco-Talos/clamav) | GPL-2.0 | Mac, Windows, Linux |  | Finding known viruses works. Keeping up with new ones takes a lab. |
 | **CrowdStrike Falcon** | Missing: partly covered | [Wazuh](https://github.com/wazuh/wazuh) | GPL-2.0 and AGPL-3.0 | Mac, Windows, Linux | [Velociraptor](https://github.com/Velocidex/velociraptor) | Wazuh watches and reports. Stopping an attack on its own is behind. |
 | **Nessus** | Exists | [OpenVAS](https://github.com/greenbone/openvas-scanner) | GPL-2.0 | Linux |  |  |
-| **Burp Suite Professional** | Exists | [ZAP](https://github.com/zaproxy/zaproxy) | Apache-2.0 | Mac, Windows, Linux |  |  |
+| **Burp Suite Professional** | Exists | [ZAP](https://github.com/zaproxy/zaproxy) | Apache-2.0 | Mac, Windows, Linux | [Strix](https://github.com/usestrix/strix) |  |
 | **Little Snitch** | Exists | [OpenSnitch](https://github.com/evilsocket/opensnitch) | GPL-3.0 | Linux | [LuLu](https://github.com/objective-see/LuLu) |  |
 | **IDA Pro** | Exists | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Apache-2.0 | Mac, Windows, Linux |  |  |
 | **Fortinet and Sophos firewalls** | Exists | [OPNsense](https://github.com/opnsense/core) | BSD-2-Clause | Its own device |  |  |
@@ -604,6 +641,10 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Incogni and DeleteMe** | New, unproven | [auto-identity-remove](https://github.com/stephenlthorn/auto-identity-remove) (new) | MIT | Mac, Windows, Linux | [OpenOptOut](https://github.com/rlnunez/OpenOptOut) (new) | It asks data brokers in the United States to remove you. It is less than a year old. |
 | **MailStore** | Exists | [Open Archiver](https://github.com/LogicLabs-OU/OpenArchiver) | AGPL-3.0 | Web browser | [Mail-Archiver](https://github.com/s1t5/mail-archiver) |  |
 | **Maltego** | Exists | [Flowsint](https://github.com/flowsint/flowsint) | Apache-2.0 | Web browser |  |  |
+| **NordVPN and ExpressVPN** | Exists | [Algo VPN](https://github.com/trailofbits/algo) | AGPL-3.0 | Mac, Windows, Linux | [wg-easy](https://github.com/wg-easy/wg-easy), [AmneziaVPN](https://github.com/amnezia-vpn/amnezia-client), [Outline VPN](https://github.com/OutlineFoundation/outline-apps), [Mullvad VPN app](https://github.com/mullvad/mullvadvpn-app), [Proton VPN apps](https://github.com/ProtonVPN/win-app), [IVPN apps](https://github.com/ivpn/desktop-app) | The first four set up your own VPN on a server you rent. Mullvad, Proton and IVPN sell one, and only their apps are open. |
+| **Authy and Duo Mobile** | Exists | [Ente](https://github.com/ente/ente) | AGPL-3.0 | Mac, Windows, Linux, iOS, Android, Web browser | [Aegis](https://github.com/beemdevelopment/Aegis), [2FAuth](https://github.com/Bubka/2FAuth), [FreeOTP](https://github.com/freeotp/freeotp-android), [2FAS](https://github.com/twofas/2fas-android) |  |
+| **Wiz and Prisma Cloud** | Exists | [Prowler](https://github.com/prowler-cloud/prowler) | Apache-2.0 | Mac, Windows, Linux, Web browser | [Trivy](https://github.com/aquasecurity/trivy), [Steampipe](https://github.com/turbot/steampipe) |  |
+| **Apple Hide My Email** | Exists | [SimpleLogin](https://github.com/simple-login/app) | AGPL-3.0 | iOS, Android, Web browser | [addy.io](https://github.com/anonaddy/anonaddy) |  |
 
 ## Desktop utilities
 
@@ -632,6 +673,11 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **JAWS** | Exists | [NVDA](https://github.com/nvaccess/nvda) | GPL-2.0 | Windows |  |  |
 | **Speechify** | Exists | [OpenReader](https://github.com/richardr1126/openreader) | MIT | Mac, Windows, Linux, iOS, Web browser | [Readest](https://github.com/readest/readest) |  |
 | **Tobii Dynavox** | Exists | [OptiKey](https://github.com/OptiKey/OptiKey) | GPL-3.0 | Windows |  |  |
+| **Google Chrome and Microsoft Edge** | Exists | [Zen Browser](https://github.com/zen-browser/desktop) | MPL-2.0 | Mac, Windows, Linux | [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium), [Helium](https://github.com/imputnet/helium), [Firefox](https://github.com/mozilla-firefox/firefox), [Brave](https://github.com/brave/brave-core), [Ladybird](https://github.com/LadybirdBrowser/ladybird) |  |
+| **Google Search and Kagi** | Exists | [SearXNG](https://github.com/searxng/searxng) | AGPL-3.0 | Web browser | [YaCy](https://github.com/yacy/yacy_search_server), [Marginalia Search](https://github.com/MarginaliaSearch/MarginaliaSearch) | SearXNG asks other search engines without telling them who you are. An open index of the whole web is the gap. |
+| **Hazel** | Exists | [organize](https://github.com/tfeldmann/organize) | MIT | Mac, Windows, Linux | [Forel](https://github.com/lab421/forel) (new) |  |
+| **Scribe and Tango** | New, unproven | [CliqRelay](https://github.com/CliqRelay/cliqrelay) (new) | Apache-2.0 | Web browser | [StepForge](https://github.com/Twest2/StepForge) (new), [FlowDoc](https://github.com/avin045/FlowDoc) (new) |  |
+| **Microsoft Recall** | Exists | [OpenReLife](https://github.com/porech/openrelife) | GPL-2.0 | Mac, Windows, Linux | [Windrecorder](https://github.com/yuka-friends/Windrecorder) (quiet), [screenpipe](https://github.com/screenpipe/screenpipe) (not open source) |  |
 
 ## Apps that come with your hardware
 
@@ -688,6 +734,32 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **LogTen** | Exists | [OpenPilotLog](https://github.com/fiffty-50/openPilotLog) | GPL-3.0 | Mac, Windows, Linux |  |  |
 | **BeerSmith and Brewfather** | Exists | [Brewtarget](https://github.com/Brewtarget/brewtarget) | GPL-3.0 | Mac, Windows, Linux |  |  |
 | **TrainController and iTrain** | Exists | [JMRI](https://github.com/JMRI/JMRI) | GPL-2.0 | Mac, Windows, Linux |  |  |
+| **Facebook** | Exists | [diaspora*](https://github.com/diaspora/diaspora) | AGPL-3.0 | Web browser | [Friendica](https://github.com/friendica/friendica), [Hubzilla](https://framagit.org/hubzilla/core), [Mastodon](https://github.com/mastodon/mastodon), [HumHub](https://github.com/humhub/humhub) | The software does the job. Fewer people are there. |
+| **Instagram** | Exists | [Pixelfed](https://github.com/pixelfed/pixelfed) | AGPL-3.0 | iOS, Android, Web browser |  | The software does the job. Fewer people are there. |
+| **Snapchat** | Exists | [twonly](https://github.com/twonlyapp/twonly-app) | AGPL-3.0 | iOS, Android |  |  |
+| **X and Threads** | Exists | [Mastodon](https://github.com/mastodon/mastodon) | AGPL-3.0 | iOS, Android, Web browser | [Bluesky](https://github.com/bluesky-social/social-app), [Misskey](https://github.com/misskey-dev/misskey) |  |
+| **Reddit** | Exists | [Lemmy](https://github.com/LemmyNet/lemmy) | AGPL-3.0 | Web browser | [Mbin](https://github.com/MbinOrg/mbin) |  |
+| **TikTok** | Exists | [Loops](https://github.com/joinloops/loops-server) | AGPL-3.0 | iOS, Android, Web browser |  | The software does the job. Fewer people are there. |
+| **YouTube Premium** | Exists | [NewPipe](https://github.com/TeamNewPipe/NewPipe) | GPL-3.0 | Android | [Invidious](https://github.com/iv-org/invidious), [FreeTube](https://github.com/FreeTubeApp/FreeTube), [LibreTube](https://github.com/libre-tube/LibreTube), [Yattee](https://github.com/yattee/yattee), [PeerTube](https://github.com/Chocobozzz/PeerTube), [Tube Archivist](https://github.com/tubearchivist/tubearchivist) | Most of these play YouTube's own videos. PeerTube is a place for your own. |
+| **Spotify and Apple Music** | Missing: partly covered | [Navidrome](https://github.com/navidrome/navidrome) | GPL-3.0 | Web browser | [Jellyfin](https://github.com/jellyfin/jellyfin), [Spotube](https://github.com/team-spotube/spotube), [Nuclear](https://github.com/nukeop/nuclear), [Koel](https://github.com/koel/koel), [Feishin](https://github.com/jeffvli/feishin), [Finamp](https://github.com/finamp-app/finamp) | The music is the gap, and that takes contracts, not code. These play your own files or what is free online. |
+| **Netflix and Disney+** | Missing: partly covered | [Jellyfin](https://github.com/jellyfin/jellyfin) | GPL-2.0 | Mac, Windows, Linux, iOS, Android, Web browser | [Kodi](https://github.com/xbmc/xbmc) | The films are the gap, and that takes contracts, not code. These play the films you own. |
+| **Letterboxd and Trakt** | Exists | [Yamtrack](https://github.com/FuzzyGrim/Yamtrack) | AGPL-3.0 | Web browser | [NeoDB](https://github.com/neodb-social/neodb), [Movary](https://github.com/leepeuker/movary) |  |
+| **Shazam** | Missing: partly covered | [SongRec](https://github.com/marin-m/SongRec) | GPL-3.0 | Linux | [Audile](https://github.com/AudileTeam/Audile), [SeekTune](https://github.com/cgzirim/seek-tune) (stopped) | SongRec and Audile ask a closed service which song it is. SeekTune only knows songs you give it. An open collection of songs is the gap. |
+| **Pocket Casts and Overcast** | Exists | [Audiobookshelf](https://github.com/audiobookshelf/audiobookshelf) | GPL-3.0 | iOS, Android, Web browser | [AntennaPod](https://github.com/AntennaPod/AntennaPod), [gPodder](https://github.com/gpodder/gpodder) |  |
+| **Google Maps and Waze** | Exists, falls short | [Organic Maps](https://github.com/organicmaps/organicmaps) | Apache-2.0 | iOS, Android | [OsmAnd](https://github.com/osmandapp/OsmAnd) (paid parts), [Headway](https://github.com/headwaymaps/headway) | Live traffic is missing. ([source](https://github.com/organicmaps/organicmaps/issues/1160)) |
+| **Tinder and Bumble** | Exists, short of people | [Alovoa](https://github.com/Alovoa/alovoa) (quiet) | AGPL-3.0 | Android, Web browser |  | The software does the job. Fewer people are there. |
+| **Airbnb** | Missing: partly covered | [QloApps](https://github.com/Qloapps/QloApps) | OSL-3.0 | Web browser | [Couchers](https://github.com/Couchers-org/couchers), [Trustroots](https://github.com/Trustroots/trustroots), [BeWelcome](https://github.com/BeWelcome/rox) | The first three are for free stays with people, and QloApps is for one hotel. Nothing open found where many owners rent out homes. |
+| **Uber and Lyft** | Exists, falls short | [Namma Yatri](https://github.com/nammayatri/nammayatri) | AGPL-3.0 | iOS, Android |  | Its own service runs in cities in India. Anywhere else someone has to run it and find the drivers. ([source](https://github.com/nammayatri/nammayatri)) |
+| **DoorDash and Uber Eats** | Missing: partly covered | [Fleetbase](https://github.com/fleetbase/fleetbase) | AGPL-3.0 | iOS, Android, Web browser | [CoopCycle](https://github.com/coopcycle/coopcycle-web) (not open source), [TastyIgniter](https://github.com/tastyigniter/TastyIgniter) | CoopCycle does it all, but only companies owned by their workers may use it. TastyIgniter takes orders for one restaurant. |
+| **Streaks and Habitify** | Exists | [Habitica](https://github.com/HabitRPG/habitica) | GPL | iOS, Android, Web browser | [Loop Habit Tracker](https://github.com/iSoron/uhabits), [Beaver Habit Tracker](https://github.com/daya0576/beaverhabits) |  |
+| **Day One and Journey** | Exists | [StoryPad](https://github.com/theachoem/storypad) | GPL-3.0 | Android | [DailyTxT](https://github.com/PhiTux/DailyTxT), [Memos](https://github.com/usememos/memos), [jrnl](https://github.com/jrnl-org/jrnl) |  |
+| **AnyList and Bring!** | Exists | [Grocy](https://github.com/grocy/grocy) | MIT | Web browser | [KitchenOwl](https://github.com/TomBursch/kitchenowl) |  |
+| **Yuka** | Exists | [Open Food Facts app](https://github.com/openfoodfacts/smooth-app) | Apache-2.0 | iOS, Android | [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server) |  |
+| **CLZ and Libib** | Exists | [HomeBox](https://github.com/sysadminsmedia/homebox) | AGPL-3.0 | Web browser | [Koillection](https://github.com/benjaminjonard/koillection) |  |
+| **Partiful and Evite** | Exists | [Gathio](https://github.com/lowercasename/gathio) | GPL-3.0 | Web browser | [Mobilizon](https://framagit.org/kaihuri/mobilizon), [Cactoide](https://github.com/polaroi8d/cactoide) (quiet) |  |
+| **Wattpad** | Exists | [Archive of Our Own](https://github.com/otwcode/otwarchive) | GPL-2.0 | Web browser | [WriteFreely](https://github.com/writefreely/writefreely) |  |
+| **Webtoon and Tapas** | Missing: partly covered | [Mihon](https://github.com/mihonapp/mihon) | Apache-2.0 | Android | [Kavita](https://github.com/Kareadita/Kavita), [Suwayomi](https://github.com/Suwayomi/Suwayomi-Server), [Komga](https://github.com/gotson/komga) | These read comics. Nothing open found where artists put them up and get paid. |
+| **Flickr and 500px** | Exists | [Lychee](https://github.com/LycheeOrg/Lychee) | MIT | Web browser | [Piwigo](https://github.com/Piwigo/Piwigo), [Chevereto](https://github.com/chevereto/chevereto), [Pixelfed](https://github.com/pixelfed/pixelfed) |  |
 
 ## Games
 
@@ -1061,3 +1133,4 @@ Notes beside a project: *new* is under a year old, *quiet* had fewer than 12 com
 | **Ocean Optics spectrometers** | Missing: partly covered |  |  |  | [PySpectrometer](https://github.com/leswright1977/PySpectrometer2) (stopped) |  |
 | **Awair and Airthings** | Exists | [AirGradient](https://github.com/Open-Air-Foundation/firmware-one-openair) | CC-BY-SA-4.0\* | Its own device | [Smart Citizen](https://github.com/fablabbcn/smartcitizen-kit-2x) |  |
 | **Bird Buddy and Haikubox** | Missing: partly covered | [whoBIRD](https://github.com/woheller69/whoBIRD) | GPL-3.0 | Android | [BirdNET-Go](https://github.com/tphakala/birdnet-go) (not open source) | BirdNET-Go may not be used for business, so it isn't open source. |
+| **Raspberry Pi** | Exists, short of people | [OLinuXino](https://github.com/OLIMEX/OLINUXINO) (quiet) | CC BY-SA 3.0\* | Its own device |  |  |

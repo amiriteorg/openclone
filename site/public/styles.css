@@ -64,7 +64,7 @@ nav { display: flex; justify-content: space-between; align-items: center; gap: 1
 nav > a, nav div a:not(.pill) { padding-block: .35rem; }
 nav img { display: block; inline-size: 8.7rem; block-size: auto; }
 nav div { display: flex; align-items: center; gap: 1.6rem; }
-nav a { font-weight: 500; font-size: .95rem; text-decoration: none; }
+nav a { font-weight: 500; font-size: .95rem; text-decoration: none; white-space: nowrap; }
 nav div a:not(.pill) { color: var(--quiet); transition: color .15s; }
 nav div a:not(.pill):hover { color: var(--ink); }
 .pill { text-decoration: none; padding: .4rem .95rem; border-radius: 99px; background: var(--ink); color: var(--page); transition: background .15s; }
@@ -123,15 +123,11 @@ select:has(option:checked:not([value=""])) { border-color: #3b3b41; background-c
 .filters .clear:hover, .tally button:hover { text-decoration-color: var(--lamp); }
 .filters p { margin-inline-start: auto; align-self: center; font-size: .95rem; }
 canvas { display: block; inline-size: 100%; margin-block-start: .6rem; cursor: crosshair; touch-action: pan-y; }
-/* Until app.js shows them, the search and the chart keep their place, so the page doesn't jump. The chart gets about the
-   height that layout() in app.js will give it: some fixed space, and its rows of dots. */
+/* Until app.js shows them, the search and the chart keep their place, so the page doesn't jump. chart.css has the height. */
 @media (scripting: enabled) {
   form[hidden] { display: grid !important; visibility: hidden; }
   .chart[hidden] { display: block !important; visibility: hidden; }
   .chart { container-type: inline-size; }
-  canvas { block-size: calc(160px + 57 * min(13px, 100cqi / 47)); }
-  @container (min-width: 600px) { canvas { block-size: calc(214px + 43 * min(13px, 100cqi / 59)); } }
-  @container (min-width: 1000px) { canvas { block-size: calc(142px + 29 * min(13px, 100cqi / 84)); } }
 }
 
 .pick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-block-size: 20.5rem; border-block: 1px solid var(--line); }
@@ -152,8 +148,10 @@ canvas { display: block; inline-size: 100%; margin-block-start: .6rem; cursor: c
 .step button:hover { border-color: #4a4a51; color: var(--lamp); }
 .step svg { inline-size: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-.tally { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; min-block-size: 3.4rem; padding: .5rem var(--side); }
+.tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; min-block-size: 3.4rem; padding: .5rem var(--side); }
 .tally button { flex: none; padding-inline-end: 0; }
+.tally a { flex: none; margin-inline-start: auto; }
+.tally p { flex: 1 1 15rem; }
 .narrowed .tally { position: sticky; z-index: 1; inset-block-start: 0; border-block-end: 1px solid var(--line); background: var(--page); }
 .narrowed .groups { border-block-start: 0; }
 .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; overflow: clip; border-block: 1px solid var(--line); }
@@ -281,9 +279,18 @@ footer { display: flex; justify-content: space-between; gap: .6rem 3rem; padding
   .filters p { inline-size: 100%; margin-block-start: .2rem; }
   footer { display: grid; }
 }
+/* The links get a row of their own, under the logo and GitHub. */
+@media (max-width: 42rem) {
+  nav { flex-wrap: wrap; gap: .1rem .6rem; padding-block-end: .5rem; }
+  nav::after { content: ""; order: 1; inline-size: 100%; }
+  nav div { display: contents; }
+  nav div a:not(.pill) { order: 2; }
+}
+@media (max-width: 22rem) {
+  nav { column-gap: .3rem; }
+  nav div a:not(.pill) { font-size: .875rem; }
+}
 @media (max-width: 34rem) {
-  nav div { gap: 1.1rem; }
-  nav div a:not(.pill):first-child { display: none; }
   .filters { gap: .35rem; }
   .filters button { padding: .28rem .6rem .28rem .45rem; font-size: .9rem; }
   .plan ol, .plan dl, .intro { grid-template-columns: 1fr; }

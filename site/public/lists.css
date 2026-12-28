@@ -1,0 +1,72 @@
+/* The lists for AI agents and of what is missing. They come after styles.css. */
+.terms { display: grid; grid-template-columns: 1fr 1fr 1.5fr; border-block: 1px solid var(--line); }
+.terms p { padding: 1.1rem var(--side) 1.3rem; }
+.terms p + p { border-inline-start: 1px solid var(--line); }
+.terms b { color: var(--ink); font-weight: 600; }
+.find { position: sticky; z-index: 1; inset-block-start: 0; padding: .8rem var(--side); border-block-end: 1px solid var(--line); background: var(--page); }
+.find .filters { align-items: center; }
+.jump { padding-block-end: 1.75rem; border: 0; }
+.part { padding: 1.75rem var(--side) 1rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 3rem; }
+.part h2, .fields h2 { font-size: 1.6rem; }
+.part h2 span { margin-inline-start: .4rem; color: var(--quiet); font: 500 1rem var(--mono); letter-spacing: 0; }
+.part > p, .fields > p { max-inline-size: 46rem; margin-block-start: .5rem; }
+.fields { scroll-margin-block-start: 3rem; }
+#own li a, #agents li a { flex: none; max-inline-size: 62%; }
+#own span, #agents span { flex: 0 1 auto; font: inherit; font-size: .875rem; line-height: 1.7; text-align: end; }
+
+table { inline-size: 100%; margin-block-start: 1.1rem; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .6rem 1.25rem .6rem 0; border-block-start: 1px solid var(--line); text-align: start; vertical-align: baseline; }
+thead th, thead td { border: 0; padding-block: 0 .35rem; color: var(--quiet); font-weight: 400; white-space: nowrap; }
+tbody th { inline-size: 56%; color: var(--quiet); font-weight: 400; overflow-wrap: anywhere; }
+tbody th > a:first-child { font-weight: 500; font-size: 1.0625rem; }
+th span { display: block; color: var(--ink); }
+th small { display: block; max-inline-size: 42rem; color: var(--quiet); font-size: .875rem; line-height: 1.45; }
+td { color: var(--ink); }
+th:last-child, td:last-child { padding-inline-end: 0; text-align: end; }
+td[data-is="Kind"], td[data-is="Changed"], td[data-is="Stars"], td[data-is="Work"], td[data-is="Cost to people"] { white-space: nowrap; }
+tr[id] { scroll-margin-block: 30vh; }
+tr:target { background: var(--raised); box-shadow: .7rem 0 0 var(--raised), -.7rem 0 0 var(--raised), calc(-.7rem - 2px) 0 0 var(--lamp); }
+
+/* A bar for each field. What is missing comes first, so those parts all start at the same line. */
+.fielded tbody th { inline-size: 24%; }
+.fielded tbody th > a:first-child { font-weight: 400; font-size: 1rem; }
+.fielded td:not(.wide), .fielded thead th:not(:first-child) { inline-size: 7rem; padding-inline-end: 0; text-align: end; }
+.fielded td:not(.wide) { font: 500 .875rem/1.7 var(--mono); }
+.fielded .wide { vertical-align: middle; }
+.bar { display: block; inline-size: 100%; }
+.bar .missing, i.missing { fill: var(--lamp); background: var(--lamp); }
+.bar .almost, i.almost { fill: #8a8a91; background: #8a8a91; }
+.bar .covered, i.covered { fill: #3d3d44; background: #3d3d44; }
+i { display: inline-block; inline-size: .6rem; block-size: .6rem; margin-inline-end: .45rem; border-radius: 2px; }
+
+@media (max-width: 68rem) {
+  .terms { grid-template-columns: 1fr 1fr; }
+  .terms p:last-child { grid-column: 1 / -1; border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+@media (max-width: 48rem) {
+  thead { display: none; }
+  tbody tr { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-block: .8rem; border-block-start: 1px solid var(--line); }
+  tbody th, tbody td, td:last-child { inline-size: auto; padding: 0; border: 0; text-align: start; }
+  tbody th { flex: 1 0 100%; padding-block-end: .2rem; }
+  tbody td { font-size: .9rem; }
+  tbody td::before { content: attr(data-is); margin-inline-end: .35rem; color: var(--quiet); }
+  tbody [data-is="Kind"]::before, tbody [data-is="Licence"]::before { content: none; }
+  tbody [data-is="Open so far"], tbody [data-is="Stands in for"] { flex: 1 0 100%; }
+  /* The bars keep their numbers beside them, under the same three words. */
+  .fielded thead { display: block; }
+  .fielded thead tr { display: flex; gap: 1rem; }
+  .fielded thead th:first-child, .fielded .wide::before { display: none; }
+  .fielded tbody tr { display: grid; grid-template-columns: repeat(3, 2.2rem) 1fr; gap: .1rem .5rem; padding-block: .6rem; }
+  .fielded tbody th { inline-size: auto; grid-column: 1 / -1; padding: 0; }
+  .fielded .wide { grid-column: 4; grid-row: 2; align-self: center; }
+  .fielded thead td { display: none; }
+  .fielded thead th:not(:first-child), .fielded td:not(.wide) { inline-size: auto; text-align: start; }
+  .fielded td:not(.wide)::before { display: none; }
+}
+@media (max-width: 34rem) {
+  .terms { grid-template-columns: 1fr; }
+  .terms p + p { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+@media (forced-colors: active) {
+  .bar, i { forced-color-adjust: none; }
+}
