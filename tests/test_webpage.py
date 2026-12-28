@@ -3,7 +3,9 @@
 import pathlib
 import re
 import sys
+import tomllib
 import unittest
+import xml.etree.ElementTree
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -120,6 +122,35 @@ class Page(unittest.TestCase):
         for name in ("icon.svg", "logo.svg", "social.png"):
             self.assertEqual((webpage.SITE / "public" / name).read_bytes(),
                              (webpage.ROOT / "brand" / name).read_bytes(), name)
+
+    def test_the_feed_has_all_news_and_every_page_leads_to_it(self):
+        atom = "{http://www.w3.org/2005/Atom}"
+        feed = xml.etree.ElementTree.fromstring(self.site[webpage.PUBLIC / "feed.xml"])
+        news = tomllib.loads(webpage.NEWS.read_text())["news"]
+        entries = feed.findall(f"{atom}entry")
+        self.assertEqual([entry.findtext(f"{atom}title") for entry in entries], [item["title"] for item in news])
+        self.assertEqual(len({entry.findtext(f"{atom}id") for entry in entries}), len(news))
+        days = [entry.findtext(f"{atom}updated") for entry in entries]
+        self.assertEqual(days, sorted(days, reverse=True))
+        self.assertEqual(feed.findtext(f"{atom}updated"), days[0])
+        for entry in entries:  # a link inside the site has to lead to a page
+            address = entry.find(f"{atom}link").get("href")
+            self.assertTrue(address.startswith("https://"), address)
+            if address.startswith(webpage.ADDRESS):
+                page = address.removeprefix(webpage.ADDRESS).split("#")[0]
+                self.assertTrue((webpage.PUBLIC / page / "index.html").is_file(), address)
+        for file in [*(file for file in self.site if file.suffix == ".html"), *(webpage.PUBLIC / t / "index.html" for t in webpage.TRIED)]:
+            text = self.site.get(file) or file.read_text()
+            self.assertIn('<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">', text, file)
+
+    def test_news_from_strangers_or_in_the_wrong_order_is_refused(self):
+        item = {"id": "a", "day": webpage.datetime.date(2026, 12, 2), "title": "A <b>", "text": "B & c", "link": "https://a.example/?x&y"}
+        self.assertIn("<title>A &lt;b&gt;</title>", webpage.feed([item]))
+        xml.etree.ElementTree.fromstring(webpage.feed([item]))
+        later = item | {"id": "b", "day": webpage.datetime.date(2026, 12, 3)}
+        for wrong in ([item, item], [item, later], [item | {"link": "javascript:alert(1)"}]):
+            with self.assertRaises(ValueError):
+                webpage.feed(wrong)
 
     def test_the_about_page_says_how_many_projects_come_from_the_makers_of_our_tool(self):
         about = self.site[webpage.PUBLIC / "about" / "index.html"]

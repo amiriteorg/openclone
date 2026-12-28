@@ -11,12 +11,12 @@
   `docs/engines.md`.
 - What to build, fork, maintain or help: `docs/build-list.md`. Never start a tool that isn't on it.
 - Non-goals: a second version of something already being built in the open. See `docs/method.md`.
-- Licence: AGPL-3.0. Privacy policy and supported platforms: TBD, nothing is released yet.
+- Licence: AGPL-3.0, and CC0 for the list: `data/`, `docs/catalogue.md` and `docs/build-list.md`. Privacy policy and supported platforms: TBD, nothing is released yet.
 
 ## Repository map
 
-- `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml`, `pages.toml` and
-  `starts.toml`. `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
+- `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml`, `pages.toml`,
+  `starts.toml` and `news.toml`, which becomes the feed. `facts.json` is written by `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `brief.py` turns a build spec into the engine's instructions and the second AI's.
   `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly
@@ -28,7 +28,7 @@
   downloads in `data/starts.toml`, on GitHub's machines. See `docs/trying.md`.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
-  `tried.html` (ten jobs of one tool) and `public/`. The `index.html` files and `sitemap.xml` in `public/` are
+  `tried.html` (ten jobs of one tool) and `public/`. The `index.html` files, `sitemap.xml` and `feed.xml` in `public/` are
   generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.

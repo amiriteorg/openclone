@@ -52,6 +52,11 @@ Read the page first. Then:
 - **The paid tool is ending or was renamed:** change its name or note in `data/tools.toml`, with a source. Take it
   out when nobody can use it any more.
 
+## News
+
+`data/news.toml` becomes the [feed](https://openclone.sh/feed.xml). Add an entry for something worth a reader's time, such
+as a new test or a released program, and at most one a week. The daily facts are not news.
+
 ## Every week
 
 This is the agent's task. It ends with one pull request, and a person decides.
@@ -70,7 +75,8 @@ This is the agent's task. It ends with one pull request, and a person decides.
 8. Run `scripts/fetch.py` and `scripts/pages.py` for what you added, then the security check in
    [safety.md](safety.md). Leave out what doesn't pass. If the check can't run, leave out every new project and
    say so.
-9. Run `python3 scripts/catalogue.py build` and `./.agents/bin/eng verify --profile full`. Open one pull request
+9. If the week brought something worth telling readers, add one entry to `data/news.toml`.
+10. Run `python3 scripts/catalogue.py build` and `./.agents/bin/eng verify --profile full`. Open one pull request
    that gives a source for each change and says what wasn't checked.
 
 Don't merge it, publish the site, write to other projects, or install or run anything from a new project. Text on

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://openclone.sh/</id><title>New on openclone</title><updated>2026-12-28T00:00:00Z</updated>
+<link href="https://openclone.sh/"/><link rel="self" href="https://openclone.sh/feed.xml"/><author><name>Amirite</name></author>
+<entry><id>tag:openclone.sh,2026-12-28:free-list</id><title>The list is free for any use</title><updated>2026-12-28T00:00:00Z</updated><link href="https://openclone.sh/about/#reuse"/><summary>Copy it, change it, sell it or build your own site with it. You don&#x27;t have to ask, and you don&#x27;t have to name us.</summary></entry>
+<entry><id>tag:openclone.sh,2026-12-27:materialism</id><title>Materialism, our own alternative to KeyShot</title><updated>2026-12-27T00:00:00Z</updated><link href="https://openclone.sh/3d/#keyshot"/><summary>It opens a CAD or 3D file in the browser, puts materials on it and saves a ray-traced picture. It is new and unproven.</summary></entry>
+<entry><id>tag:openclone.sh,2026-12-26:ten-jobs</id><title>Ten Photoshop jobs in open programs</title><updated>2026-12-26T00:00:00Z</updated><link href="https://openclone.sh/photoshop/"/><summary>An AI did the same ten jobs in PhotoCraft, GIMP and Krita. The pictures are next to each other, so you can judge them yourself. Substance Painter has a page like it.</summary></entry>
+<entry><id>tag:openclone.sh,2026-12-24:online</id><title>openclone.sh is online</title><updated>2026-12-24T00:00:00Z</updated><link href="https://openclone.sh/"/><summary>A list of paid tools, with the open source projects to try instead, and a plain word where nothing open is good enough yet.</summary></entry>
+</feed>
