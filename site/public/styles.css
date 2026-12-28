@@ -123,6 +123,16 @@ select:has(option:checked:not([value=""])) { border-color: #3b3b41; background-c
 .filters .clear:hover, .tally button:hover { text-decoration-color: var(--lamp); }
 .filters p { margin-inline-start: auto; align-self: center; font-size: .95rem; }
 canvas { display: block; inline-size: 100%; margin-block-start: .6rem; cursor: crosshair; touch-action: pan-y; }
+/* Until app.js shows them, the search and the chart keep their place, so the page doesn't jump. The chart gets about the
+   height that layout() in app.js will give it: some fixed space, and its rows of dots. */
+@media (scripting: enabled) {
+  form[hidden] { display: grid !important; visibility: hidden; }
+  .chart[hidden] { display: block !important; visibility: hidden; }
+  .chart { container-type: inline-size; }
+  canvas { block-size: calc(160px + 57 * min(13px, 100cqi / 47)); }
+  @container (min-width: 600px) { canvas { block-size: calc(214px + 43 * min(13px, 100cqi / 59)); } }
+  @container (min-width: 1000px) { canvas { block-size: calc(142px + 29 * min(13px, 100cqi / 84)); } }
+}
 
 .pick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-block-size: 20.5rem; border-block: 1px solid var(--line); }
 .figure { display: grid; place-items: center; padding: 1.5rem var(--side); }
