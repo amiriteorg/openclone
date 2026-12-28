@@ -650,8 +650,34 @@ class Page(unittest.TestCase):
         self.assertIn('data-result="Result|a" data-near="Enlarged|before a"', text)
         self.assertEqual(text.count("No picture"), 3)
 
+    def test_the_pictures_of_the_only_program_stand_side_by_side(self):
+        results = {**copy.deepcopy(RESULTS), "programs": {"a": copy.deepcopy(RESULTS["programs"]["a"])}, "before": {}}
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("one-result-a.webp", "one-near-a.webp"):
+                (pathlib.Path(folder) / name).touch()
+            text = page.render(PLAN, results, pathlib.Path(folder))
+        first = text.split('<section class="job" id="one"')[1].split("</section>")[0]
+        self.assertIn('<ol class="alone">', first)
+        self.assertEqual(re.findall('<h3>([^<]+)</h3><a class="shot" href="([^"]+)"', first), [("Result", "one-result-a.webp"), ("Enlarged", "one-near-a.webp")])
+        self.assertEqual(first.count('class="verdict"'), 1)
+        self.assertIn(" in A&amp;A</h1>", text)
+        self.assertNotIn("open programs</h1>", text)
+        self.assertEqual(self.render().count('class="alone"'), 0)
+        self.assertIn(" in open programs</h1>", self.render())
+
+    def test_a_film_has_a_still_picture_for_people_who_asked_for_less_motion(self):
+        text = self.render("one-result-a.webp", "one-result-a-still.webp", "one-result-b.webp")
+        self.assertIn('<source media="(prefers-reduced-motion: reduce)" srcset="one-result-a-still.webp"><img src="one-result-a.webp"', text)
+        self.assertEqual(re.findall(' data-still="([^"]+)"', text), ["one-result-a-still.webp"])
+        self.assertEqual(text.count("<picture>"), 1)
+
+    def test_the_plan_can_say_what_was_borrowed(self):
+        made = {"a": {"by": "Ann", "page": "https://example.org/a"}}
+        text = page.render({**PLAN, "material": made, "borrowed": "Plants"}, RESULTS, pathlib.Path("none"))
+        self.assertIn('<p>Plants: <a href="https://example.org/a">Ann</a>.</p>', text)
+
     def test_the_headers_of_the_site_allow_the_page(self):
-        text = self.render("one-result-a.webp")
+        text = self.render("one-result-a.webp", "one-result-a-still.webp")
         self.assertNotRegex(text, r"<style|<script>| style=| on[a-z]+=")
 
     def test_results_with_a_gap_are_refused(self):
