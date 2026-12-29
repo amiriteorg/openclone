@@ -25,11 +25,15 @@ import unittest
 import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "scripts/try"), str(ROOT / "tried/maya")]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/try"), str(ROOT / "tried/maya")]
 
 import desk  # noqa: E402
 import page  # noqa: E402
-import solid  # noqa: E402
+from tried.maya import solid  # noqa: E402
+
+# check.py needs two libraries that only the virtual machine has. The tests use only what does without them.
+with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=unittest.mock.MagicMock()):
+    from tried.maya import check  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
 PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
@@ -651,14 +655,14 @@ class Solid(unittest.TestCase):
     RING = blocks(3, 1, 3) - {(1, 0, 1)}
     GRIP = {(1, 0, 0)}
 
-    def robot(self, holes=HOLES, mouth=MOUTH, left=GRIP, right=GRIP, together=False):
+    def robot(self, holes=HOLES, mouth=MOUTH, left=GRIP, right=GRIP, together=False, measure=lambda path: (solid.robot(path), solid.whole(path)[1])):
         """A small robot of blocks. What is given is cut out of it."""
         parts = {"body": (blocks(11, 1, 12) - holes, (0.06, 0.46, 0.06), (-2.33, 2, 0.66)), "head": (blocks(11, 2, 7) - mouth, (0.054, 0.1, 0.06), (-2.297, 2.1, 1.5)),
                  "hand.L": (self.RING - left, (0.06, 0.05, 0.06), (-1.62, 2.2, 0.5)), "hand.R": (self.RING - right, (0.06, 0.05, 0.06), (-2.56, 2.2, 0.5))}
         with tempfile.TemporaryDirectory() as folder:
             path = pathlib.Path(folder, "robot.obj")
             path.write_text(obj({"can": [(blocks(9, 9, 9), (1, 1, 1), (0, 0, 0))]} | ({"robot": list(parts.values())} if together else {name: [part] for name, part in parts.items()})))
-            return solid.robot(path), solid.whole(path)[1]
+            return measure(path)
 
     def test_a_whole_robot_in_parts_or_as_one_thing(self):
         for together in (False, True):
@@ -672,6 +676,14 @@ class Solid(unittest.TestCase):
             with self.subTest(found):
                 (holes, mouth, claws), whole = self.robot(**cut)
                 self.assertEqual(((holes, round(mouth, 3), claws), whole), (found, False))
+
+    def test_the_measuring_stops_at_a_robot_that_is_not_whole(self):
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.robot(measure=check.robot)
+        self.assertIn("10 holes go through its body", said.getvalue())
+        for cut in ("holes", "mouth", "left", "right"):
+            with self.subTest(cut), contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, "isn't whole"):
+                self.robot(**{cut: set()}, measure=check.robot)
 
     def test_a_can_that_was_only_pushed_did_not_fall(self):
         # How the points of five cans move: x, height, y. The last two stand on the first two
