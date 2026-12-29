@@ -12,6 +12,7 @@ import sys
 import tomllib
 
 import agents
+import blog
 import gaps
 import webpage
 
@@ -413,7 +414,7 @@ def build_page(projects, rows):
 def site(projects, categories, rows):
     """Every page of openclone.sh, by the file it goes in."""
     helpers, queue = agents.load(), sort_queue(rows)
-    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)),
+    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(),
             webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
             webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag)}
 
@@ -429,7 +430,7 @@ def main(command):
     if command == "build":
         write_database(DATA / "openclone.db", projects, categories, rows)
         for path, text in wanted.items():
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
     else:
         stale = [str(path.relative_to(ROOT)) for path, text in wanted.items()

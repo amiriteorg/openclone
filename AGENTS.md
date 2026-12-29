@@ -23,6 +23,7 @@
   pages, `webpage.py` writes the site, `agents.py` and `gaps.py` its lists for AI agents and of what is missing.
   `brief.py` turns a build spec into the engine's instructions and the second AI's. `pages.py` opens the paid tools'
   own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list. See `docs/upkeep.md`.
+- `blog/` has the articles of openclone.sh/blog, one Markdown file each. `scripts/blog.py` makes their pages. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
@@ -30,7 +31,7 @@
   downloads in `data/starts.toml`, on GitHub's machines. See `docs/trying.md`.
 - `builds/` has one spec for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
-  `agents.html`, `gaps.html`, `tried.html` (ten jobs of one tool) and `public/`. The `index.html` files, `sitemap.xml`,
+  `agents.html`, `gaps.html`, `tried.html` (ten jobs of one tool), `blog.html`, `article.html` and `public/`. The `index.html` files, `sitemap.xml`,
   `feed.xml` and `chart.css` in `public/` are generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
