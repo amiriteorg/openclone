@@ -1,6 +1,6 @@
 # What came out of the ten jobs. A person or an AI looked at every result. docs/trying.md has the words.
 day = 2026-12-29
-said = "Blender did all ten jobs as we asked. The water needed five tries and the blanket more than ten, until the settings were right. Blender crashed a few times while we practised, but not in the final run."
+said = "Blender did all ten jobs as we asked. The water needed five tries and the blanket more than ten, until the settings were right. Blender crashed a few times while we practised, but not in the final runs."
 
 # What the pictures show. The files are in site/public/maya, and pictures.sh makes them.
 [views]
@@ -19,7 +19,7 @@ picture = { result = "The final picture", near = "The robot, enlarged", glass = 
 
 [programs.blender]
 build = { verdict = "yes", note = "It has ten holes all the way through and 48 rivets, and every part is closed. One number still changes how round its edges are." }
-sculpt = { verdict = "yes", note = "One closed surface with 625,000 faces, and both sides match. A press three times as hard goes three times as deep." }
+sculpt = { verdict = "yes", note = "One closed surface with 625,000 faces, and both sides match. A press three times as hard goes about three times as deep." }
 cloth = { verdict = "yes", note = "It hangs in folds, and goes through neither the robot nor itself. At first it never lay still. We made the air thicker and the steps finer, and it came to rest after 17 seconds." }
 water = { verdict = "yes", note = "The glass is a bit more than half full, and only a hundredth of the water got lost. A few drops slipped through the wall of the brass tank, but none through the glass. Enlarged, the sides of the water look lumpy." }
 fire = { verdict = "yes", note = "The wind takes the smoke to the right. The ground and the stones get seven times as much light as without the fire. The only other light is the evening sky." }
