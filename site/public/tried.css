@@ -10,6 +10,7 @@ tbody tr:hover { background: var(--raised); }
 tbody th, tbody td { padding: .55rem 1rem .55rem 0; }
 tbody a { display: block; text-decoration: none; }
 tbody a:hover { color: var(--lamp); }
+tbody .verdict { display: flex; }
 thead th, tbody td { inline-size: 19%; }
 .verdict { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); }
 

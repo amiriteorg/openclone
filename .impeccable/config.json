@@ -11,6 +11,58 @@
         ],
         "createdAt": "2026-12-24T07:33:48.954Z",
         "reason": "Agent decision, not user confirmed: sizes live in site/public/styles.css, where h1 is 2.9-9.5rem, section h2 2-3.25rem and body 1.0625rem"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-28T03:59:20.432Z",
+        "reason": "Agent decision, not user confirmed: a brand kit choice that predates this change: brand/README.md names Geist Mono for figures and the names under a chart"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/about.html"
+        ],
+        "createdAt": "2026-12-28T04:01:11.068Z",
+        "reason": "Agent decision, not user confirmed: false positive, the sizes live in site/public/styles.css, where h1 is 2.2-3.6rem and body 1rem"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/field.html"
+        ],
+        "createdAt": "2026-12-28T04:01:11.085Z",
+        "reason": "Agent decision, not user confirmed: false positive, the sizes live in site/public/styles.css, where h1 is 2.2-3.6rem and body 1rem"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "site/agents.html",
+          "site/gaps.html"
+        ],
+        "createdAt": "2026-12-28T06:43:44.614Z",
+        "reason": "Agent decision, not user confirmed: false positive. The sizes are in styles.css and lists.css: h1 up to 3.6rem, h2 1.6rem, text 1rem"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "site/public/data/index.html"
+        ],
+        "createdAt": "2026-12-28T06:43:44.650Z",
+        "reason": "Agent decision, not user confirmed: false positive. CesiumJS's own description of itself, quoted from GitHub"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "site/public/personal/index.html"
+        ],
+        "createdAt": "2026-12-28T08:04:21.954Z",
+        "reason": "Agent decision, not user confirmed: false positive. Couchers' and Namma Yatri's own descriptions of themselves, quoted from GitHub"
       }
     ]
   }

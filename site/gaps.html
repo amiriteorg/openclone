@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Written by scripts/catalogue.py. Edit site/gaps.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's missing in open software | openclone</title>
+<meta name="description" content="Which paid tools have no good open alternative yet, which open projects need people, and where work would help most.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/gaps/">
+<meta property="og:title" content="What's missing in open software">
+<meta property="og:description" content="Which paid tools have no good open alternative yet, which open projects need people, and where work would help most.">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/gaps/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lists.css">
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/">AI agents</a><a href="/gaps/" aria-current="page">What's missing</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+<div class="offer">
+<div>
+<h1>What's missing</h1>
+<p>$missing of $tools paid tools have nothing open that does the whole job. $almost more have something that is new, falls short or is hardly looked after. Here is where work would help most, for us and for anybody who wants to join in.</p>
+</div>
+</div>
+</header>
+<main>
+<section class="part" id="fields">
+<h2>Which fields miss most</h2>
+<p>Each bar shows a field's paid tools. The fields where the missing ones cost people most come first.</p>
+<table class="fielded"><caption class="spoken">Paid tools that are missing, almost covered and covered, by field</caption><thead><tr><th scope="col">Field</th><td class="wide"></td><th scope="col"><i class="missing"></i>Missing</th><th scope="col"><i class="almost"></i>Almost</th><th scope="col"><i class="covered"></i>Covered</th></tr></thead><tbody>
+$fields
+</tbody></table>
+</section>
+<section class="fields jump">
+<h2>Most worth doing</h2>
+<p>A tool that costs people a lot and takes little work comes first. Both are our judgement, from 1 to 5. <a href="https://github.com/amiriteorg/openclone/blob/main/docs/build-list.md">Read the full lists</a></p>
+</section>
+$work
+<section class="part" id="people">
+<h2>Projects that need people <span>$short</span></h2>
+<p>All of these are open, and had fewer than 12 changes in the last year. Some are simply finished. Ask their owners before you take anything over. The best liked come first.</p>
+<table><caption class="spoken">Open projects that hardly anybody works on</caption><thead><tr><th scope="col">Open project</th><th scope="col">Stands in for</th><th scope="col">Last changed</th><th scope="col">Stars</th></tr></thead><tbody>
+$people
+</tbody></table>
+</section>
+<section class="fields" id="agents">
+<h2>Programs that AI agents can't use yet</h2>
+<p>We found no server or skill for these $without on $day, or only a first attempt. Making one is a small project, and it opens a good program to everybody with an AI agent. Next to each is the paid tool it can stand in for, wholly or in part.</p>
+<ul>
+$programs
+</ul>
+</section>
+<section class="method">
+<h2>Join in</h2>
+<div>
+<p>Pick something, read the project's own page, and <a href="https://github.com/amiriteorg/openclone/issues">tell us before you start</a>. Then nobody does the same work twice. If somebody is already building it, helping them beats starting another.</p>
+<p>The numbers were last read on $checked. <a href="/about/">Who makes this list, and how</a></p>
+</div>
+</section>
+</main>
+<footer>
+<p>The list is <a href="/about/#reuse">free for any use</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

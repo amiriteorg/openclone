@@ -72,6 +72,7 @@ the catalogue. Tell the project's owner in private first.
 - Only the current code is read, not the history, the released downloads or the packages it installs.
 - Alchemi's security rules cover JavaScript and TypeScript. For other languages only the other checks apply.
 - Alchemi can't read files over 2 MiB, text it can't decode, broken code, or code that takes over 1 GiB of memory to
-  read. They are set aside, and the summary counts them.
+  read. They are set aside, and the summary counts them. It gets an hour for each project. The summary names a project
+  that needs more.
 - A project that keeps no list of exact versions can't be checked for known holes.
 - It is one look on one day. A project can change afterwards.

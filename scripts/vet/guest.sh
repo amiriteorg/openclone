@@ -107,7 +107,7 @@ fetch() {
 }
 
 check() { # check ID FOLDER: scan a copy the project can't influence, and note what each tool returned
-  local id=${1:?} lower=${2:?} o=$O/${1:?} m=/work/${1:?} d left=300 f code
+  local id=${1:?} lower=${2:?} o=$O/${1:?} m=/work/${1:?} d left=300 end f code
   mkdir -p "$o" "$m"/{up,tmp,all}; d=$m/all
   mount -t overlay overlay -o "nosuid,nodev,noexec,lowerdir=$lower,upperdir=$m/up,workdir=$m/tmp" "$d" || { echo "mount failed" > "$o/status"; return; }
   python3 -I $J/signals.py "$d" > "$o/signals.json" 2> "$o/signals.err"; echo "signals $?" > "$o/status"
@@ -125,13 +125,15 @@ check() { # check ID FOLDER: scan a copy the project can't influence, and note w
     --disable-version-check --disable-nosem --no-git-ignore --jobs 2 --timeout 10 --max-target-bytes 1000000 --json \
     --output "$o/semgrep.json" "$d" > /dev/null 2> "$o/semgrep.err"; echo "semgrep $?" >> "$o/status"
   # Alchemi withholds the whole report when one file is over 2 MiB, can't be parsed or takes too much memory
-  # to read, so set that file aside and say so.
+  # to read, so set that file aside and say so. It starts again each time, and 205 projects that were done once
+  # waited for Firefox, with its many broken test files. So it gets an hour. After that it "didn't finish".
   find "$d" -type f -size +2097152c -regextype posix-extended -regex '.*\.([cm]?[jt]s|[jt]sx|py|rs)' \
     -printf '%P\n' -delete > "$o/alchemi-unread.txt"
+  end=$((SECONDS + 3600))
   while :; do
     as_scan timeout 600 alchemi scan "$d" > "$o/alchemi.json" 2> "$o/alchemi.err"; code=$?
     f=$(sed -nE 's/^alchemi: (cannot [a-z]+ )?"(.*)"(: | needs more than ).*/\2/p' "$o/alchemi.err" | head -1)
-    [ $code = 2 ] && [ -n "$f" ] && [ -f "$d/$f" ] && [ $((left--)) -gt 0 ] || break
+    [ $code = 2 ] && [ -n "$f" ] && [ -f "$d/$f" ] && [ $((left--)) -gt 0 ] && [ $SECONDS -lt $end ] || break
     echo "$f" >> "$o/alchemi-unread.txt"; rm -f "${d:?}/${f:?}"
   done
   echo "alchemi $code" >> "$o/status"

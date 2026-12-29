@@ -1,0 +1,617 @@
+# What lets an AI agent use other programs. scripts/agents.py checks it and writes openclone.sh/agents/ from it.
+# Each id is a project in projects.toml, so its licence, age and stars are measured like those of any other.
+#
+# kind    server (MCP), skill (a written guide) or tool (to run, find or make them, or to work beside them)
+# does    what an agent can do with it, in up to 75 letters, without a full stop
+# for     the open programs on our list that it works with
+# also    words that find it in the search, when the text above doesn't have them
+# needs   the paid program, account or device you must already have, to follow the word "Needs"
+
+[groups.web]
+title = "Search and browse the web"
+[groups.web.items]
+playwright-mcp = { kind = "server", does = "Opens web pages, clicks, fills in forms and reads the result", for = ["playwright"], also = ["browser"] }
+chrome-devtools-mcp = { kind = "server", does = "Looks inside a running Chrome: errors, network traffic and speed", also = ["browser", "debug"] }
+browser-mcp = { kind = "server", does = "Works in the browser you already use, with your own sign-ins" }
+dev-browser = { kind = "skill", does = "Gives a coding agent a browser to test pages in" }
+searxng-mcp = { kind = "server", does = "Searches the web through your own SearXNG", for = ["searxng"] }
+open-websearch = { kind = "server", does = "Searches several search engines without a key" }
+duckduckgo-mcp = { kind = "server", does = "Searches DuckDuckGo and reads the pages" }
+firecrawl-mcp = { kind = "server", does = "Turns whole websites into clean text", for = ["firecrawl"] }
+crw = { kind = "server", does = "Reads, crawls and searches websites, in one small program" }
+fetcher-mcp = { kind = "server", does = "Reads pages that only show up in a real browser" }
+last30days = { kind = "skill", does = "Finds out what people said about a subject in the last month" }
+hoppscotch-mcp = { kind = "server", does = "Keeps and runs your API requests in Hoppscotch", for = ["hoppscotch"] }
+
+[groups.code]
+title = "Write and check code"
+[groups.code.items]
+superpowers = { kind = "skill", does = "Plans, tests and reviews before it calls work finished" }
+mattpocock-skills = { kind = "skill", does = "Everyday habits for planning, testing and tidying code" }
+addy-agent-skills = { kind = "skill", does = "The steps a careful engineer takes, from plan to release" }
+planning-with-files = { kind = "skill", does = "Keeps a long job on plan by writing it down" }
+serena = { kind = "server", does = "Finds and changes code by its meaning, like an editor does" }
+codebase-memory-mcp = { kind = "server", does = "Keeps a map of a large code base on your own machine" }
+context7 = { kind = "server", does = "Fetches up-to-date documentation for the libraries you use", needs = "its own online service" }
+github-mcp = { kind = "server", does = "Reads code, and works with issues and pull requests", needs = "a GitHub account", also = ["git"] }
+git-mcp = { kind = "server", does = "Turns any GitHub project into documentation to ask questions of" }
+repomix = { kind = "tool", does = "Packs a whole project into one file that an AI can read" }
+mobilebuild-mcp = { kind = "server", does = "Builds, runs and tests apps for iPhone and Mac", needs = "Xcode" }
+expo-skills = { kind = "skill", does = "Builds and updates phone apps made with Expo" }
+android-skills = { kind = "skill", does = "Google's own advice for making Android apps" }
+swiftui-skill = { kind = "skill", does = "Avoids common mistakes in apps for Apple devices" }
+dotnet-skills = { kind = "skill", does = "Microsoft's own advice for .NET and C#" }
+
+[groups.data]
+title = "Use databases and data"
+[groups.data.items]
+mcp-toolbox = { kind = "server", does = "Asks questions of many kinds of database through one door", for = ["postgresql", "neo4j", "valkey"] }
+dbhub = { kind = "server", does = "A small server for PostgreSQL, MySQL, SQLite and others", for = ["postgresql"] }
+postgres-mcp = { kind = "server", does = "Finds slow queries and says how to speed them up", for = ["postgresql"] }
+supabase-mcp = { kind = "server", does = "Works with the tables and settings of a Supabase project", for = ["supabase"] }
+clickhouse-mcp = { kind = "server", does = "Asks questions of ClickHouse", for = ["clickhouse"] }
+duckdb-mcp = { kind = "server", does = "Analyses local files and databases with DuckDB", for = ["duckdb"] }
+neo4j-mcp = { kind = "server", does = "Reads and writes a graph database", for = ["neo4j"] }
+qdrant-mcp = { kind = "server", does = "Stores things and finds them again by meaning", for = ["qdrant"] }
+dbt-mcp = { kind = "server", does = "Knows and runs your dbt project", for = ["dbt-core"] }
+jupyter-mcp = { kind = "server", does = "Runs and edits notebooks while you watch", needs = "Jupyter" }
+chart-mcp = { kind = "server", does = "Draws more than 25 kinds of chart from numbers" }
+stackql = { kind = "tool", does = "Asks cloud services questions as if they were a database" }
+airflow-mcp = { kind = "server", does = "Starts and follows data jobs in Airflow", for = ["airflow"] }
+opensearch-mcp = { kind = "server", does = "Searches and checks an OpenSearch cluster", for = ["opensearch"] }
+trino-mcp = { kind = "server", does = "Asks Trino questions about your data", for = ["trino"] }
+appwrite-mcp = { kind = "server", does = "Works with the data, users and files of an Appwrite project", for = ["appwrite"] }
+pocketbase-mcp = { kind = "server", does = "Reads and changes a PocketBase database", for = ["pocketbase"] }
+nocodb-skills = { kind = "skill", does = "Teaches an agent to work with tables in NocoDB", for = ["nocodb"] }
+kafka-skills = { kind = "skill", does = "Teaches an agent to check and repair Apache Kafka", for = ["kafka"] }
+
+[groups.servers]
+title = "Run servers"
+[groups.servers.items]
+kubernetes-mcp = { kind = "server", does = "Looks after programs that run on Kubernetes", also = ["hosting"] }
+radar-k8s = { kind = "tool", does = "Shows what is wrong in a Kubernetes cluster, to you and to an agent" }
+terraform-mcp = { kind = "server", does = "Looks up how to describe servers and services in Terraform" }
+grafana-mcp = { kind = "server", does = "Reads dashboards, logs and alerts", for = ["grafana"] }
+prometheus-mcp = { kind = "server", does = "Asks a Prometheus server for its measurements" }
+proxmox-mcp = { kind = "server", does = "Starts, stops and backs up virtual machines", for = ["proxmox"] }
+unifi-mcp = { kind = "server", does = "Reads and changes the settings of a UniFi network", needs = "UniFi devices" }
+aws-mcp = { kind = "server", does = "Works with Amazon's cloud", needs = "an AWS account", also = ["hosting"] }
+azure-mcp = { kind = "server", does = "Works with Azure and other Microsoft services", needs = "a Microsoft account", also = ["hosting", "cloud"] }
+cloudflare-mcp = { kind = "server", does = "Sets up sites and services at Cloudflare", needs = "a Cloudflare account", also = ["hosting", "domain", "website"] }
+docker-skills = { kind = "skill", does = "Docker's own advice for building and debugging containers" }
+victoriametrics-mcp = { kind = "server", does = "Asks VictoriaMetrics for its measurements", for = ["victoriametrics"] }
+zabbix-mcp = { kind = "server", does = "Reads and changes everything in Zabbix", for = ["zabbix"] }
+librenms-mcp = { kind = "server", does = "Watches over network equipment with LibreNMS", for = ["librenms"] }
+coolify-mcp = { kind = "server", does = "Puts apps online with Coolify and finds out why one fails", for = ["coolify"] }
+jenkins-mcp = { kind = "server", does = "Starts builds in Jenkins and reads why they failed", for = ["jenkins"] }
+forgejo-mcp = { kind = "server", does = "Works with code, issues and pull requests in Forgejo", for = ["forgejo"] }
+rancher-mcp = { kind = "server", does = "Lets Rancher's assistant look after your clusters", for = ["rancher"] }
+truenas-mcp = { kind = "server", does = "Manages a TrueNAS file server. Still in early access", for = ["truenas"] }
+rustfs-mcp = { kind = "server", does = "Manages files in RustFS and other S3 storage", for = ["rustfs"] }
+keycloak-mcp = { kind = "server", does = "Manages users, groups and sign-in rules in Keycloak", for = ["keycloak"] }
+openmediavault-mcp = { kind = "server", does = "Manages a storage server that runs openmediavault", for = ["openmediavault"] }
+
+[groups.documents]
+title = "Documents, notes and research"
+[groups.documents.items]
+markitdown = { kind = "tool", does = "Turns PDF, Word, Excel and other files into plain text", also = ["convert", "spreadsheet"] }
+docling-mcp = { kind = "server", does = "Reads difficult PDFs, tables and scans" }
+excel-mcp = { kind = "server", does = "Makes and edits Excel files without Excel", also = ["spreadsheet"] }
+word-mcp = { kind = "server", does = "Makes and edits Word files without Word", also = ["documents", "docx"] }
+paperless-mcp = { kind = "server", does = "Finds and sorts the documents in Paperless-ngx", for = ["paperless-ngx"] }
+nextcloud-mcp = { kind = "server", does = "Works with files, notes and calendars in Nextcloud", for = ["nextcloud"] }
+google-workspace-mcp = { kind = "server", does = "Works with Gmail, Drive, Docs and Calendar", needs = "a Google account", also = ["email", "spreadsheet", "documents"] }
+ms-365-mcp = { kind = "server", does = "Works with Outlook, OneDrive, Excel and Teams", needs = "a Microsoft account", also = ["email", "calendar", "spreadsheet"] }
+obsidian-skills = { kind = "skill", does = "Writes notes the way Obsidian wants them", needs = "Obsidian" }
+obsidian-mcp = { kind = "server", does = "Searches and edits the notes in your vault", needs = "Obsidian" }
+zotero-mcp = { kind = "server", does = "Searches and cites your own library of papers", for = ["zotero"] }
+arxiv-mcp = { kind = "server", does = "Finds and reads papers on arXiv" }
+paper-search-mcp = { kind = "server", does = "Searches many collections of scientific papers" }
+scientific-skills = { kind = "skill", does = "Uses the tools of biology, chemistry, physics and data science" }
+ai-research-skills = { kind = "skill", does = "Trains, tests and studies AI models" }
+anki-mcp = { kind = "server", does = "Makes flashcards and quizzes you", for = ["anki"] }
+ppt-master = { kind = "skill", does = "Makes PowerPoint slides you can edit", also = ["presentation"] }
+humanizer = { kind = "skill", does = "Takes the AI tone out of English text", also = ["writing"] }
+libreoffice-mcp = { kind = "server", does = "Reads, edits and lays out the document open in LibreOffice", for = ["libreoffice"] }
+overleaf-cli = { kind = "tool", does = "Edits and compiles papers in Overleaf", for = ["overleaf"] }
+logseq-mcp = { kind = "server", does = "Finds and writes pages in Logseq", for = ["logseq"] }
+bookstack-mcp = { kind = "server", does = "Reads and writes a BookStack wiki", for = ["bookstack"] }
+docuseal-skills = { kind = "skill", does = "Prepares papers in DocuSeal and sends them for signing", for = ["docuseal"] }
+open-library-mcp = { kind = "server", does = "Finds books and authors in Open Library", for = ["open-library"] }
+openalex-mcp = { kind = "server", does = "Finds papers and who cites them in OpenAlex", for = ["openalex"] }
+calibre-mcp = { kind = "server", does = "Finds, sorts and corrects the books in Calibre", for = ["calibre"] }
+affine-mcp = { kind = "server", does = "Searches and edits pages and boards in AFFiNE", for = ["affine"] }
+seafile-skill = { kind = "skill", does = "Teaches an agent to find, read and share files in Seafile", for = ["seafile"], needs = "Seafile 14 or newer" }
+miniflux-mcp = { kind = "server", does = "Reads and sorts the news in Miniflux", for = ["miniflux"] }
+
+[groups.people]
+title = "Mail, chat and planning"
+[groups.people.items]
+email-mcp = { kind = "server", does = "Reads and sends mail from any IMAP mailbox" }
+slack-mcp = { kind = "server", does = "Reads and writes in Slack", needs = "a Slack account", also = ["chat", "messages"] }
+telegram-mcp = { kind = "server", does = "Searches and answers messages in Telegram", needs = "a Telegram account", also = ["chat"] }
+whatsapp-mcp = { kind = "server", does = "Searches and sends your WhatsApp messages", needs = "a WhatsApp account", also = ["chat"] }
+atlassian-mcp = { kind = "server", does = "Works with Jira and Confluence, also on your own server", needs = "Jira or Confluence", also = ["tasks", "projects", "wiki", "tickets"] }
+keeper-sh = { kind = "server", does = "Keeps several calendars the same and lets an agent plan in them", also = ["google calendar", "outlook"] }
+marketing-skills = { kind = "skill", does = "Writes pages, plans campaigns and checks search ranking", also = ["seo", "copywriting", "website"] }
+wordpress-mcp = { kind = "server", does = "Lets an agent do what a WordPress site allows", for = ["wordpress"] }
+n8n-mcp = { kind = "server", does = "Builds and repairs workflows in n8n", for = ["n8n"] }
+odoo-mcp = { kind = "server", does = "Reads and changes records in Odoo", for = ["odoo"] }
+stripe-ai = { kind = "skill", does = "Builds payments and looks things up in Stripe", needs = "a Stripe account", also = ["invoice"] }
+thunderbird-mcp = { kind = "server", does = "Searches, sorts and writes mail in Thunderbird", for = ["thunderbird"] }
+discourse-mcp = { kind = "server", does = "Reads and answers in a Discourse forum", for = ["discourse"] }
+zulip-mcp = { kind = "server", does = "Answers when somebody mentions it in Zulip", for = ["zulip"] }
+freescout-mcp = { kind = "server", does = "Handles customer questions in FreeScout", for = ["freescout"] }
+glpi-mcp = { kind = "server", does = "Handles tickets and equipment in GLPI", for = ["glpi"] }
+ghost-mcp = { kind = "server", does = "Writes and publishes posts in Ghost", for = ["ghost"] }
+frappe-assistant = { kind = "server", does = "Works with invoices, customers and stock in ERPNext", for = ["erpnext"] }
+actual-mcp = { kind = "server", does = "Answers questions about your spending in Actual Budget", for = ["actual"] }
+openproject-mcp = { kind = "server", does = "Plans projects and tasks in OpenProject", for = ["openproject"] }
+huly-mcp = { kind = "server", does = "Works with issues and documents in Huly", for = ["huly"] }
+canvas-mcp = { kind = "server", does = "Helps students and teachers with courses in Canvas", for = ["canvas-lms"], needs = "permission from whoever runs your Canvas" }
+moodle-mcp = { kind = "server", does = "Reads assignments, deadlines and files in Moodle", for = ["moodle"] }
+frogman = { kind = "server", does = "Sets up phones and finds faults in FreePBX", for = ["freepbx"] }
+mattermost-mcp = { kind = "server", does = "Reads, searches and writes in Mattermost", for = ["mattermost"] }
+firefly-iii-mcp = { kind = "server", does = "Answers questions about your money in Firefly III", for = ["firefly"] }
+gnucash-mcp = { kind = "server", does = "Keeps the books in GnuCash", for = ["gnucash"] }
+espocrm-mcp = { kind = "server", does = "Reads and changes customers and deals in EspoCRM", for = ["espocrm"], needs = "an agent that knows MCP version 2026-07-28" }
+gramps-mcp = { kind = "server", does = "Searches and extends your family tree in Gramps Web", for = ["gramps"], needs = "Gramps Web" }
+
+[groups.making]
+title = "Design, 3D and making things"
+[groups.making.items]
+blender-mcp = { kind = "server", does = "Builds and changes scenes in Blender", for = ["blender"] }
+blender-skills = { kind = "skill", does = "Special knowledge for each kind of job in Blender", for = ["blender"] }
+freecad-mcp = { kind = "server", does = "Draws and measures parts in FreeCAD", for = ["freecad"] }
+kicad-mcp = { kind = "server", does = "Places parts and draws tracks on a circuit board", for = ["kicad"] }
+printer-mcp = { kind = "server", does = "Prepares and starts prints on common 3D printers", for = ["octoprint", "klipper"], also = ["3d printing"] }
+gimp-mcp = { kind = "server", does = "Edits pictures in GIMP", for = ["gimp"] }
+comfyui-mcp = { kind = "server", does = "Builds and runs picture workflows in ComfyUI", for = ["comfyui"] }
+figma-context-mcp = { kind = "server", does = "Turns a Figma design into code", needs = "a Figma account", also = ["website"] }
+figwright = { kind = "server", does = "Reads designs in Figma and writes back to them", needs = "Figma" }
+drawio-mcp = { kind = "server", does = "Makes diagrams that open in draw.io", for = ["drawio"] }
+excalidraw-mcp = { kind = "server", does = "Draws on an Excalidraw board, looks at it and corrects it", for = ["excalidraw"] }
+godot-mcp = { kind = "server", does = "Starts Godot, runs the game and reads its errors", for = ["godot"] }
+godot-ai = { kind = "server", does = "Builds scenes, animations and scripts inside Godot", for = ["godot"] }
+unity-mcp = { kind = "server", does = "Changes scenes and scripts in Unity", needs = "Unity", also = ["game", "3d"] }
+unreal-mcp = { kind = "server", does = "Builds levels and materials in Unreal Engine", needs = "Unreal Engine", also = ["game", "3d"] }
+gamedev-skills = { kind = "skill", does = "Know-how for Godot, Unity, Unreal and Blender", for = ["godot", "blender"] }
+impeccable = { kind = "skill", does = "Designs web pages, and finds what looks wrong in them" }
+ui-ux-pro-max = { kind = "skill", does = "Picks colours, fonts and layouts that fit the subject" }
+taste-skill = { kind = "skill", does = "Keeps web pages from looking like every other AI page" }
+artcraft-skills = { kind = "skill", does = "Explains the ArtCraft programs to an agent, and what they can't do yet", for = ["anicraft", "cadcraft", "deckcraft", "designcraft", "effectcraft", "figcraft", "filmcraft", "gridcraft", "lightcraft", "mailcraft", "materialcraft", "notecraft", "pdfcraft", "photocraft", "solidcraft", "soundcraft", "stencilcraft", "texturecraft", "vectorcraft", "wordcraft"] }
+inkscape-mcp = { kind = "server", does = "Draws and edits in Inkscape", for = ["inkscape"] }
+kritapilot = { kind = "server", does = "Paints and edits pictures in Krita", for = ["krita"] }
+qgis-mcp = { kind = "server", does = "Makes and studies maps in QGIS", for = ["qgis"] }
+platformio-mcp = { kind = "server", does = "Builds and installs software for small circuit boards", for = ["platformio"] }
+openscad-mcp = { kind = "server", does = "Writes parts in OpenSCAD and looks at the result", for = ["openscad"] }
+
+[groups.media]
+title = "Video, music and maps"
+[groups.media.items]
+ffmpeg-skill = { kind = "skill", does = "Cuts and joins video on your own machine with FFmpeg", also = ["convert"] }
+hyperframes = { kind = "skill", does = "Makes videos from web pages, with text and movement" }
+video-use = { kind = "skill", does = "Edits a video by reading what is said in it", also = ["cut", "subtitles"] }
+davinci-mcp = { kind = "server", does = "Edits and grades in DaVinci Resolve", needs = "DaVinci Resolve Studio", also = ["video", "film"] }
+ableton-mcp = { kind = "server", does = "Makes tracks and clips in Ableton Live", needs = "Ableton Live", also = ["music"] }
+photoshop-mcp = { kind = "server", does = "Edits pictures in Photoshop", needs = "Photoshop", also = ["photo", "image"] }
+google-maps-mcp = { kind = "server", does = "Finds places and plans routes", needs = "a Google Maps key", also = ["travel", "navigation"] }
+audacity-mcp = { kind = "server", does = "Edits and cleans up recordings in Audacity. Early days", for = ["audacity"] }
+kdenlive-mcp = { kind = "server", does = "Edits video in Kdenlive projects", for = ["kdenlive"] }
+immich-mcp = { kind = "server", does = "Finds and sorts the photos in Immich", for = ["immich"] }
+songforge-mcp = { kind = "server", does = "Makes songs with ACE-Step on your own computer", for = ["ace-step"] }
+obs-mcp = { kind = "server", does = "Records and streams with OBS Studio", for = ["obs"] }
+navidrome-mcp = { kind = "server", does = "Finds and plays the music in Navidrome", for = ["navidrome"] }
+
+[groups.home]
+title = "Home, phone and computer"
+[groups.home.items]
+ha-mcp = { kind = "server", does = "Runs your smart home and writes its automations", for = ["home-assistant"] }
+ros-mcp = { kind = "server", does = "Talks to robots that run ROS", for = ["ros"] }
+windows-mcp = { kind = "server", does = "Clicks and types in Windows programs" }
+peekaboo = { kind = "server", does = "Looks at the Mac's screen and clicks for you" }
+desktop-commander = { kind = "server", does = "Works with files and runs commands", also = ["terminal"] }
+mobile-mcp = { kind = "server", does = "Taps through apps on Android phones and iPhones" }
+agent-device = { kind = "tool", does = "Tests apps on real and simulated phones" }
+android-mcp = { kind = "server", does = "Uses an Android phone over a cable" }
+garmin-mcp = { kind = "server", does = "Answers questions about your training and sleep", needs = "a Garmin watch and account", also = ["fitness", "sport", "running"] }
+apple-health-mcp = { kind = "server", does = "Answers questions about the data your iPhone saved", needs = "an iPhone", also = ["fitness", "sleep", "steps"] }
+computer-use-linux = { kind = "server", does = "Sees and uses the programs on a Linux desktop", for = ["gnome", "kde-plasma"] }
+esphome-mcp = { kind = "server", does = "Writes and installs the software of home-made devices", for = ["esphome"] }
+zigbee2mqtt-mcp = { kind = "server", does = "Finds weak links and empty batteries in a Zigbee network", for = ["zigbee2mqtt"] }
+sumo-mcp = { kind = "server", does = "Builds and runs traffic simulations in SUMO", for = ["sumo"] }
+lichess-mcp = { kind = "server", does = "Plays chess on Lichess and studies positions", for = ["lichess"] }
+mealie-mcp = { kind = "server", does = "Finds recipes and plans meals in Mealie", for = ["mealie"] }
+iobroker-mcp = { kind = "server", does = "Reads and controls a home that runs on ioBroker", for = ["iobroker"] }
+nightscout-skill = { kind = "skill", does = "Teaches an agent to explain blood sugar data from Nightscout", for = ["nightscout"] }
+homebox-mcp = { kind = "server", does = "Finds and adds the things you own in Homebox", for = ["homebox"], needs = "Homebox 0.26 or newer" }
+grocy-mcp = { kind = "server", does = "Keeps the stock, shopping list and chores in Grocy", for = ["grocy"] }
+
+[groups.security]
+title = "Security"
+[groups.security.items]
+trailofbits-skills = { kind = "skill", does = "Checks code the way a security company does" }
+cloudflare-audit = { kind = "skill", does = "Looks for holes and proves each one before it reports it" }
+cybersecurity-skills = { kind = "skill", does = "Hundreds of short guides, from forensics to defence" }
+ghidra-mcp = { kind = "server", does = "Takes programs apart in Ghidra", for = ["ghidra"] }
+burp-mcp = { kind = "server", does = "Tests websites with Burp Suite", needs = "Burp Suite" }
+skillspector = { kind = "tool", does = "Checks a skill for dangerous code before you install it" }
+ai-infra-guard = { kind = "tool", does = "Tests agents, servers and skills for holes" }
+warden-mcp = { kind = "server", does = "Uses passwords from Vaultwarden, so you needn't paste them", for = ["vaultwarden"] }
+passbolt-mcp = { kind = "server", does = "Uses passwords from Passbolt. Not stable yet", for = ["passbolt"] }
+zap-mcp = { kind = "server", does = "Scans a website with ZAP and reads the report", for = ["zap"] }
+trivy-mcp = { kind = "server", does = "Finds known holes in code, containers and settings with Trivy", for = ["trivy"] }
+openvas-mcp = { kind = "server", does = "Starts OpenVAS scans of a network and reads the reports", for = ["openvas"], needs = "rust-gvm-api beside OpenVAS" }
+
+[groups.run]
+title = "Make, run and find servers and skills"
+[groups.run.items]
+mcp-registry = { kind = "tool", does = "The official list of servers" }
+mcp-reference = { kind = "server", does = "Simple examples for files, memory, time and the web" }
+mcp-inspector = { kind = "tool", does = "Shows what a server offers and lets you try it" }
+fastmcp = { kind = "tool", does = "Makes a server in Python with little code" }
+mcp-use = { kind = "tool", does = "Makes servers and apps in TypeScript" }
+mcpo = { kind = "tool", does = "Lets chat programs like Open WebUI use any server", for = ["open-webui"] }
+toolhive = { kind = "tool", does = "Runs each server in a box of its own" }
+context-forge = { kind = "tool", does = "One guarded door to many servers" }
+agent-skills-spec = { kind = "tool", does = "The open standard for writing a skill" }
+agents-md = { kind = "tool", does = "The open standard for telling an agent about a project" }
+skills-cli = { kind = "tool", does = "Finds and installs skills for more than 70 agents" }
+skillhub = { kind = "tool", does = "A company's own shop for skills" }
+wshobson-agents = { kind = "skill", does = "A large collection for all kinds of programming" }
+awesome-copilot = { kind = "skill", does = "A large collection, kept by GitHub" }
+awesome-mcp-servers = { kind = "tool", does = "A long list of servers, by subject" }
+claude-mem = { kind = "tool", does = "Remembers earlier sessions", also = ["memory"] }
+mem0 = { kind = "tool", does = "Gives an agent a long memory" }
+graphiti = { kind = "tool", does = "Keeps facts and when they were true" }
+
+# Programs with a server of their own, and the file or folder in their repository that shows it. "" is their readme.
+# A server that is only in a paid part doesn't count.
+[own]
+day = 2026-12-28
+[own.at]
+3d-new-era-ai = ""
+aakd = "apps/web/app/api/mcp"
+activepieces = "docs/mcp/tools.mdx"
+adventurelog = "documentation/docs/configuration/mcp_server.md"
+afterframe = ""
+aipex = "mcp-bridge/README.md"
+ais-catcher = "Source/Services/Mcp.h"
+alexandrie = "docs/server/mcp"
+anicraft = "docs/mcp.md"
+anytype = "electron/mcp"
+appsmith = "app/client/packages/mcp/README.md"
+appwrite = ""
+ardudeck = ""
+atomic-crm = "doc/src/content/docs/users/mcp-server.mdx"
+atopile = "src/atopile/cli/mcp.py"
+atrium = "docs/mcp.md"
+autoclip = "docs/MCP.en.md"
+autopsy = "Tools/autopsy-mcp-stdio/README.md"
+backstage = "docs/ai/mcp-actions.md"
+bambuddy = "backend/app/mcp_server"
+baserow = "docs/development/mcp-server.md"
+betterlytics = "docs/src/content/dashboard/mcp.mdx"
+beutl = ""
+bidwright = "packages/mcp-server"
+bimcraft = ""
+bonsai = ""
+boxcraft = "docs/MCP.md"
+breeze = ""
+browser-use = "browser_use/mcp"
+browseros = "docs/neo/mcp/index.mdx"
+burrow = "macos/Sources/MCP.swift"
+cadcraft = "docs/mcp.md"
+camel = "components/camel-ai/camel-mcp-server"
+canvix = "src/lib/mcp"
+cap = "apps/cli/src/mcp.rs"
+carbon = ""
+carbonink = "app/internal/mcp"
+caruspex = "docs/mcp.md"
+ciso-assistant = "cli/mcp.md"
+clickstack = "MCP.md"
+clips-kitty = "server/mcp.py"
+coder = "docs/mcp-server.md"
+comp-ai = "apps/mcp-server/README.md"
+compositor = "docs/mcp.md"
+concat = "docs/MCP.md"
+coneshare = "mcp-server/README.md"
+constructcraft = ""
+coolify = "app/Mcp"
+coursecraft = "apps/coursecraft-mcp"
+crawl4ai = "deploy/docker/mcp_bridge.py"
+crewtavo = "apps/api/src/mcp.ts"
+darktable = "src/mcp/README.md"
+datahub = ""
+datashare = "datashare-app/src/main/resources/mcp"
+dawarich = "config/initializers/mcp.rb"
+dbgate = "packages/api/src/mcp.js"
+deckcraft = "docs/mcp.md"
+degenview = ""
+designcraft = "docs/mcp.md"
+dgraph = "dgraph/cmd/mcp/README.md"
+directus = "api/src/ai/mcp"
+discourse = "lib/discourse_mcp.rb"
+dlt = "dlt/_workspace/mcp"
+docuseal = "app/controllers/mcp_controller.rb"
+dograh = "docs/integrations/mcp.mdx"
+dokploy = "apps/dokploy/server/mcp"
+dolibarr = "htdocs/ai/class/mcp.class.php"
+doory = ""
+dowelcraft = "apps/mcp"
+dubbl = "content/docs/guides/mcp.mdx"
+duckle = "docs/current/mcp.md"
+duplicati = "Duplicati/WebserverCore/Mcp"
+dwsim = "packaging/linux-mcp/README.md"
+ecubus-pro = "docs/en/um/mcp/mcp.md"
+effectcraft = "docs/mcp.md"
+eide = "src/MCPServer.ts"
+electerm = "src/app/mcp"
+evcc = "server/mcp"
+excalidraw = ""
+facet = ""
+fashioncraft = ""
+fieldcraft = "docs/mcp.md"
+figcraft = "docs/mcp.md"
+filmcraft = ""
+flagsmith = "mcp/README.md"
+fleet = "articles/fleet-mcp.md"
+flocafe = "mcp/README.md"
+fluidnc = "tools/fluidnc_config_mcp_server.py"
+fonoster = "mods/mcp/README.md"
+formbricks = "docs/platform/mcp/setup.mdx"
+formshot = "docs/MCP.md"
+freeplane = "freeplane_plugin_ai/src/main/java/org/freeplane/plugin/ai/mcpserver"
+galaxy = "lib/galaxy/webapps/galaxy/api/mcp.py"
+gatc = "docs/MCP.md"
+gdevelop = "newIDE/app/src/LiveMcpServer"
+genoffice = ""
+ghostfolio = "apps/api/src/app/endpoints/mcp"
+gitbutler = "crates/but/src/args/mcp.rs"
+gladys = "server/services/mcp"
+gpustack = "docs/integrations/mcp-server.md"
+graylog = "graylog2-server/src/main/java/org/graylog/mcp"
+gridcraft = "docs/mcp.md"
+grist = ""
+grove = "src/mcp.rs"
+growthbook = "docs/integrations/mcp.mdx"
+gumroad = "app/services/mcp"
+haben = "apps/web/src/routes/api/mcp.ts"
+havewa = "src/app/api/mcp"
+heyform = "packages/server/src/rest-api/mcp.controller.ts"
+hi-events = "backend/app/Mcp"
+home-assistant = "homeassistant/components/mcp_server"
+hop = "plugins/misc/mcp"
+hycanvas = ""
+hyprnote = "docs/reference/mcp.mdx"
+iki = "packages/mcp/README.md"
+inbox-zero = "docs/essentials/mcp.mdx"
+infisical = "docs/documentation/platform/mcp-server.mdx"
+ingetrazo = "scripts/ingetrazo_mcp.py"
+instatic = "docs/features/mcp-connectors.md"
+invoiceninja = "MCP.md"
+invoiceshelf = "app/Platform/Mcp"
+jbrowse = "products/jbrowse-desktop/electron/mcp/README.md"
+jetkvm = "api_mcp.go"
+jitsu = ""
+joplin = "readme/apps/ai_mcp.md"
+jumpserver = "docs/agent-mcp.md"
+kaneo = "packages/mcp/README.md"
+kanka = "docs/mcp.md"
+karakeep = "apps/mcp/README.md"
+kelvin = "docs/ax/mcp.md"
+kitchenowl = "docs/docs/reference/MCP.md"
+klacks = "Presentation/Mcp/README.md"
+kstars = "kstars/ekos/mcp"
+langflow = "src/lfx/LFX_MCP.md"
+libresprite = "data/scripts/mcp-server.js"
+lightcraft = "docs/mcp.md"
+lightpanda = "src/mcp.zig"
+listmonk = "docs/content/docs/apis/mcp.md"
+localai = "core/cli/mcp_server.go"
+loopcraft = ""
+lumetrope = "apps/web/src/mcp"
+lychee = "routes/mcp.php"
+macro = "apps/docs/AI/mcp/overview.mdx"
+mail-archiver = "doc/MCP.md"
+mailcraft = "docs/mcp.md"
+mailspring = "app/internal_packages/mcp-server"
+mapmap = "src/control/McpServer.h"
+marimo = "docs/guides/editor_features/mcp.md"
+materialcraft = "crates/automation/src/server/material_craft_mcp.rs"
+maxun = "server/src/mcp-worker.ts"
+meilisearch = "crates/meilisearch/src/routes/mcp.rs"
+memos = "server/mcp/README.md"
+mesh-repair-mcp = ""
+mesh2cad = "docs/mcp.md"
+meshright = "src/meshright/mcp_server.py"
+meshwright = "docs/MCP.md"
+metabase = "docs/ai/mcp.md"
+mister-dm = "crates/mcp"
+mlflow = "docs/docs/genai/mcp/index.mdx"
+modly = "api/mcp_server.py"
+motis = "src/endpoints/mcp.cc"
+music-assistant = "music_assistant/providers/mcp_server"
+mylibrelab = "application/src/main/java/com/github/mylibrelab/mcp"
+nestbolt = ""
+netdata = "src/web/mcp/README.md"
+nocodb = "packages/nocodb/src/mcp"
+nota = ""
+notecraft = "docs/mcp.md"
+novu = "apps/mcp-server/README.md"
+nuclear = "packages/docs/integrations/mcp-server.md"
+odooplm = "plm_mcp/README.md"
+omi = "mcp/README.md"
+ontime = "apps/server/src/api-mcp"
+onyx = "backend/onyx/mcp_server/README.md"
+open-garden-planner = ""
+open-industry-project = "viewer/mcp"
+open-notebook = "docs/5-CONFIGURATION/mcp-integration.md"
+open-pdf-studio = "mcpb/README.md"
+open-seo-crawler = "mcp_server.py"
+open-sunsama = "mcp/README.md"
+openalgo = "mcp/README.md"
+openbb = "openbb_platform/extensions/mcp_server/README.md"
+opencadstudio = ""
+openclaw = "docs/cli/mcp.md"
+opencloning = "python/packages/opencloning-mcp/README.md"
+openconstructionerp = "docs/api/mcp.md"
+opendesk = "docs/src/content/docs/api/mcp.md"
+openfootmanager = "docs/MCP_SERVER.md"
+openfront-auto-repair = "features/keystone/mcp"
+openfront-construction = "features/keystone/mcp"
+openfront-dental = "features/keystone/mcp"
+openfront-gym = "features/keystone/mcp-oauth"
+openfront-home-services = ""
+openfront-pharmacy = "features/keystone/mcp-oauth"
+openfront-restaurant = "features/keystone/mcp-oauth"
+openfront-salon = "features/keystone/mcp-oauth"
+openfront-vet-clinic = "features/keystone/mcp"
+opengtm = "docs/guides/playbooks/mcp-agent.md"
+openlca = "olca-app/src/org/openlca/app/tools/mcp"
+openmetadata = "openmetadata-mcp/README.md"
+openmodelica = "OMEdit/OMEditLIB/MCP/README.md"
+openobserve = "src/mcp"
+openpanel = "apps/public/content/docs/mcp/index.mdx"
+openplan3d = "src/routes/mcp"
+openpurr = "lite/src/office/mcp.ts"
+openreader = "docs-site/content/docs/(api)/reference/mcp/index.mdx"
+openreel = "docs/MCP-SETUP.md"
+openrelife = "openrelife/mcp_server.py"
+openreplay = "mcp_app/USAGE.md"
+openscreen = "technical-documentation/architecture/mcp-server.md"
+openseo = ""
+openshotdesigner = "scripts/project-mcp.ts"
+openstatus = "apps/server/MCP_REGISTRY.md"
+opentakeoff = "mcp/README.md"
+opentune = "Integrations/opentune-mcp/README.md"
+opik = ""
+opnform = "docs/integrations/mcp.mdx"
+optiland = "optiland/mcp"
+orcaslicer = "tools/mcp/README.md"
+osmand = "plugins/OsmAnd-AIConnector/bridge/osmand_mcp_bridge.py"
+outline = "server/mcp/README.md"
+oxybrush = "docs/mcp.md"
+pascal = "packages/mcp/README.md"
+payload = "docs/plugins/mcp.mdx"
+payroll-engine = ""
+payvy = "crates/payvy-server/src/mcp.rs"
+pcbcraft = "docs/mcp.md"
+pdfcraft = "docs/mcp.md"
+penpot = "mcp"
+phosphor-vj = "crates/phosphor/src/mcp.rs"
+photocraft = "docs/mcp.md"
+photoprism = "internal/mcp/README.md"
+pioreactor = "core/pioreactor/web/mcp.py"
+pixcull = "pixcull/mcp_server.py"
+plausible = "lib/plausible_web/controllers/mcp"
+playwright = "docs/src/getting-started-mcp.md"
+plotjuggler = "docs/MCP_SERVER.md"
+plunk = "apps/mcp/README.md"
+polar = "docs/integrate/mcp.mdx"
+postiz = ""
+presenton = "servers/fastapi/mcp_server.py"
+probo = ""
+prowler = "mcp_server/README.md"
+prusaslicer = "src/slic3r-biz-mcp"
+pstash = "packages/mcp-server"
+qelectrotech = "misc/qet-mcp/README.md"
+quackback = ""
+qualcoder = "tools/mcpb/README.md"
+questdb = ""
+rayforge = "website/docs/addons/mcp.md"
+reactive-resume = "docs/guides/using-the-mcp-server.mdx"
+receipt-wrangler = "api/internal/mcp"
+rerun = "crates/top/re_rerun_mcp/README.md"
+resgrid = "Web/Resgrid.Web.Mcp"
+resourcespace = "documentation/mcp.md"
+retroarch = "docs/mcp-server.md"
+revenuedot = ""
+rezvivo = "Mcp"
+rigby2d = "docs/mcp.md"
+rusefi = "README-mcp.md"
+rustdesk = "src/mcp_stdio.rs"
+rybbit = "server/src/mcp"
+safeline = "mcp_server/README.md"
+savvycan = "mcp"
+scoold = "src/main/java/com/erudika/scoold/mcp"
+scrapling = "docs/ai/mcp-server.md"
+screenpipe = "packages/screenpipe-mcp/README.md"
+sculta = "bin/sculta-mcp.mjs"
+sdrangel = "plugins/feature/mcpserver/readme.md"
+seestar-alp = "mcp/README.md"
+sellbird = "sellbird/mcp_server.py"
+semgrep = "cli/src/semgrep/mcp/README.md"
+serpentine3d = "docs/howto/ai-mcp.md"
+shotcut = "src/mcp"
+sigcurve = "packages/mcp-server/README.md"
+signoz = ""
+silex = "desktop/src-tauri/src/mcp.rs"
+silverbullet = "docs/Integrations/MCP.md"
+sim = "apps/docs/content/docs/mcp/tools.mdx"
+simlin = "src/simlin-mcp/README.md"
+simplex = "packages/simplex-chat-mcp"
+siyuan = "kernel/mcp/server.go"
+sketchcraft = "docs/dev/mcp.md"
+skyvern = "integrations/mcp/README.md"
+snipeit = "app/Mcp/README.md"
+solidcraft = "docs/mcp.md"
+soundcraft = "docs/mcp.md"
+stagehand = "packages/docs/v3/integrations/mcp/setup.mdx"
+stencilcraft = "docs/mcp.md"
+stepforge = "app/mcp.js"
+strapi = "docs/docs/packages/core/core/mcp-server.md"
+subcraft = ""
+supabase = "apps/studio/routes/mcp"
+suparagent = "docs/MCP_SERVER.md"
+super-productivity = "electron/mcp"
+superset = "superset/mcp_service/README.md"
+sure = "docs/hosting/mcp.md"
+surfsense = "www/content/docs/legacy/how-to/mcp-server.mdx"
+texau = "docs/public/mcp.md"
+texturecraft = ""
+tldraw = "apps/mcp-app/README.md"
+tolgee = "docs/mcp-server/README.md"
+trek = "MCP.md"
+trilium = "docs/User Guide/User Guide/AI/MCP.md"
+trip = "mcp-server/README.md"
+tuff = ""
+twenty = "packages/twenty-docs/user-guide/ai/capabilities/mcp.mdx"
+umami = "packages/mcp/README.md"
+uptime-kuma = "server/routers/mcp-router.ts"
+usertour = "apps/server/src/mcp"
+vectorcraft = "docs/mcp.md"
+velociraptor = "services/mcp/README.md"
+vicinae = "src/mcp/src/README.md"
+vikunja = "pkg/modules/mcp"
+voicestudio = "docs/mcp.md"
+warmbly = "docs/content/docs/api/mcp.mdx"
+wattroom = "server/internal/mcp"
+webstudio = "docs/university/mcp.md"
+wikijs = "dev/specs/mcp.md"
+windmill = "backend/windmill-mcp"
+woocommerce = "docs/features/mcp/README.md"
+wordcraft = "docs/mcp.md"
+worklenz = "worklenz-backend/src/mcp"
+xknx-editor = "apps/editor-mcp"
+yaak = "crates/yaak-mcp"
+yacy = "source/net/yacy/http/servlets/MCPSearchServlet.java"
+yogurt = "integrations/mcp/README.md"
+zammad = "app/controllers/mcp_controller.rb"
+zenml = "src/zenml_mcp/README.md"
+zplab = "packages/mcp-server/README.md"
+zrythm = "doc/dev/mcp_server.md"
+
+# Programs for which we searched GitHub and their own files, and found nothing, or only a first attempt.
+[without]
+day = 2026-12-28
+programs = [
+    "dokku", "ente", "keepassxc", "jitsi", "bigbluebutton", "suitecrm", "colanode", "rawtherapee", "collabora",
+    "keila", "freeipa", "koreader", "invokeai", "kodi", "mailcow", "snapcast", "opensign", "haproxy", "openemr",
+    "armorpaint", "easyappointments", "opensourcepos", "limesurvey", "openrpa", "goalert", "lowcoder", "bareos",
+    "fusionpbx", "openboxes", "jamovi", "scribus", "numbas", "webwork", "restic", "postal", "peertube", "lmms",
+    "solidtime", "traccar", "orange", "webodm", "opennutritracker", "musescore", "digikam", "scilab", "octave",
+    "solvespace", "rnote", "xournalpp", "librecad", "kobotoolbox", "odk-collect", "bookwyrm", "synfig", "natron",
+    "stellarium", "ganttproject", "mumble", "invidious", "freetube", "lemmy", "pixelfed", "cryptpad", "wallabag",
+    "koha", "seaweedfs", "apache-nifi",
+]

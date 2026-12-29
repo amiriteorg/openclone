@@ -1,6 +1,6 @@
-"""The weekly reading list: what changed in the catalogue, and new open projects nobody has judged yet.
+"""The weekly reading list: what changed in the catalogue, and new open projects, servers and skills nobody has judged yet.
 
-    python3 scripts/leads.py [days]     looks back this many days (7), and takes about half an hour
+    python3 scripts/leads.py [days]     looks back this many days (7), and takes about an hour
 
 It writes .leads/<date>.md, which isn't committed. Many projects named after paid software are bait that carries
 malware, so never publish this list. Nothing on it has been checked: read a project's page before anything else.
@@ -14,14 +14,17 @@ import subprocess
 import sys
 import time
 
+import agents
 import catalogue
 import fetch
 import pages
 import refresh
 
 OUT = catalogue.ROOT / ".leads"
-MOST = 60  # projects to read in one week
+MOST = 60  # projects to read in one week, and as many servers and skills
 NOTICED = 25  # stars that make an older project worth a look
+LIKED = 100  # stars that make a new server or skill for AI agents worth a look
+HELPERS = ("topic:mcp-server", "topic:agent-skills", "topic:claude-skills")  # what those call themselves on GitHub
 BAIT = re.compile(r"crack|keygen|activat(ed|or|ion)|portable|full version|free download|licen[sc]e key|unlock(ed|er)"
                   r"|access build|premium free|mod apk", re.IGNORECASE)
 EDITION = re.compile(r"\s+(Pro|Premium|Plus|Team|Business|Enterprise|Edition|Professional|Max|apps?|Cloud)$")
@@ -45,10 +48,37 @@ def worth(repo, name, since, known):
             and (repo["created_at"][:10] >= since or repo["stargazers_count"] >= NOTICED))
 
 
-def search(name, since):
-    query = f'"{name}" alternative fork:false archived:false pushed:>={since}'
-    reply = fetch.gh("-X", "GET", "search/repositories", "-f", f"q={query}", "-f", "per_page=50", "-f", "sort=updated")
+def handy(repo, name, known):
+    """Whether a search result lets an AI agent use this open program, and is more than a first attempt."""
+    about = f"{repo['full_name']} {repo['description'] or ''}"
+    return (bool(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", about, re.IGNORECASE)) and bool(re.search(r"\bmcp\b|\bskills?\b", about, re.IGNORECASE))
+            and repo["full_name"].lower() not in known and bool(repo["license"]) and not BAIT.search(about) and repo["stargazers_count"] >= NOTICED)
+
+
+def search(query, sort="updated"):
+    reply = fetch.gh("-X", "GET", "search/repositories", "-f", f"q={query} fork:false archived:false", "-f", "per_page=50", "-f", f"sort={sort}")
+    time.sleep(2.1)  # GitHub allows 30 searches a minute
     return json.loads(reply)["items"]
+
+
+def helpers(today, projects, known):
+    """New servers and skills for AI agents that people like, and the first good one for a program that had none."""
+    found = {}
+    season = today - datetime.timedelta(days=90)
+    asked = {query: f"{query} created:>={season} stars:>={LIKED}" for query in HELPERS}
+    asked |= {key: f'"{projects[key][0]}" mcp in:name,description' for key in agents.load()["without"]["programs"]}
+    for key, query in asked.items():
+        try:
+            results = search(query, "stars")
+        except fetch.FetchError as error:
+            print(f"{key}: {error}", flush=True)
+            continue
+        for repo in results:
+            new = key in HELPERS and repo["license"] and repo["full_name"].lower() not in known and not BAIT.search(repo["description"] or "")
+            if new or (key not in HELPERS and handy(repo, projects[key][0], known)):
+                entry = found.setdefault(repo["full_name"].lower(), {"stars": repo["stargazers_count"], "about": repo["description"] or "", "for": ""})
+                entry["for"] = entry["for"] or ("" if key in HELPERS else projects[key][0])
+    return dict(sorted(found.items(), key=lambda item: (not item[1]["for"], -item[1]["stars"]))[:MOST])
 
 
 def big_release(old, new):
@@ -108,7 +138,7 @@ def main(days):
     for place, _, tool in listed:
         for name in names(tool):
             try:
-                results = search(name, since)
+                results = search(f'"{name}" alternative pushed:>={since}')
             except fetch.FetchError as error:
                 print(f"{name}: {error}", flush=True)
                 continue
@@ -118,14 +148,14 @@ def main(days):
                         "place": place, "stars": repo["stargazers_count"], "created": repo["created_at"][:10],
                         "about": repo["description"] or "", "for": []})
                     entry["for"].append(name)
-            time.sleep(2.1)  # GitHub allows 30 searches a minute
     chosen = dict(sorted(found.items(), key=lambda item: (item[1]["stars"] < NOTICED, item[1]["place"],
                                                           -item[1]["stars"]))[:MOST])
+    used = helpers(today, projects, known)
     old = before(days)
     changes = news(old, projects, tools, overrides, facts) if old else ["- The history doesn't go back that far"]
     closed = unread(pages.listed(makers, tools, overrides), json.loads(pages.FOUND.read_text()))
     OUT.mkdir(exist_ok=True)
-    (OUT / f"{today}.json").write_text(json.dumps(sorted(chosen)))
+    (OUT / f"{today}.json").write_text(json.dumps(sorted(chosen | used)))
     page = OUT / f"{today}.md"
     page.write_text("\n".join(
         [f"# To read, {today}", "", "Nothing here has been checked. Don't publish it.", "",
@@ -133,8 +163,11 @@ def main(days):
         + ["", f"## New projects, {len(chosen)} of {len(found)}", ""]
         + [f"- https://github.com/{repo} ({e['stars']} stars, from {e['created']}) for {', '.join(e['for'][:3])}: "
            + refresh.quoted(e["about"]) for repo, e in chosen.items()]
+        + ["", f"## Servers and skills for AI agents, {len(used)}", ""]
+        + [f"- https://github.com/{repo} ({e['stars']} stars){' for ' + e['for'] if e['for'] else ''}: {refresh.quoted(e['about'])}"
+           for repo, e in used.items()]
         + ["", "## Pages the daily check can't open", ""] + closed) + "\n")
-    print(f"{page}: {len(changes)} changes, {len(chosen)} projects, {len(closed)} pages")
+    print(f"{page}: {len(changes)} changes, {len(chosen)} projects, {len(used)} for AI agents, {len(closed)} pages")
 
 
 if __name__ == "__main__":

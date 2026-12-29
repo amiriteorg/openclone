@@ -95,6 +95,26 @@ proves it: the project's own roadmap, documentation, issue list or website. An o
 Software that comes free with something you bought counts as a paid tool too, such as the apps for
 printers, mice and watches. You paid for the device, and the app is what makes it work.
 
+A service that costs nothing because it shows adverts, sells what it learns about you or keeps your work locked in counts
+too, such as Google Maps, Reddit and Discord. You pay for it in another way.
+
+## Servers and skills for AI agents
+
+[openclone.sh/agents](https://openclone.sh/agents/) lists what lets an AI agent use other programs. `data/agents.toml` has
+three parts:
+
+- **`groups`:** the servers, skills and tools, by the kind of work. Each one is also a project in `data/projects.toml`, so
+  it gets the same licence reading, daily check and security check. `kind` is `server` for an MCP server, `skill` for a
+  written guide that an agent reads, and `tool` for anything else an agent runs. `for` names the open programs it works
+  with. A server that people hardly use, or one that does what a program already does itself, stays out.
+- **`own`:** open programs that come with an MCP server of their own, and the place of the proof in their repository. A
+  mention in a plan or a waiting list isn't proof.
+- **`without`:** good open programs for which we found no server or skill, or only a first attempt. They are on
+  [openclone.sh/gaps](https://openclone.sh/gaps/) as work for whoever wants it.
+
+AI read their pages and files on 28 December 2026. Nobody has installed or tried them. The weekly search looks for new
+ones, and for the first good one for each program in `without`.
+
 ## What is measured and what is a judgement
 
 **Measured,** from the repositories, on the date in `data/facts.json`: licence, age, commits,
@@ -139,6 +159,7 @@ Those are left out.
 ```sh
 # 1. Add the project to data/projects.toml and use it in data/tools.toml.
 #    A new paid tool needs its maker's page in data/pages.toml too, and python3 scripts/pages.py <tool-id>
+#    Say what it is, and what else people call it, in data/search.toml.
 python3 scripts/fetch.py <project-id>     # needs the gh command, signed in
 python3 scripts/vet/vet.py root@machine <project-id>     # security check, see safety.md
 python3 scripts/catalogue.py build        # writes the pages and data/openclone.db

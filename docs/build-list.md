@@ -41,6 +41,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **FlowJo and FCS Express** | 9 | 3 | 3 |  |  |
 | **Fluke multimeters** | 9 | 3 | 3 |  |  |
 | **Terraria** | 9 | 3 | 3 |  | It is small and early. |
+| **Upwork and Fiverr** | 9 | 3 | 3 |  |  |
 | **Brightwheel and Procare** | 9 | 3 | 3 |  | Running a nursery: check-in, daily news for parents, staff numbers and billing. Only student projects turned up. |
 | **ClassDojo and Seesaw** | 9 | 3 | 3 |  | Children's work, praise and messages to parents, made for young classes. |
 | **Stardew Valley and Animal Crossing** | 9 | 3 | 3 |  | We found only demos and unfinished copies. |
@@ -61,6 +62,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Westlaw and LexisNexis** | 8 | 4 | 4 |  | Decisions of courts in the United States are covered. Commentary and other countries aren't. |
 | **Turnitin** | 8 | 4 | 4 |  | Comparing papers you already have works. Turnitin's strength is its archive of everyone else's. |
 | **Crunchbase and PitchBook** | 8 | 4 | 4 |  | We found only lists of company names. Who invested, and how much, is missing. |
+| **Datawrapper and Flourish** | 8 | 2 | 2 |  | RAWGraphs saves a picture of the chart. Charts that readers can use in an article are the gap. |
 | **Readwise Reader** | 8 | 2 | 2 |  | Highlights, spaced review and one inbox for everything you read. |
 | **Bird Buddy and Haikubox** | 8 | 2 | 2 |  | BirdNET-Go may not be used for business, so it isn't open source. |
 | **Among Us** | 8 | 2 | 2 |  | Impostor is only a server for the paid game. |
@@ -79,6 +81,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Unreal Engine** | 6 | 3 | 4 |  | Godot covers most games. Unreal's lighting and its tools for huge worlds are missing. |
 | **Factorio and Satisfactory** | 6 | 3 | 4 |  | Mindustry mixes factories with enemy waves, and shapez has only shapes. A big factory in 3D is missing. |
 | **DeepL Pro** | 6 | 3 | 4 |  | Translation quality is the gap. |
+| **Airbnb** | 6 | 3 | 4 |  | The first three are for free stays with people, and QloApps is for one hotel. Nothing open found where many owners rent out homes. |
 | **Ray-Ban Meta and Even Realities** | 6 | 3 | 4 |  | MentraOS runs apps on several makes. Frame's design is open, and nobody has worked on it this year. |
 | **i2 Analyst's Notebook and Palantir Gotham** | 6 | 3 | 4 |  |  |
 | **GoPro** | 6 | 3 | 4 |  | Gyroflow makes shaky video steady. An open camera is missing. |
@@ -107,6 +110,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Qustodio and Bark** | 6 | 3 | 4 |  | ScreenGuard is for Linux. Children mostly use phones, and the Android project has stopped. |
 | **Labster and Gizmos** | 6 | 3 | 4 |  | AfriLab has 29 experiments and is new. PhET's lessons are free to use, but their current code is no longer public. ([source](https://github.com/phetsims/phet-info)) |
 | **Pantone Connect** | 6 | 3 | 4 |  | The HLC Colour Atlas gives open values for colours in print and on screen. An app for it, and printers who agree on it, are missing. ([source](https://www.freiefarbe.de/en/thema-farbe/hlc-colour-atlas/)) |
+| **Webtoon and Tapas** | 6 | 2 | 3 |  | These read comics. Nothing open found where artists put them up and get paid. |
 | **CenarioVR and other VR training** | 6 | 2 | 3 |  |  |
 | **Google Earth** | 6 | 2 | 3 |  | Sharp pictures of the whole world are the part that's missing. |
 | **Elite Dangerous and EVE Online** | 6 | 2 | 3 |  | Each is for one player. A galaxy that players share is missing. |
@@ -148,6 +152,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **CrowdStrike Falcon** | 4 | 4 | 5 |  | Wazuh watches and reports. Stopping an attack on its own is behind. |
 | **NVIDIA CUDA** | 4 | 4 | 5 |  | ZLUDA runs programs made for CUDA on other chips. Not every program works yet. ([source](https://github.com/vosen/ZLUDA)) |
 | **Gusto and ADP** | 4 | 4 | 5 |  | Payroll rules differ in every country and must be kept current. |
+| **DoorDash and Uber Eats** | 4 | 4 | 5 |  | CoopCycle does it all, but only companies owned by their workers may use it. TastyIgniter takes orders for one restaurant. |
 | **Cadence and Synopsys** | 4 | 4 | 5 |  | A digital chip can be made with these on older processes. The newest ones, and one app for it all, are out of reach. |
 | **EA Sports FC and NBA 2K** | 4 | 4 | 5 |  | Google's football game was made for research and has stopped. |
 | **Call of Duty and Battlefield** | 4 | 4 | 5 |  | These are fast arena games. A modern military one with big maps is missing. |
@@ -159,6 +164,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Coda** | 4 | 2 | 4 |  | Documents and tables exist separately, not as one tool. |
 | **iZotope RX** | 4 | 2 | 4 |  | Repairing damaged recordings has no clean tool. |
 | **CarMaker and dSPACE ASM** | 4 | 2 | 4 |  |  |
+| **Shazam** | 4 | 2 | 4 |  | SongRec and Audile ask a closed service which song it is. SeekTune only knows songs you give it. An open collection of songs is the gap. |
 | **PolyWorks and GOM Inspect** | 4 | 2 | 4 |  | Comparing a scan with a drawing works. Tolerances and inspection reports do not. |
 | **RoboDK** | 4 | 2 | 4 |  | Simulating a robot works. Writing programs for real factory arms does not. |
 | **Street Fighter and Tekken** | 4 | 2 | 4 |  | Both are engines. A finished game with its own fighters is missing. |
@@ -240,11 +246,14 @@ The software is good and open, and its owners have stopped or slowed down.
 | **KnowBe4** | 12 | 3 | 2 | [Gophish](https://github.com/gophish/gophish) (stopped) | Sending the test emails works. Training courses are missing. |
 | **Saleae Logic** | 10 | 2 | 1 | [LogicAnalyzer](https://github.com/gusmanb/logicanalyzer) (quiet) |  |
 | **Kensington and Logitech mice and trackballs** | 10 | 2 | 1 | [Ploopy Mouse](https://github.com/ploopyco/mouse) (stopped) |  |
+| **Hightouch** | 9 | 3 | 3 | [Grouparoo](https://github.com/grouparoo/grouparoo) (stopped) |  |
 | **MasterControl and Greenlight Guru** | 9 | 3 | 3 | [OpenQMS.net](https://github.com/C-realize/OpenQMS) (quiet) |  |
 | **Carta** | 9 | 3 | 3 | [Captable](https://github.com/captableinc/captable) (stopped) | Captable is archived. Its last change was in September 2024. |
 | **UiPath and Power Automate** | 8 | 4 | 4 | [OpenRPA](https://github.com/open-rpa/openrpa) (quiet) | OpenRPA has slowed down. OpenAdapt records what you do and replays it. |
 | **Tobii Pro and EyeLink** | 8 | 2 | 2 | [Pupil](https://github.com/pupil-labs/pupil) (quiet) |  |
 | **Bio-Rad thermal cyclers** | 8 | 2 | 2 | [Pocket PCR](https://github.com/GaudiLabs/PocketPCR) (stopped) |  |
+| **Raspberry Pi** | 6 | 3 | 4 | [OLinuXino](https://github.com/OLIMEX/OLINUXINO) (quiet) |  |
+| **Tinder and Bumble** | 6 | 3 | 4 | [Alovoa](https://github.com/Alovoa/alovoa) (quiet) | The software does the job. Fewer people are there. |
 | **Ansys STK and FreeFlyer** | 6 | 2 | 3 | [GMAT](https://github.com/nasa/GMAT) (quiet) |  |
 | **Revo Uninstaller** | 5 | 1 | 1 | [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | It works well, and its page says it is looking for maintainers. ([source](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller)) |
 | **what3words** | 5 | 1 | 1 | [Open Location Code](https://github.com/google/open-location-code) (quiet) |  |
@@ -263,30 +272,32 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher)** | 21 | 4 | 2 | [Meshwright Studio](https://github.com/GeekatplayStudio/Meshwright) (new) | Meshwright repairs, rebuilds, unwraps and re-textures in one app. It is made for Windows and has no smoothing step. |
 | **Adobe Illustrator** | 20 | 5 | 3 | [VectorCraft](https://github.com/storytold/vectorcraft) (new) | Inkscape can't export in CMYK, the colours print shops use. Version 1.5 is being tested with a new PDF engine. ([source](https://inkscape.org/learn/faq/)) |
 | **Adobe Substance 3D Painter** | 17 | 4 | 3 | [TextureCraft](https://github.com/storytold/texturecraft) (new) | TextureCraft works most like Painter and is a few months old. ArmorPaint has been around for years. |
-| **Otter and Fireflies** | 16 | 4 | 2 | [Meetily](https://github.com/Zackriya-Solutions/meetily) | Meetily can't tell who is speaking. Anarlog, formerly Hyprnote, can, and keeps some features paid. ([source](https://github.com/Zackriya-Solutions/meetily/issues/226)) |
+| **Otter and Fireflies** | 16 | 4 | 2 | [Meetily](https://github.com/Zackriya-Solutions/meetily) | Yogurt and Meeting Transcriber show who said what. Both are less than a year old, and Meeting Transcriber is for the Mac only. Meetily shows it only in its paid edition. Anarlog, formerly Hyprnote, shows it as well, and keeps some other features paid. ([source](https://github.com/Zackriya-Solutions/meetily#meetily-pro)) |
 | **Logitech Options+** | 16 | 4 | 2 | [OpenLogi](https://github.com/AprilNEA/OpenLogi) (new) | OpenLogi and Mouser are both less than a year old, and OpenLogi says it may still change a lot. Solaar is older and for Linux. |
-| **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF edits the text in a PDF but has no Mac version. PdfCraft has one and calls itself alpha. |
+| **Adobe Acrobat Pro** | 15 | 5 | 3 | [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) (new) | KillerPDF and Inkvolt edit the text in a PDF. KillerPDF has no Mac version. Inkvolt has one, and is a few months old. |
 | **Canva Pro** | 15 | 5 | 3 | [Canvix](https://github.com/mir-ashiq/canvix) (new) | Three young projects do this. None has the template library people pay Canva for. |
 | **Adobe Premiere Pro** | 15 | 5 | 4 | [FilmCraft](https://github.com/storytold/filmcraft) (new) | Colour deeper than 8 bits, and playback on the graphics card throughout, are still on Kdenlive's plan. ([source](https://kdenlive.org/roadmap/)) |
-| **CapCut Pro** | 12 | 4 | 3 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) | OpenReel does captions and recording. OpenCut is being rewritten. Phone apps are missing. |
+| **CapCut Pro** | 12 | 4 | 3 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) | OpenReel does captions and recording. AbsentMotion is an app for Android and computers. On an iPhone you have to install it from a file, because it isn't in the App Store. OpenCut is being rewritten. |
 | **Square and Lightspeed** | 12 | 4 | 3 | [Open Source POS](https://github.com/opensourcepos/opensourcepos) | Open Source Point of Sale isn't connected to card machines. You type in that a card was used. ([source](https://github.com/opensourcepos/opensourcepos/issues/4456)) |
 | **JFrog Artifactory** | 12 | 4 | 3 | [Artifact Keeper](https://github.com/artifact-keeper/artifact-keeper) (new) |  |
-| **Webflow** | 12 | 4 | 3 | [Instatic](https://github.com/CoreBunch/Instatic) (new) | Instatic is open and is from this year. Webstudio is older, and its animation engine is under a closed licence. ([source](https://github.com/webstudio-is/webstudio/blob/main/packages/sdk-components-animation/LICENSE)) |
+| **Webflow** | 12 | 4 | 3 | [Instatic](https://github.com/CoreBunch/Instatic) (new) | Instatic and Starquix are open and are from this year. Webstudio is older, and its animation engine is under a closed licence. ([source](https://github.com/webstudio-is/webstudio/blob/main/packages/sdk-components-animation/LICENSE)) |
 | **Grammarly** | 12 | 4 | 3 | [GemType](https://github.com/riponcm/GemType) (new) | GemType works everywhere you type and sends the text to Google. Meboki keeps it on your Mac. |
 | **Outreach and Apollo** | 12 | 4 | 3 | [Sellbird](https://github.com/ethanplusai/sellbird) (new) | Sellbird finds leads and writes to them. It is less than a year old. The contact data still comes from a provider. |
-| **HP Smart and other printer apps** | 12 | 4 | 3 | [Inkvolt](https://github.com/gabandres/inkvolt) (new) | Inkvolt shows ink, scans and copies with any brand, on Windows. It is months old. |
+| **HP Smart and other printer apps** | 12 | 4 | 3 | [Inkvolt](https://github.com/gabandres/inkvolt) (new) | Inkvolt shows ink, scans and copies with most brands, on Windows and Mac. It is a few months old. |
 | **Plex and Tulip** | 12 | 4 | 3 | [OpenMES](https://github.com/Mes-Open/OpenMes) (new) | Carbon runs planning, the shop floor and quality, with some paid parts. OpenMES is open throughout and new. |
 | **ServiceTitan and Jobber** | 12 | 4 | 3 | [OpenFieldService](https://github.com/clawnify/OpenFieldService) (new) | Three young projects aim at all of it. |
 | **Meshy, Tripo and Rodin** | 12 | 3 | 2 | [Modly](https://github.com/lightningpixel/modly) (new) | Runs on your own graphics card. Each model has its own licence. |
 | **Camtasia** | 12 | 3 | 2 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) |  |
+| **Apple AirPods** | 12 | 3 | 2 | [LibrePods](https://github.com/librepods-org/librepods) | LibrePods gives an Android phone or a Linux computer most of what an iPhone does with them. Many Android phones need root access for it. CAPod does less and needs none. ([source](https://github.com/librepods-org/librepods/blob/main/android/README.md)) |
 | **HoneyBook and Dubsado** | 12 | 3 | 2 | [Clientra](https://github.com/redmonkin/core-client-hub) (new) | Clientra joins clients, contracts and invoices, and is less than a year old. |
-| **Greenhouse and Lever** | 12 | 3 | 2 | [OpenATS](https://github.com/chamals3n4/OpenATS) (new) | OpenATS covers the whole hiring flow. It is a small project under a year old. |
+| **Greenhouse and Lever** | 12 | 3 | 2 | [OpenATS](https://github.com/chamals3n4/OpenATS) (new) | OpenATS covers the whole hiring flow. It is a small project under a year old. Harly is a public beta. |
 | **Vuforia and Wikitude** | 12 | 3 | 2 | [8th Wall](https://github.com/8thwall/8thwall) (new) |  |
 | **OpenTable and Resy** | 12 | 3 | 2 | [OpenResto](https://github.com/karanshukla/openresto) (new) | OpenResto takes the booking. Diners still find restaurants through the big sites. |
 | **Disk Drill and EaseUS Data Recovery** | 12 | 3 | 2 | [RecovMe](https://github.com/trevnedai/recovme) (new) | Both show what they found and let you save it. They are months old. |
 | **Planner 5D and RoomSketcher** | 12 | 3 | 2 | [openPlan3D](https://github.com/laanlabs/openPlan3D) (new) |  |
 | **Incogni and DeleteMe** | 12 | 3 | 2 | [auto-identity-remove](https://github.com/stephenlthorn/auto-identity-remove) (new) | It asks data brokers in the United States to remove you. It is less than a year old. |
 | **RevenueCat** | 12 | 3 | 2 | [openpurr](https://github.com/openpurr/openpurr) (new) | Both are months old. RevenueDot keeps some features paid. |
+| **Scribe and Tango** | 12 | 3 | 2 | [CliqRelay](https://github.com/CliqRelay/cliqrelay) (new) |  |
 | **Miro** | 10 | 5 | 4 | [HyCanvas](https://github.com/hyscaler/HyCanvas) (new) | HyCanvas has sticky notes, a timer and voting, and is a few months old. |
 | **Adobe Photoshop** | 10 | 5 | 5 | [PhotoCraft](https://github.com/storytold/photocraft) (new) | GIMP can't edit in CMYK, the colours print shops use, and its adjustment layers aren't finished. Krita has both and is made for painting. ([source](https://developer.gimp.org/core/roadmap/)) |
 | **AutoCAD** | 10 | 5 | 4 | [Open CAD Studio](https://github.com/HakanSeven12/OpenCADStudio) (new) | Open CAD Studio reads and writes DWG. It is less than a year old. |
@@ -299,12 +310,13 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Bill.com and Coupa** | 9 | 3 | 3 | [Payvy](https://github.com/VisiOffice/Payvy) (new) | Payvy reads bills, gets them approved and pays them through one American bank. It calls itself early. |
 | **Gong** | 9 | 3 | 3 | [Playcall](https://github.com/Dphenomenal101/playcall) (new) | Playcall scores uploaded calls. It is one person's young project. |
 | **SketchUp Pro** | 9 | 3 | 3 | [IngeTrazo](https://github.com/ingelibre/ingetrazo) (new) | IngeTrazo opens SketchUp files. It is a few months old. |
+| **Elicit and Consensus** | 9 | 3 | 3 | [Qurious](https://github.com/QuriousAI/qurious) | PaperQA2 and STORM answer from papers you give them or from the web. |
 | **Ironclad** | 9 | 3 | 3 | [draftLegal](https://github.com/AniketTati/draft-legal) (new) |  |
-| **Goodnotes** | 9 | 3 | 3 | [Saber](https://github.com/saber-notes/saber) | Saber can't read your handwriting, so you can't search your notes. ([source](https://github.com/saber-notes/saber/issues/711)) |
 | **Simply Piano and Yousician** | 9 | 3 | 3 | [Orfeo](https://github.com/Squarebow/Orfeo) (new) |  |
-| **Razer Synapse and Corsair iCUE** | 9 | 3 | 3 | [Secretarybird](https://github.com/infinityInfinite/secbird) (new) | Two new projects set buttons, macros and lights on Razer devices. For Corsair, buttons and macros work on Linux only. |
+| **OpenAI Skydive** | 9 | 3 | 3 | [DeskDive](https://github.com/lymvista/DeskDive) (new) | The app is open. The model you connect may not be. |
+| **Razer Synapse and Corsair iCUE** | 9 | 3 | 3 | [UnSynapsed](https://github.com/remesis/UnSynapsed) (new) | Two new projects set buttons, macros and lights on Razer devices. For Corsair, buttons and macros work on Linux only. |
 | **Mindbody and Fresha** | 9 | 3 | 3 | [Openfront Gym](https://github.com/openshiporg/openfront-gym) | Several young projects aim at all of it, for gyms, studios and salons. |
-| **TradingView** | 9 | 3 | 3 | [DegenView](https://github.com/degenview/degenview) (new) | DegenView runs Pine Script on your own computer. It is a few months old. |
+| **TradingView** | 9 | 3 | 3 | [OpenBar](https://github.com/margbug01/OpenBar) (new) | DegenView and OpenBar run Pine Script on your own computer. Both are a few months old. In OpenBar, futures and some stock prices come 10 to 30 minutes late. |
 | **TI-84 and Casio graphing calculators** | 9 | 3 | 3 | [NeoCalculator](https://github.com/El-EnderJ/NeoCalculator) (new) | NumWorks shows its code and keeps all rights to it. NeoCalculator is a new one you build. |
 | **Descript** | 9 | 3 | 3 | [TalkCut](https://github.com/iamspyder/talkcut) (quiet, new) | TalkCut is months old. Rescript forbids business use. |
 | **Bluebeam Revu** | 9 | 3 | 3 | [Open PDF Studio](https://github.com/OpenAEC-Foundation/open-pdf-studio) (new) |  |
@@ -330,7 +342,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Photo Mechanic and Aftershoot** | 8 | 2 | 2 | [Facet](https://github.com/ncoevoet/facet) (new) |  |
 | **Jackbox Party Pack** | 8 | 2 | 2 | [OpenPartyGames](https://github.com/asaf-shitrit/openpartygames) (new) | Both are new and have only a few games. |
 | **Duolingo Max** | 6 | 3 | 4 | [FreeLingo](https://github.com/artcc/freelingo) (new) | FreeLingo writes its lessons with AI. Nobody has checked how well they teach. |
-| **ZBrush** | 6 | 3 | 4 | [OxyBrush](https://github.com/crisprintsstuff/OxyBrush) (new) | Very dense models and automatic retopology are behind. |
+| **ZBrush** | 6 | 3 | 4 | [OxyBrush](https://github.com/crisprintsstuff/OxyBrush) (new) | OxyBrush opens ZBrush's own files. Its automatic retopology is unfinished, and adding detail as you sculpt slows down at about a million triangles. ([source](https://github.com/crisprintsstuff/OxyBrush/blob/main/docs/ROADMAP.md)) |
 | **Perforce Helix Core** | 6 | 3 | 4 | [Lore](https://github.com/EpicGames/lore) (new) | Lore comes from Epic Games and is a few months old. |
 | **Discord Nitro** | 6 | 3 | 4 | [Fluxer](https://github.com/fluxerapp/fluxer) (new) |  |
 | **Procreate** | 6 | 3 | 4 | [Capy Canvas](https://github.com/capyatelier/capycanvas) (new) | Capy Canvas runs on the iPad and is a few months old. |
@@ -349,7 +361,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **CorelDRAW** | 6 | 2 | 3 | [Inkscape](https://gitlab.com/inkscape/inkscape) | Inkscape can't export in CMYK, the colours print shops use. ([source](https://inkscape.org/learn/faq/)) |
 | **Cricut Design Space and Silhouette Studio** | 6 | 2 | 3 | [StencilCraft](https://github.com/storytold/stencilcraft) (new) |  |
 | **Tabletop Simulator** | 6 | 2 | 3 | [Tabletop Club](https://github.com/drwhut/tabletop-club) |  |
-| **Live2D Cubism** | 6 | 2 | 3 | [Umamo](https://github.com/umamoorg/umamo) (new) | Umamo works with Live2D files. The young ones are busy, and Inochi Creator has paused. |
+| **Live2D Cubism** | 6 | 2 | 3 | [Ayatsuri2D](https://github.com/Ayatsuri2D/ayatsuri_2d) (new) | Ayatsuri2D opens Live2D files and exports models for VTube Studio. It is a few months old. Umamo works with Live2D files too, and Inochi Creator has paused. ([source](https://github.com/Ayatsuri2D/ayatsuri_2d)) |
 | **PlanSwift and Xactimate** | 6 | 2 | 3 | [OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff) (new) |  |
 | **OBDeleven and VCDS** | 6 | 2 | 3 | [Caruspex](https://github.com/SenseiIssei/Caruspex) (new) | Caruspex says it covers every brand. It is a few months old. |
 | **TeamSnap and SportsEngine** | 6 | 2 | 3 | [OpenSport](https://github.com/TheRealPress1/opensport) (new) | OpenSport is from this year and holds one team per installation. |
@@ -360,10 +372,16 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Vectorworks Landmark and Realtime Landscaping** | 6 | 2 | 3 | [Open Garden Planner](https://github.com/cofade/open-garden-planner) (new) | It is for home gardens, and only for Windows. |
 | **Cabinet Vision** | 6 | 2 | 3 | [dowel-craft](https://github.com/shoman4eg/dowelcraft) (new) |  |
 | **GSPro and E6 Connect** | 6 | 2 | 3 | [OpenTee](https://github.com/naymid/opentee) (new) |  |
+| **Netflix and Disney+** | 5 | 5 | 5 | [Jellyfin](https://github.com/jellyfin/jellyfin) | The films are the gap, and that takes contracts, not code. These play the films you own. |
+| **Spotify and Apple Music** | 5 | 5 | 5 | [Navidrome](https://github.com/navidrome/navidrome) | The music is the gap, and that takes contracts, not code. These play your own files or what is free online. |
+| **PayPal and Venmo** | 5 | 5 | 5 | [BTCPay Server](https://github.com/btcpayserver/btcpayserver) | Sending ordinary money takes a bank. BTCPay Server does it with Bitcoin, and Hyperswitch joins other payment services. |
+| **Cloudflare and Akamai** | 5 | 5 | 5 | [BunkerWeb](https://github.com/bunkerity/bunkerweb) | These protect and speed up your own servers. A network of machines around the world is the gap, and that isn't software. |
 | **Bartender** | 5 | 1 | 1 | [Thaw](https://github.com/thaw-app/Thaw) (new) |  |
 | **Revit** | 4 | 4 | 5 | [BIMCraft](https://github.com/IPedrax/BIMCraft) (new) |  |
 | **Adobe After Effects** | 4 | 4 | 5 | [EffectCraft](https://github.com/storytold/effectcraft) (new) |  |
+| **Google Maps and Waze** | 4 | 4 | 5 | [Organic Maps](https://github.com/organicmaps/organicmaps) | Live traffic is missing. ([source](https://github.com/organicmaps/organicmaps/issues/1160)) |
 | **Ableton Live** | 4 | 4 | 5 | [Nota](https://github.com/nota-daw/nota) (new) | Nota launches clips and scenes. It is a few months old. |
+| **Uber and Lyft** | 4 | 4 | 5 | [Namma Yatri](https://github.com/nammayatri/nammayatri) | Its own service runs in cities in India. Anywhere else someone has to run it and find the drivers. ([source](https://github.com/nammayatri/nammayatri)) |
 | **Geomagic Design X** | 4 | 2 | 4 | [mesh2cad](https://github.com/emirmrkaljevic/mesh2cad) (new) | Turns a 3D scan back into an editable CAD part. mesh2cad finds simple shapes only. |
 | **Marvelous Designer and CLO** | 4 | 2 | 4 | [FashionCraft](https://github.com/opopina/fashioncraft) (new) |  |
 | **Planet Coaster and RollerCoaster Tycoon** | 4 | 2 | 4 | [FreeRCT](https://github.com/FreeRCT/FreeRCT) | OpenRCT2 needs the original game's files. FreeRCT has its own and is unfinished. |
@@ -395,16 +413,18 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 
 | Project | Last commit | Commits in a year | Archived | Stars | Useful for |
 | --- | --- | --- | --- | --- | --- |
-| [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 2025-11-20 | 0 |  | 49,682 | ABBYY FineReader |
+| [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 2025-11-20 | 0 |  | 49,756 | ABBYY FineReader |
 | [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,914 | Synology and QNAP storage |
+| [STORM](https://github.com/stanford-oval/storm) | 2025-09-30 | 0 |  | 32,102 | Elicit and Consensus |
 | [Ice](https://github.com/jordanbaird/Ice) | 2025-09-20 | 0 |  | 30,291 | Bartender |
-| [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,259 | Topaz Video |
+| [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) | 2026-12-18 | 7 |  | 28,357 | LALAL.AI and Moises |
+| [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,322 | Topaz Video |
 | [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) | 2026-12-24 | 6 |  | 16,617 | Keyboard Maestro and BetterTouchTool |
-| [APITable](https://github.com/apitable/apitable) | 2026-09-06 | 6 |  | 15,694 | Notion, Coda, Airtable, monday.com |
+| [APITable](https://github.com/apitable/apitable) | 2026-12-25 | 7 |  | 15,696 | Notion, Coda, Airtable, monday.com |
 | [OpenHaystack](https://github.com/seemoo-lab/openhaystack) | 2026-08-17 | 1 |  | 15,341 | AirTag and Tile |
 | [PyBullet](https://github.com/bulletphysics/bullet3) | 2026-10-09 | 3 |  | 15,024 | CoppeliaSim and Isaac Sim |
 | [Gophish](https://github.com/gophish/gophish) | 2024-09-23 | 0 |  | 14,534 | KnowBe4 |
-| [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 2026-06-05 | 5 |  | 13,927 | Meshy, Tripo and Rodin |
+| [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 2026-06-05 | 5 |  | 14,113 | Meshy, Tripo and Rodin |
 | [NebulaGraph](https://github.com/vesoft-inc/nebula) | 2026-09-08 | 4 |  | 12,508 | Neo4j Enterprise |
 | [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio) | 2025-07-29 | 0 |  | 12,399 | Polycam and Luma AI |
 | [FerretDB](https://github.com/FerretDB/FerretDB) | 2026-02-07 | 2 |  | 11,119 | MongoDB Atlas |
@@ -415,8 +435,9 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [shapez](https://github.com/tobspr-games/shapez.io) | 2026-09-05 | 5 |  | 7,031 | Factorio and Satisfactory |
 | [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,367 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Piper](https://github.com/libratbag/piper) | 2026-12-07 | 11 |  | 6,118 | Logitech Options+, Razer Synapse and Corsair iCUE |
-| [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,002 | Vuforia and Wikitude |
-| [WireViz](https://github.com/wireviz/WireViz) | 2026-10-25 | 6 |  | 5,386 | Capital and RapidHarness |
+| [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,004 | Vuforia and Wikitude |
+| [SeekTune](https://github.com/cgzirim/seek-tune) | 2025-11-19 | 0 |  | 5,605 | Shazam |
+| [WireViz](https://github.com/wireviz/WireViz) | 2026-12-27 | 6 |  | 5,391 | Capital and RapidHarness |
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | 2026-11-06 | 1 |  | 5,284 | iZotope RX, Krisp |
 | [LogicAnalyzer](https://github.com/gusmanb/logicanalyzer) | 2026-08-23 | 3 |  | 5,136 | Saleae Logic |
 | [Frappe Books](https://github.com/frappe/books) | 2026-10-02 | 118 | yes | 5,018 | QuickBooks and Xero |
@@ -424,12 +445,14 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [libpostal](https://github.com/openvenues/libpostal) | 2025-12-06 | 0 |  | 4,939 | Loqate and Smarty |
 | [7-Zip](https://github.com/ip7z/7zip) | 2026-11-07 | 10 |  | 4,907 | WinRAR |
 | [Direct File](https://github.com/IRS-Public/direct-file) | 2026-06-11 | 1 |  | 4,804 | TurboTax |
-| [Voron 2](https://github.com/VoronDesign/Voron-2) | 2026-10-22 | 1 |  | 4,655 | Bambu Lab and Prusa 3D printers |
-| [Ueli](https://github.com/oliverschwendener/ueli) | 2026-12-03 | 119 | yes | 4,616 | Raycast Pro and Alfred |
+| [Voron 2](https://github.com/VoronDesign/Voron-2) | 2026-10-22 | 1 |  | 4,658 | Bambu Lab and Prusa 3D printers |
+| [Ueli](https://github.com/oliverschwendener/ueli) | 2026-12-03 | 119 | yes | 4,613 | Raycast Pro and Alfred |
 | [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) | 2026-12-25 | 5 |  | 4,502 | Manhattan and Blue Yonder |
 | [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,401 | AlphaFold 3 |
 | [Open Location Code](https://github.com/google/open-location-code) | 2026-12-07 | 1 |  | 4,382 | what3words |
+| [Windrecorder](https://github.com/yuka-friends/Windrecorder) | 2026-09-25 | 3 |  | 3,993 | Microsoft Recall |
 | [ODrive](https://github.com/odriverobotics/ODrive) | 2026-01-20 | 1 |  | 3,899 | maxon and Elmo motor drives |
+| [Demucs](https://github.com/adefossez/demucs) | 2026-10-26 | 7 |  | 3,772 | LALAL.AI and Moises |
 | [Black Magic Probe](https://github.com/blackmagic-debug/blackmagic) | 2026-03-07 | 26 | yes | 3,718 | SEGGER J-Link and TRACE32 |
 | [Google Research Football](https://github.com/google-research/football) | 2025-06-17 | 0 | yes | 3,672 | EA Sports FC and NBA 2K |
 | [Pelias](https://github.com/pelias/pelias) | 2026-07-24 | 7 |  | 3,614 | Loqate and Smarty |
@@ -437,27 +460,28 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [OpenRPA](https://github.com/open-rpa/openrpa) | 2026-12-15 | 6 |  | 3,147 | UiPath and Power Automate |
 | [MindAR](https://github.com/hiukim/mind-ar-js) | 2024-01-16 | 0 |  | 2,778 | Vuforia and Wikitude |
 | [MicroMDM](https://github.com/micromdm/micromdm) | 2026-11-16 | 2 |  | 2,718 | Jamf and Intune |
-| [xatlas](https://github.com/jpcy/xatlas) | 2022-07-25 | 0 |  | 2,668 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher), RizomUV |
-| [TexasSolver](https://github.com/bupticybee/TexasSolver) | 2026-11-06 | 9 |  | 2,640 | GTO Wizard and PioSOLVER |
+| [xatlas](https://github.com/jpcy/xatlas) | 2022-07-25 | 0 |  | 2,674 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher), RizomUV |
+| [TexasSolver](https://github.com/bupticybee/TexasSolver) | 2026-11-06 | 9 |  | 2,643 | GTO Wizard and PioSOLVER |
 | [LibreLingo](https://github.com/kantord/LibreLingo) | 2026-06-19 | 2 | yes | 2,631 | Duolingo Max |
 | [LucidGloves](https://github.com/LucidVR/lucidgloves) | 2025-10-29 | 0 |  | 2,434 | MANUS and HaptX gloves |
 | [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | 2026-03-10 | 3 |  | 2,400 | Figure, Optimus and Unitree G1 |
-| [ALOHA](https://github.com/tonyzhaozh/aloha) | 2024-04-19 | 0 |  | 2,386 | Franka and Kinova arms |
-| [Vital](https://github.com/mtytel/vital) | 2022-04-20 | 0 |  | 2,275 | Serum |
+| [ALOHA](https://github.com/tonyzhaozh/aloha) | 2024-04-19 | 0 |  | 2,388 | Franka and Kinova arms |
+| [Vital](https://github.com/mtytel/vital) | 2022-04-20 | 0 |  | 2,280 | Serum |
 | [Cytopia](https://github.com/CytopiaTeam/Cytopia) | 2026-08-30 | 8 |  | 2,192 | Cities: Skylines |
 | [Chai-1](https://github.com/chaidiscovery/chai-lab) | 2026-11-19 | 6 |  | 2,033 | AlphaFold 3 |
 | [audapolis](https://github.com/bugbakery/audapolis) | 2026-06-24 | 2 |  | 1,915 | Descript |
 | [North Star](https://github.com/leapmotion/ProjectNorthStar) | 2020-05-20 | 0 |  | 1,856 | Meta Quest and Steam Frame |
 | [Pupil](https://github.com/pupil-labs/pupil) | 2026-12-21 | 2 |  | 1,762 | Tobii Pro and EyeLink |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) | 2024-06-26 | 0 |  | 1,730 | Character Creator |
-| [Thor](https://github.com/AngelLM/Thor) | 2025-05-09 | 0 |  | 1,697 | Universal Robots and FANUC arms |
+| [Thor](https://github.com/AngelLM/Thor) | 2025-05-09 | 0 |  | 1,698 | Universal Robots and FANUC arms |
 | [Open Dynamic Robot](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) | 2022-09-06 | 0 |  | 1,568 | Boston Dynamics Spot and Unitree Go2 |
 | [Klaro](https://github.com/kiprotect/klaro) | 2025-03-27 | 0 |  | 1,537 | Cookiebot, OneTrust |
 | [AITrack](https://github.com/AIRLegend/aitrack) | 2022-09-15 | 0 |  | 1,515 | TrackIR and Tobii Eye Tracker 5 |
+| [OLinuXino](https://github.com/OLIMEX/OLINUXINO) | 2026-10-27 | 4 |  | 1,514 | Raspberry Pi |
 | [NanoVNA](https://github.com/ttrftech/NanoVNA) | 2020-11-11 | 0 |  | 1,460 | Keysight and Rohde & Schwarz network analysers |
 | [QRemeshify](https://github.com/ksami/QRemeshify) | 2024-10-08 | 0 |  | 1,324 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Inochi Creator](https://github.com/Inochi2D/inochi-creator) | 2025-03-12 | 0 |  | 1,297 | Live2D Cubism |
-| [Voron Trident](https://github.com/VoronDesign/Voron-Trident) | 2026-10-22 | 7 |  | 1,188 | Bambu Lab and Prusa 3D printers |
+| [Voron Trident](https://github.com/VoronDesign/Voron-Trident) | 2026-10-22 | 7 |  | 1,191 | Bambu Lab and Prusa 3D printers |
 | [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) | 2026-12-09 | 11 |  | 1,131 | Schrödinger and MOE |
 | [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,060 | OBDeleven and VCDS |
 | [PyMeshLab](https://github.com/cnr-isti-vclab/PyMeshLab) | 2026-02-03 | 8 |  | 1,028 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
@@ -470,6 +494,8 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Captable](https://github.com/captableinc/captable) | 2024-09-19 | 0 | yes | 827 | Carta |
 | [ToddlerBot](https://github.com/hshi74/toddlerbot) | 2026-11-16 | 8 |  | 824 | Figure, Optimus and Unitree G1 |
 | [Kaleidoscope](https://github.com/keyboardio/Kaleidoscope) | 2025-09-26 | 0 |  | 824 | ZSA and Kinesis keyboards |
+| [Grouparoo](https://github.com/grouparoo/grouparoo) | 2022-04-08 | 0 | yes | 778 | Hightouch |
+| [Alovoa](https://github.com/Alovoa/alovoa) | 2026-11-10 | 8 |  | 732 | Tinder and Bumble |
 | [focus-stack](https://github.com/PetteriAimonen/focus-stack) | 2026-01-11 | 9 |  | 688 | Helicon Focus |
 | [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) | 2025-12-25 | 3 |  | 675 | Oura Ring |
 | [Moon Rider](https://github.com/supermedium/moonrider) | 2024-03-05 | 0 |  | 668 | Beat Saber |
@@ -481,12 +507,13 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [OpenDsh](https://github.com/openDsh/dash) | 2024-10-25 | 0 |  | 475 | CarPlay and Android Auto screens |
 | [Ploopy Mouse](https://github.com/ploopyco/mouse) | 2025-06-17 | 0 |  | 458 | Kensington and Logitech mice and trackballs |
 | [salabim](https://github.com/salabim/salabim) | 2026-05-29 | 9 |  | 417 | AnyLogic and FlexSim |
-| [SWMM](https://github.com/USEPA/Stormwater-Management-Model) | 2025-02-23 | 0 |  | 400 | WaterGEMS and InfoWorks |
+| [SWMM](https://github.com/USEPA/Stormwater-Management-Model) | 2025-02-23 | 0 |  | 402 | WaterGEMS and InfoWorks |
+| [Cactoide](https://github.com/polaroi8d/cactoide) | 2026-08-20 | 3 |  | 397 | Partiful and Evite |
 | [PySpectrometer](https://github.com/leswright1977/PySpectrometer2) | 2024-08-19 | 0 |  | 390 | Ocean Optics spectrometers |
 | [Zerowriter](https://github.com/zerowriter/zerowriter1) | 2026-05-19 | 1 |  | 377 | Freewrite |
-| [Trelby](https://github.com/trelby/trelby) | 2025-10-21 | 0 |  | 359 | Final Draft |
+| [Trelby](https://github.com/trelby/trelby) | 2025-10-21 | 0 |  | 360 | Final Draft |
 | [Slay the Web](https://github.com/oskarrough/slaytheweb) | 2026-12-20 | 11 |  | 325 | Slay the Spire |
-| [Sovol SV08](https://github.com/Sovol3d/SV08) | 2024-11-11 | 0 |  | 317 | Bambu Lab and Prusa 3D printers |
+| [Sovol SV08](https://github.com/Sovol3d/SV08) | 2024-11-11 | 0 |  | 316 | Bambu Lab and Prusa 3D printers |
 | [DocDokuPLM](https://github.com/docdoku/docdoku-plm) | 2021-05-10 | 0 |  | 297 | SolidWorks PDM and Windchill |
 | [CutScript](https://github.com/DataAnts-AI/CutScript) | 2026-03-06 | 11 |  | 282 | Descript |
 | [Open Space Program](https://github.com/TheOpenSpaceProgram/osp-magnum) | 2025-11-27 | 0 |  | 272 | Kerbal Space Program |
@@ -496,7 +523,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [End of Eden](https://github.com/BigJk/end_of_eden) | 2024-09-02 | 0 |  | 206 | Slay the Spire |
 | [Pocket PCR](https://github.com/GaudiLabs/PocketPCR) | 2020-11-18 | 0 |  | 203 | Bio-Rad thermal cyclers |
 | [Mini Pupper](https://github.com/mangdangroboticsclub/mini-pupper-ros) | 2026-10-23 | 9 |  | 199 | Boston Dynamics Spot and Unitree Go2 |
-| [un0rick](https://github.com/kelu124/un0rick) | 2026-12-16 | 1 |  | 180 | Butterfly iQ |
+| [un0rick](https://github.com/kelu124/un0rick) | 2026-12-16 | 1 |  | 181 | Butterfly iQ |
 | [HydraMeter](https://github.com/jduffy105/HydraMeter_0.4) | 2026-07-13 | 1 |  | 178 | Fluke multimeters |
 | [GMAT](https://github.com/nasa/GMAT) | 2026-11-10 | 8 |  | 170 | Ansys STK and FreeFlyer |
 | [openInjMoldSim](https://github.com/krebeljk/openInjMoldSim) | 2021-01-29 | 0 |  | 139 | Moldflow |
@@ -504,7 +531,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [CinePi](https://github.com/cinepi/cinepi-raw) | 2024-02-12 | 0 |  | 120 | RED and Blackmagic cameras |
 | [Noplag Engine](https://github.com/NoplagLabs/noplag-engine) | 2026-07-20 | 6 |  | 105 | Turnitin |
 | [Taguette](https://github.com/remram44/taguette) | 2026-12-16 | 10 |  | 94 | NVivo and MAXQDA |
-| [TexAu](https://github.com/texauhq/texau) | 2026-12-22 | 9 |  | 89 | Clay |
+| [TexAu](https://github.com/texauhq/texau) | 2026-12-22 | 9 |  | 92 | Clay |
 | [ADSB.lol](https://github.com/adsblol/api) | 2026-06-03 | 11 | yes | 86 | Flightradar24 and FlightAware |
 | [Ennuicastr](https://github.com/ennuicastr/ennuicastr) | 2026-08-06 | 3 |  | 83 | Riverside |
 | [OpenBabyMonitor](https://github.com/lars-frogner/OpenBabyMonitor) | 2026-02-03 | 2 |  | 70 | Nanit and Owlet |
@@ -514,6 +541,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [OpenQMS.net](https://github.com/C-realize/OpenQMS) | 2026-12-17 | 2 |  | 35 | MasterControl and Greenlight Guru |
 | [AVoc](https://github.com/develOseven/avoc) | 2026-04-20 | 2 |  | 27 | Voicemod |
 | [SwimClubMeet](https://github.com/Artanemus/SCM_SwimClubMeet-R) | 2026-10-15 | 9 |  | 9 | Hy-Tek Meet Manager |
+| [Freelancezero](https://github.com/freelancezero/freelancezero) | 2026-08-26 | 3 |  | 6 | Upwork and Fiverr |
 | [Flinders](https://github.com/tartanunicorn/flinders) | 2026-11-11 | 7 |  | 5 | Pendo and Appcues |
 | [TalkCut](https://github.com/iamspyder/talkcut) | 2026-10-18 | 8 |  | 4 | Descript |
 | [Lull](https://github.com/psanders/lull) | 2026-10-15 | 3 |  | 3 | Krisp |
