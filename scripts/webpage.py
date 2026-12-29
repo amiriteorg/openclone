@@ -58,6 +58,7 @@ HOUSEKEEPING = re.compile(r"\bmirror\b|pull requests?\b|\bissue tracker\b|bugtra
 LINES = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"'
 START = "photoshop"  # the tool that is open when the page loads
 TRIED = {file.parent.name for file in (ROOT / "tried").glob("*/results.toml")}  # scripts/try/page.py writes their pages
+ARTICLES = sorted(file.stem for file in (ROOT / "blog").glob("*.md"))  # blog.py writes their pages
 
 
 def link(project, more=""):
@@ -335,7 +336,8 @@ def field(key, categories, inside, projects, tag, names):
 
 
 def sitemap(categories, changed):
-    pages = ["/", "/about/", "/agents/", "/gaps/", *(f"/{tool}/" for tool in sorted(TRIED)), *map(path, categories)]
+    pages = ["/", "/about/", "/agents/", "/gaps/", "/blog/", *(f"/blog/{article}/" for article in ARTICLES),
+             *(f"/{tool}/" for tool in sorted(TRIED)), *map(path, categories)]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{ADDRESS.rstrip('/')}{page}</loc><lastmod>{changed}</lastmod></url>\n" for page in pages)
             + "</urlset>\n")
