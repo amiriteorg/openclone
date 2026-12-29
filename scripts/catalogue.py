@@ -414,7 +414,7 @@ def build_page(projects, rows):
 def site(projects, categories, rows):
     """Every page of openclone.sh, by the file it goes in."""
     helpers, queue = agents.load(), sort_queue(rows)
-    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(),
+    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(projects, rows, tag, PLACES),
             webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
             webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag)}
 
