@@ -7,6 +7,7 @@ import ctypes
 import gzip
 import hashlib
 import io
+import itertools
 import json
 import os
 import pathlib
@@ -24,10 +25,11 @@ import unittest
 import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts/try"))
+sys.path[:0] = [str(ROOT / "scripts/try"), str(ROOT / "tried/maya")]
 
 import desk  # noqa: E402
 import page  # noqa: E402
+import solid  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
 PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
@@ -608,6 +610,85 @@ class Repeats(unittest.TestCase):
         for other, told in ((b"same", False), (b"other", True)):
             said = self.repeat(Machine({1: {"a.png": b"same"}, 2: {"a.png": other}}))[2]
             self.assertEqual("Two desks made 'a.png'" in said, told)
+
+
+def obj(things):
+    """An OBJ file. Each thing is a list of pieces, and each piece is made of blocks: which ones, how large they are, and where the first one is."""
+    lines, count = [], 0
+    for thing, parts in things.items():
+        lines.append(f"o {thing}")
+        for blocks, size, way in parts:
+            points, faces = {}, []
+            for block in sorted(blocks):
+                for side in range(3):
+                    one, two = [other for other in range(3) if other != side]
+                    for step in (-1, 1):
+                        if tuple(at + step * (part == side) for part, at in enumerate(block)) in blocks:
+                            continue  # two blocks touch here, so nothing is seen
+                        corners = [list(block) for _ in range(4)]
+                        for corner, (a, b) in zip(corners, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                            corner[side] += step > 0
+                            corner[one] += a
+                            corner[two] += b
+                        faces.append([points.setdefault(tuple(corner), len(points) + 1) + count for corner in corners])
+            for point in points:
+                x, y, z = (at * wide + far for at, wide, far in zip(point, size, way))
+                lines.append(f"v {x:.6f} {z:.6f} {-y:.6f}")
+            lines += ["f " + " ".join(f"{one}//1" for one in face) for face in faces]
+            count += len(points)
+    return "\n".join(lines) + "\n"
+
+
+def blocks(wide, deep, high):
+    return set(itertools.product(range(wide), range(deep), range(high)))
+
+
+class Solid(unittest.TestCase):
+    """What the Maya test measures with nothing but Python."""
+
+    HOLES = {(x, 0, z) for x in (1, 3, 5, 7, 9) for z in (1, 3)}
+    MOUTH = {(x, 0, 1) for x in range(2, 9)}
+    RING = blocks(3, 1, 3) - {(1, 0, 1)}
+    GRIP = {(1, 0, 0)}
+
+    def robot(self, holes=HOLES, mouth=MOUTH, left=GRIP, right=GRIP, together=False):
+        """A small robot of blocks. What is given is cut out of it."""
+        parts = {"body": (blocks(11, 1, 12) - holes, (0.06, 0.46, 0.06), (-2.33, 2, 0.66)), "head": (blocks(11, 2, 7) - mouth, (0.054, 0.1, 0.06), (-2.297, 2.1, 1.5)),
+                 "hand.L": (self.RING - left, (0.06, 0.05, 0.06), (-1.62, 2.2, 0.5)), "hand.R": (self.RING - right, (0.06, 0.05, 0.06), (-2.56, 2.2, 0.5))}
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder, "robot.obj")
+            path.write_text(obj({"can": [(blocks(9, 9, 9), (1, 1, 1), (0, 0, 0))]} | ({"robot": list(parts.values())} if together else {name: [part] for name, part in parts.items()})))
+            return solid.robot(path), solid.whole(path)[1]
+
+    def test_a_whole_robot_in_parts_or_as_one_thing(self):
+        for together in (False, True):
+            (holes, mouth, claws), whole = self.robot(together=together)
+            self.assertEqual((holes, round(mouth, 3), claws, whole), (10, 0.1, 2, True))
+
+    def test_a_robot_without_its_holes_its_mouth_or_the_gap_in_a_claw_is_noticed(self):
+        nothing = set()
+        for cut, found in (({"holes": nothing}, (0, 0.1, 2)), ({"holes": self.HOLES - {(5, 0, 3)}}, (9, 0.1, 2)), ({"mouth": nothing}, (10, 0, 2)), ({"left": nothing}, (10, 0.1, 1)),
+                           ({"holes": nothing, "mouth": nothing, "left": nothing, "right": nothing}, (0, 0, 0))):
+            with self.subTest(found):
+                (holes, mouth, claws), whole = self.robot(**cut)
+                self.assertEqual(((holes, round(mouth, 3), claws), whole), (found, False))
+
+    def test_a_can_that_was_only_pushed_did_not_fall(self):
+        # How the points of five cans move: x, height, y. The last two stand on the first two
+        moves = {(0, 0): lambda x, z, y: (x, z, y), (1, 0): lambda x, z, y: (x, z, y - 0.3), (2, 0): lambda x, z, y: (x, y + 0.2, z),  # one stays, one is pushed, one tips over
+                 (0, 0.242): lambda x, z, y: (x, z - 0.242, y - 3), (1, 0.242): lambda x, z, y: (x, y + 0.2, z - 3)}  # one falls and stands again, one falls on its side
+        start = [obj({"can": [(blocks(1, 1, 1), (0.2, 0.2, 0.24), (x, 0, z))]}).splitlines() for x, z in moves]
+        end = [["v {:.6f} {:.6f} {:.6f}".format(*move(*map(float, line.split()[1:]))) if line.startswith("v ") else line for line in can] for can, move in zip(start, moves.values())]
+        with tempfile.TemporaryDirectory() as folder:
+            before, after = pathlib.Path(folder, "before.obj"), pathlib.Path(folder, "after.obj")
+            for path, cans in ((before, start), (after, end)):
+                lines = [line for can in cans for line in can if line.startswith("v ")] + ["o ball", "f 1 2 3"]
+                for number, can in enumerate(cans):
+                    faces = (line.replace("//1", "").split()[1:] for line in can if line.startswith("f "))
+                    lines += [f"o can.{number:03}", *("f " + " ".join(str(int(one) + 8 * number) for one in face) for face in faces)]
+                path.write_text("\n".join(lines))
+            self.assertEqual(solid.cans(before, before), (0, 5, 0))
+            self.assertEqual(solid.cans(before, after), (3, 2, 1))
 
 
 class Page(unittest.TestCase):

@@ -3,12 +3,12 @@
     /opt/check/bin/python3 /opt/check.py build      the robot: is every part closed, how many holes and rivets, how round are its edges
     /opt/check/bin/python3 /opt/check.py sculpt     the toad: is it one closed skin, are both sides alike, does a harder press go deeper
     /opt/check/bin/python3 /opt/check.py cloth      the blanket: does it lie still, does it go through the robot, the ground or itself
-    /opt/check/bin/python3 /opt/check.py water      the glass: how much water is in it and next to it, how flat and how still is it
+    /opt/check/bin/python3 /opt/check.py water      the glass: how much water is in it and next to it, how flat and how still is it, is the robot whole
     /opt/check/bin/python3 /opt/check.py fire       the campfire: does it move, how much light does it give, where does the smoke go
     /opt/check/bin/python3 /opt/check.py fur        the fox: how many hairs, how long are they, where do they start
     /opt/check/bin/python3 /opt/check.py plants     the forest: how many of each kind, do they stand on the ground, do they leave the path free
     /opt/check/bin/python3 /opt/check.py walk       the walking robot: does a foot slide or sink in, does the end meet the beginning, are the hoses crushed
-    /opt/check/bin/python3 /opt/check.py fall       the cans: how many fell, do they lie still, is one stuck in another
+    /opt/check/bin/python3 /opt/check.py fall       the cans: how many fell, do they lie still, is one stuck in another, is the robot whole
     /opt/check/bin/python3 /opt/check.py picture    the last picture: how large it is, is there grain, is the robot sharper than the background
 
 Each job has its own folder there. The shapes are OBJ and USD files, which are plain text.
@@ -23,6 +23,8 @@ import sys
 
 import cv2
 import numpy
+
+import solid
 
 OUT = pathlib.Path.home() / "work/out"
 
@@ -112,6 +114,13 @@ def whole(points, faces, real):
     count = (numpy.bincount(piece, minlength=len(points)) - numpy.bincount(piece[each[:, 0]], minlength=len(points))
              + numpy.bincount(piece[[face[0] for face in real]], minlength=len(points)))
     return [(bool(good[one]), inside[one], int(2 - count[one]) // 2) for one in numpy.unique(piece)]
+
+
+def robot(path):
+    said, whole = solid.whole(path)
+    print(said)
+    if not whole:
+        sys.exit("The robot isn't whole: ten holes, a mouth and two open claws belong to it.")
 
 
 def build():
@@ -238,6 +247,7 @@ def water():
         print(f"picture {at}: {size.sum():.4f} in all, {size.sum() / poured * 100 - 100:+.1f}%, {out:.5f} of it next to the glass. Its surface is between {top.min():.3f} and {top.max():.3f}")
         old = top if at == 160 else old
     print(f"from picture 160 to 170 the middle of the surface moved by {abs(numpy.median(top) - numpy.median(old)):.4f}. The inside of the glass goes from 0.15 to 1.37")
+    robot(OUT / "water/scene.obj")
 
 
 def light(path):
@@ -347,8 +357,8 @@ def fall():
     start, almost, end = ({name: points for name, points, _, _ in shapes(OUT / f"fall/{one}.obj") if name.startswith(("can", "ball"))}
                           for one in ("start", "almost", "end"))
     cans = [name for name in start if name.startswith("can")]
-    far = {name: numpy.linalg.norm(end[name] - start[name], axis=1).max() for name in cans}
-    print(f"{len(cans)} cans. {sum(way > 0.05 for way in far.values())} of them moved by more than 5 cm, {sum(way > 0.2 for way in far.values())} by more than their width")
+    fell, stand, pushed = solid.cans(OUT / "fall/start.obj", OUT / "fall/end.obj")
+    print(f"{len(cans)} cans: {fell} fell, and {stand} still stand upright at their height. {pushed} of those were pushed by more than 5 cm")
     print(f"in the last ten pictures a can moved by at most {max(numpy.linalg.norm(end[name] - almost[name], axis=1).max() for name in cans):.4f}, "
           f"the ball by {numpy.linalg.norm(end['ball'] - almost['ball'], axis=1).max():.4f}")
     # Points all over the skin of a can, 5 mm apart, and how deep each of them is inside another can, the ball or the ground.
@@ -375,6 +385,7 @@ def fall():
                     deep = numpy.minimum(wide - numpy.hypot(local[:, 0], local[:, 1]), high - abs(local[:, 2])).max()
                     worst["another can"] = max(worst["another can"], deep)
         print(f"{name}, a can of {2 * wide:.3f} is stuck by at most: " + ", ".join(f"{deep:.4f} in {what}" for what, deep in worst.items()))
+    robot(OUT / "fall/end.obj")
 
 
 def walk():
