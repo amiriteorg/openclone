@@ -122,7 +122,9 @@ film() { # film build 1 1 1500 1000: from which picture to which, and how large
   at 640 500; key ctrl+F12; sleep 5; [ "$(opened | wc -l)" -gt 1 ] || { echo "It doesn't start the pictures."; exit 1; }
   until [ -s ~/work/out/"$1/$end.png" ]; do sleep 1; done; sleep 2; still; key Escape; sleep 1; still # the pictures have a window of their own
 }
-floor() { op "add plane"; name floor; place 0 0 0  0 0 0  200 200 200; material floor 0c1110 0 0.32; }
+floor() { # floor 25: turned as far as the camera is, so that its far end is level in the picture
+  op "add plane"; name floor; place 0 0 0  0 0 ${1:-0}  200 200 200; material floor 0c1110 0 0.32
+}
 measure() { /opt/check/bin/python3 /opt/check.py "$1"; }             # with other software, which reads what was saved
 lights() { # three lights in a dark room
   sky 1a2422 0.35
@@ -343,9 +345,9 @@ rock() { # rock stone-1 0.7 0 0.1  0 0 40  .2 .16 .13  3: a stone with its name,
 image() { # image mossy_rock_diff_1k.jpg: the colour of the material that is open comes from a picture
   click 1457 510; still; click 1023 642; still; click 1500 535; still; file work/in "$1"
 }
-ground() { # the ground of the forest, as 20 by 20 pieces of 2 metres
+ground() { # the ground of the forest, as 20 by 20 pieces of 2 metres. It is turned as far as the camera is, so that its far end is level in the picture
   op "add plane"; name ground; material ground 5a4a3a 0 0.9; image forrest_ground_01_diff_1k.jpg
-  place -19 -19 0  0 0 0  1 1 1; row 0 20 2 0 0; row 1 20 0 2 0
+  place -19 -19 0  0 0 7  1 1 1; row 0 20 2 0 0; row 1 20 0 2 0
 }
 log() { # log log-1 0.4 0 0.3  0 60 0: its name, its middle, and how it is turned
   op "add cylinder"; at 640 600; key F9; still; put 850 649 24; key Escape; still; name "$1"; place "${@:2:6}" .085 .085 .55; smooth; round 0 0.012 3
@@ -457,7 +459,7 @@ fall() {
   click 1332 599; still; click 1470 431; still; tired 901; put 1505 577 60; click 1453 621; still                   # it weighs 60 kilos, and until it hits it does what the keys on the timeline say
   local at; for at in "1 -4.4" "12 -0.48" "23 3.44"; do frame ${at% *}; click 1332 515; still; put 1493 381 ${at#* }; at 640 500; key i; still; done
   frame 11; click 1332 599; still; at 1453 621; key i; still; frame 12; click 1453 621; still; at 1453 621; key i; still; frame 1
-  floor; click 1332 599; still; click 1470 431; still; click 1505 516; still; key p; still
+  floor 25; click 1332 599; still; click 1470 431; still; click 1505 516; still; key p; still
   click 1332 359; still; click 1366 580; still; put 1505 759 20 20; click 1380 812; still; put 1517 861 500; click 1470 898; sleep 3; steady 1200   # it looks twenty times in each picture, and then works everything out
   save fall; frame 1; export_obj fall start; frame 490; export_obj fall almost; frame 500; export_obj fall end; frame 1
   cycles 0.05 64; lights; eye 3.6 -7.8 2.1  -0.1 0.1 1.42  44; save fall; frame 16; at 640 500; key KP_0; still; shot fall; frame 1
