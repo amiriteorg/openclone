@@ -42,7 +42,8 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "scripts/vet"))
 import vet  # noqa: E402
 
-LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", f"ControlPath={ROOT}/.vet/%C", "-o", "ControlPersist=300",
+# macOS allows 104 letters for the path of such a line, and a worktree's own path can be too long for that.
+LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/openclone-%C", "-o", "ControlPersist=300",
         "-o", "ServerAliveInterval=30"]
 UNPACKING = threading.Lock()
 APART = 1  # second

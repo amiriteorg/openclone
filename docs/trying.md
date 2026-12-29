@@ -87,6 +87,9 @@ result. Three helpers in `scripts/try/hand.sh` keep the steps honest:
 | `tried/photoshop/results.toml` | The verdicts and notes |
 
 Then `python3 scripts/try/page.py` writes the page in `site/public/photoshop`.
+Its pictures are `job-view-program.webp`, next to it. A film is such a file too, an animated one of at most
+1.5 MB, and `job-view-program-still.webp` is the picture for people who asked their system for less motion. When a test
+has only one program, all its pictures stand side by side.
 
 Test pictures must be free for everybody: CC0, or a licence that allows changes and business use. Use no
 pictures of people.

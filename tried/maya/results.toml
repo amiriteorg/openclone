@@ -1,0 +1,30 @@
+# What came out of the ten jobs. A person or an AI looked at every result. docs/trying.md has the words.
+day = 2026-12-29
+said = "Blender did all ten jobs as we asked. The water needed five tries and the blanket more than ten, until the settings were right. Blender crashed a few times while we practised, but not in the final runs."
+
+# What the pictures show. The files are in site/public/maya, and pictures.sh makes them.
+[views]
+build = { result = "The robot", sharper = "With one number changed", window = "In the program" }
+sculpt = { result = "The toad", clay = "Before it became stone", window = "In the program" }
+cloth = { result = "The blanket falls", end = "At rest", window = "In the program" }
+water = { result = "The water runs in", end = "At rest", window = "In the program" }
+fire = { result = "The campfire", out = "Without the fire", window = "In the program" }
+fur = { result = "The fox", near = "Enlarged", window = "In the program" }
+walk = { result = "The walk", near = "One picture of it", window = "In the program" }
+plants = { result = "The path", above = "From above", moved = "After the path was moved", window = "In the program" }
+fall = { result = "The cans fall", end = "At rest", window = "In the program" }
+picture = { result = "The final picture", near = "The robot, enlarged", glass = "The glass, enlarged", window = "In the program" }
+
+[before]
+
+[programs.blender]
+build = { verdict = "yes", note = "It has ten holes all the way through and 48 rivets, and every part is closed. One number still changes how round its edges are." }
+sculpt = { verdict = "yes", note = "One closed surface with 625,000 faces, and both sides match. A press three times as hard goes about three times as deep." }
+cloth = { verdict = "yes", note = "It hangs in folds, and goes through neither the robot nor itself. At first it never lay still. We made the air thicker and the steps finer, and it came to rest after 17 seconds." }
+water = { verdict = "yes", note = "The glass is a bit more than half full, and only a hundredth of the water got lost. A few drops slipped through the wall of the brass tank, but none through the glass. Enlarged, the sides of the water look lumpy." }
+fire = { verdict = "yes", note = "The wind takes the smoke to the right. The ground and the stones get seven times as much light as without the fire. The only other light is the evening sky." }
+fur = { verdict = "yes", note = "It has 252,000 hairs, short on the face and longer on the back and the tail. We combed and painted it with brushes. All hairs start on the skin." }
+walk = { verdict = "yes", note = "We only moved its feet, body and arms, and the knees followed by themselves. The feet don't slide at all, and the film starts again without a jump." }
+plants = { verdict = "yes", note = "There are 54,000 plants, and all of them touch the ground. We moved the path by three metres. The new one is free, and 1,600 plants grew where the old one had been." }
+fall = { verdict = "yes", note = "Of 105 cans, 66 fell. The other 39 still stand: two corners of the tower and most of its lowest row. At the end nothing moves, and no can is stuck in another." }
+picture = { verdict = "yes", note = "The fire shines in the robot's metal, and the glass bends the light behind it. Enlarged, we found no grain. Eight processors needed less than an hour for it, without a graphics card." }

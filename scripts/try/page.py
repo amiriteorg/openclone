@@ -4,7 +4,8 @@
     python3 scripts/try/page.py check    fail if a page isn't what the results say
 
 tried/photoshop.toml has the jobs, and tried/photoshop/results.toml what came out. The pictures are next to the
-page, named job-view-who.webp. See docs/trying.md.
+page, named job-view-who.webp. A film is such a file too, and job-view-who-still.webp next to it is what people see
+who asked their system for less motion. When only one program was tried, its views stand side by side. See docs/trying.md.
 """
 
 import pathlib
@@ -37,7 +38,18 @@ def views(job, results, folder):
     return found
 
 
-def figure(job, who, name, seen, results):
+def shot(job, who, key, about, folder):
+    """A picture that opens large. A film has a still picture for people who don't want things to move."""
+    name = f"{job['id']}-{key}-{who}"
+    image = f'<img src="{name}.webp" alt="{escape(about)}" width="1400" height="933" loading="lazy" decoding="async">'
+    still = ""
+    if (folder / f"{name}-still.webp").exists():
+        still = f' data-still="{name}-still.webp"'
+        image = f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{name}-still.webp">{image}</picture>'
+    return f'<a class="shot" href="{name}.webp" data-who="{who}" data-view="{key}"{still}>{image}</a>'
+
+
+def figure(job, who, name, seen, results, folder):
     """One program's result, or the picture it started from."""
     came = results["programs"].get(who, {}).get(job["id"])
     if came is None and not any(who in has for _, has in seen.values()):
@@ -46,21 +58,39 @@ def figure(job, who, name, seen, results):
     text = (verdict(came["verdict"]) if came else "") + f"<p>{escape((came or results['before'][job['id']])['note'])}</p>"
     shown = '<p class="empty">No picture</p>'
     if key:
-        file = f"{job['id']}-{key}-{who}.webp"
-        about = f"{name}: {seen[key][0]}"
-        shown = (f'<a class="shot" href="{file}" data-who="{who}" data-view="{key}">'
-                 f'<img src="{file}" alt="{escape(about)}" width="1400" height="933" loading="lazy" decoding="async"></a>')
+        shown = shot(job, who, key, f"{name}: {seen[key][0]}", folder)
     return f'<li><h3>{escape(name)}</h3>{shown}<div>{text}</div></li>'
+
+
+def alone(job, who, name, seen, results, folder):
+    """All pictures of the only program, one for each view. The first one is the largest and has the verdict."""
+    came = results["programs"][who][job["id"]]
+    text = f"<div>{verdict(came['verdict'])}<p>{escape(came['note'])}</p></div>"
+    if not seen:
+        return f'<li><h3>{escape(name)}</h3><p class="empty">No picture</p>{text}</li>'
+    return "\n".join(f"<li><h3>{escape(view)}</h3>{shot(job, who, key, f'{name}: {view}', folder)}{text if first else ''}</li>"
+                     for first, (key, (view, _)) in zip([True] + [False] * len(seen), seen.items()))
+
+
+def maker(job, plan):
+    """Who made the paid tool that the job is from. A plan about tools of several makers names one for each job."""
+    return job.get("maker") or plan.get("maker")
 
 
 def section(job, plan, results, folder):
     seen = views(job, results, folder)
-    names = {"before": results["before"].get(job["id"], {}).get("name", "Before")} | {key: plan["programs"][key]["name"] for key in results["programs"]}
-    figures = "\n".join(filter(None, (figure(job, who, name, seen, results) for who, name in names.items())))
+    names = {key: plan["programs"][key]["name"] for key in results["programs"]}
+    shape = ""
+    if len(names) == 1:
+        shape = ' class="solo"'
+        figures = alone(job, *next(iter(names.items())), seen, results, folder)
+    else:
+        names = {"before": results["before"].get(job["id"], {}).get("name", "Before")} | names
+        figures = "\n".join(filter(None, (figure(job, who, name, seen, results, folder) for who, name in names.items())))
     choices = " ".join(f'data-{key}="{escape(name)}|{" ".join(who)}"' for key, (name, who) in seen.items())
     return (f'<section class="job" id="{job["id"]}" {choices}>\n<header><h2>{escape(job["does"])}</h2>'
-            f'<p>{escape(job["done"])} <a href="{escape(job["source"])}">Adobe on this job</a></p></header>\n'
-            f"<ol>\n{figures}\n</ol>\n</section>")
+            f'<p>{escape(job["done"])} <a href="{escape(job["source"])}">{escape(maker(job, plan))} on this job</a></p></header>\n'
+            f"<ol{shape}>\n{figures}\n</ol>\n</section>")
 
 
 def score(plan, results):
@@ -82,13 +112,14 @@ def credits(plan):
     seen = {}
     for item in plan["material"].values():
         seen.setdefault((item["by"], item["page"]), None)
-    return "Test pictures: " + ". ".join(f'<a href="{escape(page)}">{escape(by)}</a>' for by, page in seen) + "."
+    return plan.get("borrowed", "Test pictures") + ": " + ". ".join(f'<a href="{escape(page)}">{escape(by)}</a>' for by, page in seen) + "."
 
 
 def render(plan, results, folder):
     names = [f'{plan["programs"][key]["name"]} {plan["programs"][key]["version"]}' for key in results["programs"]]
+    where = plan["programs"][next(iter(results["programs"]))]["name"] if len(names) == 1 else "open programs"
     return string.Template((ROOT / "site/tried.html").read_text()).substitute(
-        shapes=webpage.shapes([]), title=escape(plan["title"]), said=escape(results["said"]), ties=escape(plan["ties"]), score=score(plan, results),
+        shapes=webpage.shapes([]), title=escape(plan["title"]), where=escape(where), said=escape(results["said"]), ties=escape(plan["ties"]), score=score(plan, results),
         jobs="\n".join(section(job, plan, results, folder) for job in plan["jobs"]), tool=plan["tool"],
         versions=escape(webpage.listing(names)), day=f'{results["day"].day} {results["day"]:%B %Y}', credits=credits(plan))
 
@@ -98,6 +129,9 @@ def problems(plan, results):
     jobs = [job["id"] for job in plan["jobs"]]
     if not plan.get("ties"):
         yield "the plan doesn't say which makers are close to us"
+    for job in plan["jobs"]:
+        if not maker(job, plan):
+            yield f"{job['id']}: the plan doesn't say whose page the link goes to"
     for key, came in results["programs"].items():
         if key not in plan["programs"]:
             yield f"{key} isn't in the plan"

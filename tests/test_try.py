@@ -7,6 +7,7 @@ import ctypes
 import gzip
 import hashlib
 import io
+import itertools
 import json
 import os
 import pathlib
@@ -24,14 +25,19 @@ import unittest
 import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts/try"))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/try"), str(ROOT / "tried/maya")]
 
 import desk  # noqa: E402
 import page  # noqa: E402
+from tried.maya import solid  # noqa: E402
+
+# check.py needs two libraries that only the virtual machine has. The tests use only what does without them.
+with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=unittest.mock.MagicMock()):
+    from tried.maya import check  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
-PLAN = {"tool": "x", "title": "Two jobs", "ties": "We know the makers of <B>.",
-        "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1"},
+PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
+        "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1", "maker": "Somebody else"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],
         "programs": {"a": {"name": "A&A", "version": "1"}, "b": {"name": "B", "version": "2"}},
         "material": {"m": {"by": "Somebody, CC0", "page": "https://example.org/m"}}}
@@ -610,6 +616,93 @@ class Repeats(unittest.TestCase):
             self.assertEqual("Two desks made 'a.png'" in said, told)
 
 
+def obj(things):
+    """An OBJ file. Each thing is a list of pieces, and each piece is made of blocks: which ones, how large they are, and where the first one is."""
+    lines, count = [], 0
+    for thing, parts in things.items():
+        lines.append(f"o {thing}")
+        for blocks, size, way in parts:
+            points, faces = {}, []
+            for block in sorted(blocks):
+                for side in range(3):
+                    one, two = [other for other in range(3) if other != side]
+                    for step in (-1, 1):
+                        if tuple(at + step * (part == side) for part, at in enumerate(block)) in blocks:
+                            continue  # two blocks touch here, so nothing is seen
+                        corners = [list(block) for _ in range(4)]
+                        for corner, (a, b) in zip(corners, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                            corner[side] += step > 0
+                            corner[one] += a
+                            corner[two] += b
+                        faces.append([points.setdefault(tuple(corner), len(points) + 1) + count for corner in corners])
+            for point in points:
+                x, y, z = (at * wide + far for at, wide, far in zip(point, size, way))
+                lines.append(f"v {x:.6f} {z:.6f} {-y:.6f}")
+            lines += ["f " + " ".join(f"{one}//1" for one in face) for face in faces]
+            count += len(points)
+    return "\n".join(lines) + "\n"
+
+
+def blocks(wide, deep, high):
+    return set(itertools.product(range(wide), range(deep), range(high)))
+
+
+class Solid(unittest.TestCase):
+    """What the Maya test measures with nothing but Python."""
+
+    HOLES = {(x, 0, z) for x in (1, 3, 5, 7, 9) for z in (1, 3)}
+    MOUTH = {(x, 0, 1) for x in range(2, 9)}
+    RING = blocks(3, 1, 3) - {(1, 0, 1)}
+    GRIP = {(1, 0, 0)}
+
+    def robot(self, holes=HOLES, mouth=MOUTH, left=GRIP, right=GRIP, together=False, measure=lambda path: (solid.robot(path), solid.whole(path)[1])):
+        """A small robot of blocks. What is given is cut out of it."""
+        parts = {"body": (blocks(11, 1, 12) - holes, (0.06, 0.46, 0.06), (-2.33, 2, 0.66)), "head": (blocks(11, 2, 7) - mouth, (0.054, 0.1, 0.06), (-2.297, 2.1, 1.5)),
+                 "hand.L": (self.RING - left, (0.06, 0.05, 0.06), (-1.62, 2.2, 0.5)), "hand.R": (self.RING - right, (0.06, 0.05, 0.06), (-2.56, 2.2, 0.5))}
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder, "robot.obj")
+            path.write_text(obj({"can": [(blocks(9, 9, 9), (1, 1, 1), (0, 0, 0))]} | ({"robot": list(parts.values())} if together else {name: [part] for name, part in parts.items()})))
+            return measure(path)
+
+    def test_a_whole_robot_in_parts_or_as_one_thing(self):
+        for together in (False, True):
+            (holes, mouth, claws), whole = self.robot(together=together)
+            self.assertEqual((holes, round(mouth, 3), claws, whole), (10, 0.1, 2, True))
+
+    def test_a_robot_without_its_holes_its_mouth_or_the_gap_in_a_claw_is_noticed(self):
+        nothing = set()
+        for cut, found in (({"holes": nothing}, (0, 0.1, 2)), ({"holes": self.HOLES - {(5, 0, 3)}}, (9, 0.1, 2)), ({"mouth": nothing}, (10, 0, 2)), ({"left": nothing}, (10, 0.1, 1)),
+                           ({"holes": nothing, "mouth": nothing, "left": nothing, "right": nothing}, (0, 0, 0))):
+            with self.subTest(found):
+                (holes, mouth, claws), whole = self.robot(**cut)
+                self.assertEqual(((holes, round(mouth, 3), claws), whole), (found, False))
+
+    def test_the_measuring_stops_at_a_robot_that_is_not_whole(self):
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.robot(measure=check.robot)
+        self.assertIn("10 holes go through its body", said.getvalue())
+        for cut in ("holes", "mouth", "left", "right"):
+            with self.subTest(cut), contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, "isn't whole"):
+                self.robot(**{cut: set()}, measure=check.robot)
+
+    def test_a_can_that_was_only_pushed_did_not_fall(self):
+        # How the points of five cans move: x, height, y. The last two stand on the first two
+        moves = {(0, 0): lambda x, z, y: (x, z, y), (1, 0): lambda x, z, y: (x, z, y - 0.3), (2, 0): lambda x, z, y: (x, y + 0.2, z),  # one stays, one is pushed, one tips over
+                 (0, 0.242): lambda x, z, y: (x, z - 0.242, y - 3), (1, 0.242): lambda x, z, y: (x, y + 0.2, z - 3)}  # one falls and stands again, one falls on its side
+        start = [obj({"can": [(blocks(1, 1, 1), (0.2, 0.2, 0.24), (x, 0, z))]}).splitlines() for x, z in moves]
+        end = [["v {:.6f} {:.6f} {:.6f}".format(*move(*map(float, line.split()[1:]))) if line.startswith("v ") else line for line in can] for can, move in zip(start, moves.values())]
+        with tempfile.TemporaryDirectory() as folder:
+            before, after = pathlib.Path(folder, "before.obj"), pathlib.Path(folder, "after.obj")
+            for path, cans in ((before, start), (after, end)):
+                lines = [line for can in cans for line in can if line.startswith("v ")] + ["o ball", "f 1 2 3"]
+                for number, can in enumerate(cans):
+                    faces = (line.replace("//1", "").split()[1:] for line in can if line.startswith("f "))
+                    lines += [f"o can.{number:03}", *("f " + " ".join(str(int(one) + 8 * number) for one in face) for face in faces)]
+                path.write_text("\n".join(lines))
+            self.assertEqual(solid.cans(before, before), (0, 5, 0))
+            self.assertEqual(solid.cans(before, after), (3, 2, 1))
+
+
 class Page(unittest.TestCase):
     def render(self, *pictures):
         with tempfile.TemporaryDirectory() as folder:
@@ -636,14 +729,48 @@ class Page(unittest.TestCase):
             plan = {key: value for key, value in PLAN.items() if key != "ties"} | ({"ties": ties} if ties is not None else {})
             self.assertTrue(list(page.problems(plan, RESULTS)))
 
+    def test_each_job_names_the_maker_whose_page_it_links_to(self):
+        text = self.render()
+        self.assertIn('<a href="https://example.org/1">Somebody else on this job</a>', text)
+        self.assertIn('<a href="https://example.org/2">M&amp;M on this job</a>', text)
+        self.assertNotIn("Adobe", text)
+        plan = {key: value for key, value in PLAN.items() if key != "maker"}
+        self.assertEqual(list(page.problems(plan, RESULTS)), ["two: the plan doesn't say whose page the link goes to"])
+
     def test_only_pictures_that_exist_are_shown(self):
         text = self.render("one-result-a.webp", "one-near-a.webp", "one-near-before.webp")
         self.assertEqual(re.findall('<a class="shot" href="([^"]+)"', text), ["one-result-a.webp", "one-near-before.webp"][::-1])
         self.assertIn('data-result="Result|a" data-near="Enlarged|before a"', text)
         self.assertEqual(text.count("No picture"), 3)
 
+    def test_the_pictures_of_the_only_program_stand_side_by_side(self):
+        results = {**copy.deepcopy(RESULTS), "programs": {"a": copy.deepcopy(RESULTS["programs"]["a"])}, "before": {}}
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("one-result-a.webp", "one-near-a.webp"):
+                (pathlib.Path(folder) / name).touch()
+            text = page.render(PLAN, results, pathlib.Path(folder))
+        first = text.split('<section class="job" id="one"')[1].split("</section>")[0]
+        self.assertIn('<ol class="solo">', first)
+        self.assertEqual(re.findall('<h3>([^<]+)</h3><a class="shot" href="([^"]+)"', first), [("Result", "one-result-a.webp"), ("Enlarged", "one-near-a.webp")])
+        self.assertEqual(first.count('class="verdict"'), 1)
+        self.assertIn(" in A&amp;A</h1>", text)
+        self.assertNotIn("open programs</h1>", text)
+        self.assertEqual(self.render().count('class="solo"'), 0)
+        self.assertIn(" in open programs</h1>", self.render())
+
+    def test_a_film_has_a_still_picture_for_people_who_asked_for_less_motion(self):
+        text = self.render("one-result-a.webp", "one-result-a-still.webp", "one-result-b.webp")
+        self.assertIn('<source media="(prefers-reduced-motion: reduce)" srcset="one-result-a-still.webp"><img src="one-result-a.webp"', text)
+        self.assertEqual(re.findall(' data-still="([^"]+)"', text), ["one-result-a-still.webp"])
+        self.assertEqual(text.count("<picture>"), 1)
+
+    def test_the_plan_can_say_what_was_borrowed(self):
+        made = {"a": {"by": "Ann", "page": "https://example.org/a"}}
+        text = page.render({**PLAN, "material": made, "borrowed": "Plants"}, RESULTS, pathlib.Path("none"))
+        self.assertIn('<p>Plants: <a href="https://example.org/a">Ann</a>.</p>', text)
+
     def test_the_headers_of_the_site_allow_the_page(self):
-        text = self.render("one-result-a.webp")
+        text = self.render("one-result-a.webp", "one-result-a-still.webp")
         self.assertNotRegex(text, r"<style|<script>| style=| on[a-z]+=")
 
     def test_results_with_a_gap_are_refused(self):
