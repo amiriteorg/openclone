@@ -14,8 +14,9 @@ web() { # web FILE NAME [part of the picture, as ImageMagick writes it]
 }
 picture() { web "$2" "$1-$WHO" "${3:-}"; }           # picture NAME FILE [part]
 film() { # film NAME FOLDER STILL QUALITY: 24 pictures a second, again and again. And one picture for people who don't want things to move
+  # Every picture is saved whole. Saving only what changed made squares in the smoke
   [ -d "$FROM/$2" ] || { echo "$WHO has no $2"; return; }
-  img2webp -loop 0 -lossy -q "$4" -m 6 -d 42 "$FROM/$2"/0*.png -o "$1-$WHO.webp" 2> "$WORK/said" || { cat "$WORK/said"; exit 1; }
+  img2webp -loop 0 -kmin 0 -kmax 1 -lossy -q "$4" -m 6 -d 42 "$FROM/$2"/0*.png -o "$1-$WHO.webp" 2> "$WORK/said" || { cat "$WORK/said"; exit 1; }
   web "$3" "$1-$WHO-still"
 }
 
@@ -23,20 +24,20 @@ picture build-result build/0001.png
 picture build-sharper build-sharper/0001.png
 picture sculpt-result sculpt/0001.png
 picture sculpt-clay sculpt-clay/0001.png
-film cloth-result cloth cloth-still/0400.png 60
+film cloth-result cloth cloth-still/0400.png 48
 picture cloth-end cloth-still/0400.png
-film water-result water water-still/0170.png 60
+film water-result water water-still/0170.png 55
 picture water-end water-still/0170.png
 film fire-result fire fire-still/0100.png 82
 picture fire-out fire-out/0100.png
 picture fur-result fur/0001.png
 picture fur-near fur-near/0001.png
-film walk-result walk walk-still/0009.png 75
+film walk-result walk walk-still/0009.png 88
 picture walk-near walk-still/0009.png
 picture plants-result plants/0001.png
 picture plants-above plants-above/0001.png
 picture plants-moved plants-moved/0001.png
-film fall-result fall fall-hit/0016.png 66
+film fall-result fall fall-hit/0016.png 68
 picture fall-end fall-still/0500.png
 picture picture-result picture/0100.png
 picture picture-near picture/0100.png 1200x800+120+380
