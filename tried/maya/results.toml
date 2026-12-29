@@ -26,5 +26,5 @@ fire = { verdict = "yes", note = "The wind takes the smoke to the right. The gro
 fur = { verdict = "yes", note = "It has 252,000 hairs, short on the face and longer on the back and the tail. We combed and painted it with brushes. All hairs start on the skin." }
 walk = { verdict = "yes", note = "We only moved its feet, body and arms, and the knees followed by themselves. The feet don't slide at all, and the film starts again without a jump." }
 plants = { verdict = "yes", note = "There are 54,000 plants, and all of them touch the ground. We moved the path by three metres. The new one is free, and 1,600 plants grew where the old one had been." }
-fall = { verdict = "yes", note = "Of 105 cans, 96 moved. They lie still at the end, and none is stuck in another. Two corners of the tower are still standing." }
+fall = { verdict = "yes", note = "Of 105 cans, 66 fell. The other 39 still stand: two corners of the tower and most of its lowest row. At the end nothing moves, and no can is stuck in another." }
 picture = { verdict = "yes", note = "The fire shines in the robot's metal, and the glass bends the light behind it. Enlarged, we found no grain. Eight processors needed less than an hour for it, without a graphics card." }
