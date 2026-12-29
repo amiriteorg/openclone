@@ -384,14 +384,14 @@ glassy() { # glassy glass f4fffb 1.45: a new material that one looks through, it
   click 1332 683; still; high; click 1476 384; still; put 1424 384 "$1"; click 1520 474; still; click 1305 607; still; colour 1513 534 "$2"; put 1513 559 0 . . "$3"
 }
 water() {
-  at 640 500; key a; key g; key y; say 1.9; key Return; still; key g; key x; say 0.35; key Return; still   # the robot steps back and to the side, because the glass comes to its place
+  together; place .35 1.9   # the robot steps back and to the side, because the glass comes to its place
   rm -rf ~/work/cache/water; glass; high; put 1505 602 128 2.5; put 1505 668 2 4 1           # how fine the water is, how fast the time goes, and how small its steps are
   low; put 1505 403 0.78; put 1505 511 3; put 1505 808 170        # with grains of 0.78 the water stays as much as it was. With 0.74 a quarter of it got lost, and with 0.82 it became a third more
   click 1505 860; still; key a; still; low; put 1451 729 /home/person/work/cache/water; click 1470 882; sleep 5
   until [ -s ~/work/cache/water/mesh/fluid_mesh_0170.bobj.gz ]; do sleep 2; done; steady 60; frame 50; seen 1; key Home; still; shot water; frame 1; save water
   pick glass; glassy glass f4fffb 1.45; pick box; op "shade smooth"; modifier smooth; put 1503 535 6; glassy water e6fbff 1.33; pick tank; wear brass; pick spout; wear brass
   local i; for i in a-inside a-room a-hole water; do hidden $i; done
-  floor; cycles 0.05 96; lights; sky 2f5249 1; eye 0.9 -6.3 1.5  0 0.3 1  62 2 6.3; save water
+  floor; cycles 0.05 96; lights; sky 2f5249 1; eye 0.9 -6.3 1.5  0 0.3 1  62 2 6.3; save water; export_obj water scene
   film water 1 120 900 600; film water-still 170 170 1500 1000
   # The full glass as one thing without the solver, for the last picture
   frame 170; pick box; op "convert mesh"; pick glass; also box; op "convert mesh"; op "join"; name drink; free; save drink
@@ -448,7 +448,7 @@ stack() { # 105 cans in 14 rows, each a copy of the one before, moved with the k
   done; done
 }
 fall() {
-  at 640 500; key a; key g; say -2.9; key Tab; say 2.4; key Return; still                      # the robot watches from behind
+  together; place -2.9 2.4                                     # the robot watches from behind
   can; place -1.33 0 .121  0 0 0  1 1 1
   click 1332 599; still; click 1470 431; still; click 1380 790; still; click 1453 820; still; put 1505 842 0.001   # it keeps a gap of only a millimetre around itself
   click 1380 897; still; tired 910                                                                           # on a floor without any roughness a can would roll for ever, so its turning wears off
@@ -548,7 +548,7 @@ sow() { # sow grass 40 1 2: the same for another kind, how many of them stand on
   low; put 1493 590 "$3" "$3" "$3"; high
   [ $# -lt 6 ] || { fold $((PLANTED / 27 + 1)); put 1503 $((505 + PLANTED)) "$5" "$6"; fold $((PLANTED / 27 + 1)); }
 }
-together() { # the robot as one thing, which is easier to move
+together() { # the robot as one thing. In parts, what cuts its holes would stay behind when it is moved, because it is hidden and can't be selected
   put 1480 57 ""; at 640 500; key a; still; op "convert mesh"; op "join"; name robot; free
 }
 stand() { # stand robot hill: the open thing stands on the other one, wherever it is moved to
