@@ -1,0 +1,210 @@
+# The ten jobs in Godot 4.8. Everything belongs to one project, a small game called Three Cogs.
+G=~/three-cogs
+
+# What a person does all the time in Godot's window
+still() { # wait until the screen has stayed the same for a third of a second, for at most four seconds. A blinking cursor is no reason to wait longer
+  local a="" b same=0 end=$((SECONDS + ${1:-4})); sleep "${SLOW:-0.15}"
+  while [ $same -lt 3 ] && [ $SECONDS -lt $end ]; do
+    b=$(import -window root rgb:- | md5sum); [ "$a" = "$b" ] && same=$((same + 1)) || same=0; a=$b; sleep 0.08
+  done
+}
+click() { at $(($1 - 5)) "$2"; at "$1" "$2"; xdotool click "${3:-1}"; sleep 0.4; } # Godot only knows what lies under the mouse when it moves
+open() { twice 120 762; key ctrl+a; say "$1"; still; twice 100 "${2:-875}"; still; }  # find a file of the project by its name and open it
+only() { only=$1; click 1340 142; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }                       # in the Inspector, show only the settings with this in their name
+marked() { # marked x y width height: is there a field with marked text in this part of the screen? What you type then replaces it
+  local end=$((SECONDS + 2)); while [ $SECONDS -lt $end ]; do
+    [ "$(import -window root -crop "$3x$4+$1+$2" +repage png:- | convert - -fill black +opaque '#335077' -fill white -opaque '#335077' -format '%[fx:mean*w*h>40]' info:)" = 1 ] && return 0
+    xdotool mousemove_relative 1 0; sleep 0.1; xdotool mousemove_relative -- -1 0; sleep 0.1
+  done
+  return 1
+}
+edit() { # click a number, and look whether it is marked now. The first click in a new panel sometimes gets lost
+  local try; for try in 1 2 3 4; do click "$1" "$2"; ! marked $(($1 - 100)) $(($2 - 12)) 210 24 || return 0; done
+  echo "The field at $1 $2 doesn't open."; exit 1
+}
+put() { edit "$1" "$2"; say "$3"; key Return; still; }                             # type a value into a field
+colour() { click "$1" "$2"; still; key ctrl+a; say "$3"; key Return; key Escape; still; }
+came() { # came "Create New Node" 30: is this window in front within three seconds?
+  local i; for i in $(seq "$2"); do case $(xdotool getactivewindow getwindowname 2>/dev/null) in *"$1"*) still; return 0 ;; esac; sleep 0.1; done; return 1
+}
+wait_for() { came "$1" 150 || { echo "The window $1 didn't come."; exit 1; }; }
+load() { local try; for try in 1 2 3; do click "$1" "$2"; ! came Select 25 || break; only "$only"; done; wait_for Select; say "$3"; still; key Return; wait_for "Godot Engine"; } # the folder with the lightning: find a file by its name
+new() { # the arrow next to a setting: make something new for it. The menu has a field to search in, with a blue edge while it's open
+  local top; click "$1" "$2"; still
+  [ -n "$3" ] || { click "$(($1 - 80))" "$(($2 + $4))"; still; return; }                 # a short menu without that field: how far down is the entry?
+  say "$3"; still
+  top=$(import -window root -crop "1x220+$(($1 - 60))+$2" +repage -depth 8 txt:- | tr '(,)' '   ' | awk '/^0/ && $5 - $3 > 60 { print $2; exit }')
+  click "$(($1 - 80))" "$(($2 + ${top%:} + 47))"; still
+}
+save_it() { click 1546 109; sleep 0.5; }                                             # the disk above the Inspector saves the file that is open there
+
+material() { # material steel c3c6ca 1 0.25: colour, metal, roughness
+  open "$1.tres"
+  only albedo; colour 1487 397 "$2"; only metallic; put 1480 342 "$3"; only roughness; put 1480 342 "$4"
+}
+name() { # give the selected node a name
+  local try; for try in 1 2 3 4; do key F2; marked 0 130 288 530 && { say "$1"; key Return; still; return; }; done
+  echo "Can't give the name $1."; exit 1
+}
+tick() { # turn a check box on, and look whether it is blue now. The first click of a new panel sometimes gets lost
+  local try blue; for try in 1 2 3; do
+    at $(($1 - 9)) "$2"; at "$1" "$2"; sleep 0.3; click "$1" "$2"; still; xdotool mousemove_relative 1 1; still
+    blue=$(import -window root -crop 14x14+$(($1 - 7))+$(($2 - 7)) -format '%[fx:mean.b-mean.r>0.15]' info:); [ "$blue" = 0 ] || return 0
+  done
+  echo "The box at $1 $2 stays empty."; exit 1
+}
+add() { # add Node3D Hips: a new node below the one that is selected
+  click 41 75; key ctrl+a; wait_for "Create New Node"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"
+}
+three() { edit "$1" "$2"; say "$3"; key Tab; say "$4"; key Tab; say "$5"; key Return; still; } # three numbers next to each other
+row() { echo $((126 + 24 * $1)); }                                                   # where the first, second … line of the list of nodes is
+place() { only position; three 1220 "${Y:-267}" "$@"; }                              # x, y and z in metres. How far down they stand depends on the kind of node
+twin() { click 41 75; key ctrl+d; still; name "$1"; }                                         # copy the selected node
+find_node() { click 145 109; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }  # show only the nodes with this in their name
+pick() { # and take the first of them, or another. Then show all again: a selected node that the search hides would stay selected
+  find_node "$1"; click 130 "$(row "${2:-1}")"; still; find_node ""; click 41 75  # out of the search field, or it would get the next keys
+}
+group() { # group head 1 16 Head 0 -1.42 0: cut out the nodes on lines 1 to 16, paste them below Head, and put them back where they were
+  find_node "$1"; click 130 "$(row "$2")"; [ "$2" = "$3" ] || { xdotool keydown shift; click 130 "$(row "$3")"; xdotool keyup shift; }
+  key ctrl+x; still; pick "$4"; key ctrl+v; still; Y=372 place "$5" "$6" "$7"
+}
+called() { # give the file its name in the window that asks for it. An older one is replaced
+  wait_for "$1"; key ctrl+a; say "$2"; key Return; ! came "Please Confirm" 6 || key Return; wait_for "Godot Engine"; sleep 0.5
+}
+save_as() { key ctrl+s; called "Save Scene As" "$1"; }
+new_file() { # new_file StandardMaterial3D planks.tres: a new file in the project's own folder. It opens in the Inspector
+  twice 120 762; key ctrl+a; say robot.obj; still; click 85 827 3; still; key Down Return; still; key Down Down Down Return
+  wait_for "Create New Resource"; say "$1"; still; key Return; called "Save Resource As" "$2"
+}
+surface() { # surface planks.tres weathered_brown_planks 0.5: a material from a picture of the surface, its relief and, if there is one, its roughness
+  new_file StandardMaterial3D "$1"
+  only albedo; load 1549 428 "$2_diff"
+  [ -z "${4:-}" ] || { only roughness; load 1549 373 "$2_rough"; }
+  only normal; tick 1559 316; only normal; load 1549 373 "$2_nor"
+  only uv1; put 1220 371 "$3"; tick 1397 463; save_it
+}
+choose() { click "$1" "$2"; still; click "$(($1 - 40))" "$(($2 + 36 + 23 * ($3 - 1)))"; still; } # the third entry of a menu: choose x y 3
+bring() { click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
+make_local() { # a model that was brought in, on the second line of the list, becomes ordinary nodes. The menu is longer or shorter, so count from its end
+  local high w; click 100 173 3; still
+  high=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n 's/.* X=100 Y=173 .*HEIGHT=\([0-9]*\).*/\1/p')
+  click 250 $((high - 60)); still
+}
+new_scene() { click 41 75; key ctrl+n; still; click 153 210; still; name "$1"; }            # an empty 3D scene
+give() { # give night.tres 1487 210: drag a file from the list of files to a setting
+  twice 120 762; key ctrl+a; say "$1"; still; at 100 "${4:-851}"; xdotool mousedown 1; sleep 0.3; at 130 "$((${4:-851} - 9))"; at "$(($2 - 30))" "$3"; sleep 0.3; at "$2" "$3"; sleep 0.4; xdotool mouseup 1; still
+}
+turn() { only rotation; three 1220 "${Y:-267}" "$@"; }                               # degrees around x, y and z
+no_shadow() { only "cast shadow"; choose 1487 273 1; }
+lit() { only light; colour 1487 273 "$1"; put 1480 303 "$2"; }                       # a light's colour and strength
+small_picture() { # a moment after its name, a small picture of the shape appears too, and pushes all that is below it 35 points down
+  local end=$((SECONDS + 10)); until [ "$(import -window root -crop 1x1+1410+262 -format '%[fx:mean<0.15]' info:)" = 1 ]; do
+    [ $SECONDS -lt $end ] || { echo "No picture of the shape."; exit 1; }; sleep 0.1; done; still
+}
+cylinder() { # cylinder Ground 3 2.6 0.5 grass.tres: a new shape with its radius at the top and the bottom, its height and its material
+  add MeshInstance3D "$1"; only mesh; new 1576 211 cylinder
+  small_picture; put 1470 463 "$2"; put 1470 494 "$3"; put 1470 525 "$4"; load 1541 710 "$5"
+}
+box() { # box Crate 0.6 0.5 0.6 planks.tres: a new block with its size and material. Godot already makes one when you ask for a shape
+  add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; load 1538 645 "$5"
+}
+ball() { # ball Spark 0.03 flame.tres: a sphere with its radius and material
+  add MeshInstance3D "$1"; only mesh; new 1576 211 sphere; small_picture; put 1470 463 "$2"; put 1470 494 "$(python3 -c "print(2 * $2)")"; load 1541 649 "$3"
+}
+new_move() { # new_move round 4: a new animation for the selected AnimationPlayer. It lasts so many seconds and then starts again
+  click 597 712; still; key Down Return; wait_for "Create New Animation"; key ctrl+a; say "$1"; key Return; wait_for "Godot Engine"
+  put 1053 745 "$2"; click 1117 745; still; put 697 938 0.0125
+}
+when() { click 467 707; key ctrl+a; say "$1"; key Return; still; }                   # go to this second of the animation
+key_here() { at 1570 "$1"; at 1575 "$1"; xdotool keydown shift; xdotool click 1; xdotool keyup shift; still; } # the key next to a setting: from here on it has this value
+by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the animation, that part of the robot has these three numbers
+  local node moment kind x y z last="" now="" down; declare -A is; while read -r node moment kind x y z; do
+    [ "$node" = "$last" ] || { pick "$node"; only transform; last=$node; now=""; is=(); }
+    [ "$moment" = "$now" ] || { click 467 707; xdotool key ctrl+a; xdotool type --delay 12 "$moment"; xdotool key Return; sleep 0.3; now=$moment; }
+    case $kind in position) down=267 ;; rotation) down=327 ;; scale) down=387 ;; esac
+    [ "$x" = "${is[$kind-x]:-}" ] || fill 1220 $down "$x"; [ "$y" = "${is[$kind-y]:-}" ] || fill 1355 $down "$y"; [ "$z" = "${is[$kind-z]:-}" ] || fill 1492 $down "$z"
+    is[$kind-x]=$x; is[$kind-y]=$y; is[$kind-z]=$z
+    at 1570 $((down - 28)); at 1575 $((down - 28)); xdotool keydown shift; xdotool click 1; xdotool keyup shift; sleep 0.25
+  done
+}
+fill() { edit "$1" "$2"; xdotool type --delay 20 -- "$3"; xdotool key Return; sleep 0.25; }
+settings() { click 91 39; still; key Down Return; wait_for "Project Settings"; SLOW=1; } # Project > Project Settings. This window answers more slowly than the others
+setting() { click 600 212; key ctrl+a; say "$1"; still; click 273 "${2:-273}"; still; click 273 "${2:-273}"; still; } # find a setting, and open the first group that has it
+settings_done() { click 799 824; SLOW=""; wait_for "Godot Engine"; }
+frames() { ls ~/work/out/film 2>/dev/null | grep -c png; }                           # how many pictures of the film there are by now
+until_frame() { # until_frame 96: wait for this picture of the film, for at most fifteen minutes
+  local end=$((SECONDS + 900)); while [ "$(frames)" -lt "$1" ]; do [ $SECONDS -lt $end ] || { echo "No picture $1."; exit 1; }; sleep 0.05; done
+}
+play() { mkdir -p ~/work/out/film; rm -f ~/work/out/film/*; key ctrl+s; still; key F6; }          # play the open scene. Movie Maker mode saves every picture of it
+filmed() { key F8; wait_for "Godot Engine"; mkdir -p ~/work/out/"$1"; rm -f ~/work/out/"$1"/*; mv ~/work/out/film/* ~/work/out/"$1"/; } # stop, and keep the film
+
+start() { # the project, its files, and the settings that all scenes share
+  app ~/godot/Godot_v4.8-stable_linux.x86_64
+  wait_for "Project Manager"; click 274 164; wait_for "Create New Project"; key ctrl+a; say "Three Cogs"; still; click 900 723; wait_for "Three Cogs"; big
+  cp -r ~/work/in/{robot,textures,sounds,plants,camp,lantern} $G/ # Godot imports new files as soon as its window comes back
+  local window; window=$(xdotool getactivewindow); xdotool windowminimize "$window"; sleep 1; xdotool windowactivate "$window"
+  made $G/plants/fern_02_1k.gltf.import $G/textures/weathered_brown_planks_rough_1k.jpg.import $G/robot/robot.glb.import; steady 90
+  drag 1314 500 1160 500; drag 145 527 145 677 # a wider Inspector, and more room for the list of nodes
+  settings
+  setting viewport; put 936 274 1440; put 936 305 960
+  setting "anti aliasing"; choose 1134 306 3; tick 916 367
+  setting "shadow filter"; choose 1134 274 5; choose 1134 360 5
+  setting movie; click 946 491; still; key ctrl+a; say /home/person/work/out/film/all.png; key Return; still; put 936 551 24
+  settings_done
+  click 1574 39; still; click 1460 71; still                             # Movie Maker mode: each picture is drawn, saved, and only then comes the next
+  click 840 39; still; click 1107 112; still; click 678 39; still        # the game gets its own window, in its full size
+}
+
+joints() { # the model's 47 parts hang side by side. Give it joints, and put each part below the one that it turns with
+  click 153 288; wait_for "Create New Node"; say CharacterBody3D; still; key Return; wait_for "Godot Engine"; name Robot
+  bring robot.glb Model; make_local
+  add Node3D Hips; place 0 0.64 0; add Node3D Torso; twin Leg_L; place 0.18 0 0; twin Leg_R; place -0.18 0 0
+  pick Torso; add Node3D Head; place 0 0.78 0; twin Key; place 0 0.41 -0.29; twin Arm_L; place 0.45 0.6 0; twin Arm_R; place -0.45 0.6 0
+  pick Model; add Node3D Foot_L; place 0.18 0.2 0; twin Foot_R; place -0.18 0.2 0
+  local side x; for side in "L -" "R "; do
+    x=${side#* }; side=${side% *}
+    group arm_$side 1 1 Arm_$side ${x}0.45 -1.24 0; group hand-cuff_$side 1 1 Arm_$side ${x}0.45 -1.24 0; group hand_$side 1 1 Arm_$side ${x}0.45 -1.24 0
+    group leg_$side 1 1 Leg_$side ${x}0.18 -0.64 0
+    group foot-cuff_$side 1 1 Foot_$side ${x}0.18 -0.2 0; group foot_$side 1 1 Foot_$side ${x}0.18 -0.2 0
+  done
+  group head 1 16 Head 0 -1.42 0; group key 1 3 Key 0 -1.05 0.29; group body-hip 1 2 Hips 0 -0.64 0; group body 1 13 Torso 0 -0.64 0; group neck 1 1 Torso 0 -0.64 0
+}
+
+robot() {
+  # The model. Its materials and shapes become files of their own, so that they can be changed and used again
+  open robot.glb; wait_for "Advanced Import"; sleep 3
+  click 207 125; still; click 249 162; wait_for "Select folder"; click 1020 874; wait_for "Extract"; click 1028 874; wait_for "Advanced Import"; steady 20
+  click 207 125; still; click 263 216; wait_for "Select folder"; click 1020 874; wait_for "Set paths"; click 1028 874; wait_for "Advanced Import"; steady 20
+  click 1027 874; wait_for "Godot Engine"; steady 60
+  # Rust: a second surface that only shows where a cloud pattern is brightest
+  open mint.tres; only detail; tick 1559 316; load 1549 436 rusty_metal_03_diff
+  new 1576 343 noise; tick 1395 820; new 1564 790 "" 57; drag 1191 881 1392 881; drag 1505 881 1424 881
+  only uv1; put 1220 371 1.5; tick 1397 463; save_it
+  open glow.tres; only emission; put 1480 373 2.5; save_it
+  joints
+  pick Robot; add CollisionShape3D; only shape; new 1576 211 capsule; put 1480 272 0.4; put 1480 303 1.9; Y=297 place 0 0.95 0
+  save_as robot.tscn
+  # What the whole world is made of
+  surface planks.tres weathered_brown_planks 0.5 rough; surface grass.tres leafy_grass 0.5; only albedo; colour 1487 397 c2e0a0; save_it
+  surface earth.tres grass_path_3 0.5; surface moss.tres mossy_rock 0.5; surface bark.tres bark_brown_02 1; surface brick.tres red_brick_03 0.5 rough
+  new_file StandardMaterial3D flame.tres; only emission; tick 1559 316; only emission; colour 1487 342 ffb45a; put 1480 373 6; save_it
+  # The night: the sky is a picture that also lights everything, and the moon is a light of its own that throws shadows
+  new_file Environment night.tres; only background; choose 1487 238 3; only sky; new 1576 239 "" 57; click 1480 299; still; load 1534 359 qwantani
+  only "energy mult"; put 1480 237 0.07; only ambient; choose 1487 239 3; colour 1487 269 8fb4e0; only ambient; put 1480 331 0.25; only rotation; three 1220 267 0 186 0; only tonemap; choose 1487 238 5; only glow; tick 1556 212; save_it
+  new_scene Night; add WorldEnvironment; only environment; give night.tres 1487 216
+  pick Night; add DirectionalLight3D Moon; Y=372 turn -18 150 0; lit a9c8ff 2; only shadow; tick 1558 520; save_as night.tscn
+  new_scene Lantern; bring Lantern_01; only scale; put 1220 267 1.5; make_local
+  pick Lantern_01_glass; only override; small_picture; load 1549 305 flame.tres; no_shadow; pick Lantern_01 2; no_shadow
+  pick Lantern; add OmniLight3D Flame; Y=372 place 0 0.15 0; lit ffc48a 2.5; only range; put 1480 238 7; only shadow; tick 1558 303; save_as lantern.tscn
+}
+portrait() { # a small island in the night. All of it stands on a turntable, so that a film can show the robot from every side
+  new_scene Portrait; bring night.tscn; pick Portrait; add Node3D Turntable
+  cylinder Ground 3.2 2.7 0.5 grass.tres; Y=372 place 0 -0.25 0;
+  pick Turntable; box Crate 0.6 0.5 0.6 planks.tres; Y=372 place 1.05 0.25 0.8; Y=372 turn 0 20 0
+  pick Turntable; bring lantern.tscn; place 1.05 0.5 0.8; pick Turntable; bring robot.tscn; still
+  pick Turntable; bring fern_02 Fern; place -1.6 0 -0.9; twin Fern2; place 1.9 0 -1.2; pick Turntable; bring grass_medium Grass; place -1 0 0.6
+  pick Portrait; add Camera3D; Y=593 place -0.9 1.25 4.2; Y=593 turn 0 -14 0; only fov; put 1480 503 42; save_as portrait.tscn
+  pick Portrait; add AnimationPlayer; new_move round 4; click 962 707; still; pick Turntable; only rotation # it starts by itself
+  key_here 238; when 4; three 1220 267 0 360 0; key_here 238; when 0
+  play; until_frame 97; filmed robot
+}
