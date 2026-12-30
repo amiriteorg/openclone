@@ -101,7 +101,14 @@ surface() { # surface planks.tres weathered_brown_planks 0.5: a material from a 
   only normal; tick 1559 316; only normal; load 1549 373 "$2_nor"
   only uv1; put 1220 371 "$3"; tick 1397 463; save_it
 }
-choose() { click "$1" "$2"; still; click "$(($1 - 40))" "$(($2 + 36 + 23 * ($3 - 1)))"; still; } # the third entry of a menu: choose x y 3
+words() { import -window root -crop "110x16+$(($1 - 85))+$(($2 - 8))" +repage png:- | convert - -threshold 50% rgb:- | md5sum; }
+choose() { # the third entry of a menu: choose x y 3. Look whether the words in the field are other ones now. The first click after some changes gets lost
+  local before try; for try in 1 2 3; do
+    at 1200 20; still; before=$(words "$1" "$2"); click "$1" "$2"; still; click "$(($1 - 40))" "$(($2 + 36 + 23 * ($3 - 1)))"; still
+    at 1200 20; still; [ "$(words "$1" "$2")" = "$before" ] || return 0
+  done
+  echo "The menu at $1 $2 stays as it is."; exit 1
+}
 bring() { click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
 menu_of() { # menu_of 173 233: right-click at this height in the list of nodes, and choose what stands so far above the menu's lower end. The menu is longer or shorter, but its last part stays the same
   local high w; click 100 "$1" 3; still
@@ -167,6 +174,19 @@ script() { # script walker.gd: give the selected node a new script, and type int
   done <<< "$text"
   key ctrl+s; still; sleep 0.5; click 678 39; still
   diff -Z <(cat -s "$G/$1" | sed '/^\s*$/d') <(sed '/^\s*$/d' <<< "$text") || { echo "$1 has a mistake."; exit 1; }
+}
+watch() { # for measuring: a script that writes down, sixty times a second, where the robots, the camera and all loose things are. The scene has to be saved already
+  add Node Watch; script watch.gd <<'E'
+extends Node
+
+@onready var book := FileAccess.open("/home/person/work/out/%s.txt" % get_parent().name, FileAccess.WRITE)
+
+func _physics_process(_delta: float) -> void:
+	for part: Node3D in get_parent().find_children("*", "Node3D", true, false):
+		if part is PhysicsBody3D or part is Camera3D or part.name in ["Foot_L", "Foot_R", "Road"]:
+			book.store_line("%d %s %s" % [Engine.get_physics_frames(), part.name, part.global_transform])
+E
+  key ctrl+s; still
 }
 connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number or a word instead
   local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(reds 1204 140 5 | head -1) + 6)); wait_for "Connect a Signal"
@@ -344,9 +364,10 @@ E
   until_frame 300
 }
 block() { add CSGBox3D "$1"; only ""; load 1536 276 "$8"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # like wall, but with a new material
+disk() { add CSGCylinder3D "$1"; only ""; load 1536 371 "$7"; put 1480 215 "$2"; put 1480 246 "$3"; put 1480 277 48; place "$4" "$5" "$6"; } # disk Island 11 0.6 0 -0.35 0 grass.tres: a round one with its radius and height
 maze() { # an island with walls. They are solid blocks that stop a robot, and Godot works out by itself where a robot can walk between them
   new_scene Maze; add NavigationRegion3D Floor; add CSGCombiner3D Walls; only collision; tick 1393 215
-  block Ground 13.2 0.4 13.2 0 -0.2 0 earth.tres; pick Walls; add CSGCylinder3D Island; only ""; load 1536 371 grass.tres; put 1480 215 11; put 1480 246 0.6; put 1480 277 48; place 0 -0.35 0
+  block Ground 13.2 0.4 13.2 0 -0.2 0 earth.tres; pick Walls; disk Island 11 0.6 0 -0.35 0 grass.tres
   pick Walls; block Left 0.4 2.6 12.8 -6.2 1.3 0 brick.tres; wall Right 0.4 2.6 12.8 6.2 1.3 0
   wall FrontL 5.5 2.6 0.4 -3.65 1.3 6.2; wall FrontR 5.5 2.6 0.4 3.65 1.3 6.2; wall BackL 5.5 2.6 0.4 -3.65 1.3 -6.2; wall BackR 5.5 2.6 0.4 3.65 1.3 -6.2
   wall MiddleL 2.2 2.6 6.8 -2.3 1.3 0; wall MiddleR 2.2 2.6 6.8 2.3 1.3 0
@@ -407,4 +428,28 @@ key_position() { key_here $(($(line_of) - 29)); }                               
 call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the animation, call that function of this node. It becomes the last track
   click 304 745; still; click 394 896; wait_for "Pick a node"; say "$2"; still; key Down Return; wait_for "Godot Engine"
   local x; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 8; still; click "$x" 859 3; still; click $((x + 40)) 874; wait_for "Select Method"; say "$3"; still; key Return; wait_for "Godot Engine"
+}
+
+bridge() {
+  # A robot that you play weighs nothing for Godot. So below its feet comes a zone in which everything is pulled down harder
+  open hero.tscn 851; pick Hero; add Area3D Weight; only gravity; choose 1487 238 2; put 1480 360 90; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 0.5 0.4 0.4; pick Weight; place 0 -0.1 0; pick Hero; only "max angle"; put 1480 237 60; key ctrl+s; still
+  # One plank with a hinge at its end, then thirteen copies. Each hangs from the one before it, and the first and the last hang from the world
+  new_scene Bridge; add RigidBody3D Plank_A; only mass; put 1480 214 4; only damp; put 1480 269 0.2; put 1480 353 1.5; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 1.6 0.08 0.42
+  pick Plank_A; box Board 1.6 0.08 0.4 planks.tres; pick Plank_A; cylinder Rope1 0.03 0.03 0.46 bark.tres; turn 90 0 0; place -0.83 0 0; twin Rope2; place 0.83 0 0
+  pick Plank_A; add HingeJoint3D Hinge; turn 0 90 0; place 0 0 -0.225; only node; node_for 1461 250 Plank_A
+  local name y z angle last="" n=0; while read -r name y z angle; do [ $name = A ] && pick Plank_A || twin Plank_$name; place 0 "$y" "$z"; turn "$angle" 0 0; done < <(python3 -I /opt/chain.py 14 0.45 6.14)
+  add HingeJoint3D Last; turn 0 90 0; place 0 0 0.225; only node; node_for 1461 250 Plank_N
+  for name in A B C D E F G H I J K L M N; do n=$((n + 1)); [ -z "$last" ] || { pick Hinge $n; only node; node_for 1461 281 Plank_$last; }; last=$name; done
+  # Two islands, with posts that hold the ropes
+  pick Bridge; add CSGCombiner3D Ground; only collision; tick 1393 215; disk Island1 4 0.8 0 -0.44 -7 grass.tres; pick Ground; disk Island2 4 0.8 0 -0.44 7 grass.tres
+  pick Ground; block Path1 1.6 0.1 4 0 -0.08 -5.1 planks.tres; wall Path2 1.6 0.1 4 0 -0.08 5.1
+  pick Ground; block PostA 0.16 1.3 0.16 -0.95 0.35 -3.2 bark.tres; wall PostB 0.16 1.3 0.16 0.95 0.35 -3.2; wall PostC 0.16 1.3 0.16 -0.95 0.35 3.2; wall PostD 0.16 1.3 0.16 0.95 0.35 3.2
+  pick Bridge; bring lantern.tscn L1; place -0.95 1 -3.2; twin L2; place 0.95 1 3.2; twin L3; place -0.95 1 3.2; twin L4; place 0.95 1 -3.2; pick Bridge; ball Rock 0.8 moss.tres; place -2.2 -0.1 -5.4; twin Rock2; place 2.4 -0.2 5.8
+  pick Bridge; bring fern_02 Fern; place 1.6 -0.04 -4.6; twin F2; place -1.7 -0.04 4.8; pick Bridge; bring grass_medium Grass; place -1.5 -0.04 -4.3; twin Grass2; place 1.6 -0.04 4.4; save_as bridge.tscn
+  # More exact physics, or the hinges open by three centimetres when somebody walks on them
+  settings; setting "velocity steps"; spin 936 274 40; setting "position steps"; spin 936 274 10; setting "ticks per second"; spin 936 250 120; settings_done
+  # The robot walks over it, seen from the side
+  new_scene Swing; bring night.tscn; pick Swing; bring bridge.tscn; pick Swing; bring hero.tscn; place 0 0.02 4.6
+  pick Swing; add Camera3D Side; place 7 0.95 0; turn -3 90 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Swing; save_as swing.tscn; watch
+  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge
 }
