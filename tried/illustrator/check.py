@@ -16,6 +16,7 @@ import numpy as np
 import badge as plan
 import sketch
 
+PERIOD = 25, 25  # the size of a tile of the pattern, in millimetres
 OUT, MM = pathlib.Path.home() / "work/out", 24  # points of our pictures in a millimetre
 SVG = "{http://www.w3.org/2000/svg}"
 LINK = "{http://www.w3.org/1999/xlink}href"

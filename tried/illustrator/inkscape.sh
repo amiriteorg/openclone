@@ -120,3 +120,21 @@ poster() {
   box 205 0 297 420 0; click 1196 217; steady 5; ink $MINT; first; fit; copy 225 25 257; first; fit
   write "LOOSE SCREW?" $DARK 225 299 257; first; fit; write "COME IN. WE NEVER SLEEP." $PAPER 225 358 257; first; fit
 }
+
+pattern() { # the head from the badge and a cog, on a sheet of 200 by 200. Tiles of 25 begin outside the sheet, so that it's covered up to its edges
+  start; open_ "$OUT/badge.svg"; fit; click 14 145; frame 24 18 76 57.4; steady 5; key ctrl+c ctrl+w; sleep 2; steady 20
+  front "New document"; big; page 200 200; fit; key ctrl+v; steady 10; key ctrl+g; steady 5
+  click 424 31; sleep 1; click 435 382; sleep 1.5; click 762 507; sleep 1.5; click 990 507; till "^Gear"                              # Extensions, Render, Gear
+  number 988 377 10; number 980 491 26; click 1007 645; sleep 3; steady 20; click 917 645; gone "^Gear"                                # ten teeth, and a hole in the middle
+  place -37.25 -11.57 17 13.14; click 14 145; click 700 250; xdotool keydown shift; drag 530 480 640 580; xdotool keyup shift; steady 5  # the head goes to its tile, and then the cog can be reached
+  click 1196 217; steady 5; ink $MINT; click 1286 185; steady 5; click 1168 217; steady 5; click 1186 185; steady 5                    # a colour, and no line around it
+  click 14 145; key ctrl+shift+g; steady 5; key ctrl+minus; steady 5; place -19.75 4.12 7 6.763                                        # the hole is a circle of its own, so it's cut out
+  box -37.5 -12.5 25 25 0; click 1168 217; steady 5; key ctrl+a ctrl+g; steady 5                                                       # an invisible square says how large a tile is
+  click 59 31; sleep 1; click 86 284; sleep 1; click 536 309; till "Tiled Clones"
+  number 690 664 9; number 811 664 11; steady 5; shot tiles; click 1047 770; sleep 2; steady 30; click 1089 229; gone "Tiled Clones"
+  box 0 0 200 200 0; click 1196 217; steady 5; ink $PAPER; click 484 106; steady 10; key Escape
+  shot pattern; save pattern.svg
+  click 92 158; steady 5; key Delete; steady 5                                   # the first copy lies exactly on the original
+  click 400 240; steady 5; key shift+d; sleep 2; click 497 65; steady 10         # from any other copy to the original, and close to it
+  xdotool keydown ctrl; click 472 420; xdotool keyup ctrl; steady 5; ink $MINT; fit; shot pattern-changed; save pattern-changed.svg
+}
