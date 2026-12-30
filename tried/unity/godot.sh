@@ -65,12 +65,12 @@ add() { # add Node3D Hips: a new node below the one that is selected
 }
 three() { edit "$1" "$2"; say "$3"; key Tab; say "$4"; key Tab; say "$5"; key Return; still; } # three numbers next to each other
 row() { echo $((126 + 24 * $1)); }                                                   # where the first, second … line of the list of nodes is
-first_red() { # first_red 1184 190: how far down is the first red thing in this narrow strip of the screen?
-  local y end=$((SECONDS + 5)); while [ $SECONDS -lt $end ]; do
-    y=$(import -window root -crop "${3:-16}x600+$1+$2" +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > $4 + 45 && $3 > 100 { print $2; exit }'); [ -z "$y" ] || { echo $(($2 + y)); return; }; sleep 0.2
+reds() { # reds 1184 190 16: how far down are the red things in this narrow strip of the screen?
+  local all end=$((SECONDS + 5)); while [ $SECONDS -lt $end ]; do
+    all=$(import -window root -crop "$3x600+$1+$2" +repage -depth 8 txt:- | tr '(,):' '    ' | awk -v top="$2" '/^[0-9]/ && $3 > $4 + 45 && $3 > 100 { if ($2 > last + 4 || !last) print $2 + top; last = $2 }'); [ -z "$all" ] || { echo "$all"; return; }; sleep 0.2
   done
 }
-line_of() { echo $(($(first_red 1172 190 28) + 4)); }                                   # the first row with a red x. It depends on the kind of node
+line_of() { echo $(($(reds 1172 190 28 | tail -1) + 4)); }                          # the row with a red x. It depends on the kind of node, and a camera has a picture above it
 place() { only position; three 1220 "$(line_of)" "$@"; }                             # x, y and z in metres
 twin() { click 41 75; key ctrl+d; still; name "$1"; }                                         # copy the selected node
 find_node() { click 145 109; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }  # show only the nodes with this in their name
@@ -155,7 +155,7 @@ move_here() { # move_here 300 800 3: put the third of the animations at this poi
 node_for() { # node_for 1470 211 AnimationPlayer: this setting wants another node. Choose it from the list
   click "$1" "$2"; wait_for "Select a Node"; say "$3"; still; key Down Return; wait_for "Godot Engine"
 }
-script() { # script walker.gd: give the selected node a new script, and type into Godot's own editor what comes in. Then look whether it is right
+script() { # script walker.gd: give the selected node a new script, and type into Godot's own editor what comes in. Then look whether it is right. The scene has to be saved already
   local text line rest deep now=0; text=$(cat)
   click 238 109; wait_for "Attach Node Script"; key ctrl+a; say "res://$1"; key Return; wait_for "Godot Engine"; sleep 1
   click 900 500; key ctrl+a BackSpace
@@ -168,13 +168,13 @@ script() { # script walker.gd: give the selected node a new script, and type int
   key ctrl+s; still; sleep 0.5; click 678 39; still
   diff -Z <(cat -s "$G/$1" | sed '/^\s*$/d') <(sed '/^\s*$/d' <<< "$text") || { echo "$1 has a mistake."; exit 1; }
 }
-connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number instead
-  local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(first_red 1204 140 5) + 6)); wait_for "Connect a Signal"
+connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number or a word instead
+  local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(reds 1204 140 5 | head -1) + 6)); wait_for "Connect a Signal"
   eval "$(xdotool getactivewindow getwindowgeometry --shell)"; at_x=$X
   [ "$WIDTH" -gt 550 ] || { click $((at_x + 110)) 682; still; }                       # "Advanced"
   click $((at_x + 100)) 374; key ctrl+a; say "$2"; still; click $((at_x + 100)) 436; still; click $((at_x + 160)) 646; key ctrl+a; say "$3"; [ "$4" = 0 ] || spin $((at_x + 546)) 622 "$4"
-  if [ -n "${5:-}" ]; then
-    [ -e /tmp/number ] || { click $((at_x + 530)) 308; still; click $((at_x + 498)) 242; still; touch /tmp/number; } # a number with a point. The window remembers it
+  if [ -n "${5:-}" ]; then # float or String, in a long menu
+    click $((at_x + 530)) 308; still; case $5 in [0-9]*) click $((at_x + 498)) 242 ;; *) click $((at_x + 498)) 773 ;; esac; still
     click $((at_x + 671)) 308; still; twice $((at_x + 598)) 404; key ctrl+a; say "$5"; key Return; still
   fi
   click $((at_x + 482)) 724; wait_for "Godot Engine"; click 1210 75; still
@@ -303,7 +303,7 @@ steer() {
   # The robot that you play: everything from robot.tscn, and a camera on an arm that gets shorter when a wall is in its way
   click 678 39; still; key ctrl+shift+n; called "Open Base Scene" robot.tscn; still; pick Robot; name Hero; only layer; click 1195 556; click 1217 556; click 1239 556; still # not a wall for a camera, but something that a plate on the ground can notice
   add SpringArm3D Boom; only ""; put 1480 341 4; put 1480 372 0.1; only shape; new 1576 211 sphere; put 1480 273 0.2; place 0 1.5 0; turn -12 0 0; add Camera3D; only fov; put 1480 503 62
-  pick Boom; add OmniLight3D Glow; place 0.7 0.5 1.2; lit ffd2a0 0.6; only range; put 1480 238 4; pick Hero # a little light that always comes along
+  pick Boom; add OmniLight3D Glow; place 0.7 0.5 1.2; lit ffd2a0 0.6; only range; put 1480 238 4; pick Hero; save_as hero.tscn # a little light that always comes along
   script walker.gd <<'E'
 extends CharacterBody3D
 
@@ -321,7 +321,7 @@ func _physics_process(delta: float) -> void:
 	var real := get_real_velocity()
 	$AnimationTree.set("parameters/blend_position", Vector2(real.x, real.z).length())
 E
-  save_as hero.tscn
+  key ctrl+s; still
   maze
   new_scene Steer; bring night.tscn; pick Steer; bring maze.tscn; pick Steer; bring hero.tscn; place 0 0.02 7.6; save_as steer.tscn
   through; filmed steer
@@ -351,7 +351,60 @@ maze() { # an island with walls. They are solid blocks that stop a robot, and Go
   wall FrontL 5.5 2.6 0.4 -3.65 1.3 6.2; wall FrontR 5.5 2.6 0.4 3.65 1.3 6.2; wall BackL 5.5 2.6 0.4 -3.65 1.3 -6.2; wall BackR 5.5 2.6 0.4 3.65 1.3 -6.2
   wall MiddleL 2.2 2.6 6.8 -2.3 1.3 0; wall MiddleR 2.2 2.6 6.8 2.3 1.3 0
   pick Walls; block Top 2.6 0.8 1.6 4.7 0.4 0 planks.tres; wall Up 2.6 0.3 3.105 4.7 0.255 2.261; turn 14.93 0 0; wall Down 2.6 0.3 3.105 4.7 0.255 -2.261; turn -14.93 0 0
-  pick Maze; bring lantern.tscn L1; place -1.3 2.6 6.2; twin L2; place 1.3 2.6 6.2; twin L3; place 3.1 2.6 3.1; twin L4; place 5.6 0 5.6; twin L5; place 5.6 0 -5.6; twin L6; place -5.6 0 5.6; twin L7; place -5.6 0 -5.6; twin L8; place -3.1 2.6 -3.1; twin L9; place -1.8 0 8.4; twin L10; place 1.8 0 8.4
+  pick Maze; bring lantern.tscn L1; place -1.3 2.6 6.2; twin L2; place 1.3 2.6 6.2; twin L3; place 3.1 2.6 3.1; twin L4; place 5.6 0 5.6; twin L5; place 5.6 0 -5.6; twin L6; place -5.6 0 5.6; twin L7; place -5.6 0 -5.6; twin L8; place -3.1 2.6 -3.1; twin L9; place -1.8 0 8.4; twin L10; place 1.8 0 8.4; twin L11; place -5.7 0 -1.2
   pick Maze; bring fern_02 Fern; place 2.9 0 5.7; twin F2; place -3 0 5.8; twin F3; place -5.8 0 1; twin F4; place 5.7 0 -4.6; twin F5; place 2.6 0 9.6; twin F6; place -2.4 0 9.8
   save_as maze.tscn
+}
+
+chase() {
+  # The robot that follows you is the same one, with a coat of rust and red eyes
+  surface rust.tres rusty_metal_03 1; only metallic; put 1480 342 0.4; save_it
+  new_file StandardMaterial3D red.tres; only emission; tick 1559 316; only emission; colour 1487 342 ff2a12; put 1480 373 5; save_it
+  click 678 39; still; key ctrl+shift+n; called "Open Base Scene" robot.tscn; still; pick Robot; name Rusty; only layer; click 1195 556; click 1217 556; still
+  coat body 1 rust; coat head 2 rust; coat head-eye-_125 1 red; coat head-eye_125 1 red; coat body-lamp-2 1 red
+  pick Model; add OmniLight3D Glare; place 0 1.5 0.7; lit ff6a30 1; only range; put 1480 238 3
+  pick Rusty; add NavigationAgent3D Agent; pick Rusty; save_as rusty.tscn
+  script chaser.gd <<'E'
+extends CharacterBody3D
+
+@export var prey: Node3D
+
+func _physics_process(delta: float) -> void:
+	$Agent.target_position = prey.global_position
+	var way: Vector3 = $Agent.get_next_path_position() - global_position
+	var near := prey.global_position.distance_to(global_position) < 1.3
+	var goal := Vector3.ZERO if near else Vector3(way.x, 0, way.z).normalized() * 2.2
+	var pace := Vector3(velocity.x, 0, velocity.z).move_toward(goal, 5 * delta)
+	velocity = pace + Vector3(0, velocity.y - 9.8 * delta, 0)
+	move_and_slide()
+	if pace.length() > 0.1:
+		$Model.rotation.y = lerp_angle($Model.rotation.y, atan2(pace.x, pace.z), 10 * delta)
+	var real := get_real_velocity()
+	$AnimationTree.set("parameters/blend_position", Vector2(real.x, real.z).length())
+E
+  key ctrl+s; still
+  gate
+  # The first robot runs through the middle, and the gate closes behind it. Seen from above, and once more from behind the gate
+  new_scene Chase; bring night.tscn; pick Chase; bring maze.tscn; pick Chase; bring hero.tscn; place 0 0.02 6.8; pick Chase; bring rusty.tscn; place 0.2 0.02 10; only prey; node_for 1470 211 Hero
+  pick Chase; add Camera3D Above; place 0 17.5 6.5; turn -70 0 0; only fov; put 1480 503 45; only current; tick 1390 507; save_as chase.tscn
+  run_away 340; filmed chase
+  pick Chase; add Camera3D Eye; place 0.5 1.3 -3.4; turn 0 172 0; only fov; put 1480 503 40; pick Above; only current; click 1390 507; still; pick Eye; only current; tick 1390 507
+  run_away 150; filmed chase-eye
+}
+run_away() { play; printf '%s\n' "8 Up shift" "126" | drive; until_frame "$1"; }
+coat() { pick "$1" "$2"; only override; small_picture; load 1549 305 "$3.tres"; }     # another material for this part, only in this scene
+gate() { # A gate of iron bars waits below the ground. When you step on a plate behind it, it comes up, and Godot works out the ways again
+  open maze.tscn 851; pick Floor; add AnimatableBody3D Gate; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 2.4 2.6 0.2
+  pick Gate; cylinder B1 0.05 0.05 2.6 steel.tres; place -1.05 0 0; local n; for n in 2 3 4 5 6 7; do twin B$n; place "$(python3 -c "print(round(-1.4 + 0.35 * $n, 2))")" 0 0; done
+  pick Gate; box Beam 2.4 0.12 0.1 steel.tres; place 0 0.9 0; twin Beam2; place 0 -0.7 0
+  pick Floor; only navigation; new 1576 211 "" 62; still; click 414 145; sleep 3; still # "Bake NavigationMesh"
+  pick Maze; add Area3D Plate; only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; pick Plate; place 0 1 -1.6
+  pick Maze; add AnimationPlayer Close; new_move close 1.5 once; pick Gate; place 0 -1.6 0; key_position; when 0.6; place 0 1.3 0; key_position
+  call_at 0.7 Floor bake_navigation_mesh; when 0
+  pick Plate; connect body_entered Close play 1 close; key ctrl+s; still
+}
+key_position() { key_here $(($(line_of) - 29)); }                                    # from here on it stands there
+call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the animation, call that function of this node. It becomes the last track
+  click 304 745; still; click 394 896; wait_for "Pick a node"; say "$2"; still; key Down Return; wait_for "Godot Engine"
+  local x; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 8; still; click "$x" 859 3; still; click $((x + 40)) 874; wait_for "Select Method"; say "$3"; still; key Return; wait_for "Godot Engine"
 }
