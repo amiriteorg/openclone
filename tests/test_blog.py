@@ -28,6 +28,11 @@ class Blog(unittest.TestCase):
             with self.subTest(address=address), self.assertRaises(ValueError):
                 blog.block(f"[x]({address})")
 
+    def test_a_drawing_of_ours_is_saved_and_other_links_are_opened(self):
+        self.assertEqual(blog.block("[x](/blog/a/badge.svg)"), '<p><a href="/blog/a/badge.svg" download>x</a></p>')
+        for address in ("/blog/a/print.pdf", "https://a.example/b.svg", "/svg/"):
+            self.assertEqual(blog.block(f"[x]({address})"), f'<p><a href="{address}">x</a></p>')
+
     def test_markdown_it_does_not_know_is_an_error_and_not_a_strange_page(self):
         for text in ("# Too large", "### Too small", "> said", "1. one", "| a |", "* star", "```", "a `b`", "**open", "-x",
                      "![](/maya/walk-result-blender.webp)", f"![about]({FILM})\nand words", "see ![about](/x.webp)", "## A\nheading"):
