@@ -50,7 +50,7 @@ material() { # material steel c3c6ca 1 0.25: colour, metal, roughness
   only albedo; colour 1487 397 "$2"; only metallic; put 1480 342 "$3"; only roughness; put 1480 342 "$4"
 }
 name() { # give the selected node a name
-  local try; for try in 1 2 3 4; do key F2; marked 0 130 288 530 && { say "$1"; key Return; still; return; }; done
+  local try; for try in 1 2 3 4; do key F2; marked 0 130 288 530 && { say "$1"; key Return; still; return; }; click 41 75; still; done
   echo "Can't give the name $1."; exit 1
 }
 tick() { # turn a check box on, and look whether it is blue now. The first click of a new panel sometimes gets lost
@@ -188,11 +188,11 @@ func _physics_process(_delta: float) -> void:
 E
   key ctrl+s; still
 }
-connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number or a word instead
+connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number or a word instead. The node is on the second line of the list, or on LINE
   local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(reds 1204 140 5 | head -1) + 6)); wait_for "Connect a Signal"
   eval "$(xdotool getactivewindow getwindowgeometry --shell)"; at_x=$X
   [ "$WIDTH" -gt 550 ] || { click $((at_x + 110)) 682; still; }                       # "Advanced"
-  click $((at_x + 100)) 374; key ctrl+a; say "$2"; still; click $((at_x + 100)) 436; still; click $((at_x + 160)) 646; key ctrl+a; say "$3"; [ "$4" = 0 ] || spin $((at_x + 546)) 622 "$4"
+  click $((at_x + 100)) 374; key ctrl+a; say "$2"; still; click $((at_x + 100)) $((389 + 24 * ${LINE:-2})); still; click $((at_x + 160)) 646; key ctrl+a; say "$3"; [ "$4" = 0 ] || spin $((at_x + 546)) 622 "$4"
   if [ -n "${5:-}" ]; then # float or String, in a long menu
     click $((at_x + 530)) 308; still; case $5 in [0-9]*) click $((at_x + 498)) 242 ;; *) click $((at_x + 498)) 773 ;; esac; still
     click $((at_x + 671)) 308; still; twice $((at_x + 598)) 404; key ctrl+a; say "$5"; key Return; still
@@ -206,7 +206,11 @@ frames() { ls ~/work/out/film 2>/dev/null | grep -c png; }                      
 until_frame() { # until_frame 96: wait for this picture of the film, for at most fifteen minutes
   local end=$((SECONDS + 900)); while [ "$(frames)" -lt "$1" ]; do [ $SECONDS -lt $end ] || { echo "No picture $1."; exit 1; }; sleep 0.05; done
 }
-play() { mkdir -p ~/work/out/film; rm -f ~/work/out/film/*; key ctrl+s; still; key F6; }          # play the open scene. Movie Maker mode saves every picture of it
+play() { # play the open scene. Movie Maker mode saves every picture of it. A busy editor sometimes misses the key, so look whether the first picture comes
+  mkdir -p ~/work/out/film; rm -f ~/work/out/film/*; key ctrl+s; still
+  local try end; for try in 1 2 3; do key F6; end=$((SECONDS + 60)); while [ $SECONDS -lt $end ]; do [ "$(frames)" -eq 0 ] || return 0; sleep 0.05; done; done
+  echo "The scene doesn't start."; exit 1
+}
 filmed() { key F8; wait_for "Godot Engine"; mkdir -p ~/work/out/"$1"; rm -f ~/work/out/"$1"/*; mv ~/work/out/film/* ~/work/out/"$1"/; } # stop, and keep the film
 
 start() { # the project, its files, and the settings that all scenes share
@@ -480,9 +484,7 @@ particles() { # particles Flames flames.tres puff.tres 48 0.9: a new node that t
   only "process material"; give "$2" 1487 238; only override; load 1546 273 "$3"
 }
 tall() { only "pass 1"; click 1450 255; still; put 1480 487 "$1"; put 1480 520 "$2"; }  # each particle is a small flat picture. How wide and how high is it?
-fire() { # flames, smoke and sparks are three lots of small soft dots. The only picture in them is a white spot that Godot makes itself
-  new_file GradientTexture2D soft.tres; only gradient; click 1500 502; still; choose 1480 681 3; click 1175 596; still; tint 1546 581 ffffffff; click 1509 596; still; tint 1546 581 ffffff00
-  only fill; choose 1480 525 2; put 1480 555 0.5; put 1480 588 0.5; put 1480 652 0.5; save_it
+fire() { # flames, smoke and sparks are three lots of small soft dots. The only picture in them is the white spot
   dust puff.tres 2 4; dust haze.tres 1 4
   flow flames.tres "0 1 0" 8 1.2 2.2 "0 0.9 0" 0.25 0.6; from_ball 0.17; swirl 0.2; fade 0 ffb040d0 0.35 ff8420c0 1 d02a0000; only color; colour 1490 368 ffa858a8; swell 0 0.5 0.25 1 1 0.3; save_it
   flow smoke.tres "0 1 0" 12 0.5 0.9 "0.15 0.1 0" 0.7 1.3; from_ball 0.15; swirl 0.8; fade 0 48505c00 0.25 48505c50 1 39404c00; swell 0 0.3 1 1; save_it
@@ -556,4 +558,42 @@ Head 4.6 rotation 8 12 0
 Head 6 rotation 8 12 0
 E
   when 0; click 1139 707; play; until_frame 156; filmed weather
+}
+soft() { # a white spot with a soft edge. Godot makes it itself, out of a gradient
+  new_file GradientTexture2D soft.tres; only gradient; click 1500 502; still; choose 1480 681 3; click 1175 596; still; tint 1546 581 ffffffff; click 1509 596; still; tint 1546 581 ffffff00
+  only fill; choose 1480 525 2; put 1480 555 0.5; put 1480 588 0.5; put 1480 652 0.5; save_it
+}
+dome() { add CSGSphere3D "$1"; only ""; load 1536 340 grass.tres; put 1480 215 "$2"; put 1480 246 64; put 1480 277 32; place "$3" "$4" "$5"; } # dome Hill1 6 -4.5 -4.8 -1: a ball, sunk so deep that only its top looks out
+land() {
+  # Is there a tool for it? Godot looks for three words among everything that it can make
+  local word; new_scene Land; click 41 75; key ctrl+a; wait_for "Create New Node"; for word in landscape heightmap terrain; do key ctrl+a; say $word; still 2; done; shot land-search; key Escape; still
+  # There is none. So the hills are balls that are sunk into the ground, and the path is a row of brown spots
+  soft; pick Land; add CSGCombiner3D Ground; only collision; tick 1393 215; only layers; click 1210 319; still; disk Island 11 0.8 0 -0.4 0 grass.tres
+  pick Ground; dome Hill1 6 -4.5 -4.8 -1; pick Ground; dome Hill2 7 4.8 -6 1.5; pick Ground; dome Hill3 9 1.2 -7.4 -5.5
+  pick Land # paint on the ground alone (its second layer), and not on the robot
+  add Decal Path1; only albedo; load 1549 238 soft.tres; only modulate; colour 1487 238 b08a5cff; only "cull mask"; click 1196 273; still; only size; three 1220 244 2.4 6 2.4; place 0.5 0.5 8.8
+  local x z n=1; while read -r x z; do n=$((n + 1)); twin Path$n; place "$x" 0.5 "$z"; done <<'E'
+0.7 7.8
+0.9 6.8
+0.9 5.8
+0.7 4.8
+0.4 3.8
+0.1 2.8
+0 1.8
+0 0.8
+0.2 -0.2
+0.5 -1.2
+0.7 -2.2
+0.7 -3.2
+0.6 -4.2
+0.5 -5.2
+E
+  pick Land; bring lantern.tscn L1; place 1.4 0 6.4; twin L2; place -1.9 0 2.6; twin L3; place -3.4 0.2 -4.6
+  pick Land; ball Rock 0.7 moss.tres; place 2.4 0 4.2; twin Rock2; place -6.8 0.1 3.4
+  pick Land; bring fern_02 Fern; place -2.8 0 4.6; twin F2; place 3.4 0 5.6; twin F3; place -4.4 1.18 -0.6; twin F4; place 4.6 0.98 1; twin F5; place 2.9 0.9 -3; twin F6; place -5.4 0 4.4
+  pick Land; bring grass_medium Grass; place -1.8 0 5.6; twin G2; place 1.7 0 2.4; twin G3; place -3.6 1 0.6; twin G4; place 1 1.3 -3.6; twin G5; place 3.6 0.8 2.6; save_as land.tscn
+  # The robot runs up the highest hill
+  new_scene Hills; bring night.tscn; turn 0 70 0; pick Hills; bring land.tscn; pick Hills; bring hero.tscn; place 0.6 0.02 6
+  pick Hills; add Camera3D Eye; place -3.6 2.6 10.4; turn -12 -19 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Hills; save_as hills.tscn; watch
+  play; printf '%s\n' "10 Up shift" "125" | drive; until_frame 170; filmed land
 }
