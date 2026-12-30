@@ -156,7 +156,7 @@ by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the anima
   done
 }
 fill() { edit "$1" "$2"; xdotool type --delay 20 -- "$3"; xdotool key Return; sleep 0.25; }
-move_here() { # move_here 300 800 3: put the third of the animations at this point of a graph. The menu for it opens there
+move_here() { # move_here 300 800 3: put the third of the animations at this point of a graph. The menu for it opens there, sometimes only with the right mouse button: 3
   click "$1" "$2" "${4:-1}"; still; click $(($1 + 60)) $(($2 + 18)); still; click $(($1 + 240)) $(($2 + 20 + 23 * ($3 - 1))); still
 }
 node_for() { # node_for 1470 211 AnimationPlayer: this setting wants another node. Choose it from the list
@@ -429,9 +429,9 @@ gate() { # A gate of iron bars waits below the ground. When you step on a plate 
   pick Plate; connect body_entered Close play 1 close; key ctrl+s; still
 }
 key_position() { key_here $(($(line_of) - 29)); }                                    # from here on it stands there
-call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the animation, call that function of this node. It becomes the last track
+call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the animation, call that function of this node. It becomes the last track, the second one or ROW
   click 304 745; still; click 394 896; wait_for "Pick a node"; say "$2"; still; key Down Return; wait_for "Godot Engine"
-  local x; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 8; still; click "$x" 859 3; still; click $((x + 40)) 874; wait_for "Select Method"; say "$3"; still; key Return; wait_for "Godot Engine"
+  local x; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 8; still; click "$x" "${ROW:-859}" 3; still; click $((x + 40)) $((${ROW:-859} + 15)); wait_for "Select Method"; say "$3"; still; key Return; wait_for "Godot Engine"
 }
 
 tint() { # like colour, for a window that doesn't start in the field with the colour's code. Its place depends on the room that there is
@@ -623,4 +623,71 @@ E
   new_scene Hills; bring night.tscn; turn 0 70 0; pick Hills; bring land.tscn; pick Hills; bring hero.tscn; place 0.6 0.02 6
   pick Hills; add Camera3D Eye; place -3.6 2.6 10.4; turn -12 -19 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Hills; save_as hills.tscn; watch
   play; printf '%s\n' "10 Up shift" "125" | drive; until_frame 170; filmed land
+}
+brass() { new_file StandardMaterial3D brass.tres; only albedo; colour 1487 397 e8b04a; only metallic; put 1480 342 0.7; only roughness; put 1480 342 0.35; only emission; tick 1559 316; only emission; colour 1487 342 ff9a20; put 1480 373 0.35; save_it; }
+cog() { # a cog that turns in the air. It is a zone that notices one robot only, the one that you play
+  brass
+  key ctrl+n; still; click 153 288; wait_for "Create New Node"; say Area3D; still; key Return; wait_for "Godot Engine"; name Cog
+  only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; only shape; new 1576 211 sphere; put 1480 273 0.5; place 0 0.7 0
+  pick Cog; add Node3D Turn; place 0 0.7 0; add CSGCombiner3D Wheel; turn 90 0 0; disk Plate 0.21 0.09 0 0 0 brass.tres
+  local n; for n in 0 1 2 3; do pick Wheel; block Teeth$n 0.6 0.085 0.12 0 0 0 brass.tres; turn 0 $((45 * n)) 0; done
+  pick Wheel; disk Hole 0.09 0.2 0 0 0 brass.tres; only operation; choose 1487 286 3
+  pick Cog; add OmniLight3D Shine; place 0 0.7 0.5; lit ffb050 0.6; only range; put 1480 238 2; pick Cog; add AnimationPlayer; new_move turn 4; click 962 707; still; pick Turn; only rotation
+  key_here 238; when 4; three 1220 267 0 360 0; key_here 238; when 0; save_as cog.tscn
+  pick Cog; LINE=1 connect body_entered Cog queue_free 1; key ctrl+s; still # who touches it, takes it
+}
+house() { # the robot's home. Its door is shut
+  new_file StandardMaterial3D pane.tres; only emission; tick 1559 316; only emission; colour 1487 342 ffb45a; put 1480 373 1.6; save_it
+  new_scene House; add CSGCombiner3D Walls; only collision; tick 1393 215; block Floor 3.4 0.2 2.8 0 -0.07 0 planks.tres
+  pick Walls; block FrontL 1 2.5 0.2 -1.1 1.25 1.2 brick.tres; wall FrontR 1 2.5 0.2 1.1 1.25 1.2; wall Over 1.2 0.4 0.2 0 2.3 1.2; wall Left 0.2 2.5 2.2 -1.5 1.25 0; wall Right 0.2 2.5 2.2 1.5 1.25 0; wall Back 3.2 2.5 0.2 0 1.25 -1.2; wall Chimney 0.45 1.6 0.45 -0.95 3.5 -0.4
+  pick Walls; block Roof1 2.42 0.12 3.2 -0.97 3.1 0 bark.tres; turn 0 0 38; twin Roof2; place 0.97 3.1 0; turn 0 0 -38
+  pick House; add MeshInstance3D Gable; shape prism; three 1213 523 3.2 1.25 0.18; load 1538 678 brick.tres; place 0 3.125 1.2; twin Gable2; place 0 3.125 -1.2
+  pick House; box Pane 0.5 0.6 0.22 pane.tres; place -1.1 1.45 1.2; twin Pane2; place 1.1 1.45 1.2
+  pick House; box Bar 0.05 0.6 0.26 planks.tres; place -1.1 1.45 1.2; twin Bar2; place 1.1 1.45 1.2; pick House; box Beam 0.6 0.05 0.26 planks.tres; place -1.1 1.45 1.2; twin Beam2; place 1.1 1.45 1.2
+  pick House; box Table 0.5 0.6 0.5 planks.tres; place 0.9 0.3 -0.7; pick House; bring lantern.tscn; place 0.9 0.6 -0.7
+  pick House; add OmniLight3D Warm; place 0 1.9 -0.2; lit ffb060 5; only range; put 1480 238 8; only shadow; tick 1558 303
+  # The door turns around its left side
+  pick House; add AnimatableBody3D Door; box Wood 1.2 2.07 0.08 planks.tres; place 0.6 1.04 0; pick Door; ball Knob 0.05 brass.tres; place 1.08 1 0.08
+  pick Door; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 1.2 2.07 0.08; place 0.6 1.04 0; pick Door; place -0.6 0.03 1.2
+  pick House; add AnimationPlayer Open; new_move open 1.2 once; pick Door; only rotation; key_position; when 1.2; turn 0 100 0; key_position; when 0
+  score; save_as house.tscn; pick Score; still 2; shot rules
+}
+score() { # the rules of the game, without code. A number on the screen, and four short animations that change it. The last one opens the door
+  pick House; add CanvasLayer Screen; add Label Number; only "font size"; tick 1211 382; put 1440 382 64; only position; put 1427 295 48; put 1427 327 32
+  pick House; add AnimationPlayer Count; only process; choose 1487 273 3 # it only goes on when it is pushed
+  local text name; while read -r text name; do
+    pick Count; new_move "$name" 1 once; pick Number; only text; click 1300 290; key ctrl+a; say "$text of 3 cogs"; still; at 1560 215; at 1564 215; xdotool keydown shift; xdotool click 1; xdotool keyup shift; still
+  done <<'E'
+0 no cogs
+1 one cog
+2 two cogs
+3 door opens
+E
+  pick Count; call_at 0 Open play; click 479 859; still; only ""; click 1200 307; still; click 1195 331; still; click 1500 387; key ctrl+a; say open; key Return; still
+  # Four boxes, one for each animation, and an arrow from each to the next
+  pick House; add AnimationTree Score; only "tree root"; new 1576 211 "" 155; only "anim player"; node_for 1470 211 Count; only process; choose 1487 273 3
+  move_here 620 760 3 3; move_here 770 760 4 3; move_here 920 760 5 3; move_here 1070 760 2 3
+  click 369 671; still; choose 565 671 3; drag 510 797 620 760; drag 620 760 770 760; drag 770 760 920 760; drag 920 760 1070 760; still; click 312 671; still
+  pick House; connect ready Score advance 0 1.0 # at the start, into the first box
+}
+rules() {
+  cog; house
+  # The robot's garden. Three cogs lie on the way to the house
+  new_scene Rules; bring night.tscn; pick Rules; add CSGCombiner3D Ground; only collision; tick 1393 215; disk Island 8 0.8 0 -0.4 0 grass.tres; pick Ground; block Porch 1.6 0.1 1.2 0 -0.02 -1.7 planks.tres
+  pick Rules; bring house.tscn; place 0 0 -3.6; pick Rules; bring cog.tscn Cog1; place -2.95 0 2.4; twin Cog2; place -0.4 0 1.6; twin Cog3; place 0.8 0 0.1
+  pick Rules; bring lantern.tscn L1; place -1.3 0 -1.6; twin L2; place 2.6 0 1.6; twin L3; place -4 0 3
+  pick Rules; bring fern_02 Fern; place 1.9 0 -1.9; twin F2; place -2.4 0 -2; twin F3; place 3 0 0.6; pick Rules; bring grass_medium Grass; place -1.6 0 0.2; twin G2; place 1.8 0 2.6; twin G3; place -4 0 0.6
+  pick Rules; bring hero.tscn; place -3 0.02 4.6; pick Rules; add Camera3D Eye; place 3.5 3 9.5; turn -10 30 0; only fov; put 1480 503 42; only current; tick 1390 507; save_as rules.tscn
+  # When a cog is touched, and once more when it is gone, it pushes the boxes on by one second
+  editable House; local n; for n in 1 2 3; do pick Cog$n; LINE=3 connect body_entered Score advance 1 1.0; LINE=3 connect tree_exiting Score advance 0 1.0; done; pick Rules; watch
+  play; drive <<'E'
+8 Up shift
+30 Up Right shift
+52 Up shift
+74 Up Left shift
+96
+124 Up
+170
+E
+  until_frame 190; filmed rules
 }
