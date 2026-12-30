@@ -10,7 +10,7 @@ gone() { # wait until it is closed
   local i; for i in $(seq "${2:-60}"); do windows | grep -q "$1" || { sleep 0.5; steady 20; return; }; sleep 1; done
   echo "The window \"$1\" didn't close."; exit 1
 }
-number() { click "$1" "$2"; key ctrl+a; say "$3"; key Tab; }  # type into a number field
+number() { click "$1" "$2"; key ctrl+a; say "$3"; key Tab; }  # type into a number field. The keyboard stays in the fields after this, so single keys such as 5 or Home would end up there
 place() { number 573 106 "$1"; number 712 106 "$2"; number 857 106 "$3"; number 1041 106 "$4"; sleep 0.5; }  # left, top, width and height of what is selected
 page() { key ctrl+shift+d; till "Document Properties"; number 650 350 "$1"; number 650 388 "$2"; steady 10; click 1072 187; gone "Document Properties"; }  # its size
 
@@ -19,7 +19,8 @@ start() { # an Inkscape that has never been used, with an empty page of 100 by 1
   app ~/Inkscape/AppRun; sleep 3; steady 60
   click 1099 801; steady 20; click 812 413; steady 10; click 471 801; click 1063 801; till "New document" 60; big; steady 20
   page 100 100
-  key ctrl+shift+p; till "Preferences"; click 578 301; steady 5; click 1248 144; gone "Preferences"  # measure shapes, not the thickness of their lines
+  key ctrl+shift+p; till "Preferences"; click 578 301; steady 5   # measure shapes, not the thickness of their lines
+  click 414 649; steady 5; click 566 513; steady 5; click 1248 144; gone "Preferences"          # and always measure from the first page
   key 5; steady 10
 }
 bring() { key ctrl+i; till "Select file"; say "$1"; sleep 0.5; key Return; sleep 2; steady 20; click 943 610; sleep 2; steady 20; }  # a picture, put into the file
@@ -88,4 +89,28 @@ words() { # words TEXT RADIUS [lower]: words on a circle. A circle begins at the
   click 893 106; steady 5; click 1465 106; sleep 1; number 1105 160 4.5; key Escape; steady 5  # in the middle, and some air between the letters
   click 14 145; key 5; steady 10; add 50,50; click 303 31; sleep 1; click 349 132; steady 20
   key Escape; click $(mm 50 50); steady 5; click 1168 217; steady 10; key Escape  # the circle itself needn't be seen
+}
+
+open_() { key ctrl+o; till "Select file"; say "$1"; sleep 0.5; key Return; sleep 2; gone "Select file"; big; steady 30; }
+sheet() { click 22 106; steady 10; click 150 106; key ctrl+a; say "$1"; key Return; steady 10; number 668 106 "$2"; steady 5; }  # one more page in the file: size and name
+write() { # write TEXT COLOUR LEFT TOP WIDTH: a line of big letters, as wide as asked for
+  click 14 502; click 980 700; say "$1"; key ctrl+a
+  click 150 106; key ctrl+a; say "Bebas Neue"; key Return; steady 10; click 424 106; sleep 1; steady 5; click 316 229; steady 10; key Escape
+  click 14 145; steady 5; click 1196 217; steady 5; ink "$2"
+  click 959 106; number 857 106 "$5"; click 959 106; number 573 106 "$3"; number 712 106 "$4"; click 361 106; steady 5  # with the lock closed the height follows
+}
+copy() { click $(mm 50 45); steady 5; key alt+d; steady 5; place "$1" "$2" "$3" "$3"; click 361 106; steady 5; }      # a linked copy of the badge on top: left, top, size
+fit() { click 579 65; steady 10; }                                         # show the whole page
+first() { click 1138 982; steady 5; click 1138 982; steady 5; }            # two pages back, to the badge
+sizes() { # a card and a poster as extra pages of the same file. They stand to the right of the badge, 10 mm apart
+  start; open_ "$OUT/badge.svg"; fit; key ctrl+a; key ctrl+g; steady 5
+  click 14 863; steady 10; sheet 85x55mm card; sheet 297x420mm poster
+  first; number 668 106 badge; click 14 145; fit
+  box 110 0 85 55 0; click 1196 217; steady 5; ink $DARK; first; fit; copy 114 7 41; first; fit
+  write "TIN ROBOT" $PAPER 160 17 30; first; fit; write "REPAIR" $PAPER 160 28 30; first; fit
+  poster
+}
+poster() {
+  box 205 0 297 420 0; click 1196 217; steady 5; ink $MINT; first; fit; copy 225 25 257; first; fit
+  write "LOOSE SCREW?" $DARK 225 299 257; first; fit; write "COME IN. WE NEVER SLEEP." $PAPER 225 358 257; first; fit
 }
