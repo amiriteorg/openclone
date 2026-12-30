@@ -1,6 +1,7 @@
 """Runs in the VM. Measures what the programs saved in ~/work/out, with other software than the programs themselves.
 
     python3 /opt/check.py trace | badge | lettering | pattern | sizes | print
+    python3 /opt/check.py pictures    draws the pictures of the article from the same files. pictures.sh does the rest
 """
 
 import math
@@ -222,6 +223,72 @@ def print_():
     plates("print")
     print("plates, saved with the settings as they were:")
     plates("print-web")
+
+
+# --- The pictures of the article ---
+
+def points(path, place):
+    """Every point that a person would have to move by hand to change this path, in millimetres."""
+    x = y = left = top = 0
+    for letter, numbers in re.findall(r"([mlhvcaz])([^a-df-z]*)", path, re.I):
+        n = [float(v) for v in re.findall(r"-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?", numbers)]
+        kind, far = letter.lower(), letter.islower()
+        if kind == "z":
+            x, y = left, top
+        step = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "a": 7}.get(kind, 1)
+        for at in range(0, len(n), step):
+            to = n[at:at + step]
+            if kind == "h":
+                x = to[0] + x * far
+            elif kind == "v":
+                y = to[0] + y * far
+            else:
+                x, y = to[-2] + x * far, to[-1] + y * far
+            if kind == "m" and at == 0:
+                left, top = x, y
+            yield (place @ [x, y, 1])[:2]
+
+
+def corners(part, place):
+    """The points of a shape, as Inkscape shows them after Path, Object to Path."""
+    if part.tag == SVG + "path":
+        yield from points(part.get("d"), place)
+    elif part.tag == SVG + "circle" and "fill:none" not in part.get("style"):
+        x, y, r = (number(part, name) for name in ("cx", "cy", "r"))
+        yield from ((place @ [*p, 1])[:2] for p in ((x + r, y), (x, y + r), (x - r, y), (x, y - r)))
+    elif part.tag == SVG + "rect":
+        x, y, w, h, r = (number(part, name) for name in ("x", "y", "width", "height", "rx"))
+        ends = [(x + a * w + (r if a == 0 else -r) * (not up), y + b * h + (r if b == 0 else -r) * up) for a in (0, 1) for b in (0, 1) for up in (0, 1)]
+        yield from ((place @ [*p, 1])[:2] for p in dict.fromkeys(ends))
+
+
+def pictures():
+    """Larger than the page shows them, as PNG."""
+    folder = OUT / "pictures"
+    folder.mkdir(exist_ok=True)
+
+    def save(name, image):
+        cv2.imwrite(str(folder / f"{name}.png"), np.clip(image, 0, 255).astype(np.uint8)[..., ::-1])
+
+    save("trace", picture("trace.svg"))
+    save("pattern-before", picture("pattern.svg")[::3, ::3])
+    save("pattern-after", picture("pattern-changed.svg")[::3, ::3])
+    left, top, right, bottom, big = 26, 19, 74, 59, 2  # the head
+    for name in ("trace", "badge"):
+        seen = picture(f"{name}.svg")
+        seen = cv2.resize(seen, None, fx=big, fy=big, interpolation=cv2.INTER_CUBIC) * .35 + 255 * .65  # pale, so that the points stand out
+        seen = np.ascontiguousarray(seen.astype(np.uint8))
+        found = [spot for part, place in shapes(f"{name}.svg") for spot in corners(part, place)]
+        found = [spot for spot in found if left < spot[0] < right and top < spot[1] < bottom]
+        for x, y in found:
+            cv2.circle(seen, (round(x * MM * big), round(y * MM * big)), 9, colour(plan.INKS["dark"]).tolist(), -1, cv2.LINE_AA)
+        save(f"points-{name}", seen[top * MM * big:bottom * MM * big, left * MM * big:right * MM * big])
+        print(f"{name}: {len(found)} points in the picture of the head")
+    paper, inks = colour(plan.PAPER) / 255, {"Dark green": "dark", "Mint": "mint", "Red": "red"}
+    ink = {name: 1 - cv2.imread(str(OUT / f"plates-print/plate({plate}).tif"), cv2.IMREAD_GRAYSCALE)[..., None] / 255 for plate, name in inks.items()}
+    layers = [1 - on * (1 - colour(plan.INKS[name]) / 255 / paper) for name, on in ink.items()]
+    for name, layer in zip([*inks.values(), "all"], [*layers, layers[0] * layers[1] * layers[2]]):
+        save(f"plate-{name}", 255 * paper * layer)
 
 
 if __name__ == "__main__":
