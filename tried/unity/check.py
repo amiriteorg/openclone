@@ -57,16 +57,17 @@ def scene(name):
 
 def log(name):
     """What watch.gd wrote: for each thing its steps, its three directions, and where it is."""
-    rows = collections.defaultdict(list)
+    rows = collections.defaultdict(dict)
     for line in (OUT / f"{name}.txt").read_text().splitlines():
         step, thing, rest = line.split(" ", 2)
         numbers = re.findall(r"-?\d[\d.]*(?:e-?\d+)?", rest)
-        if len(numbers) == 12:  # the last line can be cut off
-            rows[thing].append([int(step), *map(float, numbers)])
+        if len(numbers) == 12:
+            rows[thing][int(step)] = [float(number) for number in numbers]
+    steps = sorted(set.intersection(*map(set, rows.values())))  # the last step can be cut off in the middle
     found = {}
     for thing, lines in rows.items():
-        lines = numpy.array(lines)
-        found[thing] = lines[:, 0].astype(int), lines[:, 1:10].reshape(-1, 3, 3), lines[:, 10:]
+        lines = numpy.array([lines[step] for step in steps])
+        found[thing] = numpy.array(steps), lines[:, :9].reshape(-1, 3, 3), lines[:, 9:]
     return found
 
 
@@ -147,19 +148,22 @@ def robot():
 def moves():
     rows = log("Moves")
     last = 24
-    steps = rows["Road"][0]
+    steps, _, road = rows["Track/Road"]
+    turn = scene("moves")["Track"]["at"][:3, :3]
     # The animations go on once per picture, the physics more often. So take the last step before each new picture
-    new = numpy.flatnonzero(numpy.abs(numpy.diff(rows["Road"][2][:, 0])) + turned(*(rows["Track/Robot/Model/Hips/Torso/Arm_L"][1][part] for part in (slice(1, None), slice(None, -1)))) > 1e-6)
+    arm = rows["Track/Robot/Model/Hips/Torso/Arm_L"][1]
+    new = numpy.flatnonzero((numpy.diff(road, axis=0) != 0).any(1) | (numpy.diff(arm, axis=0) != 0).any((1, 2)))
+    again = numpy.flatnonzero(numpy.diff((road @ turn)[new, 0]) > 1)  # after eight metres the film starts again
+    new = new[: again[0] + 1] if len(again) else new
     print(f"{len(steps)} steps, {len(new)} pictures in which something moves")
-    way = rows["Road"][2][new, 0]
+    way = (road @ turn)[new, 0]
     pace = -numpy.diff(way) * last
     print(f"speed: from {pace.min():.2f} to {pace.max():.2f} metres a second")
     worst = 0
-    turn = scene("moves")["Track"]["at"][:3, :3]
     for side in "LR":
         foot = rows[f"Track/Robot/Model/Foot_{side}"][2][new]
         down = foot[:, 1] < 0.2 + 0.004
-        on = foot @ turn - numpy.outer(way, turn.T @ [1, 0, 0])  # as the road sees it
+        on = foot @ turn - numpy.outer(way, [1, 0, 0])  # as the road sees it
         start = None
         for number in range(len(new)):
             if down[number] and start is None:

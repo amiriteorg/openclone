@@ -288,7 +288,7 @@ portrait() { # a small island in the night. All of it stands on a turntable, so 
   pick Portrait; add Camera3D; place -0.9 1.25 4.2; turn 0 -14 0; only fov; put 1480 503 42; save_as portrait.tscn
   pick Portrait; add AnimationPlayer; new_move round 4; click 962 707; still; pick Turntable; only rotation # it starts by itself
   key_here 238; when 4; three 1220 267 0 360 0; key_here 238; when 0
-  play; until_frame 97; filmed robot; measure robot
+  play; until_frame 97; filmed robot; measure robot; seen portrait Camera3D mint.tres; shot robot
 }
 
 steps() { # stand, walk and run. gait.py has the numbers, and by_hand types them: more than two hundred, at up to nine moments of each
@@ -305,7 +305,7 @@ moves() {
   # The soft changes: a line from 0 to 2.4 metres a second, with standing, walking and running on it. In between, Godot mixes the two next to each other
   add AnimationTree; only "tree root"; new 1576 211 "" 109; only "anim player"; node_for 1470 211 AnimationPlayer
   spin 326 903 0; spin 1095 903 2.4; click 337 720; move_here 300 800 3; move_here 723 800 4; move_here 1147 800 2
-  click 594 720; still; click 640 803; still; key ctrl+s; still # all three keep in step
+  click 594 720; still; click 640 803; still; key ctrl+s; still; only ""; shot moves # all three keep in step
   # A road that repeats every four metres, and moves away below the robot. So the camera can stay where it is
   new_scene Stretch; box Meadow 4 0.3 9 grass.tres; place 0 -0.18 0
   pick Stretch; box Path 4 0.3 1.7 planks.tres; place 0 -0.15 0; pick Stretch; box Crate 0.5 0.45 0.5 planks.tres; place -1 0.2 -1.5; turn 0 25 0
@@ -324,6 +324,10 @@ moves() {
 }
 
 wall() { twin "$1"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # wall Left 0.4 2.6 12.8 -6.2 1.3 0: another block with its own size and place
+seen() { # seen room Camera3D Light: a picture of the whole program, for the page. In the middle is what this camera sees, and to the right is this node or file
+  open "$1.tscn" 851; click 339 975; still; pick "$2"; tick 312 194; at 900 975
+  case ${3:-} in "") ;; *.tres) open "$3" ;; *) pick "$3" ;; esac; only ""; at 900 975; still 6
+}
 drive() { # lines of "36 Up Right": from this picture of the film on, these keys are held down. FROM is the picture to count from
   local frame keys k held=""; while read -r frame keys; do
     until_frame $((frame + ${FROM:-0})); for k in $held; do [[ " $keys " = *" $k "* ]] || xdotool keyup "$k"; done; for k in $keys; do [[ " $held " = *" $k "* ]] || xdotool keydown "$k"; done; held=$keys
@@ -351,7 +355,7 @@ func _physics_process(delta: float) -> void:
 	var real := get_real_velocity()
 	$AnimationTree.set("parameters/blend_position", Vector2(real.x, real.z).length())
 E
-  key ctrl+s; still
+  key ctrl+s; still; click 762 39; still; shot steer; click 678 39; still
   maze
   new_scene Steer; bring night.tscn; pick Steer; bring maze.tscn; pick Steer; bring hero.tscn; place 0 0.02 7.6; save_as steer.tscn
   pick Steer; watch
@@ -417,7 +421,7 @@ E
   pick Chase; add Camera3D Above; place 0 17.5 6.5; turn -70 0 0; only fov; put 1480 503 45; only current; tick 1390 507; save_as chase.tscn; pick Chase; watch
   run_away 340; filmed chase; measure chase
   pick Chase; add Camera3D Eye; place 0.5 1.3 -3.4; turn 0 172 0; only fov; put 1480 503 40; pick Above; only current; click 1390 507; still; pick Eye; only current; tick 1390 507
-  run_away 150; filmed chase-eye
+  run_away 150; filmed chase-eye; seen chase Above Rusty; shot chase
 }
 run_away() { play; printf '%s\n' "8 Up shift" "126" | drive; until_frame "$1"; }
 coat() { pick "$1" "$2"; only override; small_picture; load 1549 305 "$3.tres"; }     # another material for this part, only in this scene
@@ -477,7 +481,7 @@ bridge() {
   # The robot walks over it, seen from the side
   new_scene Swing; bring night.tscn; pick Swing; bring bridge.tscn; pick Swing; bring hero.tscn; place 0 0.02 4.6
   pick Swing; add Camera3D Side; place 7 0.95 0; turn -3 90 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Swing; save_as swing.tscn; watch
-  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge; measure bridge
+  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge; measure bridge; seen swing Side; shot bridge
 }
 flow() { # flow sparks.tres "0 1 0" 25 1.5 3 "0 0.5 0" 0.02 0.04: a new way to fly. Where to, how many degrees to each side, how fast at the least and at the most, what pulls at it, and how big
   new_file ParticleProcessMaterial "$1"; only direction; three 1221 289 $2; only spread; put 1480 261 "$3"; only initial; put 1433 368 "$5"; put 1235 368 "$4"
@@ -564,7 +568,7 @@ Head 3.8 rotation -22 -8 -4
 Head 4.6 rotation 8 12 0
 Head 6 rotation 8 12 0
 E
-  when 0; click 1139 707; play; until_frame 156; filmed weather; measure weather
+  when 0; click 1139 707; play; until_frame 156; filmed weather; measure weather; seen weather Camera3D; shot weather
 }
 slab() { # slab Floor 4.4 0.2 5.4 0 -0.1 0 planks.tres: a block that light can be stored on. For that, each side of it needs its own place in a picture ("UV2")
   add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; tick 1391 799; load 1538 645 "$8"; place "$5" "$6" "$7"
@@ -591,7 +595,7 @@ light() {
   # Work the light out. Godot does it without a graphics card, too
   pick Room; add LightmapGI Light; only quality; choose 1487 237 3; only "texel scale"; put 1480 237 4; only bounce; spin 1480 237 5; only environment; choose 1487 237 4; colour 1487 269 b8d4ff; put 1480 300 6
   click 352 145; wait_for "Select lightmap bake file"; key Return; made ~/three-cogs/room.lmbake; wait_for "Godot Engine"; still 5; key ctrl+s; still 3
-  play; until_frame 40; filmed light; measure light
+  play; until_frame 40; filmed light; measure light; seen room Camera3D Light; shot light
 }
 soft() { # a white spot with a soft edge. Godot makes it itself, out of a gradient
   new_file GradientTexture2D soft.tres; only gradient; click 1500 502; still; choose 1480 681 3; click 1175 596; still; tint 1546 581 ffffffff; click 1509 596; still; tint 1546 581 ffffff00
@@ -749,7 +753,7 @@ world() { # everything from the other jobs, one island after the other
   # What happens when you fall, when you are caught, and when you step on the plate
   pick Game; add AnimationPlayer Wake; new_move fell 0.5 once; pick Hero; place 0 0.1 6; key_position
   pick Wake; new_move caught 0.5 once; pick Hero; place -1.6 0.1 -33; key_position; pick Rusty; place -4.7 0.02 -46; key_position; only process; key_here 413; call_at 0 Caught play
-  pick Wake; new_move wake 0.5 once; pick Rusty; only process; choose 1484 413 1; key_here 413; p; key ctrl+s; still
+  pick Wake; new_move wake 0.5 once; pick Rusty; only process; choose 1484 413 1; key_here 413; key ctrl+s; still
   pick Below; connect body_entered Wake play 1 fell; pick Touch; connect body_entered Wake play 1 caught; pick Inside; connect body_entered Next go 1
   editable Maze; pick Plate; connect body_entered Wake play 1 wake; editable House
   local n; for n in 1 2 3; do pick Cog$n; LINE=3 connect body_entered Score advance 1 1.0; LINE=3 connect tree_exiting Score advance 0 1.0; done; key ctrl+s; still
