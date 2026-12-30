@@ -4,7 +4,7 @@ An article is a Markdown file named after its address. It starts with its title,
 two lines of +++. This knows only the Markdown that the articles use: paragraphs, ## headings, lists, links, bold, and
 pictures on lines of their own, which stand next to each other when their lines do. Anything else ends with an error.
 Two pictures that end in -before and -after become one with a line to drag. A film is an .mp4, with a picture (.webp) and
-its captions (.vtt) of the same name next to it.
+its captions (.vtt) of the same name next to it. card.png is what a link to the article shows on other sites.
 
 An article with [[steps]] is about one paid tool and is named after it. The steps are what people do with that tool, each
 with the open projects that do it and the page where their makers say so. "tried" says what came out when we did that step
@@ -26,6 +26,7 @@ LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 STEPS = "[steps]"  # where the steps stand in the text
 FEWEST = 4  # steps that make a way of working
 APART = 5  # articles before the same field comes again
+CARD, HEAVY = (1200, 630), 1_000_000  # the picture of a link: its size, and the most bytes that Bluesky takes
 
 
 def size(file):
@@ -196,6 +197,19 @@ def used(article, projects, tag, names):
         for key in keys) + f"\n</ul>\n{ties}")
 
 
+def card(article):
+    """The picture that a link to the article shows in other places. Many of those don't take WebP, so it's a PNG of its own."""
+    address = f"/blog/{article['id']}/card.png"
+    file = webpage.PUBLIC / address[1:]
+    if not file.is_file():
+        return '<meta property="og:image" content="https://openclone.sh/social.png">'
+    data = file.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or (int.from_bytes(data[16:20]), int.from_bytes(data[20:24])) != CARD or len(data) > HEAVY:
+        raise ValueError(f"{address} isn't a PNG of {CARD[0]} by {CARD[1]} and at most {HEAVY} bytes")
+    return (f'<meta property="og:image" content="https://openclone.sh{address}">\n'
+            f'<meta property="og:image:alt" content="{escape(article["about"])}">')
+
+
 def time(day):
     return f'<time datetime="{day.isoformat()}">{webpage.day(day.isoformat())}</time>'
 
@@ -242,7 +256,7 @@ def pages(projects, rows, tag, names):
             raise ValueError(f"blog/{article['id']}.md has no steps to show")
         made[webpage.PUBLIC / "blog" / article["id"] / "index.html"] = webpage.fill(
             "article.html", id=article["id"], title=escape(article["title"]), said=escape(article["said"]), text=text,
-            date=article["day"].isoformat(), days=days, lead=lead)
+            date=article["day"].isoformat(), days=days, lead=lead, card=card(article))
     return made
 
 

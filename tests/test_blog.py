@@ -86,6 +86,21 @@ class Blog(unittest.TestCase):
             with self.subTest(wrong=wrong), self.assertRaises(ValueError):
                 pair(*wrong)
 
+    def test_a_link_to_an_article_shows_the_picture_of_that_article(self):
+        article = {"id": "krita", "about": 'A "red" robot'}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(webpage, "PUBLIC", pathlib.Path(folder)):
+            file = pathlib.Path(folder, "blog/krita/card.png")
+            file.parent.mkdir(parents=True)
+            self.assertEqual(blog.card(article), '<meta property="og:image" content="https://openclone.sh/social.png">')
+            start = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR"
+            file.write_bytes(start + (1200).to_bytes(4) + (630).to_bytes(4))
+            self.assertEqual(blog.card(article), '<meta property="og:image" content="https://openclone.sh/blog/krita/card.png">\n'
+                                                 '<meta property="og:image:alt" content="A &quot;red&quot; robot">')
+            for wrong in (start + (1200).to_bytes(4) + (600).to_bytes(4), b"RIFF", start + (1200).to_bytes(4) + (630).to_bytes(4) + bytes(1_000_000)):
+                file.write_bytes(wrong)
+                with self.assertRaises(ValueError):
+                    blog.card(article)
+
     def opened(self, **film):
         """What blog.js does with a page that has a film and two pictures to compare."""
         run = subprocess.run([shutil.which("node"), str(pathlib.Path(__file__).resolve().parent / "blog.mjs")],

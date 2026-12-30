@@ -145,7 +145,8 @@ A good article may take longer than a day. Then the next morning goes on with it
 7. Write `blog/<tool>.md` like `blog/premiere.md`. What we made is on top (`picture`), then the answer, then what happened,
    and `[steps]` on a line of its own where the steps belong. A step that we did gets `tried`, one or two sentences with what came
    out. When that is less than its makers say, move the program from `full` to `part`. The page names our ties to a program
-   in the steps. For one that is only in the text, name them there. Leave out prices, because they change.
+   in the steps. For one that is only in the text, name them there. Leave out prices, because they change. `card.png`, next to
+   the page and 1200 by 630, is the picture that a link to it shows elsewhere.
 8. When the reading or the trying shows that our list is wrong, correct `data/tools.toml` with a source. Leave a new project
    for the weekly task, which checks it for security problems first.
 9. Build the site, look at the page on a phone and on a large screen, and run `./.agents/bin/eng verify --profile full`.
