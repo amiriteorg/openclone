@@ -79,7 +79,18 @@ done = "The game has a start menu, a score, sounds and an end, and everything fr
 source = "https://unity.com/solutions/multiplatform"
 uses = []
 
-[programs]
+[programs.godot]
+name = "Godot"
+version = "4.8"
+start = "Godot_v4.8-stable_linux.x86_64"
+files = [
+  { name = "godot.zip", sha256 = "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893", url = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" },
+  # The makers' own second download, with what a finished game needs to start on each system.
+  { name = "templates.tpz", sha256 = "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78", url = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz" },
+]
+packages = ["xz-utils", "chromium"]  # the browser is only for the finished web page
+processors = 16  # it draws its pictures on them, because there is no graphics card
+desks = [["start; robot", "moves", "land", "steer", "chase", "bridge", "weather", "light", "rules", "game"]]
 
 [material]
 qwantani-moonrise-puresky = { file = "qwantani_moonrise_puresky_2k.hdr", by = "Poly Haven (Greg Zaal and Jarod Guest), CC0", page = "https://polyhaven.com/a/qwantani_moonrise_puresky", url = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_moonrise_puresky_2k.hdr", sha256 = "810443e6c76c60505e389ce52f29096d6d574251e29c1ae95de1b1972f2998d8" }
