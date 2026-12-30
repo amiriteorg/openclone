@@ -23,7 +23,7 @@ def ffmpeg(*words):
 
 def clip(name, material, editor, truth):
     source, first, last, *down = plan.RAW[name]
-    fit = f"scale=1920:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,crop=1920:1080:0:{down[0] if down else '(ih-1080)/2'}"
+    fit = f"scale=1920:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,crop=1920:1080:0:{down[0] if down else '(ih-1080)/2'},setsar=1"
     new_time = f"setpts=N/{plan.RATE}/TB"
     true = pathlib.Path(truth if name in plan.WRONG else editor, f"{name}.mp4")
     with tempfile.TemporaryDirectory() as folder:
