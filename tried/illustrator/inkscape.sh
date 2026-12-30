@@ -71,3 +71,21 @@ face() {
   add 43.5,52 46.6,52 49.7,52 52.8,52; key ctrl+plus; steady 5
   frame 40 49 60 55.4; key ctrl+minus; steady 10  # the five bars are one shape now, and that is cut out of the mouth. A click next to them would hit the bars
 }
+
+lettering() { # needs what "badge" left open
+  words "TIN ROBOT REPAIR" 36.9
+  words "OPEN ALL NIGHT" 43.9 lower
+  shot lettering; save badge.svg
+}
+words() { # words TEXT RADIUS [lower]: words on a circle. A circle begins at the right and turns clockwise, and its middle is half a turn on
+  oval 50 50 "$2"; click 1196 217; steady 5; ink $PAPER
+  [ -z "${3:-}" ] || { key h; sleep 0.5; }  # turned over it runs the other way, so the letters stand inside it
+  click 231 106; steady 5                   # a quarter turn brings the middle to the top, or to the bottom
+  click 14 502; click 980 220; say "$1"; key ctrl+a
+  click 150 106; key ctrl+a; say "Bebas Neue"; key Return; steady 10
+  click 424 106; sleep 1; steady 5; click 316 229; steady 10          # bold
+  click 485 106; key ctrl+a; say 28.35; key Return; steady 10          # 10 mm, so a capital is 7 mm high
+  click 893 106; steady 5; click 1465 106; sleep 1; number 1105 160 4.5; key Escape; steady 5  # in the middle, and some air between the letters
+  click 14 145; key 5; steady 10; add 50,50; click 303 31; sleep 1; click 349 132; steady 20
+  key Escape; click $(mm 50 50); steady 5; click 1168 217; steady 10; key Escape  # the circle itself needn't be seen
+}
