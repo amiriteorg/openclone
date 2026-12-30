@@ -13,7 +13,8 @@ click() { at $(($1 - 5)) "$2"; at "$1" "$2"; xdotool click "${3:-1}"; sleep 0.4;
 open() { # find a file of the project by its name and open it. The line that you clicked gets lighter
   local try; for try in 1 2 3; do
     twice 120 762; key ctrl+a; say "$1"; still; at 90 "${2:-875}"; twice 100 "${2:-875}"; still
-    [ "$(import -window root -crop "1x1+272+${2:-875}" -format '%[fx:mean>0.2]' info:)" = 0 ] || return 0
+    [ "$(import -window root -crop "1x1+272+${2:-875}" -format '%[fx:mean>0.2]' info:)" = 1 ] || continue
+    case $1 in *.tscn) ! came "$1" 60 || return 0 ;; *) return 0 ;; esac                # for a scene, its name also has to be in the title of the window
   done
   echo "Can't open $1."; exit 1
 }
@@ -160,7 +161,11 @@ move_here() { # move_here 300 800 3: put the third of the animations at this poi
   click "$1" "$2" "${4:-1}"; still; click $(($1 + 60)) $(($2 + 18)); still; click $(($1 + 240)) $(($2 + 20 + 23 * ($3 - 1))); still
 }
 node_for() { # node_for 1470 211 AnimationPlayer: this setting wants another node. Choose it from the list
-  click "$1" "$2"; wait_for "Select a Node"; say "$3"; still; key Down Return; wait_for "Godot Engine"
+  click "$1" "$2"; wait_for "Select a Node"; from_list "$3"
+}
+from_list() { # a list of nodes is open. Choose the one with this name. Where it is the same as last time, its line is lit already, and has to be clicked
+  local WINDOW X Y WIDTH HEIGHT SCREEN; say "$1"; still; key Down Return; ! came "Godot Engine" 20 || return 0
+  eval "$(xdotool getactivewindow getwindowgeometry --shell)"; click $((X + 60)) $((Y + 57 + $(import -window root -crop "1x500+$((X + 330))+$((Y + 57))" +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > 60 && $3 < 100 { print $2 + 8; exit }'))); still; key Return; wait_for "Godot Engine"
 }
 script() { # script walker.gd: give the selected node a new script, and type into Godot's own editor what comes in. Then look whether it is right. The scene has to be saved already
   local text line rest deep now=0; text=$(cat)
@@ -172,7 +177,7 @@ script() { # script walker.gd: give the selected node a new script, and type int
     while [ $now -lt $deep ]; do key Tab; now=$((now + 1)); done
     xdotool type --delay 25 -- "$rest"; sleep 0.2; key Escape Return; case $rest in *:) now=$((deep + 1)) ;; *) now=$deep ;; esac
   done <<< "$text"
-  key ctrl+s; still; sleep 0.5; click 678 39; still
+  key ctrl+s; still; sleep 0.5; click "${TAB:-678}" 39; still
   diff -Z <(cat -s "$G/$1" | sed '/^\s*$/d') <(sed '/^\s*$/d' <<< "$text") || { echo "$1 has a mistake."; exit 1; }
 }
 watch() { # for measuring: a script that writes down, sixty times a second, where the robots, the camera and all loose things are. The scene has to be saved already
@@ -183,11 +188,12 @@ extends Node
 
 func _physics_process(_delta: float) -> void:
 	for part: Node3D in get_parent().find_children("*", "Node3D", true, false):
-		if part is PhysicsBody3D or part is Camera3D or part.name in ["Foot_L", "Foot_R", "Road"]:
-			book.store_line("%d %s %s" % [Engine.get_physics_frames(), part.name, part.global_transform])
+		if part is PhysicsBody3D or part is Camera3D or part.name in ["Road", "Head", "Arm_L", "Arm_R", "Leg_L", "Leg_R", "Foot_L", "Foot_R"]:
+			book.store_line("%d %s %s" % [Engine.get_physics_frames(), get_parent().get_path_to(part), part.global_transform])
 E
   key ctrl+s; still
 }
+measure() { /opt/check/bin/python3 /opt/check.py "$1"; }                              # with other software, which reads what was saved
 connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number or a word instead. The node is on the second line of the list, or on LINE
   local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(reds 1204 140 5 | head -1) + 6)); wait_for "Connect a Signal"
   eval "$(xdotool getactivewindow getwindowgeometry --shell)"; at_x=$X
@@ -282,7 +288,7 @@ portrait() { # a small island in the night. All of it stands on a turntable, so 
   pick Portrait; add Camera3D; place -0.9 1.25 4.2; turn 0 -14 0; only fov; put 1480 503 42; save_as portrait.tscn
   pick Portrait; add AnimationPlayer; new_move round 4; click 962 707; still; pick Turntable; only rotation # it starts by itself
   key_here 238; when 4; three 1220 267 0 360 0; key_here 238; when 0
-  play; until_frame 97; filmed robot
+  play; until_frame 97; filmed robot; measure robot
 }
 
 steps() { # stand, walk and run. gait.py has the numbers, and by_hand types them: more than two hundred, at up to nine moments of each
@@ -309,18 +315,18 @@ moves() {
   new_scene Moves; bring night.tscn; pick Moves; add Node3D Track; turn 0 -35 0; add Node3D Road
   bring stretch.tscn S0; place -4 0 0; local n; for n in 1 2 3 4; do twin S$n; place $((4 * n - 4)) 0 0; done
   pick Track; bring robot.tscn; turn 0 90 0; pick Moves; add OmniLight3D Glow; place 1.4 1.9 2.4; lit ffc48a 1.5; only range; put 1480 238 7
-  pick Moves; add Camera3D; place 0 1.15 5.2; only fov; put 1480 503 32; save_as moves.tscn
+  pick Moves; add Camera3D; place 0 1.15 5.2; only fov; put 1480 503 32; save_as moves.tscn; pick Moves; watch
   editable Robot; pick Moves; add AnimationPlayer Film; new_move way 6.3; click 962 707; still; put 697 938 0.0333333; click 1139 707; still # it starts by itself. And pin it, or the panel would change when another node is selected
   local moment pace way head; by_hand 6.3 < <(python3 -I /opt/gait.py road | while read -r moment pace way; do echo "Road $moment position -$way 0 0"; done; for head in "0 -40" "0.3 -40" "0.8 0" "5.6 0" "6.1 -40"; do echo "Head ${head% *} rotation 0 ${head#* } 0"; done)
   pick AnimationTree; click 546 975; still; only blend
   while read -r moment pace way; do when "$moment"; put 1480 237 "$pace"; key_here 237; done < <(python3 -I /opt/gait.py road)
-  when 0; click 1139 707; play; until_frame 152; filmed moves
+  when 0; click 1139 707; play; until_frame 152; filmed moves; measure moves
 }
 
 wall() { twin "$1"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # wall Left 0.4 2.6 12.8 -6.2 1.3 0: another block with its own size and place
-drive() { # lines of "36 Up Right": from this picture of the film on, these keys are held down
+drive() { # lines of "36 Up Right": from this picture of the film on, these keys are held down. FROM is the picture to count from
   local frame keys k held=""; while read -r frame keys; do
-    until_frame "$frame"; for k in $held; do [[ " $keys " = *" $k "* ]] || xdotool keyup "$k"; done; for k in $keys; do [[ " $held " = *" $k "* ]] || xdotool keydown "$k"; done; held=$keys
+    until_frame $((frame + ${FROM:-0})); for k in $held; do [[ " $keys " = *" $k "* ]] || xdotool keyup "$k"; done; for k in $keys; do [[ " $held " = *" $k "* ]] || xdotool keydown "$k"; done; held=$keys
   done
 }
 steer() {
@@ -348,12 +354,8 @@ E
   key ctrl+s; still
   maze
   new_scene Steer; bring night.tscn; pick Steer; bring maze.tscn; pick Steer; bring hero.tscn; place 0 0.02 7.6; save_as steer.tscn
-  through; filmed steer
-  # Once more from above, with the same keys. This film is not for looking at, but for measuring
-  pick Steer; add Camera3D Above; place 0 19 0; turn -90 0 0; only fov; put 1480 503 45; only current; tick 1390 507; p; through; filmed steer-above
-}
-through() { # into the maze, against a wall, and over the ramp
-  play; drive <<'E'
+  pick Steer; watch
+  play; drive <<'E' # into the maze, against a wall, and over the ramp
 8 Up shift
 36 Up Right
 66 Up shift
@@ -365,7 +367,7 @@ through() { # into the maze, against a wall, and over the ramp
 202 Up shift
 286
 E
-  until_frame 300
+  until_frame 300; filmed steer; measure steer
 }
 block() { add CSGBox3D "$1"; only ""; load 1536 276 "$8"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # like wall, but with a new material
 disk() { add CSGCylinder3D "$1"; only ""; load 1536 371 "$7"; put 1480 215 "$2"; put 1480 246 "$3"; put 1480 277 48; place "$4" "$5" "$6"; } # disk Island 11 0.6 0 -0.35 0 grass.tres: a round one with its radius and height
@@ -388,7 +390,8 @@ chase() {
   click 678 39; still; key ctrl+shift+n; called "Open Base Scene" robot.tscn; still; pick Robot; name Rusty; only layer; click 1195 556; click 1217 556; still
   coat body 1 rust; coat head 2 rust; coat head-eye-_125 1 red; coat head-eye_125 1 red; coat body-lamp-2 1 red
   pick Model; add OmniLight3D Glare; place 0 1.5 0.7; lit ff6a30 1; only range; put 1480 238 3
-  pick Rusty; add NavigationAgent3D Agent; pick Rusty; save_as rusty.tscn
+  # Go close to a corner before the next one is the goal, and slide along a wall in any case. Or it stands still at the first corner
+  pick Rusty; add NavigationAgent3D Agent; only "path desired"; put 1480 237 0.5; only "path height"; put 1480 237 0.35; pick Rusty; only "slide angle"; put 1480 215 0; save_as rusty.tscn
   script chaser.gd <<'E'
 extends CharacterBody3D
 
@@ -411,8 +414,8 @@ E
   gate
   # The first robot runs through the middle, and the gate closes behind it. Seen from above, and once more from behind the gate
   new_scene Chase; bring night.tscn; pick Chase; bring maze.tscn; pick Chase; bring hero.tscn; place 0 0.02 6.8; pick Chase; bring rusty.tscn; place 0.2 0.02 10; only prey; node_for 1470 211 Hero
-  pick Chase; add Camera3D Above; place 0 17.5 6.5; turn -70 0 0; only fov; put 1480 503 45; only current; tick 1390 507; save_as chase.tscn
-  run_away 340; filmed chase
+  pick Chase; add Camera3D Above; place 0 17.5 6.5; turn -70 0 0; only fov; put 1480 503 45; only current; tick 1390 507; save_as chase.tscn; pick Chase; watch
+  run_away 340; filmed chase; measure chase
   pick Chase; add Camera3D Eye; place 0.5 1.3 -3.4; turn 0 172 0; only fov; put 1480 503 40; pick Above; only current; click 1390 507; still; pick Eye; only current; tick 1390 507
   run_away 150; filmed chase-eye
 }
@@ -430,8 +433,12 @@ gate() { # A gate of iron bars waits below the ground. When you step on a plate 
 }
 key_position() { key_here $(($(line_of) - 29)); }                                    # from here on it stands there
 call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the animation, call that function of this node. It becomes the last track, the second one or ROW
-  click 304 745; still; click 394 896; wait_for "Pick a node"; say "$2"; still; key Down Return; wait_for "Godot Engine"
-  local x; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 8; still; click "$x" "${ROW:-859}" 3; still; click $((x + 40)) $((${ROW:-859} + 15)); wait_for "Select Method"; say "$3"; still; key Return; wait_for "Godot Engine"
+  click 304 745; still; click 394 896; wait_for "Pick a node"; from_list "$2"; call_here "$1" "$3"
+}
+call_here() { # once more on the same track: call_here 0.35 play
+  local x top w; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 60; still; click "$x" "${ROW:-859}" 3; still # the menu for it is longer when a key is selected, and then it opens higher up
+  top=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n "s/.* X=$x Y=\([0-9]*\) .*/\1/p" | tail -1)
+  click $((x + 40)) $((${top:-859} + 18)); wait_for "Select Method"; say "$2"; still; key Return; wait_for "Godot Engine"
 }
 
 tint() { # like colour, for a window that doesn't start in the field with the colour's code. Its place depends on the room that there is
@@ -470,7 +477,7 @@ bridge() {
   # The robot walks over it, seen from the side
   new_scene Swing; bring night.tscn; pick Swing; bring bridge.tscn; pick Swing; bring hero.tscn; place 0 0.02 4.6
   pick Swing; add Camera3D Side; place 7 0.95 0; turn -3 90 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Swing; save_as swing.tscn; watch
-  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge
+  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge; measure bridge
 }
 flow() { # flow sparks.tres "0 1 0" 25 1.5 3 "0 0.5 0" 0.02 0.04: a new way to fly. Where to, how many degrees to each side, how fast at the least and at the most, what pulls at it, and how big
   new_file ParticleProcessMaterial "$1"; only direction; three 1221 289 $2; only spread; put 1480 261 "$3"; only initial; put 1433 368 "$5"; put 1235 368 "$4"
@@ -557,7 +564,7 @@ Head 3.8 rotation -22 -8 -4
 Head 4.6 rotation 8 12 0
 Head 6 rotation 8 12 0
 E
-  when 0; click 1139 707; play; until_frame 156; filmed weather
+  when 0; click 1139 707; play; until_frame 156; filmed weather; measure weather
 }
 slab() { # slab Floor 4.4 0.2 5.4 0 -0.1 0 planks.tres: a block that light can be stored on. For that, each side of it needs its own place in a picture ("UV2")
   add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; tick 1391 799; load 1538 645 "$8"; place "$5" "$6" "$7"
@@ -584,7 +591,7 @@ light() {
   # Work the light out. Godot does it without a graphics card, too
   pick Room; add LightmapGI Light; only quality; choose 1487 237 3; only "texel scale"; put 1480 237 4; only bounce; spin 1480 237 5; only environment; choose 1487 237 4; colour 1487 269 b8d4ff; put 1480 300 6
   click 352 145; wait_for "Select lightmap bake file"; key Return; made ~/three-cogs/room.lmbake; wait_for "Godot Engine"; still 5; key ctrl+s; still 3
-  play; until_frame 40; filmed light
+  play; until_frame 40; filmed light; measure light
 }
 soft() { # a white spot with a soft edge. Godot makes it itself, out of a gradient
   new_file GradientTexture2D soft.tres; only gradient; click 1500 502; still; choose 1480 681 3; click 1175 596; still; tint 1546 581 ffffffff; click 1509 596; still; tint 1546 581 ffffff00
@@ -622,7 +629,7 @@ E
   # The robot runs up the highest hill
   new_scene Hills; bring night.tscn; turn 0 70 0; pick Hills; bring land.tscn; pick Hills; bring hero.tscn; place 0.6 0.02 6
   pick Hills; add Camera3D Eye; place -3.6 2.6 10.4; turn -12 -19 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Hills; save_as hills.tscn; watch
-  play; printf '%s\n' "10 Up shift" "125" | drive; until_frame 170; filmed land
+  play; printf '%s\n' "10 Up shift" "125" | drive; until_frame 170; filmed land; measure land
 }
 brass() { new_file StandardMaterial3D brass.tres; only albedo; colour 1487 397 e8b04a; only metallic; put 1480 342 0.7; only roughness; put 1480 342 0.35; only emission; tick 1559 316; only emission; colour 1487 342 ff9a20; put 1480 373 0.35; save_it; }
 cog() { # a cog that turns in the air. It is a zone that notices one robot only, the one that you play
@@ -689,5 +696,109 @@ rules() {
 124 Up
 170
 E
-  until_frame 190; filmed rules
+  until_frame 190; filmed rules; measure rules
+}
+sound() { # sound Fire fire.wav -4 3D: something that makes this sound, so loud. With 3D it is louder when you are near it
+  add "AudioStreamPlayer${4:-}" "$1"; only stream # while an animation is open, there is a key next to each setting, which moves the folder to the left
+  load "$(import -window root -crop 1x1+1588+209 -format '%[fx:mean>0.135?1518:1550]' info:)" 217 "$2"; only volume; put 1440 215 "$3"
+}
+plays() { only autoplay; tick 1392 215; }                                            # by itself, from the start
+noises() { # steps, cogs and the door
+  local n
+  open robot.tscn 851; pick Robot; sound Step step.wav -14 3D; for n in 2 4; do # running and walking
+    pick AnimationPlayer; click 795 707; still; click 720 $((720 + 23 * n)); still; ROW=866; call_at 0 Step play; call_here 0.35 play; done; key ctrl+s; still; ROW=""
+  open house.tscn 851; pick House; sound Ding cog.wav -4; pick House; sound Creak door.wav -4
+  pick Open; call_at 0 Creak play; pick Count; for n in 2 4 5; do click 795 707; still; click 720 $((720 + 23 * n)); still; call_at 0 Ding play; done; key ctrl+s; still
+}
+next_scene() { # next_scene Menu: a node that goes on to another scene when it is told to. The scene has to be saved already
+  pick "$1"; add Node Next; script next.gd <<'X'
+extends Node
+
+@export_file("*.tscn") var scene: String
+
+func go() -> void:
+	get_tree().change_scene_to_file.call_deferred(scene)
+X
+  key ctrl+s; still
+}
+leads_to() { # leads_to menu.tscn game.tscn: and which scene is it? Godot only takes a file that is there already
+  open "$1" 851; pick Next; only scene; click 1468 216; key ctrl+a; say "res://$2"; key Return; still; key ctrl+s; still
+  grep -q '^scene = ' "$G/$1" || { echo "$1 leads nowhere."; exit 1; }
+}
+label() { # label Title "Three Cogs" 120 80 90: words on the screen, with their size and place
+  add Label "$1"; only text; click 1300 290; key ctrl+a; say "$2"; still; only "font size"; tick 1211 382; put 1440 382 "$3"; only position; put 1427 295 "$4"; put 1427 327 "$5"
+}
+button() { # button Play 56 84 260: a button that has the keyboard from the start, so that Return is enough
+  add Button "$1"; only text; click 1300 290; key ctrl+a; say "$1"; still; only "font size"; tick 1213 331; put 1459 331 "$2"; only position; put 1443 331 "$3"; put 1443 364 "$4"
+}
+
+world() { # everything from the other jobs, one island after the other
+  local TAB=762; new_scene Game; click 762 39; still # the "Script" tab. While it is open, Godot doesn't draw the whole world again after each step
+  bring night.tscn; pick Game; bring land.tscn; pick Game; bring bridge.tscn; place 0 0 -20; pick Game; bring camp.tscn; place 0 0 -35; pick Game; bring maze.tscn; place 0 0 -51
+  pick Game; add CSGCombiner3D Yard; only collision; tick 1393 215; disk Garden 7 0.8 0 -0.41 -67 grass.tres; pick Yard; block Porch 1.6 0.1 1.2 0 -0.02 -67.1 planks.tres; pick Game; bring house.tscn; place 0 0 -69
+  pick Game; bring lantern.tscn L1; place -1.3 0 -67; twin L2; place 2.6 0 -63.5; twin L3; place -2.4 0 -62.5; pick Game; bring fern_02 Fern; place 1.9 0 -67.3; twin F2; place -2.4 0 -67.4; twin F3; place 3 0 -64.8
+  pick Game; bring cog.tscn Cog1; place 0 1.55 -5; twin Cog2; place 0 0 -35.8; twin Cog3; place 4.7 0.8 -51
+  pick Game; bring hero.tscn; place 0 0.02 6
+  # The rusty robot sleeps in a corner of the maze
+  pick Game; bring rusty.tscn; place -4.7 0.02 -46; only prey; node_for 1470 211 Hero; only process; choose 1484 413 5
+  add Area3D Touch; only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; only shape; new 1576 211 sphere; put 1480 273 0.7; place 0 0.9 0
+  pick Game; add Area3D Below; only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 80 1 120; pick Below; place 0 -8 -30
+  pick Game; add Area3D Inside; only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 2 2 1.4; pick Inside; place 0 1 -69.3
+  pick Game; sound Music music.wav -12; plays; pick Game; sound Caught caught.wav -4; pick Game; sound Fire fire.wav -2 3D; plays; place 1.2 0.5 -34.2; pick Game; sound Rain rain.wav -8 3D; plays; place 0 3 -35
+  save_as game.tscn; next_scene Game
+  # What happens when you fall, when you are caught, and when you step on the plate
+  pick Game; add AnimationPlayer Wake; new_move fell 0.5 once; pick Hero; place 0 0.1 6; key_position
+  pick Wake; new_move caught 0.5 once; pick Hero; place -1.6 0.1 -33; key_position; pick Rusty; place -4.7 0.02 -46; key_position; only process; key_here 413; call_at 0 Caught play
+  pick Wake; new_move wake 0.5 once; pick Rusty; only process; choose 1484 413 1; key_here 413; p; key ctrl+s; still
+  pick Below; connect body_entered Wake play 1 fell; pick Touch; connect body_entered Wake play 1 caught; pick Inside; connect body_entered Next go 1
+  editable Maze; pick Plate; connect body_entered Wake play 1 wake; editable House
+  local n; for n in 1 2 3; do pick Cog$n; LINE=3 connect body_entered Score advance 1 1.0; LINE=3 connect tree_exiting Score advance 0 1.0; done; key ctrl+s; still
+}
+buttons() { # buttons Menu Play: this button has the keyboard from the start, so that Return is enough. And it goes on to the next scene
+  pick "$1"; add AnimationPlayer Focus; new_move focus 1 once; click 962 707; still; ROW=814 call_at 0 "$2" grab_focus; pick "$2"; LINE=3 connect pressed Next go 0; key ctrl+s; still
+}
+menu() { # the first picture of the game: the robot on its turntable
+  local TAB=762; new_scene Menu; click 762 39; still; bring portrait.tscn; pick Menu; sound Music music.wav -12; plays; pick Menu; add CanvasLayer Screen; label Title "Three Cogs" 110 80 40; only "font color"; tick 1212 297; colour 1487 297 ffd9a0
+  pick Screen; button Play 56 84 220; pick Screen; label Help "Arrow keys: walk.   Shift: run." 32 86 860; save_as menu.tscn; next_scene Menu; buttons Menu Play
+}
+won() { # and the last one: home again, in the room full of light
+  local TAB=762; new_scene Won; click 762 39; still; bring room.tscn; pick Won; sound Won won.wav -4; plays; pick Won; add CanvasLayer Screen; label Title "Home again" 100 80 60; only "font color"; tick 1212 297; colour 1487 297 ffd9a0
+  pick Screen; button Menu 48 84 760; save_as won.tscn; next_scene Won; buttons Won Menu
+}
+export_to() { # export_to 1 ~/work/out/linux three-cogs.x86_64: save the whole game for the first kind of computer in the list
+  mkdir -p "$2"; click 440 $((284 + 37 * $1)); still 2; click 908 723; wait_for "Save a File"; click 700 174; key ctrl+a; say "$2"; key Return; still 2; click 720 747; key ctrl+a; say "$3"
+  [ "$1" = 2 ] || click 732 781; still; click 990 824; made "$2/$3"; wait_for "Export"; still 3 # without the parts for finding mistakes. Godot remembers that
+}
+finished() { # two games that start without Godot: a program for Linux, and a web page
+  settings; setting "main scene"; click 1130 250; key ctrl+a; say res://menu.tscn; key Return; still; settings_done
+  click 213 39; still; click 317 313; wait_for "Export Template Manager"; click 1094 175; wait_for "Select Template File"; click 700 174; key ctrl+a; say /opt/programs; key Return; still 3; click 989 824
+  local end=$((SECONDS + 900)); until [ -e ~/.local/share/godot/export_templates/4.8.stable/windows_release_x86_64_console.exe ]; do [ $SECONDS -lt $end ] || { echo "The templates don't come."; exit 1; }; sleep 2; done # the last of them
+  steady 60; wait_for "Export Template Manager"; click 799 824; wait_for "Godot Engine"
+  click 91 39; still; click 130 181; wait_for Export; click 486 275; still; click 537 398; still; click 486 275; still; click 535 515; still
+  export_to 1 ~/work/out/linux three-cogs.x86_64; export_to 2 ~/work/out/web index.html; click 495 723; wait_for "Godot Engine"
+}
+game() {
+  noises; world; menu; won; leads_to menu.tscn game.tscn; leads_to won.tscn menu.tscn; leads_to game.tscn won.tscn
+  click 678 39; still; pick Hero; sleep 15; still; shot game
+  finished
+  # Play it once from the menu to the end. The keys count from the first picture of the game itself, because how long the menu takes to go away isn't always the same
+  open game.tscn 851; TAB=762 watch; open menu.tscn 851; rm -f ~/work/out/Game.txt; play; until_frame 24; until [ -e ~/work/out/Game.txt ]; do key Return; sleep 0.3; done; FROM=$(frames)
+  drive <<'E'
+11 Up shift
+643 Up Right shift
+679 Up shift
+696 Up Right shift
+732 Up shift
+798 Up Right shift
+833 Up shift
+896 Up Right shift
+932 Up shift
+994 Up Right shift
+1029 Up shift
+1047 Up Left shift
+1083 Up shift
+1250
+E
+  until_frame $((FROM + 1300)); echo "The game starts with picture $FROM."; filmed game; FROM=""; measure game
+  mkdir -p ~/work/out/project; cp $G/*.tscn $G/*.tres $G/*.gd $G/project.godot $G/export_presets.cfg ~/work/out/project/
 }
