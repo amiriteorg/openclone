@@ -180,7 +180,7 @@ def way(article, projects):
 
 def key(article):
     """What the names and the word "Tried" in the steps mean, and who did it."""
-    day = webpage.day(article.get("changed", article["day"]).isoformat())
+    day = webpage.day(article["day"].isoformat())  # a page can change without the makers' pages being read again
     tried = sum("tried" in step for step in article["steps"])
     ours = "We haven't tried these programs for it." if not tried else "It also did " + (
         "all steps itself." if tried == len(article["steps"]) else 'the steps marked "Tried" itself.') + " There, what came out counts, and not what the page says."

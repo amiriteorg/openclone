@@ -138,7 +138,8 @@ class Blog(unittest.TestCase):
         for steps, words in (([plain], "We haven't tried"), ([plain, tried], 'It also did the steps marked "Tried" itself.'), ([tried], "It also did all steps itself.")):
             with self.subTest(words=words):
                 self.assertIn(words, blog.key({"steps": steps, "day": day}))
-        self.assertIn("on 31 December 2026", blog.key({"steps": [tried], "day": day, "changed": webpage.datetime.date(2026, 12, 31)}))
+        # Nobody read the makers' pages again when ours got better.
+        self.assertIn("on 29 December 2026", blog.key({"steps": [tried], "day": day, "changed": webpage.datetime.date(2026, 12, 31)}))
 
     def test_the_steps_stand_where_the_text_wants_them(self):
         project = {"name": "X", "url": "https://x.example/", "places": ["mac"], "licence": "MIT", "grade": "clean"}
