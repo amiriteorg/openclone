@@ -1,0 +1,145 @@
+# One film, made from raw clips to the finished file in open video editors, for blog/premiere.md. docs/trying.md explains how.
+# This isn't a "ten jobs" test: it is one project, and "steps" says what was tried. What came out is in premiere/measured.toml. "done", and the cuts and the voice in premiere/plan.py, were written on 30 December 2026, before any editor
+# was started.
+tool = "premiere"
+title = "One night above the Earth"
+ties = "We have no ties to the makers of Kdenlive, Shotcut or Audacity. The voice is made with Piper, which is on our list."
+
+[[steps]]
+id = "light"
+does = "Edit light copies of the clips"
+done = "Kdenlive makes a small copy of each clip, and the film is cut with those. In the finished film the original is back: a picture from it is at least 3 dB closer to the original than the light copy is."
+
+[[steps]]
+id = "cut"
+does = "Cut the film to a plan"
+done = "All ten cuts are on the picture that premiere/plan.py says, four of them as soft changes of one second. The project file shows it."
+
+[[steps]]
+id = "words"
+does = "Cut the voice by its words"
+done = "The recording has three planted slips: a wrong number, a sentence started twice, and a pause of four seconds. They are taken out in the text, not in the sound. The words that are left are the 88 of the text, in the same order, and no other."
+
+[[steps]]
+id = "clean"
+does = "Clean the voice"
+done = "The hum and hiss that we added get at least 15 dB quieter. The voice itself stays: what is different from the clean recording while somebody speaks is at least 20 dB quieter than the voice."
+
+[[steps]]
+id = "lower"
+does = "Lower the music under the voice by itself"
+done = "While somebody speaks, the music is at least 8 dB quieter than it was. Two seconds after the last word it is back to within 1 dB."
+
+[[steps]]
+id = "captions"
+does = "Make captions from what is said"
+done = "At most four of the 88 words are wrong. Each caption begins within half a second of its first word."
+
+[[steps]]
+id = "colour"
+does = "Get the colours right"
+done = "The clip over Spain is far too blue and too dark. After the correction, by eye and with the scopes, at most a quarter of the mistake is left."
+
+[[steps]]
+id = "ten-bit"
+does = "Keep ten bits from start to finish"
+done = "A soft grey ramp has 128 steps in ten bits, and 32 in eight. After the same strong correction, a film saved in ten bits still has more than 100."
+
+[[steps]]
+id = "title"
+does = "Add a title that moves, and save the film for the web"
+done = "The title moves, can be read, and no caption covers it. The film is 62 seconds long, 1920 by 1080 points, 24 pictures a second, in H.264 and AAC. Its sound is between -18 and -14 LUFS, and no peak is above -1 dB."
+
+# If there is time left.
+[[steps]]
+id = "mask"
+does = "Cut something out and follow it"
+done = "Kdenlive's object mask follows the solar panel in the aurora clip for two seconds."
+
+[[steps]]
+id = "otio"
+does = "Open cuts from another editor"
+done = "An OpenTimelineIO file with the cuts of premiere/plan.py opens with every cut on the same picture."
+
+[[steps]]
+id = "shotcut"
+does = "Cut the same film in Shotcut"
+done = "The same ten cuts are on the same pictures."
+
+[programs.kdenlive]
+name = "Kdenlive"
+version = "26.12.0"
+start = "kdenlive-26.12.0-x86_64.AppImage"
+packages = ["ffmpeg", "python3-pip", "python3-venv", "pulseaudio", "pulseaudio-utils", "libasound2-plugins", "libopengl0", "libglu1-mesa", "libgomp1", "libnss3", "libxcomposite1", "libxrandr2", "libxtst6", "libxkbfile1", "libjack-jackd2-0"]
+processors = 8
+desks = [["start; light"]]
+# Audacity cleans the voice. Piper speaks it, before anything starts. The rest is what Kdenlive's own installer asks for when somebody
+# clicks "Install" for speech recognition: its list is in scripts/whisper/requirements-whisper.txt and it takes them from pypi.org.
+# Only torch isn't the one it would take: this one is for computers without a graphics card, and ten times smaller.
+files = [
+  { name = "kdenlive-26.12.0-x86_64.AppImage", sha256 = "a0efae4698e10fff8dbbeba62c233ef0a401274ead6f66d09a205a014d32ae94", url = "https://download.kde.org/stable/kdenlive/26.12/linux/kdenlive-26.12.0-x86_64.AppImage" },
+  { name = "audacity-4.0.2.appimage", sha256 = "a5f8787aa13cdb500a60fc013403b986776876b960cca962bc6e7fff066172f3", url = "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-linux-4.0.2-x86_64.AppImage" },
+  { name = "en_US-ljspeech-high.onnx", sha256 = "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a", url = "https://huggingface.co/rhasspy/piper-voices/resolve/b35e8d70c72a6e090b48d2886a80bce91d8a9593/en/en_US/ljspeech/high/en_US-ljspeech-high.onnx" },
+  { name = "en_US-ljspeech-high.onnx.json", sha256 = "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14", url = "https://huggingface.co/rhasspy/piper-voices/resolve/b35e8d70c72a6e090b48d2886a80bce91d8a9593/en/en_US/ljspeech/high/en_US-ljspeech-high.onnx.json" },
+  { name = "large-v3-turbo.pt", sha256 = "aff26ae408abcba5fbf8813c21e62b0941638c5f6eebfb145be0c9839262a19a", url = "https://openaipublic.azureedge.net/main/whisper/models/aff26ae408abcba5fbf8813c21e62b0941638c5f6eebfb145be0c9839262a19a/large-v3-turbo.pt" },
+  { name = "base.pt", sha256 = "ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e", url = "https://openaipublic.azureedge.net/main/whisper/models/ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e/base.pt" },
+  { name = "vosk-model-en-us-0.22-lgraph.zip", sha256 = "d9838b4aaa82a75c4a17f5aca300eaca129aaab2a7cbf951bafbb500eb9c4334", url = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip" },
+  { name = "certifi-2026.11.20-py3-none-any.whl", sha256 = "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f", url = "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl" },
+  { name = "cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", sha256 = "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2", url = "https://files.pythonhosted.org/packages/95/95/86342356ff5953b3fb06f7ef7c5bee212d45e770abc7218d451b9148313c/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl" },
+  { name = "charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", sha256 = "656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037", url = "https://files.pythonhosted.org/packages/21/59/0a22abdaa8c34c1daa886001c3f238e9b09dbaeaa75febf7f8f203520774/charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl" },
+  { name = "filelock-4.6.1-py3-none-any.whl", sha256 = "0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091", url = "https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl" },
+  { name = "flatbuffers-26.12.11-py3-none-any.whl", sha256 = "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3", url = "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl" },
+  { name = "fsspec-2026.9.0-py3-none-any.whl", sha256 = "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f", url = "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl" },
+  { name = "idna-3.22-py3-none-any.whl", sha256 = "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl" },
+  { name = "jinja2-3.1.6-py3-none-any.whl", sha256 = "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67", url = "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl" },
+  { name = "llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", sha256 = "425845f415a06dc50db08db033c6b568e0d85c4937e932c605a4d49e1514b2da", url = "https://files.pythonhosted.org/packages/ed/c2/5e9d0773f1589397a3ea3dcfa4bbee36e2855ad938d738dd6ff9f505a59b/llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", sha256 = "ccfcd093f13f0f0b7fdd0f198b90053bf7b2f02a3927a30e63f3ccc9df56b676", url = "https://files.pythonhosted.org/packages/a9/21/9b05698b46f218fc0e118e1f8168395c65c8a2c750ae2bab54fc4bd4e0e8/markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "ml_dtypes-0.7.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", sha256 = "5fb56999e1a03f47af5583af4089e00d04b68f87d4fadd659a5927ecd7687c3d", url = "https://files.pythonhosted.org/packages/dd/9c/7e9eea3d4ef6739b34f3038b910ea42c8655e4eea372d15d7a5601fc1bc6/ml_dtypes-0.7.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "more_itertools-11.2.1-py3-none-any.whl", sha256 = "35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0", url = "https://files.pythonhosted.org/packages/5d/57/3c4b1c6f2e0cc29ba023802458ea3d2a996f87085559e4a5f2192d549532/more_itertools-11.2.1-py3-none-any.whl" },
+  { name = "mpmath-1.3.0-py3-none-any.whl", sha256 = "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c", url = "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl" },
+  { name = "networkx-3.7-py3-none-any.whl", sha256 = "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0", url = "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl" },
+  { name = "numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", sha256 = "4d1b544f37fc237d16698a4266bb3d5b3c40ec8aa4c925a191ff09ec6d115310", url = "https://files.pythonhosted.org/packages/3a/69/21a7b7abc7327044be15b4f9258a10901ae339bb1d9fe354d662f16d466e/numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", sha256 = "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4", url = "https://files.pythonhosted.org/packages/40/d6/68dd5a83914bbcaf32b3165993f7955979916708cb0156d1e28231e18803/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "onnx-1.24.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", sha256 = "da67a0d13099bcaf833890bc173e1a5b69687259188e8f56f7e497e2a2156c78", url = "https://files.pythonhosted.org/packages/17/56/cf9846763395fcc7b0012b422321c94e74f8ee28c7be606bb8c80887004b/onnx-1.24.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl", sha256 = "02ea12a28c069ea8510093d95a7f6ff8126bfd9fc5c0d3381c03b80fb2b424ba", url = "https://files.pythonhosted.org/packages/92/74/1f7c51522822e93aa91f633ebcd75688e2deebeca5901b2e6da8a8c5ad7c/onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl" },
+  { name = "openai_whisper-20250625.tar.gz", sha256 = "37a91a3921809d9f44748ffc73c0a55c9f366c85a3ef5c2ae0cc09540432eb96", url = "https://files.pythonhosted.org/packages/35/8e/d36f8880bcf18ec026a55807d02fe4c7357da9f25aebd92f85178000c0dc/openai_whisper-20250625.tar.gz" },
+  { name = "packaging-26.4-py3-none-any.whl", sha256 = "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2", url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl" },
+  { name = "pathvalidate-3.3.1-py3-none-any.whl", sha256 = "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f", url = "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl" },
+  { name = "piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", sha256 = "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002", url = "https://files.pythonhosted.org/packages/52/a0/4c6cbb48f649325f6085671316030e9cf359f21a8d57956735169aa00bc8/piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl", sha256 = "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417", url = "https://files.pythonhosted.org/packages/75/4d/b7a3fe939b2401acba4492e7b19881c001cc3de7a2e500147cb7832b880c/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl" },
+  { name = "pycparser-3.12-py3-none-any.whl", sha256 = "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e", url = "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl" },
+  { name = "regex-2026.12.32-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", sha256 = "7f1ad5c7d65fc3c29afd395f447279e638c5f579a3ea4d97995077207e0e8d41", url = "https://files.pythonhosted.org/packages/4b/a9/3765a5ddc835dff1ac496cc891196773c060e36fea18161583ac1652a104/regex-2026.12.32-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "requests-2.34.2-py3-none-any.whl", sha256 = "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0", url = "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl" },
+  { name = "setuptools-84.2.1-py3-none-any.whl", sha256 = "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2", url = "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl" },
+  { name = "srt-3.5.3.tar.gz", sha256 = "4884315043a4f0740fd1f878ed6caa376ac06d70e135f306a6dc44632eed0cc0", url = "https://files.pythonhosted.org/packages/66/b7/4a1bc231e0681ebf339337b0cd05b91dc6a0d701fa852bb812e244b7a030/srt-3.5.3.tar.gz" },
+  { name = "sympy-1.14.0-py3-none-any.whl", sha256 = "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5", url = "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl" },
+  { name = "tiktoken-0.14.0-cp313-cp313-manylinux_2_28_x86_64.whl", sha256 = "26e60f6a956ee171ab728b37b8439905d7ea1db435c30f9822f291e9861c861d", url = "https://files.pythonhosted.org/packages/37/62/cae690d9783146b0f81f564ada0f8f611de68178c0c9c7e1e969f0516b48/tiktoken-0.14.0-cp313-cp313-manylinux_2_28_x86_64.whl" },
+  { name = "torch-2.16.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl", sha256 = "fc57e4c0ab24a187090e631e778c9519cdd3ed2ebf8950444e3daa8648ee2595", url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl" },
+  { name = "tqdm-4.70.2-py3-none-any.whl", sha256 = "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e", url = "https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl" },
+  { name = "triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", sha256 = "5e52ab4e2f1d64f0ac494c9aa723697b793f81a91c4cae4c36608ca0bc4267bf", url = "https://files.pythonhosted.org/packages/3f/c9/af85b25e0d98bd921a7646ad1db1c8746250ee04b8f1595982d29b6283cf/triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" },
+  { name = "typing_extensions-4.16.0-py3-none-any.whl", sha256 = "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl" },
+  { name = "urllib3-2.8.1-py3-none-any.whl", sha256 = "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435", url = "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl" },
+  { name = "vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl", sha256 = "25e025093c4399d7278f543568ed8cc5460ac3a4bf48c23673ace1e25d26619f", url = "https://files.pythonhosted.org/packages/fc/ca/83398cfcd557360a3d7b2d732aee1c5f6999f68618d1645f38d53e14c9ff/vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl" },
+  { name = "websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", sha256 = "25eb661d8ba7e2b85ebb4e7a1bb9f6a3280910ed10b84330a7abfb5ed32d2764", url = "https://files.pythonhosted.org/packages/ef/75/6a95f93661bba2f1a4ec82eb26c6d30e6ba253569ecabb7a675139db6051/websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl" },
+  { name = "wheel-0.48.0-py3-none-any.whl", sha256 = "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab", url = "https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl" },
+]
+
+[programs.shotcut]
+name = "Shotcut"
+version = "26.11.15"
+start = "shotcut-linux-x86_64-26.11.15.txz"
+packages = ["ffmpeg", "xz-utils", "pulseaudio", "libasound2-plugins", "libopengl0", "libglu1-mesa", "libgomp1", "libnss3", "libjack-jackd2-0", "libsm6", "libxi6", "libxtst6"]
+processors = 8
+desks = [["start; ten_bit"]]
+files = [{ name = "shotcut-linux-x86_64-26.11.15.txz", sha256 = "9b92e233b8ce672991908ccf07d0f7c69639dc4a4c1302f6097c288fa303eeb5", url = "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-linux-x86_64-26.11.15.txz" }]
+
+[material]
+stars = { file = "Stars-ISS_2018-10.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#Stars-ISS_2018-10", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/Stars-ISS_2018-10/Stars-ISS_2018-10.mp4", sha256 = "6c2dcb7965e82cca873659391d69d0ec550c117835e2876ca1bdaa4d7e2c64a9" }
+spain = { file = "BalearicSea-LakeTurkana.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#BalearicSea-LakeTurkana_2018-03", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/BalearicSea-LakeTurkana_2018-03/BalearicSea-LakeTurkana.mp4", sha256 = "8829550ee5a22de13ce9a89639e26f7fe54b2e44f97d3cfac2477c1e150bbf5c" }
+canada = { file = "Canada-night_2018-09.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#Canada-night_2018-09", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/Canada-night_2018-09/Canada-night_2018-09.mp4", sha256 = "3e573bf965bd3c81e3e2de75fcbb2bde7d00e274b240d9877476e1559b1ff0e2" }
+italy = { file = "Ireland-to-Egypt_op-flow.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#Ireland-Egypt_ISS_2018-03", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/Ireland-Egypt_ISS_2018-03/Ireland-to-Egypt_op-flow.mp4", sha256 = "f5e26125d56c3ff061c75483a6548aca0c9730c78c6f00f20571f89b06e1226a" }
+america = { file = "aurBorealis_ISS_20170928.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#aurBorealis_ISS_20170928", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/aurBorealis_ISS_20170928/aurBorealis_ISS_20170928.mp4", sha256 = "7382fe75a2eb8d274ca1d35e08bd4295110779347feba6f187bd37a0579a6354" }
+storm = { file = "lightningstorms_iss_20120218_IMAGERY.zip", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#lightningstorms_iss_20120218", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/lightningstorms_iss_20120218/lightningstorms_iss_20120218_IMAGERY.zip", sha256 = "d93b8fbafed032388467dc77640c7d87f479fe9a30bf6771619f9c699a87357b" }
+aurora = { file = "slights_iss_20170817.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#slights_iss_20170817", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/slights_iss_20170817/slights_iss_20170817.mp4", sha256 = "c6f9fcd2c4a91e957808c4b835e3f0de993b93f2c5f259aba4b0c71050dd1796" }
+day = { file = "WestAfrica-Alps_2017-12.mp4", by = "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, not protected by copyright", page = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#WestAfrica-Alps_2017-12", url = "https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/videos/WestAfrica-Alps_2017-12/WestAfrica-Alps_2017-12.mp4", sha256 = "83cd6cbb2792efeef19ed96ea654b663376aced0ce30ae59de2ffdbbce92be56" }
+music = { file = "aria.mp3", by = "Kimiko Ishizaka, the aria of the Open Goldberg Variations, CC0", page = "https://archive.org/details/J.S.-Bach-Open-Goldberg-Variations-BWV-988-Piano", url = "https://archive.org/download/J.S.-Bach-Open-Goldberg-Variations-BWV-988-Piano/Aria-1080650953.mp3", sha256 = "cf472be45846cf882f26d9cc399854029025d1f7a153773052902c49934b0319" }
