@@ -43,6 +43,6 @@ start = "Inkscape-1.4.4.AppImage"
 files = [{ name = "Inkscape-1.4.4.AppImage", sha256 = "d217fe05c92faaed5c3af46856b6299c98933dc722819cb5bc2ca052c5522166", url = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4.AppImage" },
          { name = "scribus-1.6.7-linux-x86_64.AppImage", sha256 = "aa2c175b7ff6676f5e94460635d16b233da11c11ec1a37648359808684df2fc2", url = "https://downloads.sourceforge.net/project/scribus/scribus/1.6.7/scribus-1.6.7-linux-x86_64.AppImage" }]
 packages = ["fonts-bebas-neue", "ghostscript", "poppler-utils", "libopengl0", "librsvg2-bin"]
-desks = [["trace", "badge", "lettering", "pattern", "sizes", "print"]]
+desks = [["trace", "badge", "lettering", "pattern", "sizes", "print_"]]
 
 [material]  # the sketch is made by us, in the machine

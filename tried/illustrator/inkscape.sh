@@ -138,3 +138,37 @@ pattern() { # the head from the badge and a cog, on a sheet of 200 by 200. Tiles
   click 400 240; steady 5; key shift+d; sleep 2; click 497 65; steady 10         # from any other copy to the original, and close to it
   xdotool keydown ctrl; click 472 420; xdotool keyup ctrl; steady 5; ink $MINT; fit; shot pattern-changed; save pattern-changed.svg
 }
+
+# --- The print shop's file, in Scribus ---
+till_at() { till "$1" "${4:-30}"; wmctrl -r "$1" -e "0,$2,$3,-1,-1"; sleep 0.8; steady 5; }  # wait for a window and put it where the clicks below expect it, because it can open anywhere
+press() { # a Scribus that has never been used, with a page of 100 by 100 and 3 millimetres of spare edge
+  pkill -f scribus/usr; sleep 2; rm -rf ~/.config/scribus ~/.local/share/scribus
+  app ~/scribus/AppRun; till_at "New Document" 429 207 90
+  click 1049 411; sleep 1; say Milli; key Return; steady 5; number 1040 352 100; number 1040 382 100
+  local y; for y in 518 548 578 608; do number 710 $y 0; done; click 592 455; steady 5; for y in 489 519 549 579; do number 710 $y 3; done
+  click 1015 693; gone "New Document"; front Scribus; big; steady 15; key ctrl+0; steady 10
+  key F2; till Properties; wmctrl -r Properties -e 0,10,100,300,840; sleep 1; front "Scribus 1"; steady 5
+}
+vector() { # File, Import, Get Vector File, and a click where it goes
+  click 36 29; sleep 1; click 70 285; sleep 1.5; click 431 354; till "^Open"; say "$1"; sleep 1; key Return; gone "^Open"; click 1000 500; sleep 2; steady 15
+}
+named() { # named ROW NAME: a colour from the drawing becomes an ink with a name. "Is Spot Color" gives it a printing plate of its own
+  click 766 "$1"; sleep 0.5; click 929 362; till_at "Edit Color" 508 321; number 616 369 "$2"; click 616 426; sleep 1; say C; key Return; steady 5
+}
+done_() { click 569 597; gone "Edit Color"; }
+pdf() { rm -f "$OUT/$1.pdf"; click 175 54; till_at "Save as PDF" 491 169; number 750 220 "$OUT/$1.pdf"; }
+print_() {
+  start; open_ "$OUT/badge.svg"; fit; key ctrl+a ctrl+shift+c; steady 20; save badge-shapes.svg   # the letters become shapes
+  press
+  vector "$OUT/sizes/badge.svg"; shot words-fell-off; key Delete; steady 5                         # as it is, with its text: the words fall off their circles
+  vector "$OUT/badge-shapes.svg"; number 205 246 2; number 205 273 2; steady 5
+  click 482 54; drag 400 300 600 500; steady 5; number 205 246 -3; number 205 273 -3; number 205 300 106; number 205 327 106; click 63 493; steady 5  # a background that runs into the spare edge
+  click 72 29; sleep 1; click 135 404; till_at "Colors and Fills" 593 283
+  named 334 "Dark green"; click 524 454; done_; named 351 Mint; click 524 454; done_; named 351 Red; click 524 454; done_
+  named 351 Paper; local y; for y in 507 537 567 597; do number 1037 $y 0; done; done_; shot inks   # cream is the paper itself, so there it prints nothing
+  click 929 646; gone "Colors and Fills"; click 166 591; steady 5; click 99 723; steady 5; click 86 618; steady 5; click 101 675; steady 5            # mint, without a line around it
+  key ctrl+shift+a; steady 5; shot scribus
+  pdf print-web; click 971 790; gone "Save as PDF"; made "$OUT/print-web.pdf"                      # with the settings as they are, which are meant for a screen
+  pdf print; click 857 318; steady 5; click 938 382; sleep 1; key Down Return; steady 5            # for a printer
+  click 925 318; steady 5; click 530 381; steady 5; shot marks; click 971 790; gone "Save as PDF"; made "$OUT/print.pdf"                                # with crop marks
+}

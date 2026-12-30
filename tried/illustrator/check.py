@@ -193,23 +193,35 @@ def sizes():
             root = xml.parse(file).getroot()
             size = f"{root.get('width')} x {root.get('height')}"
         else:
-            size = re.search(r"Page size: +([\d.]+) x ([\d.]+)", subprocess.run(["pdfinfo", file], check=True, capture_output=True, text=True).stdout)
+            size = re.search(r"Page size: +([\d.]+) x ([\d.]+)", say("pdfinfo", file))
             size = " x ".join(f"{float(v) / 72 * 25.4:.2f}" for v in size.groups()) + " mm"
         print(f"{file.name}: {size}, {file.stat().st_size / 1000:.0f} kB")
 
 
-def print_():
-    file = OUT / "print.pdf"
-    say = lambda *words: subprocess.run(words, check=True, capture_output=True, text=True).stdout
-    print("\n".join(line for line in say("pdfinfo", "-box", str(file)).splitlines() if "Box" in line or "Pages" in line or "PDF version" in line))
-    print(say("pdffonts", str(file)))
-    print("pictures:", len(say("pdfimages", "-list", str(file)).splitlines()) - 2)
-    folder = OUT / "plates"
+def say(*words):
+    return subprocess.run([str(word) for word in words], check=True, capture_output=True, text=True).stdout
+
+
+def plates(name):
+    """Ghostscript makes a picture of each printing plate, as a print shop would see them."""
+    folder = OUT / f"plates-{name}"
     folder.mkdir(exist_ok=True)
-    say("gs", "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=tiffsep", "-r609.6", f"-sOutputFile={folder}/plate.tif", str(file))
+    say("gs", "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=tiffsep", f"-r{MM * 25.4}", f"-sOutputFile={folder}/plate.tif", OUT / f"{name}.pdf")
     for plate in sorted(folder.glob("plate*(*).tif")):
         ink = 255 - cv2.imread(str(plate), cv2.IMREAD_GRAYSCALE)
-        print(f"{plate.name}: ink on {(ink > 25).mean():.2%} of the sheet")
+        edge = (ink.shape[0] - round(106 * MM)) // 2  # the marks stand outside the page and its spare edge
+        page = ink[edge:-edge, edge:-edge] if edge > 1 else ink
+        on = (page > 25).sum()
+        print(f"  {plate.stem[6:-1]}: ink on {on / page.size:.2%} of the page ({on / MM ** 2:.2f} mm2, at most {page.max() / 2.55:.0f}%), and on {((ink > 25).sum() - on) / MM ** 2:.1f} mm2 around it")
+
+
+def print_():
+    print("\n".join(line for line in say("pdfinfo", "-box", OUT / "print.pdf").splitlines() if "Box" in line or "Pages" in line or "PDF version" in line))
+    print("fonts:", len(say("pdffonts", OUT / "print.pdf").splitlines()) - 2, "pictures:", len(say("pdfimages", "-list", OUT / "print.pdf").splitlines()) - 2)
+    print("plates, saved for a printer:")
+    plates("print")
+    print("plates, saved with the settings as they were:")
+    plates("print-web")
 
 
 if __name__ == "__main__":
