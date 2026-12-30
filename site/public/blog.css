@@ -43,8 +43,8 @@ video { display: block; inline-size: 100%; block-size: auto; border-radius: .5re
 .wipe:has(:focus-visible) { outline: 2px solid var(--lamp); outline-offset: 3px; }
 .wipe img { display: block; inline-size: 100%; block-size: auto; pointer-events: none; }
 .wipe img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
-.wipe::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 var(--at); inline-size: 2px; margin-inline-start: -1px; background: var(--ink); }
-.wipe::after { content: "\2039\2009\203A"; position: absolute; z-index: 1; inset: 50% auto auto var(--at); translate: -50% -50%; display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; padding-block-end: .2rem; border-radius: 50%; background: var(--ink); color: var(--page); font-weight: 600; font-size: 1.35rem; line-height: 1; }
+.wipe::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 var(--at); inline-size: 2px; margin-inline-start: -1px; background: var(--ink); box-shadow: 0 0 0 1px rgb(0 0 0 / .4); }
+.wipe::after { content: "\2039\2009\203A"; position: absolute; z-index: 1; inset: 50% auto auto var(--at); translate: -50% -50%; display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; padding-block-end: .2rem; border-radius: 50%; background: var(--ink); color: var(--page); box-shadow: 0 0 0 1px rgb(0 0 0 / .4); font-weight: 600; font-size: 1.35rem; line-height: 1; }
 .wipe:hover::after, .wipe:hover::before { background: var(--lamp); }
 .wipe input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
 .sides { display: flex; justify-content: space-between; gap: 2rem; }
