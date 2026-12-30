@@ -70,12 +70,17 @@ first_red() { # first_red 1184 190: how far down is the first red thing in this 
     y=$(import -window root -crop "${3:-16}x600+$1+$2" +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > $4 + 45 && $3 > 100 { print $2; exit }'); [ -z "$y" ] || { echo $(($2 + y)); return; }; sleep 0.2
   done
 }
-line_of() { echo $(($(first_red 1184 190) + 4)); }                                   # the first row with a red x. It depends on the kind of node
+line_of() { echo $(($(first_red 1172 190 28) + 4)); }                                   # the first row with a red x. It depends on the kind of node
 place() { only position; three 1220 "$(line_of)" "$@"; }                             # x, y and z in metres
 twin() { click 41 75; key ctrl+d; still; name "$1"; }                                         # copy the selected node
 find_node() { click 145 109; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }  # show only the nodes with this in their name
-pick() { # and take the first of them, or another. Then show all again: a selected node that the search hides would stay selected
-  find_node "$1"; click 130 "$(row "${2:-1}")"; still; find_node ""; click 41 75  # out of the search field, or it would get the next keys
+lit_rows() { # how far down are the rows of the list of nodes that are selected?
+  import -window root -crop 1x540+214+136 +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ { if ($3 > 60 && $3 < 100 && $3 == $4) n++; else { if (n > 15) print $2 + 126; n = 0 } }'
+}
+pick() { # and take the first of them, or another. What was selected before stays selected while the search hides it. So let that be the first node of all, and take it back afterwards
+  click 80 150; find_node "$1"; click 130 "$(row "${2:-1}")"; still; find_node ""
+  [ "$(lit_rows | wc -l)" -lt 2 ] || { xdotool keydown ctrl; click 205 150; xdotool keyup ctrl; still; }
+  click 41 75 # out of the search field, or it would get the next keys
 }
 group() { # group head 1 16 Head 0 -1.42 0: cut out the nodes on lines 1 to 16, paste them below Head, and put them back where they were
   find_node "$1"; click 130 "$(row "$2")"; [ "$2" = "$3" ] || { xdotool keydown shift; click 130 "$(row "$3")"; xdotool keyup shift; }
@@ -288,22 +293,65 @@ moves() {
   when 0; click 1139 707; play; until_frame 152; filmed moves
 }
 
+wall() { twin "$1"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # wall Left 0.4 2.6 12.8 -6.2 1.3 0: another block with its own size and place
+drive() { # lines of "36 Up Right": from this picture of the film on, these keys are held down
+  local frame keys k held=""; while read -r frame keys; do
+    until_frame "$frame"; for k in $held; do [[ " $keys " = *" $k "* ]] || xdotool keyup "$k"; done; for k in $keys; do [[ " $held " = *" $k "* ]] || xdotool keydown "$k"; done; held=$keys
+  done
+}
 steer() {
+  # The robot that you play: everything from robot.tscn, and a camera on an arm that gets shorter when a wall is in its way
+  click 678 39; still; key ctrl+shift+n; called "Open Base Scene" robot.tscn; still; pick Robot; name Hero; only layer; click 1195 556; click 1217 556; click 1239 556; still # not a wall for a camera, but something that a plate on the ground can notice
+  add SpringArm3D Boom; only ""; put 1480 341 4; put 1480 372 0.1; only shape; new 1576 211 sphere; put 1480 273 0.2; place 0 1.5 0; turn -12 0 0; add Camera3D; only fov; put 1480 503 62
+  pick Boom; add OmniLight3D Glow; place 0.7 0.5 1.2; lit ffd2a0 0.6; only range; put 1480 238 4; pick Hero # a little light that always comes along
   script walker.gd <<'E'
 extends CharacterBody3D
 
 func _physics_process(delta: float) -> void:
 	var stick := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	var side: Vector3 = $Arm.global_basis.x
+	var side: Vector3 = $Boom.global_basis.x
 	var way := side * stick.x + side.cross(Vector3.UP) * stick.y
 	var fast := 2.4 if Input.is_key_pressed(KEY_SHIFT) else 1.2
 	var pace := Vector3(velocity.x, 0, velocity.z).move_toward(way * fast, 5 * delta)
 	velocity = pace + Vector3(0, velocity.y - 9.8 * delta, 0)
 	move_and_slide()
-	$Arm.rotation.y -= stick.x * 1.5 * delta
+	$Boom.rotation.y -= stick.x * 1.5 * delta
 	if pace.length() > 0.1:
 		$Model.rotation.y = lerp_angle($Model.rotation.y, atan2(pace.x, pace.z), 10 * delta)
 	var real := get_real_velocity()
 	$AnimationTree.set("parameters/blend_position", Vector2(real.x, real.z).length())
 E
+  save_as hero.tscn
+  maze
+  new_scene Steer; bring night.tscn; pick Steer; bring maze.tscn; pick Steer; bring hero.tscn; place 0 0.02 7.6; save_as steer.tscn
+  through; filmed steer
+  # Once more from above, with the same keys. This film is not for looking at, but for measuring
+  pick Steer; add Camera3D Above; place 0 19 0; turn -90 0 0; only fov; put 1480 503 45; only current; tick 1390 507; p; through; filmed steer-above
+}
+through() { # into the maze, against a wall, and over the ramp
+  play; drive <<'E'
+8 Up shift
+36 Up Right
+66 Up shift
+76 Up Left
+104 Up shift
+122 Right shift
+146 Up shift
+166 Up Left
+202 Up shift
+286
+E
+  until_frame 300
+}
+block() { add CSGBox3D "$1"; only ""; load 1536 276 "$8"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # like wall, but with a new material
+maze() { # an island with walls. They are solid blocks that stop a robot, and Godot works out by itself where a robot can walk between them
+  new_scene Maze; add NavigationRegion3D Floor; add CSGCombiner3D Walls; only collision; tick 1393 215
+  block Ground 13.2 0.4 13.2 0 -0.2 0 earth.tres; pick Walls; add CSGCylinder3D Island; only ""; load 1536 371 grass.tres; put 1480 215 11; put 1480 246 0.6; put 1480 277 48; place 0 -0.35 0
+  pick Walls; block Left 0.4 2.6 12.8 -6.2 1.3 0 brick.tres; wall Right 0.4 2.6 12.8 6.2 1.3 0
+  wall FrontL 5.5 2.6 0.4 -3.65 1.3 6.2; wall FrontR 5.5 2.6 0.4 3.65 1.3 6.2; wall BackL 5.5 2.6 0.4 -3.65 1.3 -6.2; wall BackR 5.5 2.6 0.4 3.65 1.3 -6.2
+  wall MiddleL 2.2 2.6 6.8 -2.3 1.3 0; wall MiddleR 2.2 2.6 6.8 2.3 1.3 0
+  pick Walls; block Top 2.6 0.8 1.6 4.7 0.4 0 planks.tres; wall Up 2.6 0.3 3.105 4.7 0.255 2.261; turn 14.93 0 0; wall Down 2.6 0.3 3.105 4.7 0.255 -2.261; turn -14.93 0 0
+  pick Maze; bring lantern.tscn L1; place -1.3 2.6 6.2; twin L2; place 1.3 2.6 6.2; twin L3; place 3.1 2.6 3.1; twin L4; place 5.6 0 5.6; twin L5; place 5.6 0 -5.6; twin L6; place -5.6 0 5.6; twin L7; place -5.6 0 -5.6; twin L8; place -3.1 2.6 -3.1; twin L9; place -1.8 0 8.4; twin L10; place 1.8 0 8.4
+  pick Maze; bring fern_02 Fern; place 2.9 0 5.7; twin F2; place -3 0 5.8; twin F3; place -5.8 0 1; twin F4; place 5.7 0 -4.6; twin F5; place 2.6 0 9.6; twin F6; place -2.4 0 9.8
+  save_as maze.tscn
 }
