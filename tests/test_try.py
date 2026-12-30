@@ -23,6 +23,7 @@ import time
 import tomllib
 import unittest
 import unittest.mock
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts/try"), str(ROOT / "tried/maya")]
@@ -60,6 +61,14 @@ two = { verdict = "yes", note = "Fine." }
 """)
 
 
+def free(item):
+    """CC0 or MIT, or a film that NASA made itself: https://eol.jsc.nasa.gov/FAQ/ says it isn't protected by copyright."""
+    if re.search("CC0|MIT", item["by"]):
+        return True
+    host = urllib.parse.urlsplit(item["page"]).hostname or ""
+    return (host == "nasa.gov" or host.endswith(".nasa.gov")) and "not protected by copyright" in item["by"]
+
+
 class Plans(unittest.TestCase):
     def test_ten_jobs_with_a_source_and_test_files_that_exist(self):
         for plan in PLANS:
@@ -76,7 +85,17 @@ class Plans(unittest.TestCase):
                 self.assertRegex(item[pin], f"^[0-9a-f]{{{long}}}$")
                 self.assertTrue(item["url"].startswith("https://"), item["url"])
             for item in plan["material"].values():
-                self.assertRegex(item["by"], "CC0|MIT")
+                self.assertTrue(free(item), item)
+
+    def test_only_nasa_itself_can_say_that_a_film_has_no_copyright(self):
+        said = "NASA Johnson Space Center, not protected by copyright"
+        self.assertTrue(free({"by": said, "page": "https://eol.jsc.nasa.gov/films/#one"}))
+        self.assertTrue(free({"by": said, "page": "https://nasa.gov/one"}))
+        for by, page in ((said, "https://example.org/nasa.gov"), (said, "https://nasa.gov.example.org/one"), (said, "https://notnasa.gov/one"),
+                         (said, "https://nasa.gov@example.org/one"), (said, "https://example.org/#.nasa.gov"), (said, "one.nasa.gov"),
+                         ("NASA Johnson Space Center", "https://eol.jsc.nasa.gov/films/#one"),
+                         ("Somebody, all rights reserved", "https://www.nasa.gov/one")):
+            self.assertFalse(free({"by": by, "page": page}), (by, page))
 
     def test_a_download_cannot_leave_its_folder_or_add_a_line(self):
         good = {"name": "a.AppImage", "sha256": "0" * 64, "url": "https://example.org/a"}
