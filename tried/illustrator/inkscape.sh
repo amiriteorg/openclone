@@ -32,3 +32,39 @@ trace() { # the pencil lines become shapes, and the photo goes away
   click 1382 901; sleep 2; steady 60; key exclam Delete; steady 20; shot trace-after  # "!" selects everything else, which is the photo
   save trace.svg
 }
+
+# --- Drawing. Every shape starts as a rough one next to the page, and then gets its place and size in numbers ---
+DARK=10332b MINT=5db597 RED=e5532d PAPER=f4ecd8
+sum() { awk "BEGIN { printf \"%.4g\", $1 }"; }
+spot() { at "$(sum "int(216 + 7.36 * $1 + 0.5)")" "$(sum "int(162 + 7.36 * $2 + 0.5)")"; }       # the mouse over a place on the page, in millimetres
+add() { xdotool keydown shift; for point in "$@"; do spot ${point/,/ }; xdotool click 1; sleep 0.5; done; xdotool keyup shift; sleep 0.3; }  # select more: add 41,52 44,53
+ink() { number 1544 799 "${1}ff"; sleep 0.3; }                                                  # the colour of what is selected. The next shapes get it too
+oval() { click 14 275; drag 980 300 1060 380; click 891 106; click 14 145; place "$(sum "$1 - $3")" "$(sum "$2 - $3")" "$(sum "2 * $3")" "$(sum "2 * $3")"; }  # middle and radius
+box() { click 14 243; drag 980 300 1060 380; click 14 145; place "$1" "$2" "$3" "$4"; click 14 243; number 430 106 "$5"; number 578 106 "$5"; click 14 145; }  # left, top, width, height, roundness
+
+badge() { ring; rays; robot; face; click 14 145; spot 2 2; xdotool click 1; sleep 0.5; key Delete; steady 10; key Escape; shot badge-done; save badge.svg; }
+
+ring() { # the sketch lies under everything
+  start; bring "$IN/sketch.jpg"; place 0 0 100 100; key Escape
+  click 14 275; drag 980 300 1060 380; click 1196 217; steady 10; key Delete  # the first shape has no colour yet, and this one gives it
+  oval 50 50 48; ink $DARK; oval 50 50 46; ink $PAPER; oval 50 50 45.5; ink $DARK; oval 50 50 35; ink $PAPER
+}
+rays() { # two slices of a circle, opposite each other, become one shape. Its middle is the middle of the badge, so copies can turn around it
+  oval 50 50 35; ink $MINT; click 14 275; number 522 106 7.5; number 662 106 22.5; key ctrl+d; number 522 106 187.5; number 662 106 202.5
+  click 14 145; add 74,56.4; key ctrl+plus; steady 10
+  key alt+d; key bracketright bracketright
+  local i; for i in 1 2 3 4; do key ctrl+d; key bracketright bracketright; done
+}
+robot() {
+  box 49.4 24.5 1.2 8 0; ink $DARK; box 29 40 4.5 8 1; box 66.5 40 4.5 8 1; box 44 57 12 2.6 1.3; box 45 60 10 2.6 1.3; box 44 63 12 2.6 1.3
+  box 27 66 46 30 6; ink $RED; oval 50 50 35; add 31,92; key ctrl+asterisk; steady 10  # only the part of the body inside the ring stays
+  box 33 32 34 25 5; oval 28 44 2; oval 72 44 2
+  oval 50 22.5 2.6; oval 9 50 1.5; oval 91 50 1.5
+  oval 50 73.5 1.6; ink $MINT; oval 55.5 73.5 1.6; oval 61 73.5 1.6
+}
+face() {
+  oval 42 42 5; ink $PAPER; oval 58 42 5; oval 38 76 4
+  oval 43 42.6 2.2; ink $DARK; oval 59 42.6 2.2; box 48 78 15 1.4 0.7; box 48 80.6 13 1.4 0.7; box 41 50 18 4.4 1.2
+  box 42.6 51 1.9 2.4 0.5; ink $PAPER; box 45.7 51 1.9 2.4 0.5; box 48.8 51 1.9 2.4 0.5; box 51.9 51 1.9 2.4 0.5; box 55 51 1.9 2.4 0.5
+  add 43.5,52 46.6,52 49.7,52 52.8,52; key ctrl+plus; add 45.1,50.5; key ctrl+minus; steady 10  # five bars become one shape, and that is cut out of the mouth
+}

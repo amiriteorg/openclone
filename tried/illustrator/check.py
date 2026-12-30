@@ -1,0 +1,215 @@
+"""Runs in the VM. Measures what the programs saved in ~/work/out, with other software than the programs themselves.
+
+    python3 /opt/check.py trace | badge | lettering | pattern | sizes | print
+"""
+
+import math
+import pathlib
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as xml
+
+import cv2
+import numpy as np
+
+import badge as plan
+import sketch
+
+OUT, MM = pathlib.Path.home() / "work/out", 24  # points of our pictures in a millimetre
+SVG = "{http://www.w3.org/2000/svg}"
+LINK = "{http://www.w3.org/1999/xlink}href"
+
+
+def picture(name, page=1):
+    """The file as a picture of 24 points a millimetre, drawn by librsvg or Poppler. Transparent parts turn white."""
+    file, dpi = OUT / name, str(MM * 25.4)
+    if file.suffix == ".svg":
+        data = subprocess.run(["rsvg-convert", "-d", dpi, "-p", dpi, "-b", "white", file], check=True, capture_output=True).stdout
+    else:
+        data = subprocess.run(["pdftoppm", "-png", "-r", dpi, "-f", str(page), "-l", str(page), file], check=True, capture_output=True).stdout
+    return cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)[..., ::-1]
+
+
+def colour(text):
+    return np.array([int(text[i:i + 2], 16) for i in (1, 3, 5)])
+
+
+def like(image, text, away=40):
+    """Which points have this colour, more or less?"""
+    return np.abs(image.astype(int) - colour(text)).sum(axis=-1) <= away
+
+
+# --- What is in an SVG file ---
+
+def matrix(text):
+    """An SVG transform as a matrix of 3 by 3."""
+    whole = np.eye(3)
+    for name, numbers in re.findall(r"(\w+)\(([^)]*)\)", text or ""):
+        n = [float(v) for v in re.split(r"[\s,]+", numbers.strip())]
+        if name == "matrix":
+            one = [[n[0], n[2], n[4]], [n[1], n[3], n[5]]]
+        elif name == "translate":
+            one = [[1, 0, n[0]], [0, 1, n[1] if len(n) > 1 else 0]]
+        elif name == "scale":
+            one = [[n[0], 0, 0], [0, n[-1], 0]]
+        elif name == "rotate":
+            c, s = math.cos(math.radians(n[0])), math.sin(math.radians(n[0]))
+            x, y = n[1:] or (0, 0)
+            one = [[c, -s, x - c * x + s * y], [s, c, y - s * x - c * y]]
+        else:
+            raise ValueError(f"unknown transform {name}")
+        whole = whole @ np.array([*one, [0, 0, 1]])
+    return whole
+
+
+def shapes(name):
+    """Every element that is drawn, with its place on the page in millimetres."""
+    root = xml.parse(OUT / name).getroot()
+    left, top, width, _ = map(float, root.get("viewBox").split())
+    scale = float(root.get("width").removesuffix("mm")) / width
+    page = np.array([[scale, 0, -left * scale], [0, scale, -top * scale], [0, 0, 1]])
+
+    def walk(item, place):
+        for part in item:
+            if part.tag in (SVG + "defs", SVG + "clipPath") or not part.tag.startswith(SVG):
+                continue
+            here = place @ matrix(part.get("transform"))
+            yield part, here
+            yield from walk(part, here)
+    return list(walk(root, page))
+
+
+def number(part, *names):
+    return next((float(part.get(n)) for n in names if part.get(n) is not None), 0.0)
+
+
+def ovals(items):
+    """Middle x, middle y, and half the width and the height of each circle and ellipse."""
+    for part, place in items:
+        if part.tag in (SVG + "circle", SVG + "ellipse"):
+            x, y, _ = place @ [number(part, "cx"), number(part, "cy"), 1]
+            sizes = np.hypot(place[0, :2], place[1, :2])
+            yield part, (x, y, number(part, "rx", "r") * sizes[0], number(part, "ry", "r") * sizes[1])
+
+
+def boxes(items):
+    """Left, top, width, height and roundness of each rectangle."""
+    for part, place in items:
+        if part.tag == SVG + "rect":
+            x, y, _ = place @ [number(part, "x"), number(part, "y"), 1]
+            sizes = np.hypot(place[0, :2], place[1, :2])
+            yield part, (x, y, number(part, "width") * sizes[0], number(part, "height") * sizes[1], number(part, "rx", "ry") * sizes[0])
+
+
+def nearest(wanted, found):
+    """The shape that fits best, and its largest difference in millimetres."""
+    away, best = min(((max(abs(a - b) for a, b in zip(wanted, have)), part) for part, have in found), key=lambda pair: pair[0], default=(math.inf, None))
+    return away, best
+
+
+# --- One function for each job ---
+
+def trace():
+    drawn = picture("trace.svg").min(axis=2) < 128
+    lines = [sketch.circle(*c) for c in plan.CIRCLES.values()] + [sketch.rectangle(*r) for r in [*plan.RECTANGLES.values(), *plan.BARS]]
+    exact = np.zeros(drawn.shape, np.uint8)
+    for line in lines:
+        cv2.polylines(exact, [np.round(line * MM * 16).astype(np.int32).reshape(-1, 1, 2)], True, 1, 1, shift=4)
+    from_plan = cv2.distanceTransform(1 - exact, cv2.DIST_L2, 5)[drawn] / MM
+    from_trace = cv2.distanceTransform(1 - drawn.astype(np.uint8), cv2.DIST_L2, 5)[exact > 0] / MM
+    text = (OUT / "trace.svg").read_text()
+    paths = re.findall(r'\sd="([^"]*)"', text)
+    print(f"farthest traced point from the plan: {from_plan.max():.2f} mm, 99 of 100 within {np.percentile(from_plan, 99):.2f} mm")
+    print(f"farthest planned point from the trace: {from_trace.max():.2f} mm, 99 of 100 within {np.percentile(from_trace, 99):.2f} mm")
+    print(f"ink on {drawn.mean():.1%} of the page, pictures in the file: {text.count('<image')}")
+    print(f"paths: {len(paths)}, closed outlines: {sum(p.lower().count('z') for p in paths)}, corners and curves: {sum(nodes(p) for p in paths)}")
+
+
+def nodes(path):
+    """How many points a path has."""
+    needs = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7}
+    return sum(len(re.findall(r"-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?", numbers)) // needs[letter.lower()]
+               for letter, numbers in re.findall(r"([mlhvcsqtaMLHVCSQTA])([^a-df-zA-DF-Z]*)", path))
+
+
+def badge():
+    items = shapes("badge.svg")
+    print("Farthest from the plan, in millimetres:")
+    round_, square = list(ovals(items)), list(boxes(items))
+    for name, (x, y, r) in plan.CIRCLES.items():
+        print(f"  {name}: {nearest((x, y, r, r), round_)[0]:.3f}")
+    for name, wanted in plan.RECTANGLES.items():
+        if name not in ("body", "mouth"):  # those two are cut, so they are measured in the picture below
+            print(f"  {name}: {nearest(wanted, square)[0]:.3f}")
+    image = picture("badge.svg")
+    at = lambda x, y: image[round(y * MM), round(x * MM)]
+    print("behind the bars of the mouth:", ", ".join("#%02x%02x%02x" % tuple(at(x + w / 2, y + h / 2)) for x, y, w, h, _ in plan.BARS),
+          "and the head is", "#%02x%02x%02x" % tuple(at(50, 35)))
+    print("the mouth itself:", "#%02x%02x%02x" % tuple(at(41.7, 52.2)))
+    turn = np.radians(np.arange(0, 360, .1))
+    ray = like(np.array([at(50 + 33 * math.cos(a), 50 + 33 * math.sin(a)) for a in turn]), plan.INKS["mint"])
+    print("rays that begin on the upper half of the rim:", int((~ray[1800:-1] & ray[1801:]).sum()))
+    clones = [part for part, _ in items if part.tag == SVG + "use"]
+    print("clones in the file:", len(clones), "of", len({part.get(LINK) for part in clones}), "shape")
+    print("points in all paths:", sum(nodes(part.get("d", "")) for part, _ in items if part.tag == SVG + "path"),
+          "shapes:", sum(part.tag in {SVG + t for t in ("circle", "ellipse", "rect", "path", "use")} for part, _ in items))
+
+
+def lettering():
+    texts = [part for part, _ in shapes("badge.svg") if part.tag == SVG + "text"]
+    print("text in the file:", [" ".join("".join(part.itertext()).split()) for part in texts],
+          "on a path:", sum(part.find(f".//{SVG}textPath") is not None for part in texts))
+    image = picture("badge.pdf")  # librsvg can't set text on a path, so this looks at the PDF
+    y, x = np.mgrid[0:image.shape[0], 0:image.shape[1]] / MM - 50
+    away, turn = np.hypot(x, y), np.degrees(np.arctan2(y, x))  # 0 is right, 90 is down
+    letters = like(image, plan.PAPER, 60) & (away > 35.6) & (away < 45.4)
+    for name, half, middle in (("upper", turn < 0, -90), ("lower", turn > 0, 90)):
+        found = letters & half
+        print(f"{name} half: from {turn[found].min():.2f} to {turn[found].max():.2f} degrees, "
+              f"so {(turn[found].min() + turn[found].max()) / 2 - middle:+.2f} from the middle; "
+              f"{away[found].min():.2f} to {away[found].max():.2f} mm from the middle of the badge")
+
+
+def pattern():
+    items = shapes("pattern.svg")
+    clones = [part for part, _ in items if part.tag == SVG + "use"]
+    print("clones:", len(clones), "of", len({part.get(LINK) for part in clones}), "shapes")
+    one, two = picture("pattern.svg"), picture("pattern-changed.svg")
+    across, down = round(PERIOD[0] * MM), round(PERIOD[1] * MM)
+    for way, a, b in (("across", one[:, :-across], one[:, across:]), ("down", one[:-down], one[down:])):
+        print(f"one tile further {way}: {(np.abs(a.astype(int) - b).sum(axis=2) > 60).mean():.2%} of the points differ")
+    for name, image in (("before", one), ("after one change", two)):
+        print(name, {ink: f"{like(image, value).mean():.2%}" for ink, value in plan.INKS.items()})
+
+
+def sizes():
+    for file in sorted(OUT.glob("sizes/*")):
+        kind = file.suffix[1:]
+        if kind == "png":
+            size = "%d x %d points" % cv2.imread(str(file)).shape[1::-1]
+        elif kind == "svg":
+            root = xml.parse(file).getroot()
+            size = f"{root.get('width')} x {root.get('height')}"
+        else:
+            size = re.search(r"Page size: +([\d.]+) x ([\d.]+)", subprocess.run(["pdfinfo", file], check=True, capture_output=True, text=True).stdout)
+            size = " x ".join(f"{float(v) / 72 * 25.4:.2f}" for v in size.groups()) + " mm"
+        print(f"{file.name}: {size}, {file.stat().st_size / 1000:.0f} kB")
+
+
+def print_():
+    file = OUT / "print.pdf"
+    say = lambda *words: subprocess.run(words, check=True, capture_output=True, text=True).stdout
+    print("\n".join(line for line in say("pdfinfo", "-box", str(file)).splitlines() if "Box" in line or "Pages" in line or "PDF version" in line))
+    print(say("pdffonts", str(file)))
+    print("pictures:", len(say("pdfimages", "-list", str(file)).splitlines()) - 2)
+    folder = OUT / "plates"
+    folder.mkdir(exist_ok=True)
+    say("gs", "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=tiffsep", "-r609.6", f"-sOutputFile={folder}/plate.tif", str(file))
+    for plate in sorted(folder.glob("plate*(*).tif")):
+        ink = 255 - cv2.imread(str(plate), cv2.IMREAD_GRAYSCALE)
+        print(f"{plate.name}: ink on {(ink > 25).mean():.2%} of the sheet")
+
+
+if __name__ == "__main__":
+    globals()[{"print": "print_"}.get(sys.argv[1], sys.argv[1])]()
