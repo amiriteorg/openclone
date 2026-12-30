@@ -1,7 +1,10 @@
 """An article says what the results say, and nothing in it gets to the page unseen."""
 
+import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import tomllib
@@ -82,6 +85,36 @@ class Blog(unittest.TestCase):
         for wrong in (("c-before", "c-after"), ("a-before", "a-after", "")):  # one is wider, or nobody says which is which
             with self.subTest(wrong=wrong), self.assertRaises(ValueError):
                 pair(*wrong)
+
+    def opened(self, **film):
+        """What blog.js does with a page that has a film and two pictures to compare."""
+        run = subprocess.run([shutil.which("node"), str(pathlib.Path(__file__).resolve().parent / "blog.mjs")],
+                             input=json.dumps(film).encode(), capture_output=True, check=True, timeout=60)
+        return json.loads(run.stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_a_film_plays_from_memory_after_one_click(self):
+        page = self.opened(answer=200, parts=[3, 1], size=4)
+        self.assertEqual(page["ready"], {"controls": False, "button": "Play the film", "film": None})
+        self.assertEqual(page["asked"], ["/a.mp4"])  # once, although somebody pressed twice
+        self.assertEqual(page["told"], ["Loading", "Loading, 75 %", "Loading, 100 %"])
+        self.assertEqual(page["played"], {"controls": True, "button": None, "film": "memory of 4, video/mp4"})
+        self.assertEqual(page["did"], ["play nothing", "focus", "play memory of 4, video/mp4"])
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_a_film_that_does_not_load_is_left_to_the_browser(self):
+        page = self.opened(answer=404, parts=[], size=0)
+        self.assertEqual(page["played"], {"controls": True, "button": None, "film": "/a.mp4"})
+        self.assertEqual(page["did"], ["play nothing", "load", "focus", "play /a.mp4"])
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_the_line_between_two_pictures_follows_keys_and_a_finger_that_does_not_scroll(self):
+        pair = self.opened(answer=404, parts=[], size=0)["pair"]
+        self.assertEqual((pair["pictures"], pair["captions"]), (["A sketch.", "A badge."],) * 2)
+        self.assertEqual(pair["named"], "Compare. Left: A sketch. Right: A badge.")
+        self.assertEqual({moment: pair[moment]["line"] for moment in ("middle", "keys", "over", "dragged", "scrolled", "clicked")},
+                         {"middle": "50%", "keys": "80%", "over": "80%", "dragged": "25%", "scrolled": "80%", "clicked": "100%"})
+        self.assertEqual(pair["keys"]["says"], "80 % before, 20 % after")
 
     def test_a_step_we_tried_says_what_came_out_and_the_page_says_who_did_it(self):
         day, plain, tried = webpage.datetime.date(2026, 12, 29), {"does": "Cut", "note": "x"}, {"does": "Mix", "note": "x", "tried": "It **broke** & <b>."}
