@@ -6,7 +6,7 @@ import sys
 
 LONG, HIP, ANKLE = 0.7, 0.64, 0.2
 #              step  lift  lean  arms  hips lower, up and down, twist
-GAITS = {"stand": (0, 0, 0, 2, 0, 0, 0), "walk": (0.2, 0.1, 3, 24, 0.02, 0.02, 4), "run": (0.42, 0.14, 11, 58, 0.02, -0.03, 8)}
+GAITS = {"stand": (0, 0, 0, 2, 0, 0, 0), "walk": (0.21, 0.1, 3, 24, 0.02, 0.02, 4), "run": (0.42, 0.14, 11, 58, 0.02, -0.03, 8)}
 
 
 def speed(gait):

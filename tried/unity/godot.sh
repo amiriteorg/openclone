@@ -9,7 +9,13 @@ still() { # wait until the screen has stayed the same for a third of a second, f
   done
 }
 click() { at $(($1 - 5)) "$2"; at "$1" "$2"; xdotool click "${3:-1}"; sleep 0.4; } # Godot only knows what lies under the mouse when it moves
-open() { twice 120 762; key ctrl+a; say "$1"; still; twice 100 "${2:-875}"; still; }  # find a file of the project by its name and open it
+open() { # find a file of the project by its name and open it. The line that you clicked gets lighter
+  local try; for try in 1 2 3; do
+    twice 120 762; key ctrl+a; say "$1"; still; at 90 "${2:-875}"; twice 100 "${2:-875}"; still
+    [ "$(import -window root -crop "1x1+272+${2:-875}" -format '%[fx:mean>0.2]' info:)" = 0 ] || return 0
+  done
+  echo "Can't open $1."; exit 1
+}
 only() { only=$1; click 1340 142; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }                       # in the Inspector, show only the settings with this in their name
 marked() { # marked x y width height: is there a field with marked text in this part of the screen? What you type then replaces it
   local end=$((SECONDS + 2)); while [ $SECONDS -lt $end ]; do
@@ -101,21 +107,22 @@ small_picture() { # a moment after its name, a small picture of the shape appear
   local end=$((SECONDS + 10)); until [ "$(import -window root -crop 1x1+1410+262 -format '%[fx:mean<0.15]' info:)" = 1 ]; do
     [ $SECONDS -lt $end ] || { echo "No picture of the shape."; exit 1; }; sleep 0.1; done; still
 }
+shape() { only mesh; small_picture; new 1576 235 "$1"; sleep 0.5; small_picture; }     # Godot starts with a block. Take another shape instead
 cylinder() { # cylinder Ground 3 2.6 0.5 grass.tres: a new shape with its radius at the top and the bottom, its height and its material
-  add MeshInstance3D "$1"; only mesh; new 1576 211 cylinder
-  small_picture; put 1470 463 "$2"; put 1470 494 "$3"; put 1470 525 "$4"; load 1541 710 "$5"
+  add MeshInstance3D "$1"; shape cylinder; put 1470 463 "$2"; put 1470 494 "$3"; put 1470 525 "$4"; load 1541 710 "$5"
 }
 box() { # box Crate 0.6 0.5 0.6 planks.tres: a new block with its size and material. Godot already makes one when you ask for a shape
   add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; load 1538 645 "$5"
 }
 ball() { # ball Spark 0.03 flame.tres: a sphere with its radius and material
-  add MeshInstance3D "$1"; only mesh; new 1576 211 sphere; small_picture; put 1470 463 "$2"; put 1470 494 "$(python3 -c "print(2 * $2)")"; load 1541 649 "$3"
+  add MeshInstance3D "$1"; shape sphere; put 1470 463 "$2"; put 1470 494 "$(python3 -c "print(2 * $2)")"; load 1541 649 "$3"
 }
 new_move() { # new_move round 4: a new animation for the selected AnimationPlayer. It lasts so many seconds and then starts again
   click 597 712; still; key Down Return; wait_for "Create New Animation"; key ctrl+a; say "$1"; key Return; wait_for "Godot Engine"
   put 1053 745 "$2"; click 1117 745; still; put 697 938 0.0125
 }
-when() { click 467 707; key ctrl+a; say "$1"; key Return; still; }                   # go to this second of the animation
+spin() { click "$1" "$2"; key ctrl+a; say "$3"; key Return; still; }                 # a number with two small arrows. It isn't marked when you click it
+when() { spin 467 707 "$1"; }                                                        # go to this second of the animation
 key_here() { at 1570 "$1"; at 1575 "$1"; xdotool keydown shift; xdotool click 1; xdotool keyup shift; still; } # the key next to a setting: from here on it has this value
 by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the animation, that part of the robot has these three numbers
   local node moment kind x y z last="" now="" down; declare -A is; while read -r node moment kind x y z; do
@@ -128,6 +135,33 @@ by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the anima
   done
 }
 fill() { edit "$1" "$2"; xdotool type --delay 20 -- "$3"; xdotool key Return; sleep 0.25; }
+node_for() { # node_for 1470 211 AnimationPlayer: this setting wants another node. Choose it from the list
+  click "$1" "$2"; wait_for "Select a Node"; say "$3"; still; key Down Return; wait_for "Godot Engine"
+}
+script() { # script walker.gd: give the selected node a new script, and type into Godot's own editor what comes in. Then look whether it is right
+  local text line rest deep now=0; text=$(cat)
+  click 238 109; wait_for "Attach Node Script"; key ctrl+a; say "res://$1"; key Return; wait_for "Godot Engine"; sleep 1
+  click 900 500; key ctrl+a BackSpace
+  while IFS= read -r line; do # the editor begins a new line as far in as the last one, and one step further after a colon
+    rest=${line#"${line%%[!$'\t']*}"}; deep=$((${#line} - ${#rest}))
+    while [ $now -gt $deep ]; do key BackSpace; now=$((now - 1)); done
+    while [ $now -lt $deep ]; do key Tab; now=$((now + 1)); done
+    xdotool type --delay 25 -- "$rest"; sleep 0.2; key Escape Return; case $rest in *:) now=$((deep + 1)) ;; *) now=$deep ;; esac
+  done <<< "$text"
+  key ctrl+s; still; sleep 0.5; click 678 39; still
+  diff -Z <(cat -s "$G/$1" | sed '/^\s*$/d') <(sed '/^\s*$/d' <<< "$text") || { echo "$1 has a mistake."; exit 1; }
+}
+connect() { # connect 279 4 advance 1 1.0: when what stands at this height in the list of signals happens, call this function of the node on line 4. Leave out the one value that comes with the signal, and give it a number instead
+  local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; twice 1320 "$1"; wait_for "Connect a Signal"
+  eval "$(xdotool getactivewindow getwindowgeometry --shell)"; at_x=$X
+  [ "$WIDTH" -gt 550 ] || { click $((at_x + 110)) 682; still; }                       # "Advanced"
+  click $((at_x + 100)) $((388 + 24 * $2)); still; click $((at_x + 160)) 646; key ctrl+a; say "$3"; [ "$4" = 0 ] || spin $((at_x + 546)) 622 "$4"
+  if [ -n "${5:-}" ]; then
+    [ -e /tmp/number ] || { click $((at_x + 530)) 308; still; click $((at_x + 498)) 242; still; touch /tmp/number; } # a number with a point. The window remembers it
+    click $((at_x + 671)) 308; still; twice $((at_x + 598)) 404; key ctrl+a; say "$5"; key Return; still
+  fi
+  click $((at_x + 482)) 724; wait_for "Godot Engine"; click 1210 75; still
+}
 settings() { click 91 39; still; key Down Return; wait_for "Project Settings"; SLOW=1; } # Project > Project Settings. This window answers more slowly than the others
 setting() { click 600 212; key ctrl+a; say "$1"; still; click 273 "${2:-273}"; still; click 273 "${2:-273}"; still; } # find a setting, and open the first group that has it
 settings_done() { click 799 824; SLOW=""; wait_for "Godot Engine"; }
@@ -196,6 +230,7 @@ robot() {
   new_scene Lantern; bring Lantern_01; only scale; put 1220 267 1.5; make_local
   pick Lantern_01_glass; only override; small_picture; load 1549 305 flame.tres; no_shadow; pick Lantern_01 2; no_shadow
   pick Lantern; add OmniLight3D Flame; Y=372 place 0 0.15 0; lit ffc48a 2.5; only range; put 1480 238 7; only shadow; tick 1558 303; save_as lantern.tscn
+  portrait
 }
 portrait() { # a small island in the night. All of it stands on a turntable, so that a film can show the robot from every side
   new_scene Portrait; bring night.tscn; pick Portrait; add Node3D Turntable
@@ -207,4 +242,33 @@ portrait() { # a small island in the night. All of it stands on a turntable, so 
   pick Portrait; add AnimationPlayer; new_move round 4; click 962 707; still; pick Turntable; only rotation # it starts by itself
   key_here 238; when 4; three 1220 267 0 360 0; key_here 238; when 0
   play; until_frame 97; filmed robot
+}
+
+steps() { # stand, walk and run. gait.py has the numbers, and by_hand types them: more than two hundred, at up to nine moments of each
+  open robot.tscn 851; pick Robot; add AnimationPlayer
+  local gait; for gait in stand walk run; do
+    pick AnimationPlayer; new_move $gait 0.7; [ $gait != stand ] || { pick Hips; only transform; click 1577 388; still; } # the chain: height alone, without width
+    by_hand < <(python3 -I /opt/gait.py $gait)
+  done
+  click 41 75; key ctrl+s; still
+}
+
+steer() {
+  script walker.gd <<'E'
+extends CharacterBody3D
+
+func _physics_process(delta: float) -> void:
+	var stick := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var side: Vector3 = $Arm.global_basis.x
+	var way := side * stick.x + side.cross(Vector3.UP) * stick.y
+	var fast := 2.4 if Input.is_key_pressed(KEY_SHIFT) else 1.2
+	var pace := Vector3(velocity.x, 0, velocity.z).move_toward(way * fast, 5 * delta)
+	velocity = pace + Vector3(0, velocity.y - 9.8 * delta, 0)
+	move_and_slide()
+	$Arm.rotation.y -= stick.x * 1.5 * delta
+	if pace.length() > 0.1:
+		$Model.rotation.y = lerp_angle($Model.rotation.y, atan2(pace.x, pace.z), 10 * delta)
+	var real := get_real_velocity()
+	$AnimationTree.set("parameters/blend_position", Vector2(real.x, real.z).length())
+E
 }
