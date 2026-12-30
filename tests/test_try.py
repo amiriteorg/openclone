@@ -23,6 +23,7 @@ import time
 import tomllib
 import unittest
 import unittest.mock
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts/try"), str(ROOT / "tried/maya")]
@@ -36,6 +37,7 @@ with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=
     from tried.maya import check  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
+PROJECTS = {"premiere"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
 PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
         "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1", "maker": "Somebody else"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],
@@ -60,9 +62,26 @@ two = { verdict = "yes", note = "Fine." }
 """)
 
 
+def free(item):
+    """CC0 or MIT, or a film that NASA made itself: https://eol.jsc.nasa.gov/FAQ/ says it isn't protected by copyright."""
+    if re.search("CC0|MIT", item["by"]):
+        return True
+    host = urllib.parse.urlsplit(item["page"]).hostname or ""
+    return (host == "nasa.gov" or host.endswith(".nasa.gov")) and "not protected by copyright" in item["by"]
+
+
 class Plans(unittest.TestCase):
-    def test_ten_jobs_with_a_source_and_test_files_that_exist(self):
+    def test_a_project_says_what_has_to_come_out_and_gets_no_page_of_ten_jobs(self):
         for plan in PLANS:
+            self.assertEqual("steps" in plan, plan["tool"] in PROJECTS)
+        for plan in (plan for plan in PLANS if plan["tool"] in PROJECTS):
+            self.assertNotIn("jobs", plan)
+            self.assertFalse((ROOT / "tried" / plan["tool"] / "results.toml").exists())
+            self.assertEqual(len({step["id"] for step in plan["steps"]}), len(plan["steps"]))
+            self.assertTrue(all(step["does"] and step["done"] for step in plan["steps"]))
+
+    def test_ten_jobs_with_a_source_and_test_files_that_exist(self):
+        for plan in (plan for plan in PLANS if plan["tool"] not in PROJECTS):
             self.assertEqual(len({job["id"] for job in plan["jobs"]}), 10)
             for job in plan["jobs"]:
                 self.assertTrue(job["done"] and job["source"].startswith("https://"), job["id"])
@@ -76,7 +95,17 @@ class Plans(unittest.TestCase):
                 self.assertRegex(item[pin], f"^[0-9a-f]{{{long}}}$")
                 self.assertTrue(item["url"].startswith("https://"), item["url"])
             for item in plan["material"].values():
-                self.assertRegex(item["by"], "CC0|MIT")
+                self.assertTrue(free(item), item)
+
+    def test_only_nasa_itself_can_say_that_a_film_has_no_copyright(self):
+        said = "NASA Johnson Space Center, not protected by copyright"
+        self.assertTrue(free({"by": said, "page": "https://eol.jsc.nasa.gov/films/#one"}))
+        self.assertTrue(free({"by": said, "page": "https://nasa.gov/one"}))
+        for by, page in ((said, "https://example.org/nasa.gov"), (said, "https://nasa.gov.example.org/one"), (said, "https://notnasa.gov/one"),
+                         (said, "https://nasa.gov@example.org/one"), (said, "https://example.org/#.nasa.gov"), (said, "one.nasa.gov"),
+                         ("NASA Johnson Space Center", "https://eol.jsc.nasa.gov/films/#one"),
+                         ("Somebody, all rights reserved", "https://www.nasa.gov/one")):
+            self.assertFalse(free({"by": by, "page": page}), (by, page))
 
     def test_a_download_cannot_leave_its_folder_or_add_a_line(self):
         good = {"name": "a.AppImage", "sha256": "0" * 64, "url": "https://example.org/a"}
@@ -355,7 +384,7 @@ class Repeats(unittest.TestCase):
             for name, program in plan["programs"].items():
                 steps = "".join(file.read_text() for file in (ROOT / "tried" / plan["tool"]).glob(f"{name}*.sh"))
                 words = set(re.findall(r"\w+", " ".join(run for runs in program["desks"] for run in runs)))
-                for job in plan["jobs"]:
+                for job in plan.get("jobs", ()):  # not every program does every step of a project
                     step = job["id"].replace("-", "_")
                     step = step if f"\n{step}()" in steps else step + "_"  # open, export and print are commands already
                     self.assertIn(f"\n{step}()", steps, name)
