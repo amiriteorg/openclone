@@ -559,6 +559,33 @@ Head 6 rotation 8 12 0
 E
   when 0; click 1139 707; play; until_frame 156; filmed weather
 }
+slab() { # slab Floor 4.4 0.2 5.4 0 -0.1 0 planks.tres: a block that light can be stored on. For that, each side of it needs its own place in a picture ("UV2")
+  add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; tick 1391 799; load 1538 645 "$8"; place "$5" "$6" "$7"
+}
+light() {
+  # The robot moves, so no light is stored on it. It takes its light from points in the room
+  open robot.tscn 851; find_node t:MeshInstance3D; wheel 130 400 up 60; still; click 130 "$(row 1)"; wheel 130 400 down 60; still; xdotool keydown shift; click 130 652; xdotool keyup shift; still
+  only "global illumination"; choose 1487 273 3; find_node ""; key ctrl+s; still
+  new_file StandardMaterial3D plaster.tres; only albedo; colour 1487 397 ece4d4; only roughness; put 1480 342 0.95; save_it
+  new_file StandardMaterial3D redwall.tres; only albedo; colour 1487 397 c0281a; only roughness; put 1480 342 0.9; save_it
+  new_file Environment morning.tres; only background; choose 1487 238 2; colour 1487 269 b8d4ff; only ambient; choose 1487 239 2; only reflected; choose 1487 239 2; only tonemap; choose 1487 238 5; only glow; tick 1556 212; save_it
+  # A closed room. All its light comes through one window. Each side ends where the next one begins, because light is also worked out for what lies hidden inside a wall, and that dark would shine through as a seam
+  new_scene Room; add WorldEnvironment; only environment; give morning.tres 1487 216; pick Room; slab Floor 4 0.2 5 0 -0.1 0 planks.tres; pick Room; slab Ceiling 4 0.2 5 0 2.9 0 plaster.tres
+  pick Room; slab Red 0.2 2.8 5 -2.1 1.4 0 redwall.tres; pick Room; slab Back 4 2.8 0.2 0 1.4 -2.6 plaster.tres; pick Room; slab Front 4.4 2.8 0.2 0 1.4 2.6 plaster.tres
+  pick Room; slab Below 0.2 1.1 5 2.1 0.55 0 plaster.tres; pick Room; slab Over 0.2 0.4 5 2.1 2.6 0 plaster.tres; pick Room; slab Beside1 0.2 1.3 1.4 2.1 1.75 -1.8 plaster.tres; pick Room; slab Beside2 0.2 1.3 2.1 2.1 1.75 1.45 plaster.tres
+  pick Room; slab Bar1 0.06 1.3 0.05 2.1 1.75 -0.35 planks.tres; pick Room; slab Bar2 0.06 0.05 1.5 2.1 1.75 -0.35 planks.tres; pick Room; slab Sill 0.3 0.06 1.7 2.05 1.1 -0.35 planks.tres; pick Room; slab Eave 0.2 0.5 5.4 2.3 2.85 0 planks.tres
+  pick Room; slab Shell1 4.8 0.1 5.8 0 3.06 0 planks.tres; pick Room; slab Shell2 4.8 3.3 0.1 0 1.5 -2.76 planks.tres; pick Room; slab Shell3 0.1 3.3 5.8 -2.26 1.5 0 planks.tres # or the sky shines in through the corners
+  pick Room; slab Crate 0.6 0.55 0.6 -1.55 0.275 0.05 planks.tres; turn 0 12 0; pick Room; ball Ball 0.26 plaster.tres; only mesh; tick 1388 833; place -1.55 0.81 0.05; turn 0 -118 0 # its seam looks at the wall
+  pick Room; bring robot.tscn; place 0.25 0 -1; turn 0 30 0
+  pick Room; add DirectionalLight3D Sun; turn -16 70 0; lit ffd9a0 9; only shadow; tick 1558 520
+  pick Room; add ReflectionProbe Mirror; only ""; three 1216 365 6.6 5 7.6; tick 1385 486; only ambient; choose 1487 238 1; place 0 1.4 0
+  pick Room; add Camera3D; place 0.9 1.45 2.3; turn -6 16 0; only fov; put 1480 503 62; save_as room.tscn
+  play; until_frame 40; filmed light-before
+  # Work the light out. Godot does it without a graphics card, too
+  pick Room; add LightmapGI Light; only quality; choose 1487 237 3; only "texel scale"; put 1480 237 4; only bounce; spin 1480 237 5; only environment; choose 1487 237 4; colour 1487 269 b8d4ff; put 1480 300 6
+  click 352 145; wait_for "Select lightmap bake file"; key Return; made ~/three-cogs/room.lmbake; wait_for "Godot Engine"; still 5; key ctrl+s; still 3
+  play; until_frame 40; filmed light
+}
 soft() { # a white spot with a soft edge. Godot makes it itself, out of a gradient
   new_file GradientTexture2D soft.tres; only gradient; click 1500 502; still; choose 1480 681 3; click 1175 596; still; tint 1546 581 ffffffff; click 1509 596; still; tint 1546 581 ffffff00
   only fill; choose 1480 525 2; put 1480 555 0.5; put 1480 588 0.5; put 1480 652 0.5; save_it
