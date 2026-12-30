@@ -23,7 +23,7 @@ def level(sound):
 
 
 def spans(sounds, steps, loud):
-    """Where each word begins and ends, in samples. "steps" is how long each sound takes, with one more before the first and after the last.
+    """Where each word of one sentence begins and ends, in samples. Its only full stop is at the end. "steps" is how long each sound takes, with one more before the first and after the last.
     "loud" says of each step whether it can be heard: the last sound of a sentence often goes on in the time of the full stop."""
     if len(steps) != len(sounds) + 2:
         raise SystemExit(f"{len(sounds)} sounds and {len(steps)} lengths: {sounds}")
