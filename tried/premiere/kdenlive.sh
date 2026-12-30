@@ -9,8 +9,8 @@ start() {
   click 293 945; steady 40; big; steady 10                   # Start Editing
 }
 clock() { printf '%02d:%02d:%02d:%02d' $(($1 / 86400)) $(($1 / 1440 % 60)) $(($1 / 24 % 60)) $(($1 % 24)); } # clock 40: picture 40 as Kdenlive writes it
-# Search a clip in the Project Bin and look at it in the Clip Monitor. When only one clip with sound is left, the search loses the keyboard,
-# and more letters would work as shortcuts. So such a clip gets just enough letters.
+# Search a clip in the Project Bin and look at it in the Clip Monitor. The search loses the keyboard when a clip with sound is chosen or left,
+# and more letters would work as shortcuts. So "d" chooses a clip without sound first, and "mu" and "v" are just enough letters.
 find_clip() { click 41 443; click 415 116; key ctrl+a; say "$1"; sleep 1.5; click 140 175; sleep 1.5; }
 clip_at() { click 868 411; key ctrl+a; say "$(clock "$1")"; key Return; sleep 0.5; }     # go to one picture of the clip
 film_at() { click 1383 411; key ctrl+a; say "$(clock "$1")"; key Return; sleep 0.5; }    # and of the film
@@ -26,10 +26,12 @@ light() { # Project Settings > Proxy: small copies of all videos wider than 1000
 take() { find_clip "$1"; clip_at "$2"; key i; clip_at $(($2 + $3 - 1)); key o; key b; sleep 1; } # take clip from pictures: put this part at the playhead
 on_line() { echo $((169 + $1 * 1059 / 2400)); }                                          # where a picture of the film is on the timeline, as it opens
 soft() { click "$(on_line "$1")" 715; key u; sleep 1; }                                  # a soft change of one second at the end of the clip at this picture
+panels() { click 1537 33; sleep 3; click 1305 33; sleep 3; click 1443 951; sleep 1; }      # after a visit to another page, the panels stay where they are
 assemble() {  # "cut" would be the name of a command that hand.sh uses
   take stars 40 192; take spain 20 240; take sea 30 84; take dawn 30 120; take italy 6 84; take cities 150 96; take storm 14 132
   take aurora 24 180; take nile 4 108; take sunrise 8 108; take day 60 144
   soft 100; soft 474; soft 882; soft 1290
+  panels
   key ctrl+s; sleep 1; shot assembled
 }
 notch() { click 380 34; sleep 0.5; at 460 330; at 470 265; sleep 1.5; click 628 423; sleep 2.5; twice 695 490; key ctrl+a; say "$1"; key Tab; twice 695 544; key ctrl+a; say "$2"; key Tab; sleep 0.5; shot "notch-$1"; click 1079 616; steady 20; }
@@ -42,7 +44,7 @@ export_voice() { # File > Export audio, on this computer
 audacity() { app ~/audacity/squashfs-root/AppRun; steady 30; for i in 1 2 3 4; do click 1001 706; sleep 1; done; click 851 706; sleep 1.5; } # no account, and no number for this computer
 clean() {
   # Three ways were tried. 18 dB with the 6 bands that are preset hurts the voice. Three notch filters for the hum hurt it more. This one doesn't.
-  audacity; key ctrl+shift+i; sleep 3; say "$IN/voice.wav"; sleep 1; click 1028 622; steady 20; shot voice-raw
+  audacity; key ctrl+shift+i; sleep 3; say "$IN/voice.wav"; sleep 1; click 840 550; click 1028 622; sleep 3; steady 20; shot voice-raw  # the first click only closes a list of names
   profile; key ctrl+a; reduce; twice 975 415; key ctrl+a; say 18; key Tab; twice 975 555; key ctrl+a; say 1; key Tab; shot noise-reduction
   click 1023 737; steady 30; shot voice-cleaned; export_voice voice-clean
 }
@@ -75,11 +77,11 @@ mend() { # Every piece ended before its last word did, so each end gets six pict
   end_at 840 910; end_at 966 1131; end_at 1146 1223; end_at 1272 1380; saved; shot voice-mended
 }
 music() { # "Overwrite" clears every track that isn't locked, not only the one it writes to
-  locks 824 749; click 9 849; film_at 0; find_clip mu; clip_at 0; key i; clip_at 1487; key o; key b; sleep 3; locks 599 674 749; saved; shot music-added
+  locks 824 749; click 9 849; film_at 0; find_clip d; find_clip mu; clip_at 0; key i; clip_at 1487; key o; key b; sleep 3; locks 599 674 749; find_clip d; saved; shot music-added
 }
 duck() { # Auto Duck, the voice above the music, and nothing too loud
   click 130 443; sleep 1; drag 80 320 200 860; sleep 2; click 217 874; sleep 1; film_at 0; key parenleft; sleep 1; film_at 1488; key parenright; sleep 2
-  click 700 874; sleep 1; number 1565 516 -20; number 1560 560 900; shot duck
+  click 700 874; click 1443 951; sleep 1; number 1565 516 -20; number 1560 560 900; shot duck
   click 1317 951; sleep 1; number 1308 909 6; number 1393 909 3; shot mixer
   effect limiter; drag 90 420 100 561; sleep 1.5; click 97 561; click 1443 951; number 1561 590 0.8; saved; shot sound
 }
@@ -98,7 +100,7 @@ colour() { # Color page: Lift/gamma/gain, by the scopes and by the next clip
 }
 subtitles() { click 229 32; sleep 0.7; click 273 513; sleep 1; click 704 "$1"; sleep 3; }  # Sequence > Subtitles
 captions() { # only from the voice: with the music, Whisper heard more that nobody said
-  click 41 443; click 90 775; subtitles 726; click 627 457; sleep 0.5; shot captions-window; click 920 653; sleep 15; steady 300; click 830 661; sleep 2; saved; shot captions
+  click 41 443; film_at 0; key i; film_at 1487; key o; click 90 775; subtitles 726; click 627 509; sleep 0.5; shot captions-window; click 920 653; sleep 15; steady 300; click 830 661; sleep 2; saved; shot captions
   subtitles 692; click 786 659; sleep 0.7; key Down; sleep 0.4; key Return; sleep 0.4; click 786 621; key ctrl+a; say captions.srt; click 1055 622; sleep 2; made "$OUT/captions.srt"
 }
 title() { # Media > Add media > Add title clip. The captions have a track of their own now, so the others are 60 points lower
@@ -106,29 +108,35 @@ title() { # Media > Add media > Add title clip. The captions have a track of the
   twice 1380 261; key ctrl+a; say "Open Sans"; key Return; sleep 1; twice 1255 297; key ctrl+a; say 112; key Tab  # before the text: afterwards it changes nothing
   click 58 49; click 400 450; sleep 0.5; say "One night above the Earth"; sleep 1; click 30 49; click 450 455; sleep 0.5; click 1266 185; sleep 0.5
   twice 1035 49; key ctrl+a; say 370; key Tab; sleep 0.5; shot title-window; click 1432 974; sleep 2
-  film_at 24; find_clip On; drag 770 230 181 690; sleep 2; click 205 690; shot title-placed
+  film_at 24; find_clip d; find_clip On; drag 770 230 181 690; sleep 2; click 205 690; shot title-placed
   effect fade; twice 90 284; sleep 1; number 1520 546 "00:00:01:00"; twice 95 308; sleep 1; number 1520 642 "00:00:01:00"
-  effect transform; film_at 27; twice 103 241; sleep 2; number 1538 802 40; film_at 146; click 1329 770; sleep 1; number 1538 802 -40; shot title-moves
+  effect transform; film_at 24; twice 103 241; sleep 2; number 1538 802 40; film_at 143; click 1329 770; sleep 1; number 1538 802 -40; shot title-moves
   click 123 599; sleep 0.5; saved                                                          # no captions in the picture itself: they are a file of their own
 }
-film() { # File > Render, MP4 with H.264 and AAC, as it is chosen already
-  film_at 292; shot finished; key ctrl+Return; sleep 3; big; click 52 34; sleep 1; click 700 73; key ctrl+a; say "$OUT/film.mp4"
-  click 55 978; sleep 5; steady 900; shot film-saved; click 1551 978; sleep 1; made "$OUT/film.mp4"; saved
-}
-ramp_as() { # ramp_as <height of the preset> <file>: save the ramp with one of the presets in "10 Bit"
+ramp_as() { # ramp_as <height of the preset> <file>: save with one of the presets in "10 Bit"
   click 185 "$1"; sleep 0.7; click 700 73; key ctrl+a; say "$OUT/$2"; sleep 0.3; shot "save-${2%.*}"; click 55 978; sleep 4; steady 300; made "$OUT/$2"; click 52 34; sleep 1
 }
+film() { # File > Render, MP4 with H.264 and AAC, as it is chosen already
+  click 41 443; click 475 116; wheel 200 300 up 30; click 320 775; film_at 292; sleep 1; shot finished; key ctrl+Return; sleep 3; big; click 52 34; sleep 1; click 700 73; key ctrl+a; say "$OUT/film.mp4"
+  click 55 978; sleep 5; steady 900; shot film-saved; made "$OUT/film.mp4"; click 52 34; sleep 1
+  click 24 157; sleep 0.7; ramp_as 373 film-ten-bit.mp4; click 1551 978; sleep 1; saved    # and once more in "10 Bit", x264-high10
+}
 ramps() { key ctrl+Return; sleep 3; big; click 52 34; sleep 1; "$@"; click 1551 978; sleep 1; }
-ten_bit() { # The grey ramp, three times brighter, in every 10-bit preset that people would choose
-  key ctrl+n; sleep 4; click 954 795; sleep 4; click 41 443; add 247 298 ramp.mp4; steady 60; key b; sleep 2; click 185 700; film_at 48
-  effect "color l"; twice 103 196; sleep 3; number 1560 568 0.33; number 1560 656 0.33; number 1560 744 0.33; sleep 1; shot ten-bit-levels
+with_effect() { # with_effect 196: give the chosen clip the effect at this height in the list, and look if it got it: the stack isn't empty (dark) any more
+  local i; for i in 1 2 3; do
+    twice 110 "$1"; sleep 3; [ "$(import -window root -crop 1x1+1285+700 -depth 8 gray:- | od -An -tu1)" -gt 45 ] && return; click 185 700; sleep 1
+  done; echo "The clip has no effect."; exit 1
+}
+compositing() { click 24 513; sleep 1; click 140 548; sleep 1; click 185 700; sleep 1; }   # Enable Track Compositing: off, or on again
+ten_bit() { # The grey ramp, three times brighter, in the 10-bit presets that people would choose
+  panels; click 41 443; add 247 298 ramp.mp4; steady 60; key b; sleep 2; click 185 700; film_at 48
+  effect "color l"; with_effect 196; number 1560 568 0.33; number 1560 656 0.33; number 1560 744 0.33; sleep 1; shot ten-bit-levels
   ramps eval 'click 24 157; sleep 0.7; ramp_as 277 ramp-kdenlive-hq.mov; ramp_as 253 ramp-kdenlive-444.mov; ramp_as 205 ramp-kdenlive-dnxhr.mov; ramp_as 373 ramp-kdenlive-x264.mp4; ramp_as 397 ramp-kdenlive-x265.mp4'
-  click 24 513; sleep 1; click 140 548; sleep 1; click 185 700; ramps ramp_as 277 ramp-kdenlive-hq-one-track.mov   # Enable Track Compositing: off
-  click 24 513; sleep 1; click 140 548; sleep 1; click 185 700; sleep 1; click 1581 516; sleep 1                   # and on again. Another effect:
-  effect gain; twice 110 196; sleep 3; local x; for x in 1307 1347 1388; do click $x 886; for i in {1..20}; do key Prior; sleep 0.25; done; done; sleep 1; shot ten-bit-gain
-  ramps ramp_as 253 ramp-kdenlive-gain-444.mov
+  compositing; ramps ramp_as 277 ramp-kdenlive-hq-alone.mov; click 1581 516; sleep 1       # without the tracks above and below. And another effect:
+  effect gain; with_effect 196; local x; for x in 1307 1347 1388; do click $x 886; for i in {1..20}; do key Prior; sleep 0.25; done; done; sleep 1; shot ten-bit-gain
+  ramps ramp_as 253 ramp-kdenlive-gain-444-alone.mov; compositing; ramps ramp_as 253 ramp-kdenlive-gain-444.mov
 }
 otio() { # File > OpenTimelineIO Import, into a new project
-  key ctrl+n; sleep 4; click 954 795; sleep 3; click 789 504; sleep 5; click 20 32; sleep 1; click 113 334; sleep 4; say "$IN/cuts.otio"; key Return; sleep 8
+  click 51 72; sleep 4; click 954 795; sleep 3; click 789 504; sleep 5; click 20 32; sleep 1; click 113 334; sleep 4; say "$IN/cuts.otio"; key Return; sleep 8
   film_at 1420; shot otio; key ctrl+shift+s; sleep 3; key ctrl+a; say "$OUT/otio.kdenlive"; key Return; sleep 3; made "$OUT/otio.kdenlive"
 }

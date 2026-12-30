@@ -72,7 +72,7 @@ version = "26.12.0"
 start = "kdenlive-26.12.0-x86_64.AppImage"
 packages = ["ffmpeg", "python3-pip", "python3-venv", "pulseaudio", "pulseaudio-utils", "libasound2-plugins", "libopengl0", "libglu1-mesa", "libgomp1", "libnss3", "libxcomposite1", "libxrandr2", "libxtst6", "libxkbfile1", "libjack-jackd2-0"]
 processors = 16
-desks = [["start; light", "assemble", "clean", "media; speech", "slips", "mend", "music", "duck", "fades", "colour", "captions", "title", "film", "ten_bit", "otio"]]
+desks = [["start; light", "assemble", "clean", "media; speech", "slips", "mend", "music", "duck", "fades", "colour", "captions", "title", "film"], ["start; ten_bit", "otio"]]
 # Audacity cleans the voice. Piper speaks it, before anything starts. The rest is what Kdenlive's own installer asks for when somebody
 # clicks "Install" for speech recognition: its list is in scripts/whisper/requirements-whisper.txt and it takes them from pypi.org.
 # Only torch isn't the one it would take: this one is for computers without a graphics card, and ten times smaller.
