@@ -2,10 +2,11 @@
 G=~/three-cogs
 
 # What a person does all the time in Godot's window
-still() { # wait until the screen has stayed the same for a third of a second, for at most four seconds. A blinking cursor is no reason to wait longer
-  local a="" b same=0 end=$((SECONDS + ${1:-4})); sleep "${SLOW:-0.15}"
+still() { # wait until the screen has stayed the same for a third of a second, for at most four seconds. Where a robot moves in the middle all the time, only the right side counts after a while
+  local a="" b same=0 n=0 part=1600x1000+0+0 end=$((SECONDS + ${1:-4})); sleep "${SLOW:-0.15}"
   while [ $same -lt 3 ] && [ $SECONDS -lt $end ]; do
-    b=$(import -window root rgb:- | md5sum); [ "$a" = "$b" ] && same=$((same + 1)) || same=0; a=$b; sleep 0.08
+    n=$((n + 1)); [ $n -lt 7 ] || part=440x1000+1160+0
+    b=$(import -window root -crop $part rgb:- | md5sum); [ "$a" = "$b" ] && same=$((same + 1)) || same=0; a=$b; sleep 0.08
   done
 }
 click() { at $(($1 - 5)) "$2"; at "$1" "$2"; xdotool click "${3:-1}"; sleep 0.4; } # Godot only knows what lies under the mouse when it moves
@@ -64,7 +65,13 @@ add() { # add Node3D Hips: a new node below the one that is selected
 }
 three() { edit "$1" "$2"; say "$3"; key Tab; say "$4"; key Tab; say "$5"; key Return; still; } # three numbers next to each other
 row() { echo $((126 + 24 * $1)); }                                                   # where the first, second … line of the list of nodes is
-place() { only position; three 1220 "${Y:-267}" "$@"; }                              # x, y and z in metres. How far down they stand depends on the kind of node
+first_red() { # first_red 1184 190: how far down is the first red thing in this narrow strip of the screen?
+  local y end=$((SECONDS + 5)); while [ $SECONDS -lt $end ]; do
+    y=$(import -window root -crop "${3:-16}x600+$1+$2" +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > $4 + 45 && $3 > 100 { print $2; exit }'); [ -z "$y" ] || { echo $(($2 + y)); return; }; sleep 0.2
+  done
+}
+line_of() { echo $(($(first_red 1184 190) + 4)); }                                   # the first row with a red x. It depends on the kind of node
+place() { only position; three 1220 "$(line_of)" "$@"; }                             # x, y and z in metres
 twin() { click 41 75; key ctrl+d; still; name "$1"; }                                         # copy the selected node
 find_node() { click 145 109; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }  # show only the nodes with this in their name
 pick() { # and take the first of them, or another. Then show all again: a selected node that the search hides would stay selected
@@ -72,7 +79,7 @@ pick() { # and take the first of them, or another. Then show all again: a select
 }
 group() { # group head 1 16 Head 0 -1.42 0: cut out the nodes on lines 1 to 16, paste them below Head, and put them back where they were
   find_node "$1"; click 130 "$(row "$2")"; [ "$2" = "$3" ] || { xdotool keydown shift; click 130 "$(row "$3")"; xdotool keyup shift; }
-  key ctrl+x; still; pick "$4"; key ctrl+v; still; Y=372 place "$5" "$6" "$7"
+  key ctrl+x; still; pick "$4"; key ctrl+v; still; place "$5" "$6" "$7"
 }
 called() { # give the file its name in the window that asks for it. An older one is replaced
   wait_for "$1"; key ctrl+a; say "$2"; key Return; ! came "Please Confirm" 6 || key Return; wait_for "Godot Engine"; sleep 0.5
@@ -91,16 +98,18 @@ surface() { # surface planks.tres weathered_brown_planks 0.5: a material from a 
 }
 choose() { click "$1" "$2"; still; click "$(($1 - 40))" "$(($2 + 36 + 23 * ($3 - 1)))"; still; } # the third entry of a menu: choose x y 3
 bring() { click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
-make_local() { # a model that was brought in, on the second line of the list, becomes ordinary nodes. The menu is longer or shorter, so count from its end
-  local high w; click 100 173 3; still
-  high=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n 's/.* X=100 Y=173 .*HEIGHT=\([0-9]*\).*/\1/p')
-  click 250 $((high - 60)); still
+menu_of() { # menu_of 173 233: right-click at this height in the list of nodes, and choose what stands so far above the menu's lower end. The menu is longer or shorter, but its last part stays the same
+  local high w; click 100 "$1" 3; still
+  high=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n "s/.* X=100 Y=$1 .*HEIGHT=\([0-9]*\).*/\1/p")
+  click 250 $(($1 + high - $2)); still
 }
+make_local() { menu_of 173 233; }                                                    # a model that was brought in, on the second line of the list, becomes ordinary nodes
+editable() { pick "$1"; find_node "$1"; menu_of 150 209; find_node ""; click 41 75; } # show what is inside of another scene, to change it only here
 new_scene() { click 41 75; key ctrl+n; still; click 153 210; still; name "$1"; }            # an empty 3D scene
 give() { # give night.tres 1487 210: drag a file from the list of files to a setting
   twice 120 762; key ctrl+a; say "$1"; still; at 100 "${4:-851}"; xdotool mousedown 1; sleep 0.3; at 130 "$((${4:-851} - 9))"; at "$(($2 - 30))" "$3"; sleep 0.3; at "$2" "$3"; sleep 0.4; xdotool mouseup 1; still
 }
-turn() { only rotation; three 1220 "${Y:-267}" "$@"; }                               # degrees around x, y and z
+turn() { only rotation; three 1220 "$(line_of)" "$@"; }                              # degrees around x, y and z
 no_shadow() { only "cast shadow"; choose 1487 273 1; }
 lit() { only light; colour 1487 273 "$1"; put 1480 303 "$2"; }                       # a light's colour and strength
 small_picture() { # a moment after its name, a small picture of the shape appears too, and pushes all that is below it 35 points down
@@ -117,17 +126,17 @@ box() { # box Crate 0.6 0.5 0.6 planks.tres: a new block with its size and mater
 ball() { # ball Spark 0.03 flame.tres: a sphere with its radius and material
   add MeshInstance3D "$1"; shape sphere; put 1470 463 "$2"; put 1470 494 "$(python3 -c "print(2 * $2)")"; load 1541 649 "$3"
 }
-new_move() { # new_move round 4: a new animation for the selected AnimationPlayer. It lasts so many seconds and then starts again
+new_move() { # new_move round 4: a new animation for the selected AnimationPlayer. It lasts so many seconds and then starts again, unless a third word says once
   click 597 712; still; key Down Return; wait_for "Create New Animation"; key ctrl+a; say "$1"; key Return; wait_for "Godot Engine"
-  put 1053 745 "$2"; click 1117 745; still; put 697 938 0.0125
+  put 1053 745 "$2"; [ -n "${3:-}" ] || { click 1117 745; still; }; put 697 938 0.0125
 }
 spin() { click "$1" "$2"; key ctrl+a; say "$3"; key Return; still; }                 # a number with two small arrows. It isn't marked when you click it
 when() { spin 467 707 "$1"; }                                                        # go to this second of the animation
 key_here() { at 1570 "$1"; at 1575 "$1"; xdotool keydown shift; xdotool click 1; xdotool keyup shift; still; } # the key next to a setting: from here on it has this value
-by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the animation, that part of the robot has these three numbers
+by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the animation, that part of the robot has these three numbers. At the end of an animation that starts again, Godot shows the numbers of its beginning: by_hand 6.3 types them all there
   local node moment kind x y z last="" now="" down; declare -A is; while read -r node moment kind x y z; do
     [ "$node" = "$last" ] || { pick "$node"; only transform; last=$node; now=""; is=(); }
-    [ "$moment" = "$now" ] || { click 467 707; xdotool key ctrl+a; xdotool type --delay 12 "$moment"; xdotool key Return; sleep 0.3; now=$moment; }
+    [ "$moment" = "$now" ] || { click 467 707; xdotool key ctrl+a; xdotool type --delay 12 "$moment"; xdotool key Return; sleep 0.3; now=$moment; [ "$moment" != "${1:-}" ] || is=(); }
     case $kind in position) down=267 ;; rotation) down=327 ;; scale) down=387 ;; esac
     [ "$x" = "${is[$kind-x]:-}" ] || fill 1220 $down "$x"; [ "$y" = "${is[$kind-y]:-}" ] || fill 1355 $down "$y"; [ "$z" = "${is[$kind-z]:-}" ] || fill 1492 $down "$z"
     is[$kind-x]=$x; is[$kind-y]=$y; is[$kind-z]=$z
@@ -135,6 +144,9 @@ by_hand() { # lines of "Leg_L 0.35 rotation 12 0 0": at that moment of the anima
   done
 }
 fill() { edit "$1" "$2"; xdotool type --delay 20 -- "$3"; xdotool key Return; sleep 0.25; }
+move_here() { # move_here 300 800 3: put the third of the animations at this point of a graph. The menu for it opens there
+  click "$1" "$2" "${4:-1}"; still; click $(($1 + 60)) $(($2 + 18)); still; click $(($1 + 240)) $(($2 + 20 + 23 * ($3 - 1))); still
+}
 node_for() { # node_for 1470 211 AnimationPlayer: this setting wants another node. Choose it from the list
   click "$1" "$2"; wait_for "Select a Node"; say "$3"; still; key Down Return; wait_for "Godot Engine"
 }
@@ -151,11 +163,11 @@ script() { # script walker.gd: give the selected node a new script, and type int
   key ctrl+s; still; sleep 0.5; click 678 39; still
   diff -Z <(cat -s "$G/$1" | sed '/^\s*$/d') <(sed '/^\s*$/d' <<< "$text") || { echo "$1 has a mistake."; exit 1; }
 }
-connect() { # connect 279 4 advance 1 1.0: when what stands at this height in the list of signals happens, call this function of the node on line 4. Leave out the one value that comes with the signal, and give it a number instead
-  local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; twice 1320 "$1"; wait_for "Connect a Signal"
+connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number instead
+  local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(first_red 1204 140 5) + 6)); wait_for "Connect a Signal"
   eval "$(xdotool getactivewindow getwindowgeometry --shell)"; at_x=$X
   [ "$WIDTH" -gt 550 ] || { click $((at_x + 110)) 682; still; }                       # "Advanced"
-  click $((at_x + 100)) $((388 + 24 * $2)); still; click $((at_x + 160)) 646; key ctrl+a; say "$3"; [ "$4" = 0 ] || spin $((at_x + 546)) 622 "$4"
+  click $((at_x + 100)) 374; key ctrl+a; say "$2"; still; click $((at_x + 100)) 436; still; click $((at_x + 160)) 646; key ctrl+a; say "$3"; [ "$4" = 0 ] || spin $((at_x + 546)) 622 "$4"
   if [ -n "${5:-}" ]; then
     [ -e /tmp/number ] || { click $((at_x + 530)) 308; still; click $((at_x + 498)) 242; still; touch /tmp/number; } # a number with a point. The window remembers it
     click $((at_x + 671)) 308; still; twice $((at_x + 598)) 404; key ctrl+a; say "$5"; key Return; still
@@ -216,7 +228,7 @@ robot() {
   only uv1; put 1220 371 1.5; tick 1397 463; save_it
   open glow.tres; only emission; put 1480 373 2.5; save_it
   joints
-  pick Robot; add CollisionShape3D; only shape; new 1576 211 capsule; put 1480 272 0.4; put 1480 303 1.9; Y=297 place 0 0.95 0
+  pick Robot; add CollisionShape3D; only shape; new 1576 211 capsule; put 1480 272 0.4; put 1480 303 1.9; place 0 0.95 0
   save_as robot.tscn
   # What the whole world is made of
   surface planks.tres weathered_brown_planks 0.5 rough; surface grass.tres leafy_grass 0.5; only albedo; colour 1487 397 c2e0a0; save_it
@@ -226,19 +238,19 @@ robot() {
   new_file Environment night.tres; only background; choose 1487 238 3; only sky; new 1576 239 "" 57; click 1480 299; still; load 1534 359 qwantani
   only "energy mult"; put 1480 237 0.07; only ambient; choose 1487 239 3; colour 1487 269 8fb4e0; only ambient; put 1480 331 0.25; only rotation; three 1220 267 0 186 0; only tonemap; choose 1487 238 5; only glow; tick 1556 212; save_it
   new_scene Night; add WorldEnvironment; only environment; give night.tres 1487 216
-  pick Night; add DirectionalLight3D Moon; Y=372 turn -18 150 0; lit a9c8ff 2; only shadow; tick 1558 520; save_as night.tscn
+  pick Night; add DirectionalLight3D Moon; turn -18 150 0; lit a9c8ff 2; only shadow; tick 1558 520; save_as night.tscn
   new_scene Lantern; bring Lantern_01; only scale; put 1220 267 1.5; make_local
   pick Lantern_01_glass; only override; small_picture; load 1549 305 flame.tres; no_shadow; pick Lantern_01 2; no_shadow
-  pick Lantern; add OmniLight3D Flame; Y=372 place 0 0.15 0; lit ffc48a 2.5; only range; put 1480 238 7; only shadow; tick 1558 303; save_as lantern.tscn
+  pick Lantern; add OmniLight3D Flame; place 0 0.15 0; lit ffc48a 2.5; only range; put 1480 238 7; only shadow; tick 1558 303; save_as lantern.tscn
   portrait
 }
 portrait() { # a small island in the night. All of it stands on a turntable, so that a film can show the robot from every side
   new_scene Portrait; bring night.tscn; pick Portrait; add Node3D Turntable
-  cylinder Ground 3.2 2.7 0.5 grass.tres; Y=372 place 0 -0.25 0;
-  pick Turntable; box Crate 0.6 0.5 0.6 planks.tres; Y=372 place 1.05 0.25 0.8; Y=372 turn 0 20 0
+  cylinder Ground 3.2 2.7 0.5 grass.tres; place 0 -0.25 0;
+  pick Turntable; box Crate 0.6 0.5 0.6 planks.tres; place 1.05 0.25 0.8; turn 0 20 0
   pick Turntable; bring lantern.tscn; place 1.05 0.5 0.8; pick Turntable; bring robot.tscn; still
   pick Turntable; bring fern_02 Fern; place -1.6 0 -0.9; twin Fern2; place 1.9 0 -1.2; pick Turntable; bring grass_medium Grass; place -1 0 0.6
-  pick Portrait; add Camera3D; Y=593 place -0.9 1.25 4.2; Y=593 turn 0 -14 0; only fov; put 1480 503 42; save_as portrait.tscn
+  pick Portrait; add Camera3D; place -0.9 1.25 4.2; turn 0 -14 0; only fov; put 1480 503 42; save_as portrait.tscn
   pick Portrait; add AnimationPlayer; new_move round 4; click 962 707; still; pick Turntable; only rotation # it starts by itself
   key_here 238; when 4; three 1220 267 0 360 0; key_here 238; when 0
   play; until_frame 97; filmed robot
@@ -250,7 +262,30 @@ steps() { # stand, walk and run. gait.py has the numbers, and by_hand types them
     pick AnimationPlayer; new_move $gait 0.7; [ $gait != stand ] || { pick Hips; only transform; click 1577 388; still; } # the chain: height alone, without width
     by_hand < <(python3 -I /opt/gait.py $gait)
   done
-  click 41 75; key ctrl+s; still
+  pick Robot
+}
+
+moves() {
+  steps
+  # The soft changes: a line from 0 to 2.4 metres a second, with standing, walking and running on it. In between, Godot mixes the two next to each other
+  add AnimationTree; only "tree root"; new 1576 211 "" 109; only "anim player"; node_for 1470 211 AnimationPlayer
+  spin 326 903 0; spin 1095 903 2.4; click 337 720; move_here 300 800 3; move_here 723 800 4; move_here 1147 800 2
+  click 594 720; still; click 640 803; still; key ctrl+s; still # all three keep in step
+  # A road that repeats every four metres, and moves away below the robot. So the camera can stay where it is
+  new_scene Stretch; box Meadow 4 0.3 9 grass.tres; place 0 -0.18 0
+  pick Stretch; box Path 4 0.3 1.7 planks.tres; place 0 -0.15 0; pick Stretch; box Crate 0.5 0.45 0.5 planks.tres; place -1 0.2 -1.5; turn 0 25 0
+  pick Stretch; bring lantern.tscn; place -1 0.425 -1.5; pick Stretch; ball Rock 0.6 moss.tres; place 0.9 -0.15 -2.6
+  pick Stretch; bring fern_02 Fern; place 0.5 0 -1.6; twin Fern2; place -0.2 0 1.5; pick Stretch; bring grass_medium Grass; place 1.4 0 1.3; twin Grass2; place -1.6 0 1.7
+  save_as stretch.tscn
+  new_scene Moves; bring night.tscn; pick Moves; add Node3D Track; turn 0 -35 0; add Node3D Road
+  bring stretch.tscn S0; place -4 0 0; local n; for n in 1 2 3 4; do twin S$n; place $((4 * n - 4)) 0 0; done
+  pick Track; bring robot.tscn; turn 0 90 0; pick Moves; add OmniLight3D Glow; place 1.4 1.9 2.4; lit ffc48a 1.5; only range; put 1480 238 7
+  pick Moves; add Camera3D; place 0 1.15 5.2; only fov; put 1480 503 32; save_as moves.tscn
+  editable Robot; pick Moves; add AnimationPlayer Film; new_move way 6.3; click 962 707; still; put 697 938 0.0333333; click 1139 707; still # it starts by itself. And pin it, or the panel would change when another node is selected
+  local moment pace way head; by_hand 6.3 < <(python3 -I /opt/gait.py road | while read -r moment pace way; do echo "Road $moment position -$way 0 0"; done; for head in "0 -40" "0.3 -40" "0.8 0" "5.6 0" "6.1 -40"; do echo "Head ${head% *} rotation 0 ${head#* } 0"; done)
+  pick AnimationTree; click 546 975; still; only blend
+  while read -r moment pace way; do when "$moment"; put 1480 237 "$pace"; key_here 237; done < <(python3 -I /opt/gait.py road)
+  when 0; click 1139 707; play; until_frame 152; filmed moves
 }
 
 steer() {

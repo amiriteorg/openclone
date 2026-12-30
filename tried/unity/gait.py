@@ -56,6 +56,20 @@ def rows(gait):
     return out
 
 
+def road():
+    """From standing over walking to running and back: the time, the speed and the way until then. It ends after exactly eight metres."""
+    now = way = pace = 0.0
+    out = [(now, pace, way)]
+    for lasts, then in ((0.4, 0), (0.5, 1.2), (1.4, 1.2), (0.5, 2.4), (49 / 30, 2.4), (1, 0), (26 / 30, 0)):
+        parts = 1 if then == pace else round(lasts / 0.1)  # while the speed changes, a new place every tenth of a second
+        for part in range(1, parts + 1):
+            mean = part / parts
+            out.append((round(now + lasts * mean, 4), round(pace + (then - pace) * mean, 3),
+                        round(way + lasts * mean * (pace + (then - pace) * mean / 2), 4)))
+        now, way, pace = now + lasts, way + lasts * (pace + then) / 2, then
+    return out
+
+
 if __name__ == "__main__":
-    for line in rows(sys.argv[1]):
+    for line in road() if sys.argv[1] == "road" else rows(sys.argv[1]):
         print(*line)
