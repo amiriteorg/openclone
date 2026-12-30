@@ -91,8 +91,9 @@ Its pictures are `job-view-program.webp`, next to it. A film is such a file too,
 1.5 MB, and `job-view-program-still.webp` is the picture for people who asked their system for less motion. When a test
 has only one program, all its pictures stand side by side.
 
-Test pictures must be free for everybody: CC0, or a licence that allows changes and business use. Use no
-pictures of people.
+Test pictures must be free for everybody: CC0, or a licence that allows changes and business use. NASA's own
+films count too, because [NASA says](https://eol.jsc.nasa.gov/FAQ/default.htm#terms) they are "not protected by copyright unless
+noted". Use no pictures of people.
 
 ## Does it start on Windows and macOS?
 

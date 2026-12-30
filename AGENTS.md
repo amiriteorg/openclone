@@ -24,7 +24,7 @@
   `brief.py` turns a build spec into the engine's instructions and the second AI's. `pages.py` opens the paid tools'
   own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list. See `docs/upkeep.md`.
 - `blog/` has the articles of openclone.sh/blog, one Markdown file each. `scripts/blog.py` makes their pages. One with `[[steps]]` is
-  about one paid tool and the open programs for each step. See `docs/upkeep.md`.
+  about one paid tool and the open programs for each step. Each shows something we made with them. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
