@@ -222,6 +222,26 @@ def captions(file):
     return [(seconds(a), seconds(b), re.sub(r"<[^>]+>", "", text).split()) for a, b, text in found]
 
 
+ALSO_RIGHT = {"400": ["four", "hundred"], "90": ["ninety"], "16": ["sixteen"], "kilometers": ["kilometres"]}
+
+
+def captions_against(file, heard):
+    """The words of the captions against the text, and when each caption begins against its first word. "wrong" counts every difference,
+    "wrong_when_heard" takes a number in digits and the American spelling for right: both sound the same."""
+    rows = captions(file)
+    words = [word for _, _, words in rows for word in words]
+    number, which, pairs = wrong_words(WORDS, words)
+    same = [right for word in words for right in ALSO_RIGHT.get(word.strip(".,:"), [word])]
+    right, times, first = [word for word in heard if not word["slip"]], [], 0
+    for begin, _, words in rows:  # the wanted word that this caption's first word stands for, and when it is said in the film
+        word = next((w for w, h in pairs.items() if h == first), None)
+        first += len([w for w in words if re.search(r"\w", w)])
+        if word is not None:
+            times.append(round(begin - right[word]["at"], 2))
+    return {"captions": len(rows), "words": first, "wrong": number, "wrong_when_heard": wrong_words(WORDS, same)[0], "which": which,
+            "seconds_off": times, "most_seconds_off": max(map(abs, times), default=None)}
+
+
 def steps_left(file, picture=24):
     """How many of the ramp's greys still differ from the grey next to them, on a line through the middle. Saving a film
     moves a grey a little, so a difference counts when it is more than half of what an even ramp would have."""
@@ -232,7 +252,8 @@ def steps_left(file, picture=24):
     lines = np.frombuffer(data, np.uint16 if deep else np.uint8).reshape(1080, 1920).astype(float)
     greys = np.median(lines[440:640].reshape(200, plan.RAMP[1] - plan.RAMP[0], -1), axis=(0, 2))
     even = (greys[-1] - greys[0]) / (len(greys) - 1)
-    return {"format": stream["pix_fmt"], "codec": stream["codec_name"], "steps": 1 + int(np.sum(np.diff(greys) > even / 2))}
+    return {"format": stream["pix_fmt"], "codec": stream["codec_name"], "steps": 1 + int(np.sum(np.diff(greys) > even / 2)),
+            "contrast": round(float(even) / (65535 / 1023 if deep else 255 / 1023), 2)}  # 1 as it was, 3 after the correction
 
 
 def main(clips, truth, out):
@@ -255,6 +276,9 @@ def main(clips, truth, out):
         done["colour"] = {"left_of_the_mistake": round(float(np.sqrt(np.mean((shown - true) ** 2) / np.mean((bad - true) ** 2))), 3),
                           **{name: [round(float(x), 4) for x in image.mean((0, 1))] for name, image in
                              (("mean_rgb_true", true), ("mean_rgb_wrong", bad), ("mean_rgb_corrected", shown))}}
+        if (out / "film-ten-bit.mp4").exists():  # the same project, saved with a 10-bit preset
+            done["ten-bit-film"] = {name: [round(float(pictures(file, number, 1, 960, 540)[0].mean()), 4) for number in (starts[1] + 100, starts[2] + 40)]
+                                    for name, file in (("grey_8_bit", film), ("grey_10_bit", out / "film-ten-bit.mp4"))}  # the corrected clip, and the next
         light = next(iter(sorted(out.glob("light-day.*"))), None)
         if light:
             at, number = starts[-2] + 72, plan.CUTS[-1]["from"] + 72
@@ -278,17 +302,7 @@ def main(clips, truth, out):
         done["words"]["before_mending"] = words_left(spoken(project_cuts(out / "first-words.kdenlive")[0], said))
     if (out / "voice-clean.wav").exists():
         done["clean"] = voice(truth / "voice.wav", clips / "voice.wav", out / "voice-clean.wav", said)
-    if (out / "captions.srt").exists():
-        rows = captions(out / "captions.srt")
-        number, which, pairs = wrong_words(WORDS, [word for _, _, words in rows for word in words])
-        right, times, first = [word for word in heard if not word["slip"]], [], 0
-        for begin, _, words in rows:  # the wanted word that this caption's first word stands for, and when it is said in the film
-            word = next((w for w, h in pairs.items() if h == first), None)
-            first += len([w for w in words if re.search(r"\w", w)])
-            if word is not None:
-                times.append(round(begin - right[word]["at"], 2))
-        done["captions"] = {"captions": len(rows), "words": first, "wrong": number, "which": which, "seconds_off": times,
-                            "most_seconds_off": max(map(abs, times), default=None)}
+    done["captions"] = {file.stem: captions_against(file, heard) for file in sorted(out.glob("captions*.srt"))}
     done["ten-bit"] = {file.stem: steps_left(file) for file in sorted(out.glob("ramp*"))}
     print(json.dumps(done, indent=1))
 
