@@ -78,7 +78,8 @@ def inline(text):
         words, address = found.groups()
         if not re.match(r"https://|/|#", address):
             raise ValueError(f"not an https link: {address}")
-        return f'<a href="{address}">{words}</a>'
+        # A drawing of ours is saved and not opened, because the rules in _headers take away its colours.
+        return f'<a href="{address}"{" download" if re.match(r"/.*[.]svg$", address) else ""}>{words}</a>'
 
     made = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", LINK.sub(link, escape(text)))
     if "![" in text or re.search(r"\*\*|`|\]\(", made):
