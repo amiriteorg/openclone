@@ -256,6 +256,16 @@ def steps_left(file, picture=24):
             "contrast": round(float(even) / (65535 / 1023 if deep else 255 / 1023), 2)}  # 1 as it was, 3 after the correction
 
 
+def mistake_left(film, clips, truth):
+    """How much of the planted colour mistake is left in the clip over Spain, and its mean red, green and blue."""
+    at, wrong = cut_starts()[1] + 100, plan.CUTS[1]["from"] + 100
+    shown, true, bad = (pictures(file, number, 1, 960, 540)[0][:440] for file, number in
+                        ((film, at), (truth / "spain.mp4", wrong), (clips / "spain.mp4", wrong)))
+    return {"left_of_the_mistake": round(float(np.sqrt(np.mean((shown - true) ** 2) / np.mean((bad - true) ** 2))), 3),
+            **{name: [round(float(x), 4) for x in image.mean((0, 1))] for name, image in
+               (("mean_rgb_true", true), ("mean_rgb_wrong", bad), ("mean_rgb_corrected", shown))}}
+
+
 def main(clips, truth, out):
     clips, truth, out = map(pathlib.Path, (clips, truth, out))
     film, done, starts = out / "film.mp4", {}, cut_starts()
@@ -270,12 +280,7 @@ def main(clips, truth, out):
                          "size": [picture["width"], picture["height"]], "rate": picture["r_frame_rate"], "codecs": [picture["codec_name"], tone.get("codec_name")],
                          "megabytes": round(film.stat().st_size / 1e6, 1), **loudness(film)}
         done["cut"] = {"pictures_off_at_start_middle_end": cuts_in_film(film, clips, truth)}
-        at, wrong = starts[1] + 100, plan.CUTS[1]["from"] + 100
-        shown, true, bad = (pictures(file, number, 1, 960, 540)[0][:440] for file, number in
-                            ((film, at), (truth / "spain.mp4", wrong), (clips / "spain.mp4", wrong)))
-        done["colour"] = {"left_of_the_mistake": round(float(np.sqrt(np.mean((shown - true) ** 2) / np.mean((bad - true) ** 2))), 3),
-                          **{name: [round(float(x), 4) for x in image.mean((0, 1))] for name, image in
-                             (("mean_rgb_true", true), ("mean_rgb_wrong", bad), ("mean_rgb_corrected", shown))}}
+        done["colour"] = mistake_left(film, clips, truth)
         if (out / "film-ten-bit.mp4").exists():  # the same project, saved with a 10-bit preset
             done["ten-bit-film"] = {name: [round(float(pictures(file, number, 1, 960, 540)[0].mean()), 4) for number in (starts[1] + 100, starts[2] + 40)]
                                     for name, file in (("grey_8_bit", film), ("grey_10_bit", out / "film-ten-bit.mp4"))}  # the corrected clip, and the next
@@ -304,6 +309,11 @@ def main(clips, truth, out):
         done["clean"] = voice(truth / "voice.wav", clips / "voice.wav", out / "voice-clean.wav", said)
     done["captions"] = {file.stem: captions_against(file, heard) for file in sorted(out.glob("captions*.srt"))}
     done["ten-bit"] = {file.stem: steps_left(file) for file in sorted(out.glob("ramp*"))}
+    other = out / "film-shotcut.mp4"
+    if other.exists():
+        picture = next(item for item in about(other)["streams"] if item["codec_type"] == "video")
+        done["shotcut"] = {"pictures": int(picture["nb_read_packets"]), "codec": picture["codec_name"], "format": picture["pix_fmt"],
+                           "pictures_off_at_start_middle_end": cuts_in_film(other, clips, truth), **mistake_left(other, clips, truth)}
     print(json.dumps(done, indent=1))
 
 

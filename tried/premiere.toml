@@ -130,7 +130,7 @@ version = "26.11.15"
 start = "shotcut-linux-x86_64-26.11.15.txz"
 packages = ["ffmpeg", "xz-utils", "pulseaudio", "libasound2-plugins", "libopengl0", "libglu1-mesa", "libgomp1", "libnss3", "libjack-jackd2-0", "libsm6", "libxi6", "libxtst6"]
 processors = 8
-desks = [["start; ten_bit"]]
+desks = [["start; ten_bit"], ["start; cuts"]]
 files = [{ name = "shotcut-linux-x86_64-26.11.15.txz", sha256 = "9b92e233b8ce672991908ccf07d0f7c69639dc4a4c1302f6097c288fa303eeb5", url = "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-linux-x86_64-26.11.15.txz" }]
 
 [material]
