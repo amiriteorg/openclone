@@ -5,32 +5,32 @@ tool = "illustrator"
 title = "A badge for a tin robot"
 ties = "We have no ties to the makers of Inkscape or Scribus."
 
-[[jobs]]
+[[steps]]
 id = "trace"
 does = "Turn the pencil sketch into shapes"
 done = "The sketch is a picture of pencil lines on grey paper, made by sketch.py from the plan in badge.py, so we know where each line belongs. Traced, the lines are at most half a millimetre away from that plan, and the paper around them is gone."
 
-[[jobs]]
+[[steps]]
 id = "badge"
 does = "Draw the badge from simple shapes"
 done = "The robot, the rays and the rings are drawn from circles and rectangles, over the sketch. Every circle has the place and the size of the plan, give or take a tenth of a millimetre. The bars of the mouth are real holes: what is behind them shows. The rays are one shape and its copies, so changing one changes all of them."
 
-[[jobs]]
+[[steps]]
 id = "lettering"
 does = "Set words on a circle"
 done = "TIN ROBOT REPAIR stands on the upper half of the ring and OPEN ALL NIGHT on the lower half, both the right way up. Each is in the middle, give or take one degree. Both are still text: they can be typed again."
 
-[[jobs]]
+[[steps]]
 id = "pattern"
 does = "Make a pattern that repeats"
 done = "Robot heads and cogs repeat over a sheet, at least 40 of them, without a visible seam. One change of colour on the first head changes all the others."
 
-[[jobs]]
+[[steps]]
 id = "sizes"
 does = "Save every size at once"
 done = "One export saves the badge, a card and a poster, each as PNG, SVG and PDF. The nine files have the size of their page, to the point."
 
-[[jobs]]
+[[steps]]
 id = "print"
 does = "Get it ready for the print shop"
 done = "A PDF for three inks: dark green, mint and red, each on a plate of its own, with nothing on any other plate. The page is 100 by 100 millimetres, with 3 millimetres of spare edge and crop marks. The lettering is sharp shapes or a font inside the file, not a picture."

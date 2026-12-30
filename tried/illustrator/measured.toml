@@ -11,6 +11,7 @@ farthest_from_plan_mm = 0.42
 farthest_plan_from_trace_mm = 0.09
 points = 7384
 points_in_the_head = 2035
+points_in_one_eye = 159  # the left one. The right one has 195
 pictures_left = 0
 
 [badge]
