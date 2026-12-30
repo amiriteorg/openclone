@@ -430,6 +430,21 @@ call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the anim
   local x; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 8; still; click "$x" 859 3; still; click $((x + 40)) 874; wait_for "Select Method"; say "$3"; still; key Return; wait_for "Godot Engine"
 }
 
+tint() { # like colour, for a window that doesn't start in the field with the colour's code. Its place depends on the room that there is
+  local w top; click "$1" "$2"; still; w=$(xdotool getactivewindow); top=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n 's/.* X=\([0-9]*\) Y=\([0-9]*\) WIDTH=316 .*/\1 \2/p' | tail -1)
+  [ -n "$top" ] || { echo "No window for the colour."; exit 1; }
+  click $((${top% *} + 183)) $((${top#* } + 523)); key ctrl+a; say "$3"; key Return; still; key Escape; still
+}
+fade() { # fade 0 ffc060ff 1 ff300000: the colours of a particle from its start to its end. The last two signs say how solid it is
+  only color; new 1576 399 "" 57; still; click 1500 461; still; while [ $# -gt 1 ]; do click "$(python3 -c "print(round(1203 + 302 * $1))")" 553; still; tint 1541 540 "$2"; shift 2; done
+}
+swell() { # swell 0 0.4 0.3 1 1 0.1: how big it is from its start to its end
+  only scale; new 1575 537 CurveTexture; still; click 1500 676; still; while [ $# -gt 1 ]; do click "$(python3 -c "print(round(1222 + 328 * $1))")" "$(python3 -c "print(round(899 - 127 * $2))")"; still; shift 2; done
+}
+dust() { # dust puff.tres 2 4: a material for small flat pictures, with their own colours. How are they mixed with what is behind them, and how do they turn to the camera?
+  new_file StandardMaterial3D "$1"; only transparency; [ "$2" = 1 ] || choose 1487 374 "$2"; choose 1487 343 2; only "shading mode"; choose 1487 343 1
+  only "as albedo"; tick 1391 343; only albedo; load 1549 428 soft.tres; [ "$3" = 1 ] || { only billboard; choose 1487 342 "$3"; only "keep scale"; tick 1391 343; }; save_it
+}
 bridge() {
   # A robot that you play weighs nothing for Godot. So below its feet comes a zone in which everything is pulled down harder
   open hero.tscn 851; pick Hero; add Area3D Weight; only gravity; choose 1487 238 2; put 1480 360 90; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 0.5 0.4 0.4; pick Weight; place 0 -0.1 0; pick Hero; only "max angle"; put 1480 237 60; key ctrl+s; still
@@ -452,4 +467,93 @@ bridge() {
   new_scene Swing; bring night.tscn; pick Swing; bring bridge.tscn; pick Swing; bring hero.tscn; place 0 0.02 4.6
   pick Swing; add Camera3D Side; place 7 0.95 0; turn -3 90 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Swing; save_as swing.tscn; watch
   play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge
+}
+flow() { # flow sparks.tres "0 1 0" 25 1.5 3 "0 0.5 0" 0.02 0.04: a new way to fly. Where to, how many degrees to each side, how fast at the least and at the most, what pulls at it, and how big
+  new_file ParticleProcessMaterial "$1"; only direction; three 1221 289 $2; only spread; put 1480 261 "$3"; only initial; put 1433 368 "$5"; put 1235 368 "$4"
+  only gravity; three 1221 289 $6; only scale; put 1433 504 "$8"; put 1246 504 "$7"
+}
+from_ball() { only shape; choose 1489 381 2; only "sphere radius"; put 1480 261 "$1"; } # they start anywhere in a ball of this size
+from_box() { only shape; choose 1489 381 4; only "box extents"; three 1221 289 "$@"; }
+swirl() { only turbulence; tick 1558 210; only "noise strength"; put 1480 237 "$1"; }   # the air pushes them around
+particles() { # particles Flames flames.tres puff.tres 48 0.9: a new node that throws out these particles, so many at a time. Each lives so many seconds
+  add GPUParticles3D "$1"; only amount; spin 1480 215 "$4"; only lifetime; put 1480 237 "$5"; only preprocess; put 1480 237 "$5"
+  only "process material"; give "$2" 1487 238; only override; load 1546 273 "$3"
+}
+tall() { only "pass 1"; click 1450 255; still; put 1480 487 "$1"; put 1480 520 "$2"; }  # each particle is a small flat picture. How wide and how high is it?
+fire() { # flames, smoke and sparks are three lots of small soft dots. The only picture in them is a white spot that Godot makes itself
+  new_file GradientTexture2D soft.tres; only gradient; click 1500 502; still; choose 1480 681 3; click 1175 596; still; tint 1546 581 ffffffff; click 1509 596; still; tint 1546 581 ffffff00
+  only fill; choose 1480 525 2; put 1480 555 0.5; put 1480 588 0.5; put 1480 652 0.5; save_it
+  dust puff.tres 2 4; dust haze.tres 1 4
+  flow flames.tres "0 1 0" 8 1.2 2.2 "0 0.9 0" 0.25 0.6; from_ball 0.17; swirl 0.2; fade 0 ffb040d0 0.35 ff8420c0 1 d02a0000; only color; colour 1490 368 ffa858a8; swell 0 0.5 0.25 1 1 0.3; save_it
+  flow smoke.tres "0 1 0" 12 0.5 0.9 "0.15 0.1 0" 0.7 1.3; from_ball 0.15; swirl 0.8; fade 0 48505c00 0.25 48505c50 1 39404c00; swell 0 0.3 1 1; save_it
+  flow sparks.tres "0 1 0" 22 1.4 2.8 "0 0.4 0" 0.02 0.045; from_ball 0.2; swirl 2; fade 0 ffd080ff 0.6 ff8020ff 1 ff300000; save_it
+  new_scene Fire; bring stone_fire_pit Pit; pick Fire; particles Flames flames.tres puff.tres 64 0.7; place 0 0.15 0; tall 0.4 1.3
+  pick Fire; cylinder Log1 0.055 0.06 0.62 bark.tres; turn 62 0 0; place 0 0.16 0.12; twin Log2; turn 62 125 0; place 0.12 0.16 -0.06; twin Log3; turn 62 235 0; place -0.12 0.16 -0.06
+  pick Fire; particles Smoke smoke.tres haze.tres 20 3.5; place 0 0.9 0; pick Fire; particles Sparks sparks.tres puff.tres 26 1.6; place 0 0.2 0
+  # The light flickers and moves a little, so that the shadows dance
+  pick Fire; add OmniLight3D Blaze; place 0 0.7 0; lit ff7a30 4.5; only range; put 1480 238 9; only shadow; tick 1558 303
+  pick Fire; add AnimationPlayer; new_move flicker 1.6; click 962 707; still; pick Blaze; only light; local at strong; while read -r at strong; do when "$at"; put 1480 303 "$strong"; key_here 303; done <<'E'
+0 4.5
+0.2 3.3
+0.35 5.4
+0.6 3.9
+0.75 5.8
+0.95 3.6
+1.2 5.1
+1.4 4
+1.6 4.5
+E
+  only position; local x y z; while read -r at x y z; do when "$at"; three 1220 "$(line_of)" "$x" "$y" "$z"; key_position; done <<'E'
+0 0 0.7 0
+0.4 0.05 0.75 0.03
+0.8 -0.04 0.68 -0.04
+1.2 0.03 0.73 -0.03
+1.6 0 0.7 0
+E
+  when 0; save_as fire.tscn
+}
+camp() { # an island with a roof on four posts, and the fire in front of it. The rain is one more lot of particles: long, thin and quick
+  new_scene Camp; add CSGCombiner3D Ground; only collision; tick 1393 215
+  disk Island 5.2 0.6 0 -0.3 0 grass.tres; pick Ground; disk Earth 2.5 0.1 0.3 -0.045 0.5 earth.tres
+  pick Ground; block Post1 0.14 2.53 0.14 -2.4 1.265 0.3 bark.tres; wall Post2 0.14 2.53 0.14 0.6 1.265 0.3; wall Post3 0.14 2.81 0.14 -2.4 1.405 -1.7; wall Post4 0.14 2.81 0.14 0.6 1.405 -1.7
+  pick Ground; block Roof 3.5 0.1 2.7 -0.9 2.72 -0.7 planks.tres; turn 8 0 0; pick Ground; block Crate 0.55 0.5 0.55 -1.9 0.25 -1.1 planks.tres; turn 0 15 0
+  pick Ground; disk Log 0.2 1.5 2.4 0.2 -0.4 bark.tres; turn 0 50 90
+  pick Camp; bring fire.tscn; place 1.2 0 0.8; pick Camp; bring lantern.tscn; place -1.9 0.5 -1.1; pick Camp; bring fern_02 Fern; place -3.2 0 0.6; twin F2; place 2.6 0 -2; twin F3; place -1 0 -2.9; pick Camp; bring grass_medium Grass; place 3 0 1.4; twin Grass2; place -2.9 0 1.9
+  dust drop.tres 1 1
+  flow splash.tres "0 1 0" 60 0.7 1.5 "0 -9.8 0" 0.03 0.06; only color; colour 1490 368 c8daf0c0; only collision; choose 1489 237 2; save_it
+  flow rain.tres "0 -1 0" 1.5 8 9.5 "0 -9.8 0" 1 1; from_box 4.8 0.1 4.8; only color; colour 1490 368 a9c3e670; only collision; choose 1489 237 3; only "sub emitter"; choose 1489 237 5; spin 1480 269 3; save_it
+  pick Camp; particles Splash splash.tres haze.tres 3000 0.35
+  pick Camp; particles Rain rain.tres drop.tres 1400 1; place 0 6.5 0; only fixed; spin 1480 268 120; only align; choose 1487 238 4; tall 0.014 0.35; only "sub emitter"; node_for 1480 215 Splash
+  # Where does it stay dry? This looks down from above, again and again, and remembers how high everything is
+  pick Camp; add GPUParticlesCollisionHeightField3D Cover; only ""; three 1220 244 10 7 10; choose 1487 306 2; place 0 3 0; save_as camp.tscn
+}
+weather() {
+  fire; camp
+  new_scene Weather; bring night.tscn; pick Weather; bring camp.tscn; pick Weather; bring robot.tscn; place -0.7 0 -0.3; turn 0 45 0
+  pick Weather; add Camera3D; place 0.2 1.75 5.4; turn -5 0 0; only fov; put 1480 503 42; save_as weather.tscn
+  # It warms its hands, and looks up at the rain
+  editable Robot; pick AnimationTree; only active; click 1385 250; still; pick Weather; add AnimationPlayer Film; new_move warm 6; click 962 707; still; put 697 938 0.0333333; click 1139 707; still
+  by_hand 6 <<'E'
+Arm_L 0 rotation -50 0 6
+Arm_L 1 rotation -57 0 4
+Arm_L 2 rotation -48 0 6
+Arm_L 3 rotation -40 0 7
+Arm_L 4 rotation -48 0 6
+Arm_L 5 rotation -56 0 4
+Arm_L 6 rotation -50 0 6
+Arm_R 0 rotation -56 0 -4
+Arm_R 1 rotation -48 0 -6
+Arm_R 2 rotation -52 0 -5
+Arm_R 3 rotation -42 0 -7
+Arm_R 4 rotation -52 0 -5
+Arm_R 5 rotation -48 0 -6
+Arm_R 6 rotation -56 0 -4
+Head 0 rotation 8 12 0
+Head 1.6 rotation 8 12 0
+Head 2.4 rotation -22 -14 6
+Head 3.8 rotation -22 -8 -4
+Head 4.6 rotation 8 12 0
+Head 6 rotation 8 12 0
+E
+  when 0; click 1139 707; play; until_frame 156; filmed weather
 }
