@@ -23,3 +23,12 @@ start() { # an Inkscape that has never been used, with an empty page of 100 by 1
   key 5; steady 10
 }
 bring() { key ctrl+i; till "Select file"; say "$1"; sleep 0.5; key Return; sleep 2; steady 20; click 943 610; sleep 2; steady 20; }  # a picture, put into the file
+save() { rm -f "$OUT/$1"; key ctrl+shift+s; till "Select file to save"; key ctrl+a; say "$OUT/$1"; sleep 0.5; key Return; gone "Select file to save"; made "$OUT/$1"; }
+
+trace() { # the pencil lines become shapes, and the photo goes away
+  start; bring "$IN/sketch.jpg"; place 0 0 100 100; steady 10
+  key shift+alt+b; steady 30
+  number 1525 279 0.55; number 1525 364 100; steady 30; shot trace-before  # darker than 0.55 counts as pencil, and spots of up to 100 points are dirt
+  click 1382 901; sleep 2; steady 60; key exclam Delete; steady 20; shot trace-after  # "!" selects everything else, which is the photo
+  save trace.svg
+}
