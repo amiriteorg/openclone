@@ -134,6 +134,8 @@ def project_cuts(file):
 
     rows = []
     for playlist in root.findall("playlist"):
+        if playlist.get("id") == "main_bin":
+            continue  # the list of clips, not the film
         at = 0
         for item in playlist:
             if item.tag == "blank":
@@ -141,12 +143,32 @@ def project_cuts(file):
             elif item.tag == "entry":
                 first, last = frames(item.get("in")), frames(item.get("out"))
                 source = chains.get(item.get("producer"))
-                name = pathlib.PurePath(value(source, "resource")).name if source is not None else ""
+                original = value(source, "kdenlive:originalurl") or value(source, "resource") if source is not None else ""  # not the light copy
+                name = pathlib.PurePath(original).name
                 rows.append({"playlist": playlist.get("id"), "file": name, "at": at, "from": first, "pictures": last - first + 1})
                 at += last - first + 1
     mixes = [{"from": frames(item.get("in")), "to": frames(item.get("out")) + 1} for item in root.iter("transition")
              if value(item, "kdenlive:mixcut")]
     return rows, mixes
+
+
+def spoken(rows, said):
+    """The words that the cuts of the voice let through: when each is said in the film, and how much of it is cut off."""
+    out = []
+    for row in sorted((row for row in rows if row["file"].startswith("voice")), key=lambda row: row["at"]):
+        begin, end = row["from"] / plan.RATE, (row["from"] + row["pictures"]) / plan.RATE
+        for word in said:
+            left = min(end, word["to"]) - max(begin, word["from"])
+            if left > min(0.05, (word["to"] - word["from"]) / 2):
+                out.append({**word, "at": row["at"] / plan.RATE + word["from"] - begin, "until": row["at"] / plan.RATE + word["to"] - begin,
+                            "cut_off": round(word["to"] - word["from"] - left, 2)})
+    return out
+
+
+def words_left(heard):
+    number, which, _ = wrong_words(WORDS, [word["word"] for word in heard if not word["slip"]])
+    return {"words": len(heard), "wrong": number, "which": which, "left_of_the_slips": [word["word"] for word in heard if word["slip"]],
+            "cut_off_seconds": {word["word"]: word["cut_off"] for word in heard if word["cut_off"] > 0.05}}
 
 
 def voice(clean, noisy, cleaned, words):
@@ -201,22 +223,24 @@ def captions(file):
 
 
 def steps_left(file, picture=24):
-    """How many different greys are left in the ramp, along one line in the middle, and how many bits the file has."""
+    """How many of the ramp's greys still differ from the grey next to them, on a line through the middle. Saving a film
+    moves a grey a little, so a difference counts when it is more than half of what an even ramp would have."""
     stream = next(item for item in about(file)["streams"] if item["codec_type"] == "video")
+    deep = "10" in stream["pix_fmt"] or "12" in stream["pix_fmt"]
     data = ran("ffmpeg", "-v", "error", "-i", file, "-vf", f"select=eq(n\\,{picture}),extractplanes=y", "-frames:v", 1, "-f", "rawvideo",
-               "-pix_fmt", "gray16le" if "10" in stream["pix_fmt"] or "12" in stream["pix_fmt"] else "gray", "-").stdout
-    deep = np.uint8 if len(data) == 1920 * 1080 else np.uint16
-    lines = np.frombuffer(data, deep).reshape(1080, 1920)
-    middle = np.median(lines[440:640], axis=0)
-    return {"format": stream["pix_fmt"], "codec": stream["codec_name"], "steps": len(np.unique(middle)),
-            "darkest": float(middle.min()), "lightest": float(middle.max()), "widest_step_points": int(np.diff(
-                np.flatnonzero(np.concatenate([[True], np.diff(middle) != 0, [True]]))).max())}
+               "-pix_fmt", "gray16le" if deep else "gray", "-").stdout
+    lines = np.frombuffer(data, np.uint16 if deep else np.uint8).reshape(1080, 1920).astype(float)
+    greys = np.median(lines[440:640].reshape(200, plan.RAMP[1] - plan.RAMP[0], -1), axis=(0, 2))
+    even = (greys[-1] - greys[0]) / (len(greys) - 1)
+    return {"format": stream["pix_fmt"], "codec": stream["codec_name"], "steps": 1 + int(np.sum(np.diff(greys) > even / 2))}
 
 
 def main(clips, truth, out):
     clips, truth, out = map(pathlib.Path, (clips, truth, out))
     film, done, starts = out / "film.mp4", {}, cut_starts()
     said = json.loads((truth / "words.json").read_text())
+    rows, mixes = project_cuts(out / "film.kdenlive")
+    heard = spoken(rows, said)
 
     if film.exists():
         streams = {item["codec_type"]: item for item in about(film)["streams"]}
@@ -240,34 +264,30 @@ def main(clips, truth, out):
                              "original_megabytes": round((clips / "day.mp4").stat().st_size / 1e6, 1),
                              "film_to_original_db": round(psnr(shown[:880], true[:880]), 1), "light_to_original_db": round(psnr(small[:880], true[:880]), 1)}
         at, levels = music_level(film, clips / "music.mp3")
-        speech = [(line["at"] / plan.RATE, line["at"] / plan.RATE + max(w["to"] for w in said if w["sentence"] == n and not w["slip"])
-                   - min(w["from"] for w in said if w["sentence"] == n and not w["slip"])) for n, line in enumerate(plan.SAID)]
+        speech = [(min(times)[0], max(times)[1]) for times in
+                  ([(word["at"], word["until"]) for word in heard if word["sentence"] == n] for n in range(len(plan.SAID))) if times]
         under = [x for n, x in enumerate(levels) if x is not None and any(a + 1.5 < n / 10 < b for a, b in speech)]
         alone = [x for n, x in enumerate(levels) if x is not None and 2 < n / 10 < speech[0][0] - 0.3]
         done["lower"] = {"music_alone_db": round(float(np.median(alone)), 1), "music_under_voice_db": round(float(np.median(under)), 1),
                          "after_last_word_db": {str(s): levels[round((speech[-1][1] + s) * 10)] and round(levels[round((speech[-1][1] + s) * 10)], 1)
                                                 for s in (0.5, 1, 1.5, 2, 2.5) if (speech[-1][1] + s) * 10 < len(levels)},
                          "ten_a_second_db": [x if x is None else round(x, 1) for x in levels]}
-    if (out / "film.kdenlive").exists():
-        rows, mixes = project_cuts(out / "film.kdenlive")
-        done.setdefault("cut", {}).update({"project": [row for row in rows if row["file"].endswith(".mp4")], "soft": mixes})
-        done["words"] = {"project": [row for row in rows if row["file"].endswith(".wav")]}
+    done.setdefault("cut", {}).update({"project": [row for row in rows if row["file"].endswith(".mp4")], "soft": mixes})
+    done["words"] = {**words_left(heard), "project": [row for row in rows if row["file"].endswith(".wav")]}
+    if (out / "first-words.kdenlive").exists():  # as the text cut them, before anybody mended the ends
+        done["words"]["before_mending"] = words_left(spoken(project_cuts(out / "first-words.kdenlive")[0], said))
     if (out / "voice-clean.wav").exists():
         done["clean"] = voice(truth / "voice.wav", clips / "voice.wav", out / "voice-clean.wav", said)
     if (out / "captions.srt").exists():
         rows = captions(out / "captions.srt")
-        heard = [word for _, _, words in rows for word in words]
-        number, which, pairs = wrong_words(WORDS, heard)
-        times, first = [], 0
+        number, which, pairs = wrong_words(WORDS, [word for _, _, words in rows for word in words])
+        right, times, first = [word for word in heard if not word["slip"]], [], 0
         for begin, _, words in rows:  # the wanted word that this caption's first word stands for, and when it is said in the film
             word = next((w for w, h in pairs.items() if h == first), None)
             first += len([w for w in words if re.search(r"\w", w)])
             if word is not None:
-                right = [w for w in said if not w["slip"]]
-                sentence = right[word]["sentence"]
-                start = min(w["from"] for w in right if w["sentence"] == sentence)
-                times.append(round(begin - (plan.SAID[sentence]["at"] / plan.RATE + right[word]["from"] - start), 2))
-        done["captions"] = {"captions": len(rows), "words": len(heard), "wrong": number, "which": which, "seconds_off": times,
+                times.append(round(begin - right[word]["at"], 2))
+        done["captions"] = {"captions": len(rows), "words": first, "wrong": number, "which": which, "seconds_off": times,
                             "most_seconds_off": max(map(abs, times), default=None)}
     done["ten-bit"] = {file.stem: steps_left(file) for file in sorted(out.glob("ramp*"))}
     print(json.dumps(done, indent=1))
