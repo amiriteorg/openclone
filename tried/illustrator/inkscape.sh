@@ -108,7 +108,13 @@ sizes() { # a card and a poster as extra pages of the same file. They stand to t
   first; number 668 106 badge; click 14 145; fit
   box 110 0 85 55 0; click 1196 217; steady 5; ink $DARK; first; fit; copy 114 7 41; first; fit
   write "TIN ROBOT" $PAPER 160 17 30; first; fit; write "REPAIR" $PAPER 160 28 30; first; fit
-  poster
+  poster; click 1254 982; click 1254 982; steady 5; fit; shot poster
+  mkdir -p "$OUT/sizes"; key ctrl+shift+e; sleep 2; steady 20; click 1343 184; steady 20; click 1517 219; steady 10
+  click 1371 778; steady 10; click 1371 778; steady 10; number 1487 627 300    # three formats for each page, and the first is a picture of 300 dots an inch
+  click 1340 680; key Down Down Return; steady 5; click 1340 733; key Down Down Down Return; steady 5  # the others are SVG and PDF
+  click 1380 822; key ctrl+a BackSpace; number 1390 861 "$OUT/sizes"; steady 5; shot sizes; click 1371 900; sleep 3; steady 60
+  local page kind; for page in badge card poster; do for kind in png svg pdf; do made "$OUT/sizes/$page.$kind"; done; done
+  save pages.svg
 }
 poster() {
   box 205 0 297 420 0; click 1196 217; steady 5; ink $MINT; first; fit; copy 225 25 257; first; fit

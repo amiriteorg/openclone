@@ -160,7 +160,7 @@ def lettering():
     texts = [part for part, _ in shapes("badge.svg") if part.tag == SVG + "text"]
     print("text in the file:", [" ".join("".join(part.itertext()).split()) for part in texts],
           "on a path:", sum(part.find(f".//{SVG}textPath") is not None for part in texts))
-    image = picture("badge.pdf")  # librsvg can't set text on a path, so this looks at the PDF
+    image = picture("sizes/badge.pdf")  # librsvg can't set text on a path, so this looks at the PDF
     y, x = np.mgrid[0:image.shape[0], 0:image.shape[1]] / MM - 50
     away, turn = np.hypot(x, y), np.degrees(np.arctan2(y, x))  # 0 is right, 90 is down
     letters = like(image, plan.PAPER, 60) & (away > 35.6) & (away < 45.4)
