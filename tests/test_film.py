@@ -3,11 +3,9 @@ plan says, and the article says what was measured."""
 
 import json
 import pathlib
-import re
 import sys
 import tempfile
 import tomllib
-import types
 import unittest
 import unittest.mock
 
@@ -15,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tried/premiere")]
 
 # These need libraries that only the virtual machine has. The tests use what does without them.
-with unittest.mock.patch.dict(sys.modules, {name: unittest.mock.MagicMock() for name in ("numpy", "onnxruntime", "piper_tts")}):
+with unittest.mock.patch.dict(sys.modules, {name: unittest.mock.MagicMock() for name in ("numpy", "onnxruntime")}):
     from tried.premiere import check, clips, plan, voice  # noqa: E402
 
 MEASURED = tomllib.loads((ROOT / "tried/premiere/measured.toml").read_text(encoding="utf-8"))
@@ -50,8 +48,10 @@ class Film(unittest.TestCase):
 
     def test_what_kdenlive_heard_at_the_end_is_what_the_article_says(self):
         heard = " ".join(word for *_, words in check.captions(ROOT / "tried/premiere/captions-by-kdenlive.vtt") for word in words)
-        self.assertEqual(len(re.findall("Thank you", heard)), 9)
-        self.assertIn("It said thank you nine times", ARTICLE)
+        right, made_up = heard.split("free for everyone. ")
+        self.assertEqual(made_up, MEASURED["captions"]["made_up"])
+        self.assertEqual(len(made_up.split()), MEASURED["captions"]["second"]["made_up"])
+        self.assertIn(f'it wrote: "{made_up}"', ARTICLE)
 
     def test_the_words_that_a_cut_lets_through_are_counted(self):
         said = [{"word": word, "from": at, "to": at + 1, "sentence": 0, "slip": word == "webs"} for at, word in enumerate(("The", "webs", "are", "cities"))]
@@ -71,14 +71,20 @@ class Raw(unittest.TestCase):
         self.assertEqual(ranges, [(cut["clip"], cut["from"], cut["pictures"]) for cut in plan.CUTS])
 
     def test_each_word_of_the_voice_has_its_own_time(self):
-        def said(sounds):
-            return types.SimpleNamespace(audio_float_array=range(10 * len(sounds)), phoneme_alignments=[
-                types.SimpleNamespace(phoneme=sound, num_samples=10) for sound in sounds])
-        speaker = unittest.mock.Mock(synthesize=lambda text, include_alignments: [said("^ðə wɛb.$")])
-        _, spans, words = voice.spoken(speaker, "The web.")
-        self.assertEqual((spans, words), ([[10, 30], [40, 70]], ["The", "web."]))
-        with self.assertRaises(SystemExit):  # a word that was swallowed must not move the times of all the others
-            voice.spoken(speaker, "The web is.")
+        def times(sounds, steps, loud):
+            return [[begin // voice.STEP, end // voice.STEP] for begin, end in voice.spans(sounds, steps, loud)]
+        # two steps of quiet, "ðə" for 2 and 1, a space of 1, "wɛb" for 1, 3 and 2, the full stop for 4, and one more
+        steps = [2, 2, 1, 1, 1, 3, 2, 4, 1]
+        self.assertEqual(times("ðə wɛb.", steps, [False] * 2 + [True] * 10 + [False] * 5), [[2, 5], [6, 12]])
+        self.assertEqual(times("ðə wɛb.", steps, [False] * 2 + [True] * 13 + [False] * 2), [[2, 5], [6, 15]])  # the "b" can be heard in the full stop
+        self.assertEqual(times("ðə wɛb.", steps, [True] * 5 + [False] * 12), [[2, 5], [6, 12]])                # a quiet word doesn't get shorter
+        with self.assertRaises(SystemExit):  # a sound without a time must not move the times of all the others
+            voice.spans("ðə wɛb.", steps[:-1], [True] * 16)
+
+    def test_the_sounds_of_the_voice_are_as_many_words_as_the_text(self):
+        for line in plan.SAID:
+            for text, sounds in (("text", "sounds"), ("slip", "slip_sounds")):
+                self.assertEqual(len(line.get(text, "").split()), len(line.get(sounds, "").split()), line)
 
 
 class Article(unittest.TestCase):
@@ -94,7 +100,17 @@ class Article(unittest.TestCase):
         self.assertEqual((black["film_in_x264_high10"]["corrected_clip"], black["film_in_8_bits"]["corrected_clip"] > .3), (0, True))
         self.assertEqual({MEASURED[film]["second"]["pictures_off"] for film in ("cut", "shotcut_film")}, {0})
         self.assertLess(max(MEASURED["colour"]["second"]["mistake_left"], MEASURED["shotcut_film"]["second"]["mistake_left"]), .2)  # four fifths are gone
-        self.assertAlmostEqual(max(MEASURED["words"]["before_mending"]["cut_off_seconds"].values()), .2, delta=.015)  # a fifth of a second
+        self.assertIn(f"lost up to {max(MEASURED['words']['before_mending']['cut_off_seconds'].values()):.1f} seconds", ARTICLE)
+
+    def test_the_voice_is_as_the_article_says(self):
+        old, new, others = MEASURED["voice"]["sharp_before"], MEASURED["voice"]["sharp_now"], MEASURED["voice"]["compared"]
+        self.assertIn("A quarter of its sound", ARTICLE)
+        self.assertAlmostEqual(old["all"], 25, delta=2.5)
+        self.assertGreater(max(old["sentences"]), 50)  # "in one sentence it was more than half"
+        self.assertEqual(sum(share > 50 for share in old["sentences"]), 1)
+        self.assertIn(f"the hissing part is {new['all']:.0f} of 100", ARTICLE)
+        self.assertIn(f"So {sum(others.values())} other voices read the same text", ARTICLE)
+        self.assertEqual([film["words_wrong"] for film in MEASURED["voice"]["in_the_film"]], [0, 0])
 
     def test_a_step_that_came_out_in_part_is_not_called_done(self):
         steps = {step["does"]: step for step in tomllib.loads(ARTICLE.split("+++")[1])["steps"]}

@@ -177,7 +177,8 @@ def voice(clean, noisy, cleaned, words):
     speaks = np.zeros(len(true), bool)
     for word in words:
         speaks[int(word["from"] * SOUND):int(word["to"] * SOUND)] = True
-    near = np.convolve(speaks, np.ones(int(0.3 * SOUND)), "same") > 0
+    near = np.convolve(true ** 2, np.ones(SOUND // 20) / (SOUND // 20), "same") > 1e-8  # a pause is where the clean recording is silent
+    near = np.convolve(near, np.ones(SOUND // 10), "same") > 0.5
     out = {}
     for name, file in (("before", noisy), ("after", cleaned)):
         other = sound(file)

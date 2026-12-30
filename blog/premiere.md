@@ -37,14 +37,14 @@ does = "Clean the voices, and lower the music under them"
 full = { shotcut = "https://www.shotcut.org/features/", ardour = "https://ardour.org/features.html" }
 part = { kdenlive = "https://kdenlive.org/news/releases/26.12.0/", audacity = "https://support.audacityteam.org/repairing-audio/noise-reduction-removal" }
 note = "Kdenlive lowers the music by itself since 15 December 2026. Audacity removes noise. Ardour is for mixing a whole film, with the picture running along."
-tried = "Audacity made hum and hiss 18 decibels quieter. Kdenlive lowered the music by 9 under the voice, and it was back two seconds later."
+tried = "Audacity made hum and hiss 18 decibels quieter. Kdenlive lowered the music by 8 under the voice, and it was back two seconds later."
 
 [[steps]]
 does = "Make captions from what is said"
 full = { shotcut = "https://www.shotcut.org/features/", subtitle-edit = "https://subtitleedit.github.io/subtitleedit/features/speech-to-text.html" }
 part = { kdenlive = "https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html" }
 note = "We tried only Kdenlive. Whichever you take, read the end of the captions."
-tried = "Kdenlive had every word right, and then wrote \"Thank you\" nine times where nobody speaks."
+tried = "Kdenlive had every word right, and then made up a sentence where nobody speaks."
 
 [[steps]]
 does = "Add titles and moving graphics"
@@ -72,7 +72,7 @@ tried = "We wrote such a file ourselves. All cuts were in the right place, but t
 
 Begin with **Kdenlive**. It made this film, and only the voice was cleaned in another program, **Audacity**. Take **Shotcut** if your camera records 10-bit colour: further down you see why. Stay with Premiere for the films you have already started there, because only their cuts come along.
 
-An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, made the film twice, and measured the second one with other software. That goes for the sound too: it was measured, and nobody had listened to it when we wrote this. We have no ties to the makers of these programs.
+An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, made the film twice, and measured the second one with other software. We have no ties to the makers of these programs.
 
 ![Kdenlive's window. Below, the clips, the voice and the music stand in rows. On the right, three colour wheels](/blog/premiere/kdenlive.webp "The film in Kdenlive 26.12.")
 
@@ -81,14 +81,24 @@ One clip was far too blue and too dark, because we had spoiled it on purpose. Th
 ![The Earth at night, too blue and too dark](/blog/premiere/colour-before.webp "Before.")
 ![The same picture with grey clouds and yellow city lights](/blog/premiere/colour-after.webp "After the colour wheels in Kdenlive.")
 
+## The first voice was annoying
+
+Our first film had another computer voice, one of Piper's. Every word was right, the hum was gone and the sound was as loud as it should be, so it passed every check of the sound. Then somebody listened to it, and found the voice really annoying.
+
+They were right. A quarter of its sound was up where an "s" hisses, and in one sentence it was more than half. We had never measured that.
+
+So 18 other voices read the same text, from two other open programs. Four programs judged them: three guessed how good each one sounds to people, and one wrote down what it heard. We mixed two voices of [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), slowed them down, and took away some treble in Audacity. Now the hissing part is 2 of 100, and the program that writes down what it hears still gets every word with the music on.
+
+On paper that's much better. But no program can tell you if you'll like it, and nobody had listened to the new voice when we wrote this. So judge for yourself, and let somebody listen to your own film before you publish it.
+
 ## What went wrong
 
-- **It said thank you nine times.** Kdenlive writes captions by listening. It had every word right. Then the voice stops, the music goes on, and it heard "Thank you" again and again. Read the last captions before you publish.
-- **Cutting by words bites.** You mark a sentence in the text, press delete, and it's gone from the film. But the words before the gaps lost up to a fifth of a second at their ends. Listen to each one, and pull the clip out a little.
+- **It made up the end.** Kdenlive writes captions by listening. It had every word right. Then the voice stops, the music goes on, and it wrote: "The NASA merriment is an official writer, Taiwan, and you can see a new hunt." With the first voice it was "Thank you", nine times. Read the last captions before you publish.
+- **Cutting by words bites.** You mark a sentence in the text, press delete, and it's gone from the film. But the words before the gaps lost up to 0.3 seconds at their ends. Listen to each one, and pull the clip out a little.
 - **Cleaning can hurt a voice.** Audacity removed the hum as it's set at first, and damaged the voice. With one frequency band instead of six, the hum went and the voice stayed.
 
+![The Earth by day. The caption says: Taiwan, and you can see a new hunt](/blog/premiere/invented.webp "The end of the film with Kdenlive's own captions. Nobody says this.")
 ![Kdenlive with the text of the recording. The sentence with a wrong number is marked in blue](/blog/premiere/words.webp "Cutting by words: the marked sentence is about to go.")
-![Kdenlive at the end of the film. The caption says: you. Thank you](/blog/premiere/thank-you.webp "The end of the film, where nobody speaks.")
 
 ## Ten seconds of black
 
@@ -124,4 +134,4 @@ FilmCraft aims at all of this in one program. Its page says it's [in development
 
 ## What is in the film
 
-The pictures are from the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. The music is the aria from the Open Goldberg Variations, played by Kimiko Ishizaka. The voice is a computer's, made with Piper. Every click is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/premiere), with the plan and the measurements. We made the film smaller for this page.
+The pictures are from the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. The music is the aria from the Open Goldberg Variations, played by Kimiko Ishizaka. The voice is a computer's, made with Kokoro. The captions in the player are ours, not Kdenlive's. Every click is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/premiere), with the plan and the measurements. We made the film smaller for this page.

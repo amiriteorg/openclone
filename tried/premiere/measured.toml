@@ -1,19 +1,42 @@
 # What came out of each step in premiere.toml, measured with check.py. "first" is the film as we made it by hand, with all the tries.
 # "second" is the same film made again from a clean desktop by "desk.py ... repeat". The published film and pictures are from the second.
+# All of that was done once before, with another voice. [voice] says why that one had to go. What has no sound in it, so ten bits, the cuts
+# from another editor and Shotcut's film, wasn't done again: those numbers are from 30 December.
 # "said" is yes, partly, no or not tried, against "done" in premiere.toml, which was written first.
-day = 2026-12-30
+day = 2026-12-31
 kdenlive = "26.12.0"
 shotcut = "26.11.15"
 audacity = "4.0.2"
-heard = false      # nobody has listened to the sound. It was only measured
+heard = "The first film with the old voice, by one person: the voice was really annoying. The film with the new voice was only measured"
 graphics_card = false
-minutes_of_the_second_run = 18.5  # from opening the desktop to the saved film
+minutes_of_the_second_run = 18.7  # from opening the desktop to the saved film
+
+# The voice of the first film was Piper's, model en_US-ljspeech-high. It passed everything below, and still it was annoying. Nothing had
+# measured how sharp it is: so many hundredths of the sound of each sentence are between 5000 and 9000 hertz, where an "s" hisses.
+[voice]
+sharp_before = { sentences = [46.9, 28.4, 60.9, 14.1, 12.9, 21.6, 15.0, 4.0], all = 26.9 }  # after cleaning, before the film
+sharp_now = { sentences = [1.2, 3.5, 1.3, 1.7, 1.1, 3.2, 0.9, 1.1], all = 2.3 }
+sharp_without_less_treble = 4.4
+now = "Kokoro, half am_michael and half am_puck, at 0.8 of its speed. In Audacity: Bass and Treble, treble -4 dB"
+compared = { kokoro = 12, mixes_of_kokoro = 4, qwen3_tts = 2 }  # voices that read the same eight sentences, with the one we took
+# Three programs that guess how good people would find a voice, and Whisper, which counts the words that it hears wrong. Of the voices
+# alone, before anything was done to them. The best of them are close to each other, and such programs agree with people only in part.
+alone = [
+  { voice = "Piper, ljspeech", utmos = 4.31, dnsmos_p808 = 4.12, audiobox_quality = 6.64, words_wrong = 1 },
+  { voice = "Kokoro, the mix we took", utmos = 4.44, dnsmos_p808 = 4.30, audiobox_quality = 7.84, words_wrong = 0 },
+  { voice = "Kokoro, af_heart", utmos = 4.49, dnsmos_p808 = 4.11, audiobox_quality = 7.63, words_wrong = 0 },
+  { voice = "Qwen3-TTS 1.7B, aiden", utmos = 4.36, dnsmos_p808 = 3.91, audiobox_quality = 7.84, words_wrong = 0 },
+]
+in_the_film = [  # the eight sentences, cut out of both finished films, with the music
+  { film = "with the old voice", utmos = 3.57, dnsmos_p808 = 3.36, audiobox_quality = 5.15, words_wrong = 0, words_a_minute = 179 },
+  { film = "with the new voice", utmos = 3.69, dnsmos_p808 = 3.54, audiobox_quality = 7.75, words_wrong = 0, words_a_minute = 155 },
+]
 
 [light]
 said = "yes"
-light_copy = "640 by 360, MJPEG, 17.2 MB. The original has 64.3 MB"
-second = { film_to_original_db = 37.9, light_copy_to_original_db = 26.6, closer_db = 11.3 }  # it had to be 3 closer
-first = "not measured: that light copy wasn't kept"
+light_copy = "640 by 360, MJPEG, 17.2 MB. The original has 64.0 MB"
+second = { film_to_original_db = 38.8, light_copy_to_original_db = 26.6, closer_db = 12.2 }  # it had to be 3 closer
+first = { film_to_original_db = 38.8, light_copy_to_original_db = 26.6, closer_db = 12.2 }
 
 [cut]
 said = "yes"
@@ -24,50 +47,55 @@ first = { clips = 11, cuts = 10, soft = 4, pictures_off = 0 }
 said = "partly"    # the text cut away all three slips, but also the ends of words. After mending those by hand, all 88 words were there
 second = { words = 88, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
 first = { words = 88, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
-# As the text cut them, before the ends were mended. So many seconds were missing at the end of the last words, and one word of a slip was still there.
-before_mending = { words = 89, left_of_the_slips = ["webs"], cut_off_seconds = { Station = 0.10, minutes = 0.16, day = 0.08, cities = 0.21, ground = 0.15, today = 0.18, everyone = 0.18 } }
-mending = "each piece got 6 pictures (a quarter of a second) more at its end, and the fourth begins 10 pictures later"
+# As the text cut them, before the ends were mended. So many seconds were missing at the end of the last words
+before_mending = { words = 88, left_of_the_slips = [], cut_off_seconds = { Station = 0.12, minutes = 0.12, day = 0.15, thunderstorms = 0.10, ground = 0.19, today = 0.28, everyone = 0.17 } }
+mending = "Seven of the eight pieces were made 8 to 13 pictures longer at their ends. The fourth lost 36: it had a pause in it, and the first sound of the next sentence, which now begins 6 pictures earlier"
+with_the_old_voice = "Up to 0.21 seconds were missing, and one word of a slip was still there"
 
 [clean]
-said = "yes"       # in Audacity, on the third way
-second = { hum_and_hiss_quieter_db = 18.0, voice_over_difference_db = 23.8 }  # they had to be 15 and 20
-first = { hum_and_hiss_quieter_db = 18.0, voice_over_difference_db = 23.8 }
+said = "yes"       # in Audacity: Noise reduction, 18 dB, with 1 band instead of 6
+second = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.2 }  # they had to be 15 and 20
+first = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.0 }
 other_ways = [
-  { way = "Noise reduction, 18 dB, with the 6 bands that are chosen at first", hum_and_hiss_quieter_db = 17.6, voice_over_difference_db = 18.1 },
-  { way = "Three notch filters for the hum, then the same", hum_and_hiss_quieter_db = 18.6, voice_over_difference_db = 13.8 },
+  { way = "The same, with the 6 bands that are chosen at first", voice_over_difference_db = 14.5 },
+  { way = "With the old voice: 6 bands", hum_and_hiss_quieter_db = 17.6, voice_over_difference_db = 18.1 },
+  { way = "With the old voice: three notch filters for the hum, then 6 bands", hum_and_hiss_quieter_db = 18.6, voice_over_difference_db = 13.8 },
 ]
+planted = "The hum and hiss are 8 dB quieter than under the old voice, where they were so loud that cleaning left traces"
 careful = "We chose between the ways by comparing them with the clean recording. Someone with a real recording doesn't have that."
 
 [lower]
 said = "yes"       # Auto Duck, after several tries
-second = { music_alone_db = 3.0, music_under_the_voice_db = -6.2, quieter_db = 9.2, off_two_seconds_later_db = 0.5 }  # at least 8, at most 1
-first = { music_alone_db = 3.0, music_under_the_voice_db = -6.3, quieter_db = 9.3, off_two_seconds_later_db = 0.5 }
-settings = "Auto Duck on the track with the music, below the track with the voice. Threshold -20 (the lowest there is), voice 6 dB louder, music 3 dB louder, limiter 0.8, fade in 900 ms"
+second = { music_alone_db = 7.0, music_under_the_voice_db = -1.2, quieter_db = 8.2, off_two_seconds_later_db = 0.8 }  # at least 8, at most 1
+first = { quieter_db = 8.8, off_two_seconds_later_db = 1.0 }  # the last of the tries
+settings = "Auto Duck on the track with the music, below the track with the voice. Threshold -20 (the lowest there is), attenuation -14, fade in 1000 ms, fade out 250 ms. Voice 6 dB louder, music 7 dB louder, limiter 0.8"
 other_ways = "On the track with the voice it did nothing. With its presets, on the right track, the music got 1 to 2 dB quieter."
 
 [captions]
 said = "partly"    # all 88 words of the text are right, but Whisper made up more of them in the silence at the end. At most 4 mistakes were
                    # allowed, and half a second
-second = { captions = 16, words = 105, wrong = 23, made_up = 18, wrong_without_the_made_up = 0, most_seconds_off = 0.59 }
-first = { captions = 15, words = 101, wrong = 19, made_up = 14, wrong_without_the_made_up = 0, most_seconds_off = 0.59 }
+second = { captions = 15, words = 102, wrong = 20, made_up = 15, wrong_without_the_made_up = 0, most_seconds_off = 0.74 }
+first = { captions = 15, words = 102, wrong = 20, made_up = 15, wrong_without_the_made_up = 0, most_seconds_off = 0.74 }
 counted = "wrong counts every difference. That includes 400, 90 and 16 in digits and the American kilometers: those sound the same, so they aren't in made_up"
-made_up = "Thank you, nine times in the second run and seven times in the first"
-other_ways = [
+made_up = "The NASA merriment is an official writer, Taiwan, and you can see a new hunt."
+made_up_the_first_time = "For where are the wings that go from as reference to Alum BC1? Thank you."
+with_the_old_voice = "Thank you, nine times in the second run and seven times in the first"
+other_ways = [  # with the old voice
   { way = "Only the part up to the last word", made_up = "So space peaksinals are Kanal 1 So It Please view it in the middle of eclipse" },
   { way = "The voice with the music", made_up = "Open the alarm and questions and answer the Feature of Saucon" },
 ]
 
 [colour]
 said = "yes"       # Lift/gamma/gain, with the scopes
-second = { mistake_left = 0.173 }  # at most 0.25
-first = { mistake_left = 0.173 }
+second = { mistake_left = 0.170 }  # at most 0.25
+first = { mistake_left = 0.170 }
 gain = { red = 1.72, green = 1.38, blue = 1.08 }
 careful = "Whoever corrected it knew what the mistake was."
 
 [title]
 said = "yes"
-second = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -15.7, peak_db = -1.1 }
-first = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -15.7, peak_db = -1.1 }
+second = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.2, peak_db = -1.9 }
+first = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.2, peak_db = -1.8 }
 moves = "from picture 24 to 143, 80 points up, and it fades in and out. The first caption comes after it"
 
 # A grey ramp with 128 steps, three times brighter, and saved in a film. 8 bits hold 32 of the 128. More than 100 had to be left.

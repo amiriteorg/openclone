@@ -117,6 +117,8 @@ written as if we had seen it.
 - Two pictures named `x-before.webp` and `x-after.webp`, on two lines and of one size, become one with a line to drag.
 - A film with sound is an `.mp4` (H.264 and AAC, at most 8 MB), with its first picture as `.webp` and its captions as `.vtt`,
   all with one name. `![what it shows](/blog/premiere/film.mp4 "A line below it")` shows it.
+- A computer's voice can say every word right and still be annoying. Measure how much of it is between 5 and 9 kilohertz, where an "s"
+  hisses: `tried/premiere/measured.toml` has a bad one and a good one. And let a person listen before it goes on the page.
 - One article may add 12 MB to the repository. Say where larger files come from, and leave them out.
 - Say when an AI wrote it, and name our ties to the makers of a program that does well.
 - When a page gets better later, `changed` at the top has the day.

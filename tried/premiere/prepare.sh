@@ -5,9 +5,9 @@ mkdir -p ~/work/in ~/work/out/shots ~/work/truth ~/tmp
 python3 /opt/clips.py $M ~/work/in ~/work/truth
 cp $M/aria.mp3 ~/work/in/music.mp3
 if [ -f /opt/programs/kdenlive-26.12.0-x86_64.AppImage ]; then
-  python3 -m venv ~/piper
-  ~/piper/bin/pip -q install --no-index --find-links /opt/programs piper-tts onnx
-  ~/piper/bin/python /opt/voice.py /opt/programs/en_US-ljspeech-high.onnx ~/work/in ~/work/truth | tee ~/work/truth/voice.txt
+  python3 -m venv ~/speak
+  ~/speak/bin/pip -q install --no-index --find-links /opt/programs onnxruntime
+  ~/speak/bin/python /opt/voice.py /opt/programs ~/work/in ~/work/truth | tee ~/work/truth/voice.txt
   cp /opt/programs/audacity-4.0.2.appimage ~/tmp/audacity; chmod u+x ~/tmp/audacity
   mkdir -p ~/audacity; (cd ~/audacity; ~/tmp/audacity --appimage-extract > /dev/null); rm ~/tmp/audacity
   # What a click on "Install" for speech recognition would download. There is no network here, so pip finds the same packages in a folder.

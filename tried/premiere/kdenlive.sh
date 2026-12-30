@@ -36,17 +36,21 @@ assemble() {  # "cut" would be the name of a command that hand.sh uses
 }
 notch() { click 380 34; sleep 0.5; at 460 330; at 470 265; sleep 1.5; click 628 423; sleep 2.5; twice 695 490; key ctrl+a; say "$1"; key Tab; twice 695 544; key ctrl+a; say "$2"; key Tab; sleep 0.5; shot "notch-$1"; click 1079 616; steady 20; }
 reduce() { click 380 34; sleep 0.5; at 460 330; at 470 297; sleep 1.5; click 641 327; sleep 2; } # Effect > Noise removal and repair > Noise reduction
-profile() { drag 755 268 828 268; sleep 0.5; reduce; shot noise-profile; click 641 410; sleep 2; }  # the long pause is nothing but noise
+profile() { drag 868 268 946 268; sleep 0.5; reduce; shot noise-profile; click 641 410; sleep 2; }  # the long pause is nothing but noise
 export_voice() { # File > Export audio, on this computer
   key ctrl+shift+e; sleep 3; click 910 678; sleep 3; click 830 367; key ctrl+a; say "$1"; click 830 405; key ctrl+a; say "$OUT"; key Tab; sleep 0.5
   click 1077 747; steady 20; made "$OUT/$1.wav"
 }
 audacity() { app ~/audacity/squashfs-root/AppRun; steady 30; for i in 1 2 3 4; do click 1001 706; sleep 1; done; click 851 706; sleep 1.5; } # no account, and no number for this computer
+soften() { # Effect > EQ and filters > Bass and Treble: 4 dB less treble, so that no "s" is sharp
+  key ctrl+a; click 380 34; sleep 0.5; at 460 330; at 470 265; sleep 1.5; click 642 263; sleep 2.5; twice 788 541; key ctrl+a; say -4; key Tab; sleep 0.5; shot treble; click 974 663; steady 20
+}
 clean() {
   # Three ways were tried. 18 dB with the 6 bands that are preset hurts the voice. Three notch filters for the hum hurt it more. This one doesn't.
   audacity; key ctrl+shift+i; sleep 3; say "$IN/voice.wav"; sleep 1; click 840 550; click 1028 622; sleep 3; steady 20; shot voice-raw  # the first click only closes a list of names
   profile; key ctrl+a; reduce; twice 975 415; key ctrl+a; say 18; key Tab; twice 975 555; key ctrl+a; say 1; key Tab; shot noise-reduction
   click 1023 737; steady 30; shot voice-cleaned; export_voice voice-clean
+  soften; export_voice voice-soft
 }
 saved() { key ctrl+s; sleep 2; }
 number() { twice "$1" "$2"; sleep 0.3; key ctrl+a; say "$3"; key Return; sleep 0.7; }     # type into a field of the effect stack
@@ -55,7 +59,7 @@ effect() { click 219 443; click 240 150; key ctrl+a; say "$1"; sleep 2; }       
 media() { # back to Kdenlive: the music, and the voice that Audacity cleaned
   front Kdenlive; click 41 443
   click 20 116; sleep 3; click 880 589; say "$IN/music.mp3"; key Return; sleep 4
-  click 20 116; sleep 3; click 880 589; say "$OUT/voice-clean.wav"; key Return; sleep 4; saved
+  click 20 116; sleep 3; click 880 589; say "$OUT/voice-soft.wav"; key Return; sleep 4; saved
 }
 speech() { # Speech Editor: install what it needs, and let Whisper Turbo write down what is said
   find_clip v; click 1205 443; sleep 2; click 1544 406; sleep 4; click 1505 327; sleep 4; shot speech-settings
@@ -64,25 +68,25 @@ speech() { # Speech Editor: install what it needs, and let Whisper Turbo write d
 }
 say_at() { click 1101 443; sleep 1; film_at "$1"; click 1205 443; sleep 1; drag "$2" "$3" "$4" "$5"; sleep 1; click 1090 370; sleep 1; click 1170 431; sleep 2; }  # put the selected words on the timeline
 slips() { # take the two slips out of the text, and put each sentence where it belongs in the film
-  drag 1277 151 1173 170; sleep 1; shot words-selected; click 1154 370; sleep 1; drag 1530 189 1258 208; sleep 1; click 1154 370; sleep 2; shot words-after
+  drag 1277 151 1176 170; sleep 1; shot words-selected; click 1154 370; sleep 2; drag 1527 189 1256 208; sleep 1; click 1154 370; sleep 2; shot words-after
   locks 599 674 824
-  say_at 150 1153 131 1269 150; say_at 264 1290 150 1563 169; say_at 534 1153 188 1518 188; say_at 648 1157 207 1393 207
-  say_at 840 1405 207 1311 226; say_at 966 1157 245 1213 283; say_at 1146 1226 283 1246 302; say_at 1272 1259 302 1232 340
+  say_at 140 1153 131 1269 150; say_at 264 1288 150 1561 169; say_at 534 1151 188 1517 188; say_at 648 1537 188 1386 207
+  say_at 840 1396 207 1275 226; say_at 956 1284 226 1310 264; say_at 1150 1318 264 1324 283; say_at 1246 1333 283 1304 321
   click 1101 443; saved; shot voice-cut; cp "$OUT/film.kdenlive" "$OUT/first-words.kdenlive"
   film_at 690; for i in 1 2 3 4; do key ctrl+plus; done; sleep 2; shot ends-cut-off; for i in 1 2 3 4; do key ctrl+minus; done; film_at 100
 }
 end_at() { click "$(on_line $(($1 + 30)))" 775; film_at "$2"; key parenright; sleep 1; }  # the piece that begins at one picture ends at another
-mend() { # Every piece ended before its last word did, so each end gets six pictures more. One piece began with the rest of a slip
-  end_at 150 257; end_at 264 412; end_at 534 627; click "$(on_line 680)" 775; film_at 658; key parenleft; sleep 1; end_at 648 703
-  end_at 840 910; end_at 966 1131; end_at 1146 1223; end_at 1272 1380; saved; shot voice-mended
+mend() { # Every piece ended before its last word did, and one began too late. So each is made longer by hand, until the whole word is there
+  end_at 140 259; end_at 264 453; end_at 534 638; end_at 648 713; end_at 840 898; click "$(on_line 870)" 775; film_at 834; key parenleft; sleep 1
+  end_at 956 1142; end_at 1150 1240; end_at 1246 1399; saved; shot voice-mended
 }
 music() { # "Overwrite" clears every track that isn't locked, not only the one it writes to
   locks 824 749; click 9 849; film_at 0; find_clip d; find_clip mu; clip_at 0; key i; clip_at 1487; key o; key b; sleep 3; locks 599 674 749; find_clip d; saved; shot music-added
 }
 duck() { # Auto Duck, the voice above the music, and nothing too loud
   click 130 443; sleep 1; drag 80 320 200 860; sleep 2; click 217 874; sleep 1; film_at 0; key parenleft; sleep 1; film_at 1488; key parenright; sleep 2
-  click 700 874; click 1443 951; sleep 1; number 1565 516 -20; number 1560 560 900; shot duck
-  click 1317 951; sleep 1; number 1308 909 6; number 1393 909 3; shot mixer
+  click 700 874; click 1443 951; sleep 1; number 1565 516 -20; number 1565 538 -14; number 1560 560 1000; shot duck
+  click 1317 951; sleep 1; number 1308 909 6; number 1393 909 7; shot mixer
   effect limiter; drag 90 420 100 561; sleep 1.5; click 97 561; click 1443 951; number 1561 590 0.8; saved; shot sound
 }
 fades() { # the last picture and the music end softly
