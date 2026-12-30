@@ -36,8 +36,10 @@ trace() { # the pencil lines become shapes, and the photo goes away
 # --- Drawing. Every shape starts as a rough one next to the page, and then gets its place and size in numbers ---
 DARK=10332b MINT=5db597 RED=e5532d PAPER=f4ecd8
 sum() { awk "BEGIN { printf \"%.4g\", $1 }"; }
-spot() { at "$(sum "int(216 + 7.36 * $1 + 0.5)")" "$(sum "int(162 + 7.36 * $2 + 0.5)")"; }       # the mouse over a place on the page, in millimetres
+mm() { awk "BEGIN { printf \"%d %d\", 216.5 + 7.36 * $1, 162.5 + 7.36 * $2 }"; }                   # a place on the page, in millimetres, as a point on the screen
+spot() { at $(mm "$1" "$2"); }                                                                  # the mouse over that place
 add() { xdotool keydown shift; for point in "$@"; do spot ${point/,/ }; xdotool click 1; sleep 0.5; done; xdotool keyup shift; sleep 0.3; }  # select more: add 41,52 44,53
+frame() { xdotool keydown shift; drag $(mm "$1" "$2") $(mm "$3" "$4"); xdotool keyup shift; sleep 0.3; }  # select everything inside a frame: left, top, right, bottom
 ink() { number 1544 799 "${1}ff"; sleep 0.3; }                                                  # the colour of what is selected. The next shapes get it too
 oval() { click 14 275; drag 980 300 1060 380; click 891 106; click 14 145; place "$(sum "$1 - $3")" "$(sum "$2 - $3")" "$(sum "2 * $3")" "$(sum "2 * $3")"; }  # middle and radius
 box() { click 14 243; drag 980 300 1060 380; click 14 145; place "$1" "$2" "$3" "$4"; click 14 243; number 430 106 "$5"; number 578 106 "$5"; click 14 145; }  # left, top, width, height, roundness
@@ -66,5 +68,6 @@ face() {
   oval 42 42 5; ink $PAPER; oval 58 42 5; oval 38 76 4
   oval 43 42.6 2.2; ink $DARK; oval 59 42.6 2.2; box 48 78 15 1.4 0.7; box 48 80.6 13 1.4 0.7; box 41 50 18 4.4 1.2
   box 42.6 51 1.9 2.4 0.5; ink $PAPER; box 45.7 51 1.9 2.4 0.5; box 48.8 51 1.9 2.4 0.5; box 51.9 51 1.9 2.4 0.5; box 55 51 1.9 2.4 0.5
-  add 43.5,52 46.6,52 49.7,52 52.8,52; key ctrl+plus; add 45.1,50.5; key ctrl+minus; steady 10  # five bars become one shape, and that is cut out of the mouth
+  add 43.5,52 46.6,52 49.7,52 52.8,52; key ctrl+plus; steady 5
+  frame 40 49 60 55.4; key ctrl+minus; steady 10  # the five bars are one shape now, and that is cut out of the mouth. A click next to them would hit the bars
 }
