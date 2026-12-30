@@ -71,7 +71,7 @@ X
   # The screen makes room for a pen when one comes near for the first time. A program that runs by then can take the first stroke for a mouse.
   { [ -p /run/desk/pen ] && timeout 10 bash -c 'echo "800 500" > /run/desk/pen'; } || echo "the pen doesn't work"
   mkdir -p /home/person/{work,bin}; chmod -R a+rX /opt/programs /opt/material
-  cp $J/*.sh $J/*.py /opt/; chmod a+r /opt/*.sh /opt/*.py
+  local own_file; for own_file in $J/*.sh $J/*.py $J/*.xz; do [ ! -f "$own_file" ] || install -m 644 "$own_file" /opt/; done
   chown -R person: /home/person
   runuser -u person -- env HOME=/home/person XDG_RUNTIME_DIR="$own" dbus-run-session -- bash -c \
     'echo "$DBUS_SESSION_BUS_ADDRESS" > /run/desk/bus; exec openbox' > /run/desk/openbox.log 2>&1 &

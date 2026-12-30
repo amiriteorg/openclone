@@ -365,6 +365,11 @@ class Repeats(unittest.TestCase):
         plan = next(plan for plan in PLANS if plan["tool"] == "substance-painter")
         self.assertLessEqual({"armorpaint.sh", "armorpaint-more.sh"}, set(desk.job_files(plan, "armorpaint")))
 
+    def test_a_test_file_of_our_own_goes_along_too(self):
+        file = ROOT / "tried/unity/robot.tar.xz"
+        files = desk.job_files({"tool": "unity", "programs": {"a": {"files": []}}}, "a")
+        self.assertEqual(files["robot.tar.xz"], file.read_bytes())
+
     def test_jobs_run_in_order_and_everything_comes_back(self):
         machine = Machine({1: {"wear.png": b"w" * 999}, 2: {"shots/sign.jpg": b"s"}})
         code, files, said = self.repeat(machine)
