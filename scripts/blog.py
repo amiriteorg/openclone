@@ -3,9 +3,12 @@
 An article is a Markdown file named after its address. It starts with its title, day, summary and first picture between
 two lines of +++. This knows only the Markdown that the articles use: paragraphs, ## headings, lists, links, bold, and
 pictures on lines of their own, which stand next to each other when their lines do. Anything else ends with an error.
+Two pictures that end in -before and -after become one with a line to drag. A film is an .mp4, with a picture (.webp) and
+its captions (.vtt) of the same name next to it.
 
 An article with [[steps]] is about one paid tool and is named after it. The steps are what people do with that tool, each
-with the open projects that do it and the page where their makers say so. They stand where another article has its picture.
+with the open projects that do it and the page where their makers say so. "tried" says what came out when we did that step
+ourselves. The steps stand where the text says [steps], or on top.
 
     python3 scripts/blog.py next   the paid tools to write about next
 """
@@ -18,8 +21,9 @@ from html import escape
 import webpage
 
 ARTICLES = webpage.ROOT / "blog"
-PICTURE = re.compile(r'!\[([^\]]+)\]\((/[^)\s]+\.webp)(?: "([^"]+)")?\)')
+PICTURE = re.compile(r'!\[([^\]]+)\]\((/[^)\s]+\.(?:webp|mp4))(?: "([^"]+)")?\)')
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+STEPS = "[steps]"  # where the steps stand in the text
 FEWEST = 4  # steps that make a way of working
 APART = 5  # articles before the same field comes again
 
@@ -40,11 +44,26 @@ def size(file):
 
 def still(address):
     """The picture that stands for a film, for people who asked their system for less motion, and for the list."""
+    if address.endswith(".mp4"):
+        return address.removesuffix(".mp4") + ".webp"
     other = address.removesuffix(".webp") + "-still.webp"
     return other if (webpage.PUBLIC / other[1:]).is_file() else None
 
 
+def film(address, about):
+    """A film with sound. blog.js plays it, and without that script the browser does."""
+    words = address.removesuffix(".mp4") + ".vtt"
+    for file in (address, words):
+        if not (webpage.PUBLIC / file[1:]).is_file():
+            raise ValueError(f"a film needs {file}")
+    wide, high = size(webpage.PUBLIC / still(address)[1:])
+    return (f'<video controls playsinline preload="none" poster="{escape(still(address))}" width="{wide}" height="{high}" aria-label="{escape(about)}">'
+            f'<source src="{escape(address)}" type="video/mp4"><track kind="captions" src="{escape(words)}" srclang="en" label="English" default></video>')
+
+
 def image(address, about, first=False):
+    if address.endswith(".mp4"):
+        return film(address, about)
     wide, high = size(webpage.PUBLIC / address[1:])
     when = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
     made = f'<img src="{escape(address)}" alt="{escape(about)}" width="{wide}" height="{high}" {when}>'
@@ -66,17 +85,32 @@ def inline(text):
     return made
 
 
+def compares(shots):
+    """Whether these are two pictures of the same thing, before and after. They have to be of one size to lie on each other."""
+    names = [shot[2].removesuffix(".webp") for shot in shots]
+    if len(names) != 2 or [name.rpartition("-")[2] for name in names] != ["before", "after"] or len({name.rpartition("-")[0] for name in names}) != 1:
+        return False
+    if len({size(webpage.PUBLIC / shot[2][1:]) for shot in shots}) != 1 or not all(shot[3] for shot in shots):
+        raise ValueError(f"{names[0]} and {names[1]} need the same size, and a caption each")
+    return True
+
+
 def block(text):
     """One part of an article, between two empty lines."""
     lines = text.split("\n")
+    if text == STEPS:
+        return STEPS
     if text.startswith("!["):
         shots = [PICTURE.fullmatch(line) for line in lines]
         if not all(shots):
             raise ValueError(f"not only pictures, or one without a description: {text}")
-        return '<div class="shots">\n' + "\n".join(
-            f'<figure><a href="{escape(address)}">{image(address, about)}</a>'
-            f'{f"<figcaption>{inline(caption)}</figcaption>" if caption else ""}</figure>'
-            for about, address, caption in (shot.groups() for shot in shots)) + "\n</div>"
+        def figure(about, address, caption):
+            shown = image(address, about)
+            linked = shown if address.endswith(".mp4") else f'<a href="{escape(address)}">{shown}</a>'
+            return f"<figure>{linked}{f'<figcaption>{inline(caption)}</figcaption>' if caption else ''}</figure>"
+
+        figures = "\n".join(figure(*shot.groups()) for shot in shots)
+        return f'<div class="shots{" compare" if compares(shots) else ""}">\n{figures}\n</div>'
     if text.startswith("## ") and len(lines) == 1:
         return f"<h2>{inline(text[3:])}</h2>"
     if text.startswith("- "):
@@ -114,8 +148,8 @@ def check(article, projects, tools):
         stop(f"fewer than {FEWEST} steps")
     for step in article["steps"]:
         named = [*step.get("full", {}).items(), *step.get("part", {}).items()]
-        if not step.get("does") or set(step) - {"does", "full", "part", "note"}:
-            stop(f"a step has does, full, part and note: {step}")
+        if not step.get("does") or set(step) - {"does", "full", "part", "note", "tried"}:
+            stop(f"a step has does, full, part, note and tried: {step}")
         if state(step) != "covered" and not step.get("note"):
             stop(f"say what is missing: {step['does']}")
         if len(named) != len(dict(named)):
@@ -136,10 +170,20 @@ def way(article, projects):
         does, helps = named(step.get("full", {})), named(step.get("part", {}))
         with_part = f"{'<br>' if does else ''}<span>Partly:</span> {helps}" if helps else ""
         note = f"<small>{inline(step['note'])}</small>" if step.get("note") else ""
+        note += f'<small class="tried"><b>Tried:</b> {inline(step["tried"])}</small>' if step.get("tried") else ""
         return (f'<li>{webpage.mark(state(step))}<h3>{escape(step["does"])}</h3>'
                 f'<p>{does}{with_part or ("" if does else "Nothing open found")}</p>{note}</li>')
 
     return f'<h2 class="spoken">The steps</h2>\n<ol class="way">\n{chr(10).join(map(row, article["steps"]))}\n</ol>'
+
+
+def key(article):
+    """What the names and the word "Tried" in the steps mean, and who did it."""
+    day = webpage.day(article.get("changed", article["day"]).isoformat())
+    tried = sum("tried" in step for step in article["steps"])
+    ours = "We haven't tried these programs for it." if not tried else "It also did " + (
+        "all steps itself." if tried == len(article["steps"]) else 'the steps marked "Tried" itself.') + " There, what came out counts, and not what the page says."
+    return f'<p class="key">Each name leads to the page where its makers say so. An AI read those pages on {day} and wrote this. {ours}</p>'
 
 
 def used(article, projects, tag, names):
@@ -150,6 +194,10 @@ def used(article, projects, tag, names):
     return ("<h2>The programs</h2>\n<ul>\n" + "\n".join(
         f"<li>{webpage.link(projects[key])}{escape(tag(projects[key]))}. {webpage.runs(projects[key]['places'], names)}. {escape(projects[key]['licence'] or 'See its page for the licence')}.</li>"
         for key in keys) + f"\n</ul>\n{ties}")
+
+
+def time(day):
+    return f'<time datetime="{day.isoformat()}">{webpage.day(day.isoformat())}</time>'
 
 
 def done(article):
@@ -173,27 +221,28 @@ def pages(projects, rows, tag, names):
     """The list and every article, by the file they go in. tag says what to know about a project before relying on it,
     and names has the places a project can run."""
     found, tools = articles(), {tool["id"]: tool for tool in rows}
-    stories, daily = [a for a in found if "steps" not in a], [a for a in found if "steps" in a]
-    for article in daily:
-        check(article, projects, tools)
+    stories, daily = [a for a in found if "picture" in a], [a for a in found if "picture" not in a]
+    for article in found:
+        if "steps" in article:
+            check(article, projects, tools)
     what = tomllib.loads(webpage.SEARCH.read_text(encoding="utf-8"))["is"]
     section = ('<section class="daily">\n<h2>One paid tool at a time</h2>\n<p>What people do with it, step by step, and the open '
                f'programs for each step.</p>\n<ol>\n{chr(10).join(short(a, tools, what) for a in daily)}\n</ol>\n</section>') if daily else ""
     made = {webpage.PUBLIC / "blog" / "index.html":
             webpage.fill("blog.html", articles="\n".join(entry(a, number == 0) for number, a in enumerate(stories)), daily=section)}
     for article in found:
-        day = webpage.day(article["day"].isoformat())
-        if "steps" in article:
-            lead = (f'<svg class="shapes" aria-hidden="true"><defs>\n{webpage.shapes([])}\n</defs></svg>\n{way(article, projects)}\n'
-                    f'<p class="key">Each name leads to the page where its makers say so. An AI read those pages on {day} and wrote '
-                    "this. We haven't tried these programs for it.</p>")
-            text = article["text"] + "\n" + used(article, projects, tag, names)
-        else:
+        days = time(article["day"]) + (f". Changed on {time(article['changed'])}" if "changed" in article else "")
+        lead, text = "", article["text"]
+        if "picture" in article:
             lead = f'<div class="shots lead"><figure>{image(article["picture"], article["about"], first=True)}</figure></div>'
-            text = article["text"]
+        if "steps" in article:
+            steps = (f'<svg class="shapes" aria-hidden="true"><defs>\n{webpage.shapes([])}\n</defs></svg>\n{way(article, projects)}\n{key(article)}')
+            text = (text.replace(STEPS, steps) if STEPS in text else f"{steps}\n{text}") + "\n" + used(article, projects, tag, names)
+        elif STEPS in text:
+            raise ValueError(f"blog/{article['id']}.md has no steps to show")
         made[webpage.PUBLIC / "blog" / article["id"] / "index.html"] = webpage.fill(
             "article.html", id=article["id"], title=escape(article["title"]), said=escape(article["said"]), text=text,
-            date=article["day"].isoformat(), day=day, lead=lead)
+            date=article["day"].isoformat(), days=days, lead=lead)
     return made
 
 

@@ -6,6 +6,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -48,11 +49,82 @@ class Blog(unittest.TestCase):
         lossless.write_bytes(b"RIFF\0\0\0\0WEBPVP8L\0\0\0\0\x2f" + (299 | 199 << 14).to_bytes(4, "little") + bytes(9))
         self.assertEqual(blog.size(lossless), (300, 200))
 
+    def folder(self, **files):
+        """A site with only these files. A picture is given by its width."""
+        public = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for name, width in files.items():
+            name, _, kind = name.rpartition("_")
+            (public / f"{name.replace('_', '-')}.{kind}").write_bytes(
+                b"RIFF\0\0\0\0WEBPVP8L\0\0\0\0\x2f" + (width - 1 | 199 << 14).to_bytes(4, "little") + bytes(9) if width else b"x")
+        self.enterContext(mock.patch.object(webpage, "PUBLIC", public))
+
+    def test_a_film_with_sound_comes_with_its_first_picture_and_its_captions(self):
+        self.folder(a_mp4=0, a_webp=300, a_vtt=0, silent_mp4=0, silent_webp=300, bare_mp4=0, bare_vtt=0)
+        page = blog.block('![A <robot>](/a.mp4 "It walks.")')
+        self.assertIn('poster="/a.webp" width="300" height="200" aria-label="A &lt;robot&gt;">', page)
+        self.assertIn('<source src="/a.mp4" type="video/mp4"><track kind="captions" src="/a.vtt"', page)
+        self.assertIn("</video><figcaption>It walks.</figcaption></figure>", page)  # and no link around it, which would take the clicks
+        self.assertIn(' src="/a.webp"', blog.entry({"id": "x", "picture": "/a.mp4", "title": "x", "said": "x", "day": webpage.datetime.date(2026, 12, 31)}, True))
+        for missing in ("silent", "bare", "none"):
+            with self.subTest(missing=missing), self.assertRaises((ValueError, FileNotFoundError)):
+                blog.block(f"![x](/{missing}.mp4)")
+
+    def test_two_pictures_from_before_and_after_lie_on_each_other(self):
+        self.folder(a_before_webp=300, a_after_webp=300, b_after_webp=300, c_before_webp=300, c_after_webp=301)
+
+        def pair(first, second, caption=' "x"'):
+            return blog.block(f"![x](/{first}.webp{caption})\n![x](/{second}.webp{caption})").split("\n")[0]
+
+        self.assertEqual(pair("a-before", "a-after"), '<div class="shots compare">')
+        for others in (("a-after", "a-before"), ("a-before", "b-after"), ("a-before", "a-before")):
+            with self.subTest(others=others):
+                self.assertEqual(pair(*others), '<div class="shots">')
+        for wrong in (("c-before", "c-after"), ("a-before", "a-after", "")):  # one is wider, or nobody says which is which
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                pair(*wrong)
+
+    def test_a_step_we_tried_says_what_came_out_and_the_page_says_who_did_it(self):
+        day, plain, tried = webpage.datetime.date(2026, 12, 29), {"does": "Cut", "note": "x"}, {"does": "Mix", "note": "x", "tried": "It **broke** & <b>."}
+        self.assertIn('</small><small class="tried"><b>Tried:</b> It <strong>broke</strong> &amp; &lt;b&gt;.</small></li>', blog.way({"steps": [tried]}, {}))
+        self.assertNotIn("Tried", blog.way({"steps": [plain]}, {}))
+        for steps, words in (([plain], "We haven't tried"), ([plain, tried], 'It also did the steps marked "Tried" itself.'), ([tried], "It also did all steps itself.")):
+            with self.subTest(words=words):
+                self.assertIn(words, blog.key({"steps": steps, "day": day}))
+        self.assertIn("on 31 December 2026", blog.key({"steps": [tried], "day": day, "changed": webpage.datetime.date(2026, 12, 31)}))
+
+    def test_the_steps_stand_where_the_text_wants_them(self):
+        project = {"name": "X", "url": "https://x.example/", "places": ["mac"], "licence": "MIT", "grade": "clean"}
+        article = {"id": "premiere", "title": "T", "said": "S", "day": webpage.datetime.date(2026, 12, 29), "changed": webpage.datetime.date(2026, 12, 31),
+                   "steps": [{"does": f"Step {n}", "full": {"x": "https://x.example/"}} for n in range(4)]}
+
+        def page(**change):
+            with mock.patch.object(blog, "articles", lambda: [article | change]):
+                made = blog.pages({"x": project}, [{"id": "premiere", "name": "Premiere"}], lambda _: "", {"mac": "Mac"})
+            return made[webpage.PUBLIC / "blog" / "premiere" / "index.html"]
+
+        def order(text):
+            return sorted(("<p>One</p>", 'class="way"', "<p>Two</p>", "The programs"), key=text.index)
+
+        self.assertEqual(blog.block("[steps]"), "[steps]")
+        self.assertEqual(order(page(text="<p>One</p>\n[steps]\n<p>Two</p>")), ["<p>One</p>", 'class="way"', "<p>Two</p>", "The programs"])
+        self.assertEqual(order(page(text="<p>One</p>\n<p>Two</p>")), ['class="way"', "<p>One</p>", "<p>Two</p>", "The programs"])
+        self.assertIn('<time datetime="2026-12-29">29 December 2026</time>. Changed on <time datetime="2026-12-31">31 December 2026</time>', page(text=""))
+        with mock.patch.object(blog, "articles", lambda: [{"id": "x", "title": "T", "said": "S", "day": article["day"], "picture": FILM, "about": "x", "text": "[steps]"}]):
+            with self.assertRaises(ValueError):
+                blog.pages({}, [], None, {})
+
+    def test_the_headers_of_the_site_allow_what_an_article_needs(self):
+        headers = (webpage.PUBLIC / "_headers").read_text(encoding="utf-8")
+        for rule in ("script-src 'self';", "media-src 'self' blob:;", "connect-src 'self';"):  # blog.js gets a film and plays it from memory
+            self.assertIn(rule, headers)
+        for file in (webpage.PUBLIC / "blog").glob("**/index.html"):
+            self.assertNotRegex(file.read_text(encoding="utf-8"), r"<style|<script>| style=| on[a-z]+=")
+
     def test_every_article_can_be_found_and_the_newest_comes_first(self):
         found, page = blog.articles(), (webpage.PUBLIC / "blog" / "index.html").read_text(encoding="utf-8")
         self.assertEqual(sorted(article["id"] for article in found), webpage.ARTICLES)
         self.assertEqual(re.findall(r'<li><a href="/blog/([a-z0-9-]+)/">', page),
-                         [article["id"] for article in sorted(found, key=lambda article: "steps" in article)])
+                         [article["id"] for article in sorted(found, key=lambda article: "picture" not in article)])
         self.assertEqual([article["day"] for article in found], sorted((article["day"] for article in found), reverse=True))
 
     def test_a_step_needs_an_open_project_and_the_page_that_says_so(self):

@@ -28,14 +28,38 @@ figure a, .lead figure { display: block; overflow: clip; border-radius: .5rem; b
 figure img { display: block; inline-size: 100%; block-size: auto; }
 figcaption { margin-block-start: .6rem; color: var(--quiet); font-size: .97rem; text-wrap: pretty; }
 
+/* A film. Until it is started, blog.js puts one button on its first picture. */
+video { display: block; inline-size: 100%; block-size: auto; border-radius: .5rem; background: var(--raised); }
+.film { position: relative; display: grid; place-items: center; }
+.film video, .film button { grid-area: 1 / 1; }
+.film button { z-index: 1; display: flex; align-items: center; gap: .6rem; padding: .75rem 1.4rem .75rem 1.15rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--page); font-weight: 600; font-size: 1.0625rem; font-variant-numeric: tabular-nums; transition: background .15s; }
+.film button:hover { background: var(--lamp); }
+.film button::before { content: ""; border-inline-start: .8rem solid; border-block: .5rem solid transparent; }
+.film button[aria-disabled] { background: var(--raised); color: var(--ink); cursor: progress; }
+.film button[aria-disabled]::before { display: none; }
+
+/* Before and after, on top of each other. Without blog.js they stand next to each other. */
+.wipe { --at: 50%; position: relative; overflow: clip; border-radius: .5rem; background: var(--raised); cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.wipe:has(:focus-visible) { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.wipe img { display: block; inline-size: 100%; block-size: auto; pointer-events: none; }
+.wipe img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
+.wipe::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 var(--at); inline-size: 2px; margin-inline-start: -1px; background: var(--ink); }
+.wipe::after { content: "\2039\2009\203A"; position: absolute; z-index: 1; inset: 50% auto auto var(--at); translate: -50% -50%; display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; padding-block-end: .2rem; border-radius: 50%; background: var(--ink); color: var(--page); font-weight: 600; font-size: 1.35rem; line-height: 1; }
+.wipe:hover::after, .wipe:hover::before { background: var(--lamp); }
+.wipe input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+.sides { display: flex; justify-content: space-between; gap: 2rem; }
+.sides span + span { text-align: end; }
+
 /* What people do with a paid tool, and the open programs for each step. The marks are the ones of the front page. */
 .way { grid-column: 1 / -1; justify-self: center; inline-size: 100%; max-inline-size: 56rem; margin-block-start: 2.5rem; border-block-end: 1px solid var(--line); }
 .way li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) minmax(0, 17rem); gap: .3rem 1rem; padding-block: 1.1rem; border-block-start: 1px solid var(--line); }
 .way .mark { margin-block-start: .3rem; }
 .way h3 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -.015em; }
-.way p { grid-area: 1 / 3 / span 2; font-size: 1.0625rem; }
+.way p { grid-area: 1 / 3 / span 3; font-size: 1.0625rem; }
 .way span { font-size: .95rem; }
 .way small { grid-column: 2; max-inline-size: 34rem; color: var(--quiet); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.way .tried { color: #d0d0d0; }
+.way b { color: var(--lamp); font-weight: 500; }
 article > .key { margin-block: 1.1rem .5rem; color: var(--quiet); font-size: 1rem; }
 
 .daily { padding: clamp(2rem, 4vw, 3rem) var(--side) clamp(3rem, 7vw, 6rem); border-block-start: 1px solid var(--line); }
