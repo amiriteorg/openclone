@@ -26,7 +26,10 @@ def spoken(voice, text):
     sound, spans, words = [], [], text.split()
     for chunk in voice.synthesize(text, include_alignments=True):
         at, begun, sounds = sum(map(len, sound)), None, chunk.phoneme_alignments
-        for item in sounds:
+        for number, item in enumerate(sounds):
+            if begun is not None and "".join(i.phoneme for i in sounds[number - 1:number + 3]) in ("mðə ", "əðə "):  # "from the", in one breath
+                spans.append([begun, at])
+                begun = at
             if item.phoneme in ("^", "$", "_", " ") or not item.phoneme.isalpha() and item.phoneme not in "ˈˌː":
                 if begun is not None and item.phoneme != "_":
                     spans.append([begun, at])
@@ -38,7 +41,7 @@ def spoken(voice, text):
             spans.append([begun, at])
         sound.append(chunk.audio_float_array)
     if len(spans) != len(words):
-        print(f"{len(words)} words and {len(spans)} spans: {text}", "".join(i.phoneme for i in sounds))
+        raise SystemExit(f"{len(words)} words and {len(spans)} spans: {text} " + "".join(i.phoneme for i in sounds))
     return np.concatenate(sound), spans, words
 
 
