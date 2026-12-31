@@ -78,7 +78,7 @@ def job_files(plan, name):
         if any(set(value) & set("\t\n") for value in row) or not row[2].startswith("https://") or "/" in row[0]:
             raise SystemExit(f"Can't download {row}")
     files = {name: (HERE / name).read_bytes() for name in ("desk.sh", "ears.py", "pen.py", "drawn.py", "hand.sh")}
-    for own in ("*.py", f"{name}*.sh"):
+    for own in ("*.py", "*.xz", f"{name}*.sh"):  # a test file of our own has no address, so it is packed and comes along
         files.update({file.name: file.read_bytes() for file in (ROOT / "tried" / plan["tool"]).glob(own)})
     files["prepare.sh"] = (ROOT / "tried" / plan["tool"] / "prepare.sh").read_bytes()
     files["build.sh"] = (program.get("build", "") + "\n").encode()

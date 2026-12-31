@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- index.html is written by scripts/try/page.py. Edit site/tried.html or tried/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Unity jobs in Godot | openclone</title>
+<meta name="description" content="Godot did eight jobs as we asked, one in part, and one not at all, because it has no brush for landscapes. Three of the jobs needed code, 32 short lines in all. The finished game runs without Godot, as a program and as a web page. The last two jobs have breaks in them: Godot crashed once, after almost four hours, and twice it missed what we typed. Each time we went on instead of starting over.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/unity/">
+<meta property="og:title" content="Ten Unity jobs in Godot">
+<meta property="og:description" content="Godot did eight jobs as we asked, one in part, and one not at all, because it has no brush for landscapes. Three of the jobs needed code, 32 short lines in all. The finished game runs without Godot, as a program and as a web page. The last two jobs have breaks in them: Godot crashed once, after almost four hours, and twice it missed what we typed. Each time we went on instead of starting over.">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/unity/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/tried.css">
+<script src="/tried.js" defer></script>
+</head>
+<body>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+</defs></svg>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="#how">How we tried them</a><a href="/">All tools</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+</header>
+<main>
+<div class="score">
+<div>
+<h1>Ten Unity jobs in Godot</h1>
+<p>Godot did eight jobs as we asked, one in part, and one not at all, because it has no brush for landscapes. Three of the jobs needed code, 32 short lines in all. The finished game runs without Godot, as a program and as a web page. The last two jobs have breaks in them: Godot crashed once, after almost four hours, and twice it missed what we typed. Each time we went on instead of starting over.</p>
+<p>We have no ties to Godot&#x27;s makers. Godot is the only program we tried here, because no other open program on our list covers most of what Unity does.</p>
+</div>
+<table>
+<thead><tr><td></td><th scope="col">Godot<span>8 of 10</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#robot">Bring in the tin robot and light it</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#moves">Make it stand, walk and run</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#land">Shape a landscape with a brush</a></th><td><span class="verdict"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg>No</span></td></tr>
+<tr><th scope="row"><a href="#steer">Steer it, with a camera that follows</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#chase">Let a rusty robot find its own way</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#bridge">Hang a bridge that swings</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#weather">Make a campfire and rain</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#light">Light a room through its window</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+<tr><th scope="row"><a href="#rules">Make the rules without writing code</a></th><td><span class="verdict"><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg>Partly</span></td></tr>
+<tr><th scope="row"><a href="#game">Put it together as a finished game</a></th><td><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span></td></tr>
+</tbody>
+</table>
+</div>
+<section class="job" id="robot" data-result="The robot|godot" data-near="Enlarged|godot" data-window="In the program|godot">
+<header><h2>Bring in the tin robot and light it</h2><p>The robot comes in from a file with all its 47 parts and in its real size. Its paint gets patches of rust, its steel mirrors the sky, and its eyes glow. A cold moon and a warm lantern light it, and both throw shadows. <a href="https://docs.unity3d.com/Manual/ImportingModelFiles.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>The robot</h3><a class="shot" href="robot-result-godot.webp" data-who="godot" data-view="result" data-still="robot-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="robot-result-godot-still.webp"><img src="robot-result-godot.webp" alt="Godot: The robot" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>All 47 parts came in where they belong. The moon and the lantern both throw shadows. When Godot opens an older kind of 3D file (OBJ), it closes the robot&#x27;s mouth, so we used a newer one (GLB).</p></div></li>
+<li><h3>Enlarged</h3><a class="shot" href="robot-near-godot.webp" data-who="godot" data-view="near"><img src="robot-near-godot.webp" alt="Godot: Enlarged" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="robot-window-godot.webp" data-who="godot" data-view="window"><img src="robot-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="moves" data-result="From standing to running and back|godot" data-near="Standing, walking, running|godot" data-window="In the program|godot">
+<header><h2>Make it stand, walk and run</h2><p>Standing, walking and running each repeat without a jump. The robot goes from standing over walking to running and back, and changes softly: no arm, leg or head ever jumps. A foot on the ground slides by less than a tenth of a step. <a href="https://docs.unity3d.com/Manual/class-BlendTree.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>From standing to running and back</h3><a class="shot" href="moves-result-godot.webp" data-who="godot" data-view="result" data-still="moves-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="moves-result-godot-still.webp"><img src="moves-result-godot.webp" alt="Godot: From standing to running and back" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>Nothing jumps, and it changes softly from standing to walking, running and back. While it gets faster or slower, a foot slides by less than 7 hundredths of a step. While it walks or runs evenly, the feet don&#x27;t slide at all.</p></div></li>
+<li><h3>Standing, walking, running</h3><a class="shot" href="moves-near-godot.webp" data-who="godot" data-view="near"><img src="moves-near-godot.webp" alt="Godot: Standing, walking, running" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="moves-window-godot.webp" data-who="godot" data-view="window"><img src="moves-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="land" data-result="Three hills, made of balls|godot" data-search="Looking for a landscape tool|godot">
+<header><h2>Shape a landscape with a brush</h2><p>A brush pulls at least three hills of different heights out of flat ground, and smooths a path between them. A second brush paints grass on the hills and earth on the path, with a soft edge where they meet. The robot can walk on all of it. <a href="https://docs.unity3d.com/Manual/terrain-RaiseLowerTerrain.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>Three hills, made of balls</h3><a class="shot" href="land-result-godot.webp" data-who="godot" data-view="result" data-still="land-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="land-result-godot-still.webp"><img src="land-result-godot.webp" alt="Godot: Three hills, made of balls" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark missing" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-missing"/></svg>No</span><p>Godot has no brush for landscapes. We sank balls into the ground instead, and painted grass and a path with soft spots of colour. The robot can walk on all of it, but that is building with blocks and not shaping with a brush. Free add-ons like Terrain3D bring a brush. We didn&#x27;t try them, because we only count what the program does by itself.</p></div></li>
+<li><h3>Looking for a landscape tool</h3><a class="shot" href="land-search-godot.webp" data-who="godot" data-view="search"><img src="land-search-godot.webp" alt="Godot: Looking for a landscape tool" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="steer" data-result="Around walls and over a ramp|godot" data-near="The camera behind it|godot" data-window="The code|godot">
+<header><h2>Steer it, with a camera that follows</h2><p>The keyboard steers the robot uphill, downhill and around walls, and it walks through none of them. The camera follows it. When a wall gets between the two, the camera moves closer. It is never inside a wall, and the robot can always be seen. <a href="https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineThirdPersonFollow.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>Around walls and over a ramp</h3><a class="shot" href="steer-result-godot.webp" data-who="godot" data-view="result" data-still="steer-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="steer-result-godot-still.webp"><img src="steer-result-godot.webp" alt="Godot: Around walls and over a ramp" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>This took 14 lines of code. The robot goes through no wall, and the camera always stays 20 centimetres away from them. Nothing ever stood between the camera and the robot.</p></div></li>
+<li><h3>The camera behind it</h3><a class="shot" href="steer-near-godot.webp" data-who="godot" data-view="near"><img src="steer-near-godot.webp" alt="Godot: The camera behind it" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>The code</h3><a class="shot" href="steer-window-godot.webp" data-who="godot" data-view="window"><img src="steer-window-godot.webp" alt="Godot: The code" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="chase" data-result="The gate closes|godot" data-near="From behind the gate|godot" data-window="In the program|godot">
+<header><h2>Let a rusty robot find its own way</h2><p>A second robot runs after the first one through a maze of walls and finds its way by itself. It goes through no wall and doesn&#x27;t get stuck. When a gate closes in front of it, it turns around and takes another way. <a href="https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>The gate closes</h3><a class="shot" href="chase-result-godot.webp" data-who="godot" data-view="result" data-still="chase-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="chase-result-godot-still.webp"><img src="chase-result-godot.webp" alt="Godot: The gate closes" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>This took 14 lines of code. Godot itself works out the ways through the maze. The gate closed one metre in front of the rusty robot. It turned around at once and ran around the wall instead.</p></div></li>
+<li><h3>From behind the gate</h3><a class="shot" href="chase-near-godot.webp" data-who="godot" data-view="near"><img src="chase-near-godot.webp" alt="Godot: From behind the gate" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="chase-window-godot.webp" data-who="godot" data-view="window"><img src="chase-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="bridge" data-result="The bridge swings|godot" data-near="Enlarged|godot" data-window="In the program|godot">
+<header><h2>Hang a bridge that swings</h2><p>At least twelve loose planks hang between two posts, held only by hinges. The bridge sags under its own weight. When the robot walks over it, it goes down where the robot is, swings, and comes to rest again. The robot doesn&#x27;t fall through, and no hinge opens by more than two centimetres. <a href="https://docs.unity3d.com/Manual/class-HingeJoint.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>The bridge swings</h3><a class="shot" href="bridge-result-godot.webp" data-who="godot" data-view="result" data-still="bridge-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="bridge-result-godot-still.webp"><img src="bridge-result-godot.webp" alt="Godot: The bridge swings" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>Fourteen planks hang from fifteen hinges, and none opens by more than 1.5 centimetres. A robot that you steer weighs nothing in Godot. So we put a zone below its feet that presses the planks down.</p></div></li>
+<li><h3>Enlarged</h3><a class="shot" href="bridge-near-godot.webp" data-who="godot" data-view="near"><img src="bridge-near-godot.webp" alt="Godot: Enlarged" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="bridge-window-godot.webp" data-who="godot" data-view="window"><img src="bridge-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="weather" data-result="Fire and rain|godot" data-near="Enlarged|godot" data-window="In the program|godot">
+<header><h2>Make a campfire and rain</h2><p>Flames, smoke and sparks rise from the logs, and the sparks go out on their way. The light of the fire flickers on everything around it. Rain falls and splashes where it hits something, and under a roof it stays dry. <a href="https://docs.unity3d.com/Manual/ParticleSystems.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>Fire and rain</h3><a class="shot" href="weather-result-godot.webp" data-who="godot" data-view="result" data-still="weather-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="weather-result-godot-still.webp"><img src="weather-result-godot.webp" alt="Godot: Fire and rain" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>Flames, smoke and sparks are all made of one soft white dot. The light of the fire flickers, and the rain stops at the roof. The film starts again with a soft change that we added.</p></div></li>
+<li><h3>Enlarged</h3><a class="shot" href="weather-near-godot.webp" data-who="godot" data-view="near"><img src="weather-near-godot.webp" alt="Godot: Enlarged" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="weather-window-godot.webp" data-who="godot" data-view="window"><img src="weather-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="light" data-result="With light that bounces|godot" data-before="Before|godot" data-window="In the program|godot">
+<header><h2>Light a room through its window</h2><p>The light of one window is all that comes into a room. Before it is worked out, everything outside the beam is almost black. Afterwards the light bounces: every corner can be seen, and a red wall colours what stands next to it. It is stored in a file, and there are no seams, spots or grain. <a href="https://docs.unity3d.com/Manual/Lightmapping.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>With light that bounces</h3><a class="shot" href="light-result-godot.webp" data-who="godot" data-view="result"><img src="light-result-godot.webp" alt="Godot: With light that bounces" width="1400" height="933" loading="lazy" decoding="async"></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>Before, 86 of 100 points in the picture were almost black, and afterwards none. The red wall colours the ceiling next to it. We found no seams, spots or grain, even enlarged.</p></div></li>
+<li><h3>Before</h3><a class="shot" href="light-before-godot.webp" data-who="godot" data-view="before"><img src="light-before-godot.webp" alt="Godot: Before" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="light-window-godot.webp" data-who="godot" data-view="window"><img src="light-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="rules" data-result="Three cogs open the door|godot" data-near="The door is open|godot" data-window="The rules|godot">
+<header><h2>Make the rules without writing code</h2><p>Three cogs lie on the ground and a door is shut. When the robot touches a cog, the cog goes away and a number on the screen goes up. With the third one the door opens, and not before. Nobody types a line of code for these rules, and they can be seen as a picture of boxes with lines between them. <a href="https://docs.unity3d.com/Manual/com.unity.visualscripting.html">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>Three cogs open the door</h3><a class="shot" href="rules-result-godot.webp" data-who="godot" data-view="result" data-still="rules-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="rules-result-godot-still.webp"><img src="rules-result-godot.webp" alt="Godot: Three cogs open the door" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg>Partly</span><p>It works, without a line of code. But Godot 4 no longer has boxes and lines for rules. We used the ones that it has for animations: they show the score and when the door opens. Which cog changes the score stands only in a list.</p></div></li>
+<li><h3>The door is open</h3><a class="shot" href="rules-near-godot.webp" data-who="godot" data-view="near"><img src="rules-near-godot.webp" alt="Godot: The door is open" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>The rules</h3><a class="shot" href="rules-window-godot.webp" data-who="godot" data-view="window"><img src="rules-window-godot.webp" alt="Godot: The rules" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="job" id="game" data-result="Pieces of the game|godot" data-web="In a web browser|godot" data-window="In the program|godot">
+<header><h2>Put it together as a finished game</h2><p>The game has a start menu, a score, sounds and an end, and everything from the other jobs is in it. It is saved as a program and as a web page. Both start without the editor, and both can be played with the keyboard from the menu to the end. <a href="https://unity.com/solutions/multiplatform">Unity on this job</a></p></header>
+<ol class="solo">
+<li><h3>Pieces of the game</h3><a class="shot" href="game-result-godot.webp" data-who="godot" data-view="result" data-still="game-result-godot-still.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="game-result-godot-still.webp"><img src="game-result-godot.webp" alt="Godot: Pieces of the game" width="1400" height="933" loading="lazy" decoding="async"></picture></a><div><span class="verdict"><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg>Yes</span><p>We played both to the end, the program and the web page. Four lines of code lead from one screen to the next. The web page is brighter, and its rain doesn&#x27;t splash. Without a graphics card, both ran in slow motion.</p></div></li>
+<li><h3>In a web browser</h3><a class="shot" href="game-web-godot.webp" data-who="godot" data-view="web"><img src="game-web-godot.webp" alt="Godot: In a web browser" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+<li><h3>In the program</h3><a class="shot" href="game-window-godot.webp" data-who="godot" data-view="window"><img src="game-window-godot.webp" alt="Godot: In the program" width="1400" height="933" loading="lazy" decoding="async"></a></li>
+</ol>
+</section>
+<section class="method" id="how">
+<h2>How we tried them</h2>
+<div>
+<p>What had to come out was written down before any program was started. Yes means that all of it did, with the program as you download it. Partly means that something was missing, or that it took a second program.</p>
+<p>An AI did the work in each program's own window, with mouse, keyboard and pen. It practised first, and what you see comes from one complete run of each job. Someone who knows the program well may get a better result.</p>
+<p>Other software measured the saved files. How good a picture looks is the AI's judgement, so compare them yourself.</p>
+<p>Tried on 31 December 2026: Godot 4.8, on Linux, without a graphics card or the internet.</p>
+<p><a href="https://github.com/amiriteorg/openclone/tree/main/tried">See every step, or try it again</a></p>
+</div>
+</section>
+</main>
+<footer>
+<p>The robot, the cogs and the sounds are our own. Textures, plants, lantern and sky: <a href="https://polyhaven.com/a/qwantani_moonrise_puresky">Poly Haven (Greg Zaal and Jarod Guest), CC0</a>. <a href="https://polyhaven.com/a/rusty_metal_03">Poly Haven (Amal Kumar), CC0</a>. <a href="https://polyhaven.com/a/leafy_grass">Poly Haven (Charlotte Baglioni), CC0</a>. <a href="https://polyhaven.com/a/grass_path_3">Poly Haven (Rob Tuytel), CC0</a>. <a href="https://polyhaven.com/a/weathered_brown_planks">Poly Haven (Dimitrios Savva and Rico Cilliers), CC0</a>. <a href="https://polyhaven.com/a/red_brick_03">Poly Haven (Rob Tuytel), CC0</a>. <a href="https://polyhaven.com/a/mossy_rock">Poly Haven (Rob Tuytel), CC0</a>. <a href="https://polyhaven.com/a/bark_brown_02">Poly Haven (Rob Tuytel), CC0</a>. <a href="https://polyhaven.com/a/grass_medium_01">Poly Haven (Rob Tuytel and Rico Cilliers), CC0</a>. <a href="https://polyhaven.com/a/fern_02">Poly Haven (Rob Tuytel and Rico Cilliers), CC0</a>. <a href="https://polyhaven.com/a/stone_fire_pit">Poly Haven (Sebastian Platen), CC0</a>. <a href="https://polyhaven.com/a/Lantern_01">Poly Haven (Rajil Jose Macatangay), CC0</a>.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+<dialog aria-label="Compare the pictures">
+<div class="who" role="group" aria-label="Whose picture"></div>
+<div class="view" role="group" aria-label="What to see"></div>
+<button type="button" class="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+</dialog>
+</body>
+</html>
