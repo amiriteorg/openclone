@@ -398,4 +398,5 @@ def game():
         print(f"{folder}: {sum(path.stat().st_size for path in files) / 1e6:.1f} MB in {len(files)} files")
 
 
-{"light": room}.get(sys.argv[1], globals().get(sys.argv[1]))()
+if __name__ == "__main__":
+    {"light": room}.get(sys.argv[1], globals().get(sys.argv[1]))()
