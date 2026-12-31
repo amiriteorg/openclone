@@ -79,6 +79,8 @@ class Numbers(unittest.TestCase):
         self.assertEqual(act["pictures_with_an_arm_in_something"], 0)
         self.assertLessEqual(drop["off_mm_at_most"], 0.5)
         self.assertEqual(drop["not_found_in_pictures"], [])
+        self.assertLessEqual(drop["in_the_scene_off_mm_at_most"], 0.5)  # also in the picture where its light hides where it ends
+        self.assertEqual(list(drop["ends_in_its_light"]), [str(plan.lands() - 1)])
         self.assertGreaterEqual(light["blue_to_red_before_at_least"], 1.25)
         self.assertGreaterEqual(light["red_to_blue_after_at_least"], 1.25)
         self.assertLessEqual(light["white_of_100_at_most"], 1)

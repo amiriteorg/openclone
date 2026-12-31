@@ -69,7 +69,7 @@ This time nobody clicked, not even the AI. It wrote the film as a program of abo
 
 ## One drop
 
-The drop falls for almost a second, because the film shows it ten times slower than it would be. We measured its lower edge in the 20 pictures before it lands. It was never more than 0.44 millimetres from the place where gravity would have it.
+The drop falls for almost a second, because the film shows it ten times slower than it would be. We measured its lower edge in the 20 pictures before it lands. In 19 of them it was never more than 0.46 millimetres from the place where gravity would have it. In the last one, the drop throws light on the shoulder right below it, and nobody can see where the drop ends and the light begins.
 
 The rust isn't painted on. It follows a rule: a lot near the shoulder, little elsewhere, and none where there is oil. So we only had to let the oil spread, and the rust went by itself.
 

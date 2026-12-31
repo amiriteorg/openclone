@@ -45,7 +45,7 @@ def main(work, name="film.mp4", folder="frames"):
     image = scene.render.image_settings
     image.media_type, image.file_format = "VIDEO", "FFMPEG"
     film = scene.render.ffmpeg
-    film.format, film.codec, film.constant_rate_factor, film.ffmpeg_preset, film.gopsize = "MPEG4", "H264", "HIGH", "BEST", 48
+    film.format, film.codec, film.constant_rate_factor, film.ffmpeg_preset, film.gopsize = "MPEG4", "H264", "HIGH", "BEST", 120
     film.audio_codec, film.audio_bitrate, film.audio_mixrate, film.audio_channels = "AAC", 192, 48000, "STEREO"
     scene.render.filepath, scene.render.use_file_extension = str(work / name), False
     bpy.ops.wm.save_as_mainfile(filepath=str(work / "film.blend"))

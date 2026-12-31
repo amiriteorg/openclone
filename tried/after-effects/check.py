@@ -17,6 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import plan  # noqa: E402
 
 RATE = 48000
+LIT = 2  # millimetres over the shoulder
 
 
 # ---- the scene
@@ -96,7 +97,7 @@ def scene(work):
     # the arm begins inside the ball of the shoulder, so that ball isn't in this list
     others = ["body", "body-belt", "neck", "head", "head-ear.L", "head-ear.R", "head-ear-pin.L", "head-ear-pin.R", "leg.L", "leg.R", "foot.L", "foot.R", *(f"plank-{n}" for n in range(5)),
               "can-body", "can-lid", "can-spout", "can-label"]
-    touched, angles, hand, soles, drops, deep = {}, [], [], [], {}, 0.0
+    touched, angles, hand, soles, drops, deep, astray = {}, [], [], [], {}, 0.0, 0.0
     for picture in range(1, plan.LAST + 1):
         name = next(name for name, (first, last) in plan.SCENES.items() if first <= picture <= last)
         made.light(w, 0)
@@ -120,6 +121,8 @@ def scene(work):
             shape = things["drop"].evaluated_get(bpy.context.evaluated_depsgraph_get())
             near = min((shape.matrix_world @ v.co - Vector(plan.SHOULDER)).length for v in shape.data.vertices)
             deep = max(deep, (made.BALL - near) / made.MM)
+            low = plan.SPOUT_ABOVE * 10 - (min((shape.matrix_world @ v.co).z for v in shape.data.vertices) - made.TOP.z) / made.MM
+            astray = max(astray, abs(low - plan.hangs() - plan.fallen(picture)))
         if plan.DROP["falls"] <= picture < plan.lands():
             tip = made.TOP + Vector((0, 0, plan.SPOUT_ABOVE * made.CM))
             top, low = (world_to_camera_view(bpy.context.scene, camera, point) for point in (tip, made.TOP))
@@ -133,7 +136,7 @@ def scene(work):
     said["hand_over_the_head_mm"] = round((hand[last - 1][0] - hand[last - 1][1]) / made.MM, 1)
     said["hand_below_the_shoulder_when_stuck_mm"] = round((hand[70][2] - hand[70][0]) / made.MM, 1)
     said["an_arm_goes_through"] = touched
-    said["drop_in_the_shoulder_mm"] = round(deep, 2)
+    said["drop_in_the_shoulder_mm"], said["drop_from_gravity_mm"] = round(deep, 2), round(astray, 3)
     said["lower_foot_over_the_bench_mm"] = [round(min(soles), 2), round(max(soles), 2)]
     said["drop_line"] = drops
     return said
@@ -206,7 +209,10 @@ def film(work):
             still.append(float((words ^ stands).sum() / stands.sum() * 100))
     said["white_of_100_at_most"], said["black_of_100_at_most"] = round(white, 3), round(black, 3)
     said["drop_off_mm"] = off
-    said["drop_off_mm_at_most"] = max(abs(value) for value in off.values() if value is not None)
+    # Just over the shoulder, the light that falls through the drop lies on the rust right below it, and hides where the drop ends
+    lit = [number for number in off if plan.SPOUT_ABOVE * 10 - plan.hangs() - plan.fallen(number) < LIT]
+    said["drop_off_mm_at_most"] = max(abs(value) for number, value in off.items() if value is not None and number not in lit)
+    said["drop_ends_in_its_light"] = {number: off[number] for number in lit}
     said["drop_not_found"] = [number for number, value in off.items() if value is None]
     said["words_changed_of_100_at_most"] = round(max(still), 2)
     said["read_at_the_end"], said["read_when_they_stand"] = read(work, plan.LAST, file), read(work, plan.WORDS_STAND, file)
