@@ -867,6 +867,22 @@ class Proof(Folder):
             self.assertIn("wasn't written by openclone.py", wrong)
         (self.folder / "proof.html").write_bytes(b"\xff\xfe mine")
         self.assertIn("wasn't written by openclone.py", self.ask("page")[2])
+        (self.folder / "proof.html").unlink()
+        self.ask("page")
+        ours = (self.folder / "proof.html").read_text(encoding="utf-8")
+        (self.folder / "proof.html").write_bytes(ours.replace("\n", "\r\n").encode())  # git does this on Windows
+        self.assertEqual(self.ask("page")[0], 0)
+        for noted in (ours + "My notes\n", ours.replace("<ol>", "<p>My notes</p>\n<ol>")):
+            (self.folder / "proof.html").write_text(noted, encoding="utf-8")
+            self.assertEqual((self.ask("page")[0], (self.folder / "proof.html").read_text(encoding="utf-8")), (1, noted))
+        (self.folder / "proof.html").unlink()
+        (self.folder / "proof.html").mkdir()
+        self.assertIn("wasn't written by openclone.py", self.ask("page")[2])
+
+    @unittest.skipIf(os.name == "nt", "Windows has no such files")
+    def test_a_page_does_not_wait_for_a_pipe(self):
+        os.mkfifo(self.folder / "proof.html")
+        self.assertIn("wasn't written by openclone.py", self.ask("page")[2])
 
     def test_the_words_of_a_command(self):
         self.assertEqual(openclone.split('"C:\\Program Files\\x.exe" tests\\film.py --to "my film.mp4"', posix=False), ["C:\\Program Files\\x.exe", "tests\\film.py", "--to", "my film.mp4"])
@@ -907,14 +923,17 @@ class Proof(Folder):
     def test_a_failure_inside_a_text_does_not_get_lost(self):
         for line in ('echo "Total: $(cat missing)" > out.txt', "node look.js $(cat missing)", "node look.js `cat missing`", 'export A=$(cat missing) && node look.js $A', 'diff <(cat missing) <(cat gone)', 'test -z "$(diff a b)"',
                      'test "$(cat missing)" = ""', '[ "$(cat missing)" != 3 ]', 'A=$(cat missing | sort) && node look.js $A', 'A="$(cat missing; ls)" && node look.js $A', 'A="$(echo $(cat missing))" && node look.js $A',
-                     '[[ "$(cat missing)" == * ]]', 'A=$(cat missing) B=1 node look.js'):
+                     '[[ "$(cat missing)" == * ]]', '[[ "$(cat missing)" -eq 0 ]]', 'test "$(cat missing)" -eq "$(cat gone)"', 'A=$(cat missing) B=1 node look.js'):
             for command in (f"bash -c '{line}'", f"bash -c 'set -e; {line}; test -s out.txt'", f"timeout 30 bash -ec '{line}'"):
                 self.assertIn("can pass", openclone.hollow(command), command)
         for line in ('A=$(cat total.txt) && echo "Total: $A" > out.txt', 'A="$(node total.js)" && node look.js "$A"', 'set -euo pipefail; A="$(node total.js | tail -n 1)"; node look.js "$A"', 'node total.js && [ "$(cat total.txt)" = 12.50 ]',
-                     'test "$(node total.js)" = "12.50"', "node look.js $((3 + 4))", "node look.js \"\\$(not a command)\"", 'node look.js "\\`x\\`"'):
+                     'test "$(node total.js)" = "12.50"', 'cp a b && test "$(wc -c < b)" -eq 4', 'node look.js && [ $(wc -l < out.txt) -gt 10 ]', 'set -e; test $(cat total.txt) = 12.50; node look.js', "node look.js $((3 + 4))", "node look.js \"\\$(not a command)\"", 'node look.js "\\`x\\`"'):
             self.assertEqual(openclone.hollow(f"bash -c '{line}'"), "", line)
         self.assertEqual(openclone.hollow("""bash -c "grep -q '\\$(x)' notes.txt" """), "")  # in single quotes it is only text
         self.assertIn("A=$(...)", openclone.hollow("""bash -c 'echo "$(cat missing)"'"""))  # it says what to do
+        began = time.monotonic()
+        openclone.lost("a" + "\n" * 20000 + "b", False)
+        self.assertLess(time.monotonic() - began, 1)
 
     def test_a_shell_that_is_only_an_option_is_not_started(self):
         self.assertEqual(openclone.hollow("node render.js --shell bash -c 'a | b'"), "")
@@ -1006,6 +1025,23 @@ class Proof(Folder):
         (self.folder / "one.txt").unlink()
         (self.folder / "one.txt").symlink_to("program.txt")  # it says "good" too, today
         self.assertIn("  input changed   2.", self.ask("status")[1])
+
+    @unittest.skipIf(os.name == "nt", "a link needs special rights on Windows")
+    def test_what_a_link_leads_to_and_who_may_write_are_input_too(self):
+        self.two_jobs("open('one.txt', 'w').write('x')", "import os; assert os.access('one.txt', os.W_OK); assert open('one.txt').read() == 'x'; open('two.txt', 'w').write('x')")
+        away = self.top / "away.txt"
+        away.write_text("x", encoding="utf-8")
+        (self.folder / "one.txt").symlink_to(away)
+        self.assertEqual(self.ask("prove", "2")[0], 0)
+        self.assertIn("  works           2.", self.ask("status")[1])
+        away.write_text("changed", encoding="utf-8")
+        self.assertIn("  input changed   2.", self.ask("status")[1])
+        (self.folder / "one.txt").unlink()
+        self.assertEqual(self.ask("prove")[0], 0)
+        (self.folder / "one.txt").chmod(0o664)  # another machine may let the group write, which is nothing new to a job
+        self.assertEqual(self.ask("status")[1].count("  works   "), 2)
+        (self.folder / "one.txt").chmod(0o444)
+        self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")
 
     def test_a_proof_from_before_this_was_written_down_is_not_trusted(self):
         self.two_jobs("open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")

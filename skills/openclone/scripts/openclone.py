@@ -471,10 +471,10 @@ SHELLS, WINDOWS = ("sh", "bash", "zsh", "dash"), ("cmd", "powershell", "pwsh")
 AROUND_IT = ("env", "nohup", "time", "command", "exec", "timeout", "nice", "xvfb-run")  # these start another program
 # Text in quotes, a character after a backslash, a comment, and output that goes elsewhere (1). Between those are the signs that join two steps (2).
 JOINS = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?<![^\s;&|()])#[^\n]*|(&?>>?[&|]?|<&?)|(\|[|&]?|&&|[;&\n])""", re.S)
-# $(...) with nothing nested in it, and the two places where its failure counts: alone behind a name, and compared with a text that isn't empty
+# $(...) with nothing nested in it, and the two places where its failure counts: alone behind a name, and compared with a number or a text that isn't empty
 INNER = r"""\$\(((?:[^()"'`]|'[^']*'|"[^"]*")*)\)"""
-NAMED = re.compile(rf"""(?:^|(?<=[;&\n]))\s*\w+=("?){INNER}\1(?=\s*(?:$|&&|[;\n]))""")
-COMPARED = re.compile(rf"""(?:\btest|(?<!\[)\[)\s+"{INNER}"\s+==?\s+(["']?)[\w.:/-]+\2(?=[\s;&]|$)""")
+NAMED = re.compile(rf"""(?:^|(?<=[;&\n]))[ \t]*\w+=("?){INNER}\1(?=\s*(?:$|&&|[;\n]))""")
+COMPARED = re.compile(rf"""(?:\btest|(?<!\[)\[)\s+("?){INNER}\1\s+(?:==?\s+(["']?)[\w.:/-]+\3|-(?:eq|ne|gt|ge|lt|le)\s+\d+)(?=[\s;&]|$)""")
 IDLE = "does nothing"
 LOOSE = "can pass although a part of it failed. In bash -c, join steps with &&, and begin with `set -o pipefail;` when there is a pipe. Or put it in a script"
 LOST = "can pass although a part of it failed, because a failure inside $(...) gets lost. Give that a step of its own: A=$(...) && next. Or put it in a script"
@@ -1013,22 +1013,20 @@ def inside_of(folder, name):
 
 def finds(folder, names):
     """How a job finds each file when it begins: a number that only this content has, or "" when nothing is there. An empty file is something too,
-    and so is a link, a folder, or a program that may no longer run."""
+    and so is a link, a folder, or a file that its owner may no longer change or run."""
     def number(name):
-        path, like = folder / name, ""
+        path = folder / name
         if not os.path.lexists(path):
             return ""
-        if not inside_of(folder, name) or path.is_symlink():
-            like = "a link" + (f" to {os.readlink(path)}" if path.is_symlink() else " before it")
-        elif not path.is_file():
-            like = "no file"
-        elif os.name != "nt" and path.stat().st_mode & 0o100:
-            like = "it may run"
-        content = ""
-        if like in ("", "it may run"):
+        like, content = [f"a link to {os.readlink(path)}"] if path.is_symlink() else [], ""
+        if path.is_file():
             with path.open("rb") as file:
                 content = hashlib.file_digest(file, "sha256").hexdigest()
-        return hashlib.sha256((content + like).encode()).hexdigest() if like else content
+            may = path.stat().st_mode & 0o700
+            like += [f"{may:o}"] if os.name != "nt" and may != 0o600 else []
+        else:
+            like.append("no file")
+        return hashlib.sha256("\n".join([content, *like]).encode()).hexdigest() if like else content
     return {name: number(name) for name in names}
 
 
@@ -1294,7 +1292,16 @@ img, video, iframe { display: block; box-sizing: border-box; width: 100%; aspect
 """
 
 
-OURS = f"Written by openclone.py from {PROOF}."  # a page without this is somebody's own
+def signed(text):
+    """The page with a last line that only this text has, so that somebody's own page or notes are noticed."""
+    return f"{text}<!-- openclone.py {hashlib.sha256(text.encode()).hexdigest()[:16]} -->\n"
+
+
+def ours(path):
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return text == signed(text[:text.rfind("<!--")])
 
 
 def picture(name):
@@ -1310,8 +1317,8 @@ def picture(name):
 def page(options):
     """The jobs with what each made, for somebody who wants to look instead of read."""
     spec, folder, kept, states, met, checked, title, at = today(options)
-    if (folder / PAGE).exists() and OURS not in (folder / PAGE).read_text(encoding="utf-8", errors="replace"):
-        raise Stop(f"{folder / PAGE} wasn't written by openclone.py, so it stays as it is. Give it another name first.")
+    if (folder / PAGE).exists() and not ours(folder / PAGE):
+        raise Stop(f"{folder / PAGE} wasn't written by openclone.py, or somebody changed it, so it stays as it is. Give it another name first.")
     cards = []
     for number, (found, job) in enumerate(zip(states, spec["jobs"]), 1):
         record = kept["jobs"].get(str(number), {})
@@ -1323,9 +1330,9 @@ def page(options):
     points_.append(f"<li><b{'' if checked else ' class=no'}>{'Yes' if checked else 'Not yet'}</b> An AI from another company checked this version{escape(': ' + ', '.join(checked) if checked else '')}.</li>")
     text = (f'<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{escape(title)}</title>\n'
             f"<style>\n{STYLE}</style>\n<h1>{escape(title)}</h1>\n<p>{escape(' '.join(spec['goal'].split()))}</p>\n"
-            f"<p>{states.count('works')} of {len(states)} jobs work at {escape(at)}. {OURS}</p>\n<ol>\n"
+            f"<p>{states.count('works')} of {len(states)} jobs work at {escape(at)}. Written by openclone.py from {PROOF}.</p>\n<ol>\n"
             + "\n".join(cards) + "\n</ol>\n<h2>It is finished when</h2>\n<ul>\n" + "\n".join(points_) + "\n</ul>\n</html>\n")
-    put(folder / PAGE, clean(text))
+    put(folder / PAGE, signed(clean(text)))
     say(f"Wrote {folder / PAGE}. Open it in a browser. It shows the files that the jobs made, so keep it beside them.")
     return 0
 
