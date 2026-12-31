@@ -471,8 +471,13 @@ SHELLS, WINDOWS = ("sh", "bash", "zsh", "dash"), ("cmd", "powershell", "pwsh")
 AROUND_IT = ("env", "nohup", "time", "command", "exec", "timeout", "nice", "xvfb-run")  # these start another program
 # Text in quotes, a character after a backslash, a comment, and output that goes elsewhere (1). Between those are the signs that join two steps (2).
 JOINS = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?<![^\s;&|()])#[^\n]*|(&?>>?[&|]?|<&?)|(\|[|&]?|&&|[;&\n])""", re.S)
+# $(...) with nothing nested in it, and the two places where its failure counts: alone behind a name, and compared with a text that isn't empty
+INNER = r"""\$\(((?:[^()"'`]|'[^']*'|"[^"]*")*)\)"""
+NAMED = re.compile(rf"""(?:^|(?<=[;&\n]))\s*\w+=("?){INNER}\1(?=\s*(?:$|&&|[;\n]))""")
+COMPARED = re.compile(rf"""(?:\btest|(?<!\[)\[)\s+"{INNER}"\s+==?\s+(["']?)[\w.:/-]+\2(?=[\s;&]|$)""")
 IDLE = "does nothing"
 LOOSE = "can pass although a part of it failed. In bash -c, join steps with &&, and begin with `set -o pipefail;` when there is a pipe. Or put it in a script"
+LOST = "can pass although a part of it failed, because a failure inside $(...) gets lost. Give that a step of its own: A=$(...) && next. Or put it in a script"
 BARE = "is started without a shell, where && and > are words like any other. Put it in bash -c '...' or in a script"
 
 
@@ -482,6 +487,8 @@ def hollow(command):
         return BARE
     words, name = split(command), lambda word: re.split(r"[\\/]", word)[-1].lower().removesuffix(".exe")
     for at, word in enumerate(words):  # anywhere, because `timeout 30` or `docker run` may stand in front of it
+        if at and re.fullmatch(r"--?(?:[\w-]+-)?shell", words[at - 1]):
+            continue  # only the name of a shell, for a program that shows or makes something for it
         if name(word) in SHELLS + WINDOWS and (line := given(name(word), words[at + 1:])):
             return in_line(*line)
     while words and name(words[0]) in AROUND_IT:
@@ -505,11 +512,22 @@ def given(who, words):
     return (words[0] if words else "", safe, stops) if line else None
 
 
+def lost(line, safe):
+    """Whether a failure inside $(...), `...` or <(...) gets lost in this line: `echo "$(cat missing)"` passes. And the line without the ones that count."""
+    inner = [found[2] for found in NAMED.finditer(line)]
+    line = COMPARED.sub("test a", NAMED.sub(" A=a", line))
+    seen = re.sub(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.""", lambda found: re.sub(r"\\.", "", found[0]) if found[0][0] == '"' else "", line, flags=re.S)
+    return bool(re.search(r"\$\((?!\()|`|[<>]\(", seen)) or any(in_line(part, safe, False) in (LOOSE, LOST) for part in inner), line
+
+
 def in_line(line, safe, stops):
     """The same as hollow, for the line that a shell reads."""
     line = JOINS.sub(lambda found: "" if found[0].startswith("#") else found[0], line).strip("; \t\n")
     begins = re.match(r"(?:set(?:\s+-[a-z]+|\s+(?:pipefail|errexit|nounset))+\s*(?:;|&&|\n)\s*)*", line)[0]
-    line, safe, stops, parts, signs, at = line[len(begins):], safe or "pipefail" in begins, stops or bool(re.search(r"-[a-z]*e|errexit", begins)), [], [], 0
+    safe, stops, parts, signs, at = safe or "pipefail" in begins, stops or bool(re.search(r"-[a-z]*e|errexit", begins)), [], [], 0
+    hidden, line = lost(line[len(begins):], safe)
+    if hidden:
+        return LOST
     for found in JOINS.finditer(line):
         if found[2]:
             parts.append(line[at:found.start()])
@@ -993,9 +1011,25 @@ def inside_of(folder, name):
     return (folder / name).parent.resolve() == folder.resolve().joinpath(*pathlib.PurePosixPath(name).parent.parts)
 
 
-def prints(folder, names):
-    """Each file with the number that only its content has, or "" when there is none."""
-    return {name: fingerprint(folder, name) if inside_of(folder, name) else "" for name in names}
+def finds(folder, names):
+    """How a job finds each file when it begins: a number that only this content has, or "" when nothing is there. An empty file is something too,
+    and so is a link, a folder, or a program that may no longer run."""
+    def number(name):
+        path, like = folder / name, ""
+        if not os.path.lexists(path):
+            return ""
+        if not inside_of(folder, name) or path.is_symlink():
+            like = "a link" + (f" to {os.readlink(path)}" if path.is_symlink() else " before it")
+        elif not path.is_file():
+            like = "no file"
+        elif os.name != "nt" and path.stat().st_mode & 0o100:
+            like = "it may run"
+        content = ""
+        if like in ("", "it may run"):
+            with path.open("rb") as file:
+                content = hashlib.file_digest(file, "sha256").hexdigest()
+        return hashlib.sha256((content + like).encode()).hexdigest() if like else content
+    return {name: number(name) for name in names}
 
 
 def fingerprint(folder, name):
@@ -1126,9 +1160,9 @@ def prove(options):
         astray = takes(folder, names, before)  # again, because a job before this one may have put a link there
         if not astray:
             with cleared(folder, [*names, *sum(files[at:], [])], before) as set_aside:
-                began = prints(folder, sum(files[:at - 1], []))
+                began = finds(folder, sum(files[:at - 1], []))
                 seconds, passed, text = run(command, folder, options.minutes)
-                made = {name: number for name, number in prints(folder, names).items() if number}
+                made = {name: number for name in names if inside_of(folder, name) and (number := fingerprint(folder, name))}
         wrong = astray or [f"it made no {name}, or an empty one" for name in names if name not in made]
         wrong += [f"it changed {name}, which is part of the program" for name in loose(folder, spec)]
         works = passed and not wrong
@@ -1195,7 +1229,7 @@ def state(record, about, now, folder, names, earlier):
     seen = [fingerprint(folder, name) for name in record["shows"]]
     if seen != list(record["shows"].values()):
         return "files changed" if all(seen) else "files are gone"
-    return "works" if prints(folder, earlier) == record.get("began", {}) else "input changed"
+    return "works" if finds(folder, earlier) == record.get("began", {}) else "input changed"
 
 
 def guides(folder, names):
@@ -1260,6 +1294,9 @@ img, video, iframe { display: block; box-sizing: border-box; width: 100%; aspect
 """
 
 
+OURS = f"Written by openclone.py from {PROOF}."  # a page without this is somebody's own
+
+
 def picture(name):
     """A file that a job made, as a person can look at it. "" when a browser can't show it."""
     where, kind = urllib.parse.quote(name), pathlib.PurePosixPath(name).suffix.lower()
@@ -1273,6 +1310,8 @@ def picture(name):
 def page(options):
     """The jobs with what each made, for somebody who wants to look instead of read."""
     spec, folder, kept, states, met, checked, title, at = today(options)
+    if (folder / PAGE).exists() and OURS not in (folder / PAGE).read_text(encoding="utf-8", errors="replace"):
+        raise Stop(f"{folder / PAGE} wasn't written by openclone.py, so it stays as it is. Give it another name first.")
     cards = []
     for number, (found, job) in enumerate(zip(states, spec["jobs"]), 1):
         record = kept["jobs"].get(str(number), {})
@@ -1284,7 +1323,7 @@ def page(options):
     points_.append(f"<li><b{'' if checked else ' class=no'}>{'Yes' if checked else 'Not yet'}</b> An AI from another company checked this version{escape(': ' + ', '.join(checked) if checked else '')}.</li>")
     text = (f'<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{escape(title)}</title>\n'
             f"<style>\n{STYLE}</style>\n<h1>{escape(title)}</h1>\n<p>{escape(' '.join(spec['goal'].split()))}</p>\n"
-            f"<p>{states.count('works')} of {len(states)} jobs work at {escape(at)}. Written by openclone.py from {PROOF}.</p>\n<ol>\n"
+            f"<p>{states.count('works')} of {len(states)} jobs work at {escape(at)}. {OURS}</p>\n<ol>\n"
             + "\n".join(cards) + "\n</ol>\n<h2>It is finished when</h2>\n<ul>\n" + "\n".join(points_) + "\n</ul>\n</html>\n")
     put(folder / PAGE, clean(text))
     say(f"Wrote {folder / PAGE}. Open it in a browser. It shows the files that the jobs made, so keep it beside them.")

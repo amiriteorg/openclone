@@ -857,6 +857,17 @@ class Proof(Folder):
         (self.folder / "proof.json").write_text(json.dumps(kept), encoding="utf-8")
         self.assertIn("  incomplete      1.", self.ask("status")[1])
 
+    def test_a_page_that_somebody_wrote_stays(self):
+        self.assertEqual(self.ask("page")[0], 0)
+        self.assertEqual(self.ask("page")[0], 0)  # its own page it writes again
+        for mine in ("my own page", ""):
+            (self.folder / "proof.html").write_text(mine, encoding="utf-8")
+            code, said, wrong = self.ask("page")
+            self.assertEqual((code, (self.folder / "proof.html").read_text(encoding="utf-8")), (1, mine))
+            self.assertIn("wasn't written by openclone.py", wrong)
+        (self.folder / "proof.html").write_bytes(b"\xff\xfe mine")
+        self.assertIn("wasn't written by openclone.py", self.ask("page")[2])
+
     def test_the_words_of_a_command(self):
         self.assertEqual(openclone.split('"C:\\Program Files\\x.exe" tests\\film.py --to "my film.mp4"', posix=False), ["C:\\Program Files\\x.exe", "tests\\film.py", "--to", "my film.mp4"])
         self.assertEqual(openclone.split("node 'my test.ts' open", posix=True), ["node", "my test.ts", "open"])
@@ -892,6 +903,24 @@ class Proof(Folder):
         self.spec["jobs"][0]["proof"] = "bash -c 'node make.js | tee log.txt'"
         write(self.folder, self.spec)
         self.assertIn("job 1: this proof can pass", self.ask("prove")[2])
+
+    def test_a_failure_inside_a_text_does_not_get_lost(self):
+        for line in ('echo "Total: $(cat missing)" > out.txt', "node look.js $(cat missing)", "node look.js `cat missing`", 'export A=$(cat missing) && node look.js $A', 'diff <(cat missing) <(cat gone)', 'test -z "$(diff a b)"',
+                     'test "$(cat missing)" = ""', '[ "$(cat missing)" != 3 ]', 'A=$(cat missing | sort) && node look.js $A', 'A="$(cat missing; ls)" && node look.js $A', 'A="$(echo $(cat missing))" && node look.js $A',
+                     '[[ "$(cat missing)" == * ]]', 'A=$(cat missing) B=1 node look.js'):
+            for command in (f"bash -c '{line}'", f"bash -c 'set -e; {line}; test -s out.txt'", f"timeout 30 bash -ec '{line}'"):
+                self.assertIn("can pass", openclone.hollow(command), command)
+        for line in ('A=$(cat total.txt) && echo "Total: $A" > out.txt', 'A="$(node total.js)" && node look.js "$A"', 'set -euo pipefail; A="$(node total.js | tail -n 1)"; node look.js "$A"', 'node total.js && [ "$(cat total.txt)" = 12.50 ]',
+                     'test "$(node total.js)" = "12.50"', "node look.js $((3 + 4))", "node look.js \"\\$(not a command)\"", 'node look.js "\\`x\\`"'):
+            self.assertEqual(openclone.hollow(f"bash -c '{line}'"), "", line)
+        self.assertEqual(openclone.hollow("""bash -c "grep -q '\\$(x)' notes.txt" """), "")  # in single quotes it is only text
+        self.assertIn("A=$(...)", openclone.hollow("""bash -c 'echo "$(cat missing)"'"""))  # it says what to do
+
+    def test_a_shell_that_is_only_an_option_is_not_started(self):
+        self.assertEqual(openclone.hollow("node render.js --shell bash -c 'a | b'"), "")
+        self.assertEqual(openclone.hollow("node render.js -shell bash -c 'a | b'"), "")
+        self.assertIn("can pass", openclone.hollow("node render.js --shell bash -c 'a | b' && bash -c 'a | b'".replace(" && ", " -- ")))
+        self.assertIn("can pass", openclone.hollow("docker run --init bash -c 'a | b'"))
 
     def test_what_only_a_shell_understands_is_refused_without_one(self):
         for command in ("node make.js && node look.js", "node make.js > out.txt", "node make.js 2>&1", "node make.js | tee log.txt", "node make.js; node look.js", "node make.js <in.txt"):
@@ -944,6 +973,39 @@ class Proof(Folder):
         self.assertIn("  works           2.", self.ask("status")[1])
         self.assertEqual(self.ask("prove", "1")[0], 0)
         self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")
+
+    def test_an_empty_file_is_not_the_same_as_none(self):
+        self.two_jobs("import sys; open('one.txt', 'w'); sys.exit(1)", "import os; assert not os.path.exists('one.txt') or open('one.txt').read(); open('two.txt', 'w').write('x')")
+        self.assertEqual(self.ask("prove", "2")[0], 0)
+        self.assertEqual(self.ask("prove", "1")[0], 1)
+        (self.folder / "one.txt").write_text("", encoding="utf-8")  # what a program leaves that stops halfway
+        self.assertRegex(self.ask("status")[1], r"  failed +1\..*\n  input changed +2\.")
+        (self.folder / "one.txt").unlink()
+        self.assertIn("  works           2.", self.ask("status")[1])
+
+    @unittest.skipIf(os.name == "nt", "Windows knows a program by its name")
+    def test_a_program_that_may_no_longer_run_is_another_input(self):
+        self.two_jobs("import os; open('one.txt', 'w').write('#!/bin/sh\\necho x > two.txt\\n'); os.chmod('one.txt', 0o755)", "import subprocess; subprocess.run(['./one.txt'], check=True)")
+        self.assertEqual(self.ask("prove")[0], 0)
+        self.assertEqual(self.ask("status")[1].count("  works   "), 2)
+        (self.folder / "one.txt").chmod(0o644)
+        self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")
+        self.assertEqual(self.ask("prove", "2")[0], 1)
+
+    @unittest.skipIf(os.name == "nt", "a link needs special rights on Windows")
+    def test_a_link_or_a_folder_in_the_place_of_a_file_is_another_input(self):
+        self.two_jobs("open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
+        self.assertEqual(self.ask("prove", "2")[0], 0)
+        for make, remove in ((lambda path: path.symlink_to("nowhere"), pathlib.Path.unlink), (pathlib.Path.mkdir, pathlib.Path.rmdir)):
+            make(self.folder / "one.txt")
+            self.assertIn("  input changed   2.", self.ask("status")[1])
+            remove(self.folder / "one.txt")
+            self.assertIn("  works           2.", self.ask("status")[1])
+        (self.folder / "one.txt").write_text("good", encoding="utf-8")
+        self.assertEqual(self.ask("prove", "2")[0], 0)
+        (self.folder / "one.txt").unlink()
+        (self.folder / "one.txt").symlink_to("program.txt")  # it says "good" too, today
+        self.assertIn("  input changed   2.", self.ask("status")[1])
 
     def test_a_proof_from_before_this_was_written_down_is_not_trusted(self):
         self.two_jobs("open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
