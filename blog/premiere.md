@@ -37,14 +37,14 @@ does = "Clean the voices, and lower the music under them"
 full = { shotcut = "https://www.shotcut.org/features/", ardour = "https://ardour.org/features.html" }
 part = { kdenlive = "https://kdenlive.org/news/releases/26.12.0/", audacity = "https://support.audacityteam.org/repairing-audio/noise-reduction-removal" }
 note = "Kdenlive lowers the music by itself since 15 December 2026. Audacity removes noise. Ardour is for mixing a whole film, with the picture running along."
-tried = "Audacity made hum and hiss 18 decibels quieter. Kdenlive lowered the music by 8 under the voice. Two seconds after the last word it was almost back."
+tried = "Audacity made hum and hiss 18 decibels quieter. Kdenlive lowered the music by 8.5 under the voice. Two seconds after the last word it was almost back."
 
 [[steps]]
 does = "Make captions from what is said"
 full = { shotcut = "https://www.shotcut.org/features/", subtitle-edit = "https://subtitleedit.github.io/subtitleedit/features/speech-to-text.html" }
 part = { kdenlive = "https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html" }
 note = "We tried only Kdenlive. Whichever you take, read the end of the captions."
-tried = "Kdenlive had every word right, but some captions came up to 0.7 seconds early or late. At the end it made up a sentence."
+tried = "Kdenlive had every word right, but some captions came up to 1.0 seconds early or late. At the end it made up a sentence."
 
 [[steps]]
 does = "Add titles and moving graphics"
@@ -72,7 +72,7 @@ tried = "We wrote such a file ourselves. All cuts were in the right place, but t
 
 Begin with **Kdenlive**. It made this film, and only the voice was cleaned in another program, **Audacity**. Take **Shotcut** if your camera records 10-bit colour: further down you see why. Stay with Premiere for the films you have already started there, because we found no way to bring more than their cuts along.
 
-An AI did the editing with mouse and keyboard, in the windows a person would use. Scripts had prepared the clips and the voice. We wrote down what had to come out before we started, made the film twice, and measured the second one with other software. We have no ties to the makers of Kdenlive, Shotcut, Audacity or Kokoro.
+An AI did the editing with mouse and keyboard, in the windows a person would use. Scripts had prepared the clips and the voice. We wrote down what had to come out before we started. When the film was right, we made it once more from the beginning, and measured that one with other software. We have no ties to the makers of Kdenlive, Shotcut, Audacity or Kokoro.
 
 ![Kdenlive's window. Below, the clips, the voice and the music stand in rows. On the right, three colour wheels](/blog/premiere/kdenlive.webp "The film in Kdenlive 26.12.")
 
@@ -80,6 +80,17 @@ One clip was far too blue and too dark, because we had spoiled it on purpose. Kd
 
 ![The Earth at night, too blue and too dark](/blog/premiere/colour-before.webp "Before.")
 ![The same picture with grey clouds and yellow city lights](/blog/premiere/colour-after.webp "After the colour wheels in Kdenlive.")
+
+## A first job for tonight
+
+Get [Kdenlive](https://kdenlive.org/download/) and take any short clip. You'll cut off its end and save the rest as a new film. The clip itself stays as it is.
+
+- **Bring it in.** Choose Start Editing. Double-click in the empty list at the top left, and choose your clip. If Kdenlive asks to switch to the clip's profile, press Switch.
+- **Put it on the row V1.** Drag it from the list down to V1, all the way to the left. If there is a gap, the film begins black.
+- **Cut off the end.** Above the rows are the times. Click there, where the good part ends. Press Shift and R, and the clip is in two parts. Click the second one, and press Delete.
+- **Save the film.** Press Render at the top, and then Render to File. It goes into your folder Videos, as untitled.mp4.
+
+![Kdenlive with one clip on the row V1, cut in two](/blog/premiere/first.webp "Ours after Shift and R, with nine seconds of the aurora. We did this on Linux, and saving took a second.")
 
 ## The first voice was annoying
 
@@ -93,11 +104,11 @@ On paper that's much better. But no program can tell you if you'll like it, and 
 
 ## What went wrong
 
-- **It made up the end.** Kdenlive writes captions by listening. We gave it the voice alone, and it had every word right. But after the last word it went on, and it wrote: "The NASA merriment is an official writer, Taiwan, and you can see a new hunt." With the first voice it once was "Thank you", nine times. Read the last captions before you publish.
-- **Cutting by words bites.** You mark a sentence in the text, press delete, and it's gone from the film. But of eight pieces, seven lost up to 0.3 seconds of their last word. Listen to each one, and pull the clip out a little.
+- **It made up the end.** Kdenlive writes captions by listening. We gave it the voice alone, and it had every word right. But after the last word it went on. For the film above, it wrote: "They we go, ahh oh sts Thank you." For the version before, it was: "The NASA merriment is an official writer, Taiwan, and you can see a new hunt." It's something else each time. Read the last captions before you publish.
+- **Cutting by words bites.** You mark a sentence in the text, press delete, and it's gone from the film. But all seven pieces lost the end of their last word, most of them 0.1 to 0.4 seconds. One lost 0.8, because we had marked the full stop before the sentence too. Listen to each piece, and pull the clip out a little.
 - **Cleaning can hurt a voice.** Audacity's noise reduction smooths over six frequency bands, as it's set at first. That took out the noise, but the voice was further from the clean recording than before. With one band, the noise went and the voice stayed.
 
-![The Earth by day. The caption says: Taiwan, and you can see a new hunt](/blog/premiere/invented.webp "The end of the film with Kdenlive's own captions. Nobody says this.")
+![The Earth by day. The caption says: Taiwan, and you can see a new hunt](/blog/premiere/invented.webp "The version before, with Kdenlive's own captions. Nobody says this.")
 ![Kdenlive with the text of the recording. The sentence with a wrong number is marked in blue](/blog/premiere/words.webp "Cutting by words: the marked sentence is about to go.")
 
 ## Ten seconds of black
@@ -134,4 +145,4 @@ FilmCraft aims at all of this in one program. Its page says it's [in development
 
 ## What is in the film
 
-The pictures are from the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. The music is the aria from the Open Goldberg Variations, played by Kimiko Ishizaka. The voice is a computer's, made with Kokoro. The captions in the player are ours, not Kdenlive's. The clicks that make the film are [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/premiere), with the plan and the measurements. We made the film smaller for this page.
+It looks like one night, but it's put together from flights of 2012, 2017 and 2018. The pictures are from the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. The music is the aria from the Open Goldberg Variations, played by Kimiko Ishizaka. The voice is a computer's, made with Kokoro. The captions in the player are ours, not Kdenlive's. The clicks that make the film are [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/premiere), with the plan and the measurements. We made the film smaller for this page.

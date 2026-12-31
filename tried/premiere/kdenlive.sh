@@ -8,6 +8,14 @@ start() {
   click 701 491; click 681 553; steady 5                     # 24 pictures a second, like the clips
   click 293 945; steady 40; big; steady 10                   # Start Editing
 }
+first() { # not one of the steps: the first film that the article gives a beginner, exactly as it says. The clip is like one from a phone
+  mkdir -p ~/Videos; ffmpeg -v error -y -i "$IN/aurora.mp4" -i "$IN/music.mp3" -t 9 -r 30 -c:v libx264 -crf 18 -c:a aac -ac 2 ~/Videos/IMG_1234.mp4
+  pulseaudio --check || pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=card > /dev/null
+  app ~/squashfs-root/AppRun; steady 40; big; click 293 945; steady 40; big; steady 10       # Start Editing
+  twice 247 298; sleep 3; click 880 589; say "$HOME/Videos/IMG_1234.mp4"; key Return; sleep 5; shot first-asks; click 362 409; sleep 6  # Switch, to the clip's own format
+  drag 150 205 169 690; sleep 3; click 240 566; sleep 1; key shift+r; sleep 2; shot first-cut
+  click 275 700; sleep 1; key Delete; sleep 2; click 689 71; sleep 4; click 368 806; sleep 25; shot first-saved; made ~/Videos/untitled.mp4
+}
 clock() { printf '%02d:%02d:%02d:%02d' $(($1 / 86400)) $(($1 / 1440 % 60)) $(($1 / 24 % 60)) $(($1 % 24)); } # clock 40: picture 40 as Kdenlive writes it
 # Search a clip in the Project Bin and look at it in the Clip Monitor. The search loses the keyboard when a clip with sound is chosen or left,
 # and more letters would work as shortcuts. So "d" chooses a clip without sound first, and "mu" and "v" are just enough letters.
@@ -67,18 +75,18 @@ speech() { # Speech Editor: install what it needs, and let Whisper Turbo write d
   click 1566 329; click 1188 370; sleep 1; shot words-before                              # Remove non speech zones
 }
 say_at() { click 1101 443; sleep 1; film_at "$1"; click 1205 443; sleep 1; drag "$2" "$3" "$4" "$5"; sleep 1; click 1090 370; sleep 1; click 1170 431; sleep 2; }  # put the selected words on the timeline
-slips() { # take the two slips out of the text, and put each sentence where it belongs in the film
-  drag 1277 151 1176 170; sleep 1; shot words-selected; click 1154 370; sleep 2; drag 1527 189 1256 208; sleep 1; click 1154 370; sleep 2; shot words-after
+slips() { # take the two slips out of the text, and put each sentence where it belongs in the film. Another text breaks its lines in other places, so look first
+  drag 1213 154 1525 154; sleep 1; shot words-selected; click 1154 370; sleep 2; drag 1466 193 1199 212; sleep 1; click 1154 370; sleep 2; shot words-after
   locks 599 674 824
-  say_at 140 1153 131 1269 150; say_at 264 1288 150 1561 169; say_at 534 1151 188 1517 188; say_at 648 1537 188 1386 207
-  say_at 840 1396 207 1275 226; say_at 956 1284 226 1310 264; say_at 1150 1318 264 1324 283; say_at 1246 1333 283 1304 321
+  say_at 140 1153 136 1204 155; say_at 264 1213 155 1519 174; say_at 534 1528 174 1457 193; say_at 648 1477 193 1283 212
+  say_at 840 1293 212 1272 231; say_at 956 1281 231 1306 269; say_at 1190 1315 269 1322 288
   click 1101 443; saved; shot voice-cut; cp "$OUT/film.kdenlive" "$OUT/first-words.kdenlive"
   film_at 690; for i in 1 2 3 4; do key ctrl+plus; done; sleep 2; shot ends-cut-off; for i in 1 2 3 4; do key ctrl+minus; done; film_at 100
 }
 end_at() { click "$(on_line $(($1 + 30)))" 775; film_at "$2"; key parenright; sleep 1; }  # the piece that begins at one picture ends at another
-mend() { # Every piece ended before its last word did, and one began too late. So each is made longer by hand, until the whole word is there
-  end_at 140 259; end_at 264 453; end_at 534 638; end_at 648 713; end_at 840 898; click "$(on_line 870)" 775; film_at 834; key parenleft; sleep 1
-  end_at 956 1142; end_at 1150 1240; end_at 1246 1399; saved; shot voice-mended
+mend() { # Every piece ended before its last word did. So each is made longer by hand, until the whole word is there
+  end_at 140 259; end_at 264 453; end_at 534 638; end_at 648 713; end_at 840 915
+  end_at 956 1142; end_at 1190 1280; saved; shot voice-mended
 }
 music() { # "Overwrite" clears every track that isn't locked, not only the one it writes to
   locks 824 749; click 9 849; film_at 0; find_clip d; find_clip mu; clip_at 0; key i; clip_at 1487; key o; key b; sleep 3; locks 599 674 749; find_clip d; saved; shot music-added
@@ -109,8 +117,8 @@ captions() { # only from the voice: with the music, Whisper heard more that nobo
 }
 title() { # Media > Add media > Add title clip. The captions have a track of their own now, so the others are 60 points lower
   film_at 70; click 162 32; sleep 0.5; click 222 63; sleep 1; click 507 150; sleep 4; big; click 426 974; sleep 1
-  twice 1380 261; key ctrl+a; say "Open Sans"; key Return; sleep 1; twice 1255 297; key ctrl+a; say 112; key Tab  # before the text: afterwards it changes nothing
-  click 58 49; click 400 450; sleep 0.5; say "One night above the Earth"; sleep 1; click 30 49; click 450 455; sleep 0.5; click 1266 185; sleep 0.5
+  twice 1380 261; key ctrl+a; say "URW Gothic"; key Return; sleep 1; twice 1255 297; key ctrl+a; say 92; key Tab  # before the text: afterwards it changes nothing
+  click 58 49; click 400 450; sleep 0.5; say "ONE NIGHT ABOVE THE EARTH"; sleep 1; click 30 49; click 450 455; sleep 0.5; click 1266 185; sleep 0.5
   twice 1035 49; key ctrl+a; say 370; key Tab; sleep 0.5; shot title-window; click 1432 974; sleep 2
   film_at 24; find_clip d; find_clip On; drag 770 230 181 690; sleep 2; click 205 690; shot title-placed
   effect fade; twice 90 284; sleep 1; number 1520 546 "00:00:01:00"; twice 95 308; sleep 1; number 1520 642 "00:00:01:00"

@@ -24,7 +24,7 @@
   <property name="astream">0</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">15</property>
-  <property name="kdenlive:control_uuid">{9a2e0be8-441e-4901-8cd2-65693d52790b}</property>
+  <property name="kdenlive:control_uuid">{e1616e69-eb47-4bea-948f-7a728f3dfc88}</property>
   <property name="mute_on_pause">0</property>
   <property name="kdenlive:clip_type">0</property>
   <property name="kdenlive:coverartstream">1</property>
@@ -145,8 +145,8 @@
    <property name="disable">1</property>
   </filter>
  </tractor>
- <chain id="chain1" out="00:01:00.292">
-  <property name="length">1448</property>
+ <chain id="chain1" out="00:00:52.333">
+  <property name="length">1257</property>
   <property name="eof">pause</property>
   <property name="resource">voice-soft.wav</property>
   <property name="mlt_service">avformat-novalidate</property>
@@ -156,10 +156,10 @@
   <property name="astream">0</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">16</property>
-  <property name="kdenlive:control_uuid">{520d5b0e-c6cb-4dc9-998f-ec88f827f612}</property>
+  <property name="kdenlive:control_uuid">{8edd8f71-936e-46ee-87f0-23bb887afb71}</property>
   <property name="kdenlive:clip_type">1</property>
-  <property name="kdenlive:file_size">3862444</property>
-  <property name="kdenlive:file_hash">fc7f0409fd7a9e50b4879b4eec8321cd</property>
+  <property name="kdenlive:file_size">3352044</property>
+  <property name="kdenlive:file_hash">3c4dddd7f0326cbd9143ba0dc7bd82d6</property>
   <property name="kdenlive:record_start_frame">-1</property>
   <property name="kdenlive:kextractor">1</property>
   <property name="kdenlive:meta.extractor.Bitrate:">512 kb/s</property>
@@ -177,18 +177,16 @@ li.checked::marker { content: "\2612"; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#10.76:11.64"> It&lt;/a> &lt;a href="16#11.64:12.02"> flies&lt;/a> &lt;a href="16#12.02:12.8"> 400&lt;/a> &lt;a href="16#12.8:13.62"> kilometers&lt;/a> &lt;a href="16#13.62:14.06"> above&lt;/a> &lt;a href="16#14.06:14.5"> us&lt;/a> &lt;a href="16#14.5:15.02"> and&lt;/a> &lt;a href="16#15.02:15.56"> circles&lt;/a> &lt;a href="16#15.56:15.82"> the&lt;/a> &lt;a href="16#15.82:16.26"> planet&lt;/a> &lt;a href="16#16.26:16.64"> about&lt;/a> &lt;a href="16#16.64:17.18"> every&lt;/a> &lt;a href="16#17.18:17.64"> 90&lt;/a> &lt;a href="16#17.64:18.24"> minutes.&lt;/a> &lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#18.24:19.5417">No speech&lt;/a>&lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#19.6:20.48"> So&lt;/a> &lt;a href="16#20.48:20.66"> its&lt;/a> &lt;a href="16#20.66:20.9"> crew&lt;/a> &lt;a href="16#20.9:21.12"> can&lt;/a> &lt;a href="16#21.12:21.38"> see&lt;/a> &lt;a href="16#21.38:21.9"> 16&lt;/a> &lt;a href="16#21.9:22.8"> sunrises&lt;/a> &lt;a href="16#22.8:23.08"> in&lt;/a> &lt;a href="16#23.08:23.18"> a&lt;/a> &lt;a href="16#23.18:23.52"> day.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#23.52:28.0417">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#28.1:28.84"> The&lt;/a> &lt;a href="16#28.84:29.18"> yellow&lt;/a> &lt;a href="16#29.18:29.74"> webs.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#23.52:28.0833">No speech&lt;/a>&lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#28.12:28.84"> The&lt;/a> &lt;a href="16#28.84:29.18"> yellow&lt;/a> &lt;a href="16#29.18:29.74"> webs.&lt;/a> &lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#29.74:30.7917">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#30.82:31.56"> The&lt;/a> &lt;a href="16#31.56:31.86"> yellow&lt;/a> &lt;a href="16#31.86:32.3"> webs&lt;/a> &lt;a href="16#32.3:32.5"> are&lt;/a> &lt;a href="16#32.5:32.88"> cities.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#32.88:34.25">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#34.3:35.04"> The&lt;/a> &lt;a href="16#35.04:35.28"> blue&lt;/a> &lt;a href="16#35.28:35.84"> flashes&lt;/a> &lt;a href="16#35.84:36.14"> are&lt;/a> &lt;a href="16#36.14:37.12"> thunderstorms.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#37.12:38.375">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#38.42:39.16"> And&lt;/a> &lt;a href="16#39.16:39.3"> the&lt;/a> &lt;a href="16#39.3:39.66"> green&lt;/a> &lt;a href="16#39.66:40.14"> curtain&lt;/a> &lt;a href="16#40.14:40.46"> is&lt;/a> &lt;a href="16#40.46:40.64"> the&lt;/a> &lt;a href="16#40.64:41.26"> aurora,&lt;/a> &lt;a href="16#41.5:42.14"> particles&lt;/a> &lt;a href="16#42.14:42.5"> from&lt;/a> &lt;a href="16#42.5:43.14"> space&lt;/a> &lt;a href="16#43.14:43.64"> hitting&lt;/a> &lt;a href="16#43.64:43.9"> the&lt;/a> &lt;a href="16#43.9:44.24"> air&lt;/a> &lt;a href="16#44.24:44.6"> high&lt;/a> &lt;a href="16#44.6:44.98"> above&lt;/a> &lt;a href="16#44.98:45.22"> the&lt;/a> &lt;a href="16#45.22:45.72"> ground.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#30.84:31.56"> The&lt;/a> &lt;a href="16#31.56:31.86"> yellow&lt;/a> &lt;a href="16#31.86:32.3"> webs&lt;/a> &lt;a href="16#32.3:32.5"> are&lt;/a> &lt;a href="16#32.5:32.88"> cities.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#32.88:34.2917">No speech&lt;/a>&lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#34.32:35.04"> The&lt;/a> &lt;a href="16#35.04:35.28"> blue&lt;/a> &lt;a href="16#35.28:35.84"> flashes&lt;/a> &lt;a href="16#35.84:36.14"> are&lt;/a> &lt;a href="16#36.14:37.14"> thunderstorms.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#37.14:38.4167">No speech&lt;/a>&lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#38.44:39.16"> And&lt;/a> &lt;a href="16#39.16:39.3"> the&lt;/a> &lt;a href="16#39.3:39.66"> green&lt;/a> &lt;a href="16#39.66:40.14"> curtain&lt;/a> &lt;a href="16#40.14:40.46"> is&lt;/a> &lt;a href="16#40.46:40.64"> the&lt;/a> &lt;a href="16#40.64:41.26"> aurora,&lt;/a> &lt;a href="16#41.5:42.14"> particles&lt;/a> &lt;a href="16#42.14:42.5"> from&lt;/a> &lt;a href="16#42.5:43.14"> space&lt;/a> &lt;a href="16#43.14:43.64"> hitting&lt;/a> &lt;a href="16#43.64:43.9"> the&lt;/a> &lt;a href="16#43.9:44.24"> air&lt;/a> &lt;a href="16#44.24:44.6"> high&lt;/a> &lt;a href="16#44.6:44.96"> above&lt;/a> &lt;a href="16#44.96:45.22"> the&lt;/a> &lt;a href="16#45.22:45.72"> ground.&lt;/a> &lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#45.72:47.2917">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#47.32:48.06"> Then&lt;/a> &lt;a href="16#48.06:48.2"> the&lt;/a> &lt;a href="16#48.2:48.44"> sun&lt;/a> &lt;a href="16#48.44:48.86"> comes&lt;/a> &lt;a href="16#48.86:49.12"> up&lt;/a> &lt;a href="16#49.12:49.4"> for&lt;/a> &lt;a href="16#49.4:49.52"> the&lt;/a> &lt;a href="16#49.52:49.84"> first&lt;/a> &lt;a href="16#49.84:50.18"> time&lt;/a> &lt;a href="16#50.18:50.56"> today.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#50.56:52.4583">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#52.5:53.22"> Everything&lt;/a> &lt;a href="16#53.22:53.44"> you&lt;/a> &lt;a href="16#53.44:53.84"> see&lt;/a> &lt;a href="16#53.84:54.16"> and&lt;/a> &lt;a href="16#54.16:54.54"> hear&lt;/a> &lt;a href="16#54.54:55.04"> was&lt;/a> &lt;a href="16#55.04:55.3"> put&lt;/a> &lt;a href="16#55.3:55.8"> together&lt;/a> &lt;a href="16#55.8:56.1"> with&lt;/a> &lt;a href="16#56.1:56.7"> programs&lt;/a> &lt;a href="16#56.7:57.1"> that&lt;/a> &lt;a href="16#57.1:57.24"> are&lt;/a> &lt;a href="16#57.24:57.56"> free&lt;/a> &lt;a href="16#57.56:57.9"> for&lt;/a> &lt;a href="16#57.9:58.46"> everyone.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#47.34:48.06"> Then&lt;/a> &lt;a href="16#48.06:48.2"> the&lt;/a> &lt;a href="16#48.2:48.44"> sun&lt;/a> &lt;a href="16#48.44:48.86"> comes&lt;/a> &lt;a href="16#48.86:49.12"> up&lt;/a> &lt;a href="16#49.12:49.4"> for&lt;/a> &lt;a href="16#49.4:49.52"> the&lt;/a> &lt;a href="16#49.52:49.84"> first&lt;/a> &lt;a href="16#49.84:50.18"> time&lt;/a> &lt;a href="16#50.18:50.56"> today.&lt;/a> &lt;/p>
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;br />&lt;/p>&lt;/body>&lt;/html></property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">audio</property>
@@ -222,27 +220,23 @@ li.checked::marker { content: "\2612"; }
   <entry in="00:00:30.833" out="00:00:33.500" producer="chain1">
    <property name="kdenlive:id">16</property>
   </entry>
-  <blank length="00:00:05.042"/>
-  <entry in="00:00:34.792" out="00:00:37.417" producer="chain1">
+  <blank length="00:00:05.292"/>
+  <entry in="00:00:34.333" out="00:00:37.417" producer="chain1">
    <property name="kdenlive:id">16</property>
   </entry>
-  <blank length="00:00:02.417"/>
-  <entry in="00:00:38.417" out="00:00:46.125" producer="chain1">
+  <blank length="00:00:01.708"/>
+  <entry in="00:00:38.458" out="00:00:46.167" producer="chain1">
    <property name="kdenlive:id">16</property>
   </entry>
-  <blank length="00:00:00.333"/>
+  <blank length="00:00:02.000"/>
   <entry in="00:00:47.333" out="00:00:51.042" producer="chain1">
-   <property name="kdenlive:id">16</property>
-  </entry>
-  <blank length="00:00:00.250"/>
-  <entry in="00:00:52.500" out="00:00:58.833" producer="chain1">
    <property name="kdenlive:id">16</property>
   </entry>
  </playlist>
  <playlist id="playlist3">
   <property name="kdenlive:audio_track">1</property>
  </playlist>
- <tractor id="tractor1" in="00:00:00.000" out="00:00:58.250">
+ <tractor id="tractor1" in="00:00:00.000" out="00:00:53.292">
   <property name="kdenlive:audio_track">1</property>
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
@@ -285,7 +279,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{58c17147-8eb5-4386-92cf-0673012585c7}</property>
+  <property name="kdenlive:control_uuid">{e48c5826-b1aa-4daf-bc64-444f3d55d091}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/2ce2841d84ae6e73347a7766f2acc959.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/stars.mp4</property>
   <property name="kdenlive:id">4</property>
@@ -394,7 +388,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{da448f97-ebf5-4a74-af88-9e9a9ff0e584}</property>
+  <property name="kdenlive:control_uuid">{8458a0cd-c077-4535-aa54-d31681aa7b98}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/4eeaead98729a6df73613fd60b71fa28.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/sea.mp4</property>
   <property name="kdenlive:id">6</property>
@@ -506,7 +500,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{28231049-a9b1-4ee1-8600-c232c9f26eec}</property>
+  <property name="kdenlive:control_uuid">{bbfe8f49-ea0c-4b87-9182-7710aa58bd90}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/cf2f863e0f5363fbf9243a2db49bd0bd.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/italy.mp4</property>
   <property name="kdenlive:id">8</property>
@@ -618,7 +612,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{18a0f905-56e1-40fb-af88-de01765a60b7}</property>
+  <property name="kdenlive:control_uuid">{8502579e-ac95-4ad3-beec-374fc89780d4}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/8fc78fc9565eea5ebd06edfac2a4bf59.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/cities.mp4</property>
   <property name="kdenlive:id">9</property>
@@ -730,7 +724,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{3200daba-0796-4a36-83e9-19daf47c44b0}</property>
+  <property name="kdenlive:control_uuid">{afd8478b-c08a-4038-9a87-b0bf42ef571b}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/cba7d4582b40c2440c825479691f829d.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/storm.mp4</property>
   <property name="kdenlive:id">10</property>
@@ -838,7 +832,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{683bae3a-31f1-4f4c-892f-07543ed9e5ac}</property>
+  <property name="kdenlive:control_uuid">{55af6e64-882c-4e5d-b270-e1d4281a9192}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/0eba05a432b7f804560837f39593341b.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/nile.mp4</property>
   <property name="kdenlive:id">12</property>
@@ -950,7 +944,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{5de257f2-16b2-48e6-8442-e1480aad7af2}</property>
+  <property name="kdenlive:control_uuid">{24be3b0b-acb5-4411-acec-ad3dfb8d102f}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/297db90cf014335c10ead827d2e1d967.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/sunrise.mp4</property>
   <property name="kdenlive:id">13</property>
@@ -1086,7 +1080,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{3deb7a12-db47-41c4-a3fc-82a51030448e}</property>
+  <property name="kdenlive:control_uuid">{175d5500-0341-42a3-8c6d-3c9333231164}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/36bafe95960c01ef0146d80303ed8d09.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/spain.mp4</property>
   <property name="kdenlive:id">5</property>
@@ -1198,7 +1192,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{aa76e0e7-1303-49ac-9ab4-bbac7225f553}</property>
+  <property name="kdenlive:control_uuid">{090a6091-eaa7-429d-9dfd-cc13ba48fab5}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/f45344c7c1048f2d49e1e7720ae5b3b8.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/dawn.mp4</property>
   <property name="kdenlive:id">7</property>
@@ -1308,7 +1302,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{796b1021-c1cd-4660-ba3b-69ea4f525c42}</property>
+  <property name="kdenlive:control_uuid">{c4501b35-6a7e-4995-8685-27ca25e38d7c}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/dda7e483dc1b38395dac8706cf343572.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/aurora.mp4</property>
   <property name="kdenlive:id">11</property>
@@ -1420,7 +1414,7 @@ li.checked::marker { content: "\2612"; }
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="kdenlive:control_uuid">{882b0947-5b86-4b61-b222-69a2cdb02db9}</property>
+  <property name="kdenlive:control_uuid">{b874bc1d-b1e3-41f7-bebb-ad2d7e68b5d4}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/5a1824cf0a045c5b6df21601119ccd5e.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/day.mp4</property>
   <property name="kdenlive:id">14</property>
@@ -1637,27 +1631,27 @@ li.checked::marker { content: "\2612"; }
   <property name="seekable">1</property>
   <property name="mlt_service">kdenlivetitle</property>
   <property name="kdenlive:duration">00:00:05:00</property>
-  <property name="kdenlive:clipname">One night ab...</property>
+  <property name="kdenlive:clipname">ONE NIGHT AB...</property>
   <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="120" height="1080" out="119" width="1920">
  &lt;item type="QGraphicsTextItem" z-index="0">
-  &lt;position x="277" y="370">
+  &lt;position x="305" y="370">
    &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
   &lt;/position>
-  &lt;content alignment="0" box-height="153" box-width="1366.734375" font="Open Sans" font-color="255,255,255,255" font-italic="0" font-outline="0" font-outline-color="0,0,0,255" font-pixel-size="112" font-underline="0" font-weight="400" letter-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">One night above the Earth&lt;richtext format="qt-html-v1">&amp;lt;!DOCTYPE HTML PUBLIC '-//W3C//DTD HTML 4.0//EN' 'http://www.w3.org/TR/REC-html40/strict.dtd'>
+  &lt;content alignment="0" box-height="118" box-width="1309.40625" font="URW Gothic [UKWN]" font-color="255,255,255,255" font-italic="0" font-outline="0" font-outline-color="0,0,0,255" font-pixel-size="92" font-underline="0" font-weight="400" letter-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">ONE NIGHT ABOVE THE EARTH&lt;richtext format="qt-html-v1">&amp;lt;!DOCTYPE HTML PUBLIC '-//W3C//DTD HTML 4.0//EN' 'http://www.w3.org/TR/REC-html40/strict.dtd'>
 &amp;lt;html>&amp;lt;head>&amp;lt;meta content="1" name="qrichtext"/>&amp;lt;meta charset="utf-8"/>&amp;lt;style type="text/css">
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
 li.unchecked::marker { content: "\2610"; }
 li.checked::marker { content: "\2612"; }
-&amp;lt;/style>&amp;lt;/head>&amp;lt;body style=" font-family:'Open Sans'; font-size:112px; font-weight:400; font-style:normal;">
+&amp;lt;/style>&amp;lt;/head>&amp;lt;body style=" font-family:'URW Gothic [UKWN]'; font-size:92px; font-weight:400; font-style:normal;">
 &amp;lt;table style="-qt-table-type: root; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;">
 &amp;lt;tr>
 &amp;lt;td style="border: none;">
-&amp;lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&amp;lt;span style=" color:#ffffff; -qt-stroke-color:#000000; -qt-stroke-width:1px; -qt-stroke-linecap:squarecap; -qt-stroke-linejoin:beveljoin;">One night above the Earth&amp;lt;/span>&amp;lt;/p>&amp;lt;/td>&amp;lt;/tr>&amp;lt;/table>&amp;lt;/body>&amp;lt;/html>&lt;/richtext>
-   &lt;richtext-spacing characters="25" text-sha256="7025cbbdb3167af025d62ee65161fd817f26cf8fdee9a7a96e257f76c71a6eec" units="utf16" version="1">
+&amp;lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&amp;lt;span style=" color:#ffffff; -qt-stroke-color:#000000; -qt-stroke-width:1px; -qt-stroke-linecap:squarecap; -qt-stroke-linejoin:beveljoin;">ONE NIGHT ABOVE THE EARTH&amp;lt;/span>&amp;lt;/p>&amp;lt;/td>&amp;lt;/tr>&amp;lt;/table>&amp;lt;/body>&amp;lt;/html>&lt;/richtext>
+   &lt;richtext-spacing characters="25" text-sha256="e0e32a880dd0693708707fce3a3277bff83da2e0753a625714f952bdaf3e6053" units="utf16" version="1">
     &lt;run length="25" start="0" type="0" value="0"/>
    &lt;/richtext-spacing>
-   &lt;richtext-gradients characters="25" text-sha256="7025cbbdb3167af025d62ee65161fd817f26cf8fdee9a7a96e257f76c71a6eec" units="utf16" version="1"/>
+   &lt;richtext-gradients characters="25" text-sha256="e0e32a880dd0693708707fce3a3277bff83da2e0753a625714f952bdaf3e6053" units="utf16" version="1"/>
   &lt;/content>
  &lt;/item>
  &lt;startviewport rect="0,0,1920,1080"/>
@@ -1668,10 +1662,10 @@ li.checked::marker { content: "\2612"; }
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">17</property>
-  <property name="kdenlive:control_uuid">{c3ae3f8d-c437-4b6a-9dbf-71f76fd4e516}</property>
+  <property name="kdenlive:control_uuid">{735c03de-dba8-4147-89f9-c920bef94240}</property>
   <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:uniqueId">{b5daf390-b430-45e1-8736-9506f4b3633a}</property>
-  <property name="kdenlive:file_hash">6e8ccc604dcc6b82e93c5f9cfc6c920a</property>
+  <property name="kdenlive:uniqueId">{405931da-da68-4ff3-b580-cbb45ef47998}</property>
+  <property name="kdenlive:file_hash">b802447406f24ce746c81e21c04a2073</property>
   <property name="force_reload">0</property>
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
@@ -1722,15 +1716,15 @@ li.checked::marker { content: "\2612"; }
   <track hide="audio" producer="playlist6"/>
   <track hide="audio" producer="playlist7"/>
  </tractor>
- <tractor id="{bb5076df-3872-40b3-b8b1-0fdf3fde0241}" in="00:00:00.000" out="00:01:01.958">
-  <property name="kdenlive:uuid">{bb5076df-3872-40b3-b8b1-0fdf3fde0241}</property>
+ <tractor id="{327e205b-51d0-4fc7-934a-58b89f07a836}" in="00:00:00.000" out="00:01:01.958">
+  <property name="kdenlive:uuid">{327e205b-51d0-4fc7-934a-58b89f07a836}</property>
   <property name="kdenlive:clipname">Sequence 1</property>
   <property name="kdenlive:sequenceproperties.hasAudio">1</property>
   <property name="kdenlive:sequenceproperties.hasVideo">1</property>
   <property name="kdenlive:sequenceproperties.activeTrack">2</property>
   <property name="kdenlive:sequenceproperties.tracksCount">4</property>
-  <property name="kdenlive:sequenceproperties.documentuuid">{bb5076df-3872-40b3-b8b1-0fdf3fde0241}</property>
-  <property name="kdenlive:control_uuid">{bb5076df-3872-40b3-b8b1-0fdf3fde0241}</property>
+  <property name="kdenlive:sequenceproperties.documentuuid">{327e205b-51d0-4fc7-934a-58b89f07a836}</property>
+  <property name="kdenlive:control_uuid">{327e205b-51d0-4fc7-934a-58b89f07a836}</property>
   <property name="kdenlive:duration">00:01:02.000</property>
   <property name="kdenlive:maxduration">1488</property>
   <property name="kdenlive:producer_type">17</property>
@@ -1922,7 +1916,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{aa76e0e7-1303-49ac-9ab4-bbac7225f553}</property>
+  <property name="kdenlive:control_uuid">{090a6091-eaa7-429d-9dfd-cc13ba48fab5}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/f45344c7c1048f2d49e1e7720ae5b3b8.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/dawn.mp4</property>
   <property name="kdenlive:id">7</property>
@@ -2029,7 +2023,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{3deb7a12-db47-41c4-a3fc-82a51030448e}</property>
+  <property name="kdenlive:control_uuid">{175d5500-0341-42a3-8c6d-3c9333231164}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/36bafe95960c01ef0146d80303ed8d09.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/spain.mp4</property>
   <property name="kdenlive:id">5</property>
@@ -2095,7 +2089,112 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:zone_in">20</property>
   <property name="kdenlive:zone_out">260</property>
  </chain>
- <chain id="chain15" out="00:00:07.250">
+ <chain id="chain15" out="00:00:11.625">
+  <property name="length">280</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/person/.cache/kdenlive/proxy/2ce2841d84ae6e73347a7766f2acc959.mkv</property>
+  <property name="mlt_service">avformat</property>
+  <property name="meta.media.nb_streams">1</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">24</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.width">640</property>
+  <property name="meta.media.0.codec.height">360</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuvj420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">mjpeg</property>
+  <property name="meta.media.0.codec.long_name">MJPEG (Motion JPEG)</property>
+  <property name="meta.media.0.codec.bit_rate">0</property>
+  <property name="meta.attr.0.stream.language.markup">eng</property>
+  <property name="meta.attr.0.stream.ENCODER.markup">Lavc63.24.100 mjpeg</property>
+  <property name="meta.attr.0.stream.HANDLER_NAME.markup">Mainconcept Video Media Handler</property>
+  <property name="meta.attr.0.stream.DURATION.markup">00:00:11.667000000</property>
+  <property name="meta.attr.ENCODER.markup">Lavf63.16.100</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">-1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="meta.media.frame_rate_num">24</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">601</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">640</property>
+  <property name="meta.media.height">360</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">full</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="kdenlive:control_uuid">{e48c5826-b1aa-4daf-bc64-444f3d55d091}</property>
+  <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/2ce2841d84ae6e73347a7766f2acc959.mkv</property>
+  <property name="kdenlive:originalurl">/home/person/work/in/stars.mp4</property>
+  <property name="kdenlive:id">4</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">64122813</property>
+  <property name="kdenlive:file_hash">2ce2841d84ae6e73347a7766f2acc959</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:original.mlt_type">producer</property>
+  <property name="kdenlive:original.in">0</property>
+  <property name="kdenlive:original.out">279</property>
+  <property name="kdenlive:original.length">280</property>
+  <property name="kdenlive:original.eof">pause</property>
+  <property name="kdenlive:original.resource">/home/person/work/in/stars.mp4</property>
+  <property name="kdenlive:original.meta.media.nb_streams">1</property>
+  <property name="kdenlive:original.meta.media.0.stream.type">video</property>
+  <property name="kdenlive:original.meta.media.0.stream.frame_rate">24</property>
+  <property name="kdenlive:original.meta.media.0.stream.sample_aspect_ratio">1</property>
+  <property name="kdenlive:original.meta.media.0.codec.width">1920</property>
+  <property name="kdenlive:original.meta.media.0.codec.height">1080</property>
+  <property name="kdenlive:original.meta.media.0.codec.rotate">0</property>
+  <property name="kdenlive:original.meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="kdenlive:original.meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="kdenlive:original.meta.media.0.codec.colorspace">709</property>
+  <property name="kdenlive:original.meta.media.0.codec.name">h264</property>
+  <property name="kdenlive:original.meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="kdenlive:original.meta.media.0.codec.bit_rate">43966306</property>
+  <property name="kdenlive:original.meta.attr.0.stream.language.markup">eng</property>
+  <property name="kdenlive:original.meta.attr.0.stream.handler_name.markup">Mainconcept Video Media Handler</property>
+  <property name="kdenlive:original.meta.attr.0.stream.encoder.markup">Lavc61.19.101 libx264</property>
+  <property name="kdenlive:original.meta.attr.major_brand.markup">isom</property>
+  <property name="kdenlive:original.meta.attr.minor_version.markup">512</property>
+  <property name="kdenlive:original.meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+  <property name="kdenlive:original.meta.attr.encoder.markup">Lavf61.7.103</property>
+  <property name="kdenlive:original.seekable">1</property>
+  <property name="kdenlive:original.width">1920</property>
+  <property name="kdenlive:original.height">1080</property>
+  <property name="kdenlive:original.meta.media.sample_aspect_num">1</property>
+  <property name="kdenlive:original.meta.media.sample_aspect_den">1</property>
+  <property name="kdenlive:original.aspect_ratio">1</property>
+  <property name="kdenlive:original.format">3</property>
+  <property name="kdenlive:original.audio_index">-1</property>
+  <property name="kdenlive:original.video_index">0</property>
+  <property name="kdenlive:original.mute_on_pause">0</property>
+  <property name="kdenlive:original.mlt_service">avformat</property>
+  <property name="kdenlive:original.vstream">0</property>
+  <property name="kdenlive:original.meta.media.frame_rate_num">24</property>
+  <property name="kdenlive:original.meta.media.frame_rate_den">1</property>
+  <property name="kdenlive:original.meta.media.colorspace">709</property>
+  <property name="kdenlive:original.meta.media.color_trc">2</property>
+  <property name="kdenlive:original.meta.media.has_b_frames">2</property>
+  <property name="kdenlive:original.meta.media.width">1920</property>
+  <property name="kdenlive:original.meta.media.height">1080</property>
+  <property name="kdenlive:original.meta.media.aspect_ratio">1</property>
+  <property name="kdenlive:original.meta.media.color_range">mpeg</property>
+  <property name="kdenlive:original.meta.media.top_field_first">0</property>
+  <property name="kdenlive:original.meta.media.progressive">1</property>
+  <property name="kdenlive:original.backup">1</property>
+  <property name="kdenlive:monitorPosition">231</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">43969 kb/s</property>
+  <property name="kdenlive:zone_in">40</property>
+  <property name="kdenlive:zone_out">232</property>
+ </chain>
+ <chain id="chain16" out="00:00:07.250">
   <property name="length">175</property>
   <property name="eof">pause</property>
   <property name="resource">/home/person/.cache/kdenlive/proxy/4eeaead98729a6df73613fd60b71fa28.mkv</property>
@@ -2137,7 +2236,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{da448f97-ebf5-4a74-af88-9e9a9ff0e584}</property>
+  <property name="kdenlive:control_uuid">{8458a0cd-c077-4535-aa54-d31681aa7b98}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/4eeaead98729a6df73613fd60b71fa28.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/sea.mp4</property>
   <property name="kdenlive:id">6</property>
@@ -2203,111 +2302,6 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:zone_in">30</property>
   <property name="kdenlive:zone_out">114</property>
  </chain>
- <chain id="chain16" out="00:00:11.625">
-  <property name="length">280</property>
-  <property name="eof">pause</property>
-  <property name="resource">/home/person/.cache/kdenlive/proxy/2ce2841d84ae6e73347a7766f2acc959.mkv</property>
-  <property name="mlt_service">avformat</property>
-  <property name="meta.media.nb_streams">1</property>
-  <property name="meta.media.0.stream.type">video</property>
-  <property name="meta.media.0.stream.frame_rate">24</property>
-  <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
-  <property name="meta.media.0.codec.width">640</property>
-  <property name="meta.media.0.codec.height">360</property>
-  <property name="meta.media.0.codec.rotate">0</property>
-  <property name="meta.media.0.codec.pix_fmt">yuvj420p</property>
-  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
-  <property name="meta.media.0.codec.colorspace">709</property>
-  <property name="meta.media.0.codec.name">mjpeg</property>
-  <property name="meta.media.0.codec.long_name">MJPEG (Motion JPEG)</property>
-  <property name="meta.media.0.codec.bit_rate">0</property>
-  <property name="meta.attr.0.stream.language.markup">eng</property>
-  <property name="meta.attr.0.stream.ENCODER.markup">Lavc63.24.100 mjpeg</property>
-  <property name="meta.attr.0.stream.HANDLER_NAME.markup">Mainconcept Video Media Handler</property>
-  <property name="meta.attr.0.stream.DURATION.markup">00:00:11.667000000</property>
-  <property name="meta.attr.ENCODER.markup">Lavf63.16.100</property>
-  <property name="seekable">1</property>
-  <property name="meta.media.sample_aspect_num">1</property>
-  <property name="meta.media.sample_aspect_den">1</property>
-  <property name="format">3</property>
-  <property name="audio_index">-1</property>
-  <property name="video_index">0</property>
-  <property name="vstream">0</property>
-  <property name="meta.media.frame_rate_num">24</property>
-  <property name="meta.media.frame_rate_den">1</property>
-  <property name="meta.media.colorspace">601</property>
-  <property name="meta.media.color_trc">2</property>
-  <property name="meta.media.has_b_frames">0</property>
-  <property name="meta.media.width">640</property>
-  <property name="meta.media.height">360</property>
-  <property name="meta.media.aspect_ratio">1</property>
-  <property name="meta.media.color_range">full</property>
-  <property name="meta.media.top_field_first">0</property>
-  <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{58c17147-8eb5-4386-92cf-0673012585c7}</property>
-  <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/2ce2841d84ae6e73347a7766f2acc959.mkv</property>
-  <property name="kdenlive:originalurl">/home/person/work/in/stars.mp4</property>
-  <property name="kdenlive:id">4</property>
-  <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:file_size">64122813</property>
-  <property name="kdenlive:file_hash">2ce2841d84ae6e73347a7766f2acc959</property>
-  <property name="kdenlive:folderid">-1</property>
-  <property name="kdenlive:original.mlt_type">producer</property>
-  <property name="kdenlive:original.in">0</property>
-  <property name="kdenlive:original.out">279</property>
-  <property name="kdenlive:original.length">280</property>
-  <property name="kdenlive:original.eof">pause</property>
-  <property name="kdenlive:original.resource">/home/person/work/in/stars.mp4</property>
-  <property name="kdenlive:original.meta.media.nb_streams">1</property>
-  <property name="kdenlive:original.meta.media.0.stream.type">video</property>
-  <property name="kdenlive:original.meta.media.0.stream.frame_rate">24</property>
-  <property name="kdenlive:original.meta.media.0.stream.sample_aspect_ratio">1</property>
-  <property name="kdenlive:original.meta.media.0.codec.width">1920</property>
-  <property name="kdenlive:original.meta.media.0.codec.height">1080</property>
-  <property name="kdenlive:original.meta.media.0.codec.rotate">0</property>
-  <property name="kdenlive:original.meta.media.0.codec.pix_fmt">yuv420p</property>
-  <property name="kdenlive:original.meta.media.0.codec.sample_aspect_ratio">1</property>
-  <property name="kdenlive:original.meta.media.0.codec.colorspace">709</property>
-  <property name="kdenlive:original.meta.media.0.codec.name">h264</property>
-  <property name="kdenlive:original.meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
-  <property name="kdenlive:original.meta.media.0.codec.bit_rate">43966306</property>
-  <property name="kdenlive:original.meta.attr.0.stream.language.markup">eng</property>
-  <property name="kdenlive:original.meta.attr.0.stream.handler_name.markup">Mainconcept Video Media Handler</property>
-  <property name="kdenlive:original.meta.attr.0.stream.encoder.markup">Lavc61.19.101 libx264</property>
-  <property name="kdenlive:original.meta.attr.major_brand.markup">isom</property>
-  <property name="kdenlive:original.meta.attr.minor_version.markup">512</property>
-  <property name="kdenlive:original.meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
-  <property name="kdenlive:original.meta.attr.encoder.markup">Lavf61.7.103</property>
-  <property name="kdenlive:original.seekable">1</property>
-  <property name="kdenlive:original.width">1920</property>
-  <property name="kdenlive:original.height">1080</property>
-  <property name="kdenlive:original.meta.media.sample_aspect_num">1</property>
-  <property name="kdenlive:original.meta.media.sample_aspect_den">1</property>
-  <property name="kdenlive:original.aspect_ratio">1</property>
-  <property name="kdenlive:original.format">3</property>
-  <property name="kdenlive:original.audio_index">-1</property>
-  <property name="kdenlive:original.video_index">0</property>
-  <property name="kdenlive:original.mute_on_pause">0</property>
-  <property name="kdenlive:original.mlt_service">avformat</property>
-  <property name="kdenlive:original.vstream">0</property>
-  <property name="kdenlive:original.meta.media.frame_rate_num">24</property>
-  <property name="kdenlive:original.meta.media.frame_rate_den">1</property>
-  <property name="kdenlive:original.meta.media.colorspace">709</property>
-  <property name="kdenlive:original.meta.media.color_trc">2</property>
-  <property name="kdenlive:original.meta.media.has_b_frames">2</property>
-  <property name="kdenlive:original.meta.media.width">1920</property>
-  <property name="kdenlive:original.meta.media.height">1080</property>
-  <property name="kdenlive:original.meta.media.aspect_ratio">1</property>
-  <property name="kdenlive:original.meta.media.color_range">mpeg</property>
-  <property name="kdenlive:original.meta.media.top_field_first">0</property>
-  <property name="kdenlive:original.meta.media.progressive">1</property>
-  <property name="kdenlive:original.backup">1</property>
-  <property name="kdenlive:monitorPosition">231</property>
-  <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:meta.extractor.Bitrate:">43969 kb/s</property>
-  <property name="kdenlive:zone_in">40</property>
-  <property name="kdenlive:zone_out">232</property>
- </chain>
  <chain id="chain17" out="00:00:03.958">
   <property name="length">96</property>
   <property name="eof">pause</property>
@@ -2350,7 +2344,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{28231049-a9b1-4ee1-8600-c232c9f26eec}</property>
+  <property name="kdenlive:control_uuid">{bbfe8f49-ea0c-4b87-9182-7710aa58bd90}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/cf2f863e0f5363fbf9243a2db49bd0bd.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/italy.mp4</property>
   <property name="kdenlive:id">8</property>
@@ -2416,10 +2410,10 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:zone_in">6</property>
   <property name="kdenlive:zone_out">90</property>
  </chain>
- <chain id="chain18" out="00:00:09.458">
-  <property name="length">228</property>
+ <chain id="chain18" out="00:00:07.792">
+  <property name="length">188</property>
   <property name="eof">pause</property>
-  <property name="resource">/home/person/.cache/kdenlive/proxy/dda7e483dc1b38395dac8706cf343572.mkv</property>
+  <property name="resource">/home/person/.cache/kdenlive/proxy/cba7d4582b40c2440c825479691f829d.mkv</property>
   <property name="mlt_service">avformat</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">video</property>
@@ -2431,14 +2425,12 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.0.codec.pix_fmt">yuvj420p</property>
   <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
   <property name="meta.media.0.codec.colorspace">709</property>
-  <property name="meta.media.0.codec.color_trc">1</property>
   <property name="meta.media.0.codec.name">mjpeg</property>
   <property name="meta.media.0.codec.long_name">MJPEG (Motion JPEG)</property>
   <property name="meta.media.0.codec.bit_rate">0</property>
-  <property name="meta.attr.0.stream.language.markup">eng</property>
   <property name="meta.attr.0.stream.ENCODER.markup">Lavc63.24.100 mjpeg</property>
-  <property name="meta.attr.0.stream.HANDLER_NAME.markup">Mainconcept Video Media Handler</property>
-  <property name="meta.attr.0.stream.DURATION.markup">00:00:09.500000000</property>
+  <property name="meta.attr.0.stream.HANDLER_NAME.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.DURATION.markup">00:00:07.834000000</property>
   <property name="meta.attr.ENCODER.markup">Lavf63.16.100</property>
   <property name="seekable">1</property>
   <property name="meta.media.sample_aspect_num">1</property>
@@ -2450,7 +2442,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.frame_rate_num">24</property>
   <property name="meta.media.frame_rate_den">1</property>
   <property name="meta.media.colorspace">601</property>
-  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.color_trc">2</property>
   <property name="meta.media.has_b_frames">0</property>
   <property name="meta.media.width">640</property>
   <property name="meta.media.height">360</property>
@@ -2458,21 +2450,21 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{796b1021-c1cd-4660-ba3b-69ea4f525c42}</property>
-  <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/dda7e483dc1b38395dac8706cf343572.mkv</property>
-  <property name="kdenlive:originalurl">/home/person/work/in/aurora.mp4</property>
-  <property name="kdenlive:id">11</property>
+  <property name="kdenlive:control_uuid">{afd8478b-c08a-4038-9a87-b0bf42ef571b}</property>
+  <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/cba7d4582b40c2440c825479691f829d.mkv</property>
+  <property name="kdenlive:originalurl">/home/person/work/in/storm.mp4</property>
+  <property name="kdenlive:id">10</property>
   <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:file_size">24076097</property>
-  <property name="kdenlive:file_hash">dda7e483dc1b38395dac8706cf343572</property>
+  <property name="kdenlive:file_size">53173878</property>
+  <property name="kdenlive:file_hash">cba7d4582b40c2440c825479691f829d</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:record_start_frame">-1</property>
   <property name="kdenlive:original.mlt_type">producer</property>
   <property name="kdenlive:original.in">0</property>
-  <property name="kdenlive:original.out">227</property>
-  <property name="kdenlive:original.length">228</property>
+  <property name="kdenlive:original.out">187</property>
+  <property name="kdenlive:original.length">188</property>
   <property name="kdenlive:original.eof">pause</property>
-  <property name="kdenlive:original.resource">/home/person/work/in/aurora.mp4</property>
+  <property name="kdenlive:original.resource">/home/person/work/in/storm.mp4</property>
   <property name="kdenlive:original.meta.media.nb_streams">1</property>
   <property name="kdenlive:original.meta.media.0.stream.type">video</property>
   <property name="kdenlive:original.meta.media.0.stream.frame_rate">24</property>
@@ -2483,12 +2475,10 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:original.meta.media.0.codec.pix_fmt">yuv420p</property>
   <property name="kdenlive:original.meta.media.0.codec.sample_aspect_ratio">1</property>
   <property name="kdenlive:original.meta.media.0.codec.colorspace">709</property>
-  <property name="kdenlive:original.meta.media.0.codec.color_trc">1</property>
   <property name="kdenlive:original.meta.media.0.codec.name">h264</property>
   <property name="kdenlive:original.meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
-  <property name="kdenlive:original.meta.media.0.codec.bit_rate">20271456</property>
-  <property name="kdenlive:original.meta.attr.0.stream.language.markup">eng</property>
-  <property name="kdenlive:original.meta.attr.0.stream.handler_name.markup">Mainconcept Video Media Handler</property>
+  <property name="kdenlive:original.meta.media.0.codec.bit_rate">54297905</property>
+  <property name="kdenlive:original.meta.attr.0.stream.handler_name.markup">VideoHandler</property>
   <property name="kdenlive:original.meta.attr.0.stream.encoder.markup">Lavc61.19.101 libx264</property>
   <property name="kdenlive:original.meta.attr.major_brand.markup">isom</property>
   <property name="kdenlive:original.meta.attr.minor_version.markup">512</property>
@@ -2509,7 +2499,7 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:original.meta.media.frame_rate_num">24</property>
   <property name="kdenlive:original.meta.media.frame_rate_den">1</property>
   <property name="kdenlive:original.meta.media.colorspace">709</property>
-  <property name="kdenlive:original.meta.media.color_trc">1</property>
+  <property name="kdenlive:original.meta.media.color_trc">2</property>
   <property name="kdenlive:original.meta.media.has_b_frames">2</property>
   <property name="kdenlive:original.meta.media.width">1920</property>
   <property name="kdenlive:original.meta.media.height">1080</property>
@@ -2518,11 +2508,11 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:original.meta.media.top_field_first">0</property>
   <property name="kdenlive:original.meta.media.progressive">1</property>
   <property name="kdenlive:original.backup">1</property>
-  <property name="kdenlive:monitorPosition">203</property>
+  <property name="kdenlive:monitorPosition">145</property>
   <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:meta.extractor.Bitrate:">20274 kb/s</property>
-  <property name="kdenlive:zone_in">24</property>
-  <property name="kdenlive:zone_out">204</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">54305 kb/s</property>
+  <property name="kdenlive:zone_in">14</property>
+  <property name="kdenlive:zone_out">146</property>
  </chain>
  <chain id="chain19" out="00:00:15.292">
   <property name="length">368</property>
@@ -2566,7 +2556,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{18a0f905-56e1-40fb-af88-de01765a60b7}</property>
+  <property name="kdenlive:control_uuid">{8502579e-ac95-4ad3-beec-374fc89780d4}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/8fc78fc9565eea5ebd06edfac2a4bf59.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/cities.mp4</property>
   <property name="kdenlive:id">9</property>
@@ -2674,7 +2664,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{683bae3a-31f1-4f4c-892f-07543ed9e5ac}</property>
+  <property name="kdenlive:control_uuid">{55af6e64-882c-4e5d-b270-e1d4281a9192}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/0eba05a432b7f804560837f39593341b.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/nile.mp4</property>
   <property name="kdenlive:id">12</property>
@@ -2740,10 +2730,10 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:zone_in">4</property>
   <property name="kdenlive:zone_out">112</property>
  </chain>
- <chain id="chain21" out="00:00:07.792">
-  <property name="length">188</property>
+ <chain id="chain21" out="00:00:09.458">
+  <property name="length">228</property>
   <property name="eof">pause</property>
-  <property name="resource">/home/person/.cache/kdenlive/proxy/cba7d4582b40c2440c825479691f829d.mkv</property>
+  <property name="resource">/home/person/.cache/kdenlive/proxy/dda7e483dc1b38395dac8706cf343572.mkv</property>
   <property name="mlt_service">avformat</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">video</property>
@@ -2755,12 +2745,14 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.0.codec.pix_fmt">yuvj420p</property>
   <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
   <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
   <property name="meta.media.0.codec.name">mjpeg</property>
   <property name="meta.media.0.codec.long_name">MJPEG (Motion JPEG)</property>
   <property name="meta.media.0.codec.bit_rate">0</property>
+  <property name="meta.attr.0.stream.language.markup">eng</property>
   <property name="meta.attr.0.stream.ENCODER.markup">Lavc63.24.100 mjpeg</property>
-  <property name="meta.attr.0.stream.HANDLER_NAME.markup">VideoHandler</property>
-  <property name="meta.attr.0.stream.DURATION.markup">00:00:07.834000000</property>
+  <property name="meta.attr.0.stream.HANDLER_NAME.markup">Mainconcept Video Media Handler</property>
+  <property name="meta.attr.0.stream.DURATION.markup">00:00:09.500000000</property>
   <property name="meta.attr.ENCODER.markup">Lavf63.16.100</property>
   <property name="seekable">1</property>
   <property name="meta.media.sample_aspect_num">1</property>
@@ -2772,7 +2764,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.frame_rate_num">24</property>
   <property name="meta.media.frame_rate_den">1</property>
   <property name="meta.media.colorspace">601</property>
-  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.color_trc">1</property>
   <property name="meta.media.has_b_frames">0</property>
   <property name="meta.media.width">640</property>
   <property name="meta.media.height">360</property>
@@ -2780,21 +2772,21 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{3200daba-0796-4a36-83e9-19daf47c44b0}</property>
-  <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/cba7d4582b40c2440c825479691f829d.mkv</property>
-  <property name="kdenlive:originalurl">/home/person/work/in/storm.mp4</property>
-  <property name="kdenlive:id">10</property>
+  <property name="kdenlive:control_uuid">{c4501b35-6a7e-4995-8685-27ca25e38d7c}</property>
+  <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/dda7e483dc1b38395dac8706cf343572.mkv</property>
+  <property name="kdenlive:originalurl">/home/person/work/in/aurora.mp4</property>
+  <property name="kdenlive:id">11</property>
   <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:file_size">53173878</property>
-  <property name="kdenlive:file_hash">cba7d4582b40c2440c825479691f829d</property>
+  <property name="kdenlive:file_size">24076097</property>
+  <property name="kdenlive:file_hash">dda7e483dc1b38395dac8706cf343572</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:record_start_frame">-1</property>
   <property name="kdenlive:original.mlt_type">producer</property>
   <property name="kdenlive:original.in">0</property>
-  <property name="kdenlive:original.out">187</property>
-  <property name="kdenlive:original.length">188</property>
+  <property name="kdenlive:original.out">227</property>
+  <property name="kdenlive:original.length">228</property>
   <property name="kdenlive:original.eof">pause</property>
-  <property name="kdenlive:original.resource">/home/person/work/in/storm.mp4</property>
+  <property name="kdenlive:original.resource">/home/person/work/in/aurora.mp4</property>
   <property name="kdenlive:original.meta.media.nb_streams">1</property>
   <property name="kdenlive:original.meta.media.0.stream.type">video</property>
   <property name="kdenlive:original.meta.media.0.stream.frame_rate">24</property>
@@ -2805,10 +2797,12 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:original.meta.media.0.codec.pix_fmt">yuv420p</property>
   <property name="kdenlive:original.meta.media.0.codec.sample_aspect_ratio">1</property>
   <property name="kdenlive:original.meta.media.0.codec.colorspace">709</property>
+  <property name="kdenlive:original.meta.media.0.codec.color_trc">1</property>
   <property name="kdenlive:original.meta.media.0.codec.name">h264</property>
   <property name="kdenlive:original.meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
-  <property name="kdenlive:original.meta.media.0.codec.bit_rate">54297905</property>
-  <property name="kdenlive:original.meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="kdenlive:original.meta.media.0.codec.bit_rate">20271456</property>
+  <property name="kdenlive:original.meta.attr.0.stream.language.markup">eng</property>
+  <property name="kdenlive:original.meta.attr.0.stream.handler_name.markup">Mainconcept Video Media Handler</property>
   <property name="kdenlive:original.meta.attr.0.stream.encoder.markup">Lavc61.19.101 libx264</property>
   <property name="kdenlive:original.meta.attr.major_brand.markup">isom</property>
   <property name="kdenlive:original.meta.attr.minor_version.markup">512</property>
@@ -2829,7 +2823,7 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:original.meta.media.frame_rate_num">24</property>
   <property name="kdenlive:original.meta.media.frame_rate_den">1</property>
   <property name="kdenlive:original.meta.media.colorspace">709</property>
-  <property name="kdenlive:original.meta.media.color_trc">2</property>
+  <property name="kdenlive:original.meta.media.color_trc">1</property>
   <property name="kdenlive:original.meta.media.has_b_frames">2</property>
   <property name="kdenlive:original.meta.media.width">1920</property>
   <property name="kdenlive:original.meta.media.height">1080</property>
@@ -2838,11 +2832,11 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:original.meta.media.top_field_first">0</property>
   <property name="kdenlive:original.meta.media.progressive">1</property>
   <property name="kdenlive:original.backup">1</property>
-  <property name="kdenlive:monitorPosition">145</property>
+  <property name="kdenlive:monitorPosition">203</property>
   <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:meta.extractor.Bitrate:">54305 kb/s</property>
-  <property name="kdenlive:zone_in">14</property>
-  <property name="kdenlive:zone_out">146</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">20274 kb/s</property>
+  <property name="kdenlive:zone_in">24</property>
+  <property name="kdenlive:zone_out">204</property>
  </chain>
  <chain id="chain22" out="00:00:05.542">
   <property name="length">134</property>
@@ -2885,7 +2879,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{5de257f2-16b2-48e6-8442-e1480aad7af2}</property>
+  <property name="kdenlive:control_uuid">{24be3b0b-acb5-4411-acec-ad3dfb8d102f}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/297db90cf014335c10ead827d2e1d967.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/sunrise.mp4</property>
   <property name="kdenlive:id">13</property>
@@ -2991,7 +2985,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.color_range">full</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
-  <property name="kdenlive:control_uuid">{882b0947-5b86-4b61-b222-69a2cdb02db9}</property>
+  <property name="kdenlive:control_uuid">{b874bc1d-b1e3-41f7-bebb-ad2d7e68b5d4}</property>
   <property name="kdenlive:proxy">/home/person/.cache/kdenlive/proxy/5a1824cf0a045c5b6df21601119ccd5e.mkv</property>
   <property name="kdenlive:originalurl">/home/person/work/in/day.mp4</property>
   <property name="kdenlive:id">14</property>
@@ -3114,7 +3108,7 @@ li.checked::marker { content: "\2612"; }
   <property name="meta.media.progressive">1</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">15</property>
-  <property name="kdenlive:control_uuid">{9a2e0be8-441e-4901-8cd2-65693d52790b}</property>
+  <property name="kdenlive:control_uuid">{e1616e69-eb47-4bea-948f-7a728f3dfc88}</property>
   <property name="mute_on_pause">0</property>
   <property name="kdenlive:clip_type">0</property>
   <property name="kdenlive:coverartstream">1</property>
@@ -3134,8 +3128,8 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:zone_in">0</property>
   <property name="kdenlive:zone_out">1488</property>
  </chain>
- <chain id="chain25" out="00:01:00.292">
-  <property name="length">1448</property>
+ <chain id="chain25" out="00:00:52.333">
+  <property name="length">1257</property>
   <property name="eof">pause</property>
   <property name="resource">voice-soft.wav</property>
   <property name="mlt_service">avformat</property>
@@ -3154,10 +3148,10 @@ li.checked::marker { content: "\2612"; }
   <property name="astream">0</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">16</property>
-  <property name="kdenlive:control_uuid">{520d5b0e-c6cb-4dc9-998f-ec88f827f612}</property>
+  <property name="kdenlive:control_uuid">{8edd8f71-936e-46ee-87f0-23bb887afb71}</property>
   <property name="kdenlive:clip_type">1</property>
-  <property name="kdenlive:file_size">3862444</property>
-  <property name="kdenlive:file_hash">fc7f0409fd7a9e50b4879b4eec8321cd</property>
+  <property name="kdenlive:file_size">3352044</property>
+  <property name="kdenlive:file_hash">3c4dddd7f0326cbd9143ba0dc7bd82d6</property>
   <property name="kdenlive:record_start_frame">-1</property>
   <property name="kdenlive:kextractor">1</property>
   <property name="kdenlive:meta.extractor.Bitrate:">512 kb/s</property>
@@ -3175,20 +3169,18 @@ li.checked::marker { content: "\2612"; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#10.76:11.64"> It&lt;/a> &lt;a href="16#11.64:12.02"> flies&lt;/a> &lt;a href="16#12.02:12.8"> 400&lt;/a> &lt;a href="16#12.8:13.62"> kilometers&lt;/a> &lt;a href="16#13.62:14.06"> above&lt;/a> &lt;a href="16#14.06:14.5"> us&lt;/a> &lt;a href="16#14.5:15.02"> and&lt;/a> &lt;a href="16#15.02:15.56"> circles&lt;/a> &lt;a href="16#15.56:15.82"> the&lt;/a> &lt;a href="16#15.82:16.26"> planet&lt;/a> &lt;a href="16#16.26:16.64"> about&lt;/a> &lt;a href="16#16.64:17.18"> every&lt;/a> &lt;a href="16#17.18:17.64"> 90&lt;/a> &lt;a href="16#17.64:18.24"> minutes.&lt;/a> &lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#18.24:19.5417">No speech&lt;/a>&lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#19.6:20.48"> So&lt;/a> &lt;a href="16#20.48:20.66"> its&lt;/a> &lt;a href="16#20.66:20.9"> crew&lt;/a> &lt;a href="16#20.9:21.12"> can&lt;/a> &lt;a href="16#21.12:21.38"> see&lt;/a> &lt;a href="16#21.38:21.9"> 16&lt;/a> &lt;a href="16#21.9:22.8"> sunrises&lt;/a> &lt;a href="16#22.8:23.08"> in&lt;/a> &lt;a href="16#23.08:23.18"> a&lt;/a> &lt;a href="16#23.18:23.52"> day.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#23.52:28.0417">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#28.1:28.84"> The&lt;/a> &lt;a href="16#28.84:29.18"> yellow&lt;/a> &lt;a href="16#29.18:29.74"> webs.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#23.52:28.0833">No speech&lt;/a>&lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#28.12:28.84"> The&lt;/a> &lt;a href="16#28.84:29.18"> yellow&lt;/a> &lt;a href="16#29.18:29.74"> webs.&lt;/a> &lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#29.74:30.7917">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#30.82:31.56"> The&lt;/a> &lt;a href="16#31.56:31.86"> yellow&lt;/a> &lt;a href="16#31.86:32.3"> webs&lt;/a> &lt;a href="16#32.3:32.5"> are&lt;/a> &lt;a href="16#32.5:32.88"> cities.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#32.88:34.25">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#34.3:35.04"> The&lt;/a> &lt;a href="16#35.04:35.28"> blue&lt;/a> &lt;a href="16#35.28:35.84"> flashes&lt;/a> &lt;a href="16#35.84:36.14"> are&lt;/a> &lt;a href="16#36.14:37.12"> thunderstorms.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#37.12:38.375">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#38.42:39.16"> And&lt;/a> &lt;a href="16#39.16:39.3"> the&lt;/a> &lt;a href="16#39.3:39.66"> green&lt;/a> &lt;a href="16#39.66:40.14"> curtain&lt;/a> &lt;a href="16#40.14:40.46"> is&lt;/a> &lt;a href="16#40.46:40.64"> the&lt;/a> &lt;a href="16#40.64:41.26"> aurora,&lt;/a> &lt;a href="16#41.5:42.14"> particles&lt;/a> &lt;a href="16#42.14:42.5"> from&lt;/a> &lt;a href="16#42.5:43.14"> space&lt;/a> &lt;a href="16#43.14:43.64"> hitting&lt;/a> &lt;a href="16#43.64:43.9"> the&lt;/a> &lt;a href="16#43.9:44.24"> air&lt;/a> &lt;a href="16#44.24:44.6"> high&lt;/a> &lt;a href="16#44.6:44.98"> above&lt;/a> &lt;a href="16#44.98:45.22"> the&lt;/a> &lt;a href="16#45.22:45.72"> ground.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#30.84:31.56"> The&lt;/a> &lt;a href="16#31.56:31.86"> yellow&lt;/a> &lt;a href="16#31.86:32.3"> webs&lt;/a> &lt;a href="16#32.3:32.5"> are&lt;/a> &lt;a href="16#32.5:32.88"> cities.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#32.88:34.2917">No speech&lt;/a>&lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#34.32:35.04"> The&lt;/a> &lt;a href="16#35.04:35.28"> blue&lt;/a> &lt;a href="16#35.28:35.84"> flashes&lt;/a> &lt;a href="16#35.84:36.14"> are&lt;/a> &lt;a href="16#36.14:37.14"> thunderstorms.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#37.14:38.4167">No speech&lt;/a>&lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#38.44:39.16"> And&lt;/a> &lt;a href="16#39.16:39.3"> the&lt;/a> &lt;a href="16#39.3:39.66"> green&lt;/a> &lt;a href="16#39.66:40.14"> curtain&lt;/a> &lt;a href="16#40.14:40.46"> is&lt;/a> &lt;a href="16#40.46:40.64"> the&lt;/a> &lt;a href="16#40.64:41.26"> aurora,&lt;/a> &lt;a href="16#41.5:42.14"> particles&lt;/a> &lt;a href="16#42.14:42.5"> from&lt;/a> &lt;a href="16#42.5:43.14"> space&lt;/a> &lt;a href="16#43.14:43.64"> hitting&lt;/a> &lt;a href="16#43.64:43.9"> the&lt;/a> &lt;a href="16#43.9:44.24"> air&lt;/a> &lt;a href="16#44.24:44.6"> high&lt;/a> &lt;a href="16#44.6:44.96"> above&lt;/a> &lt;a href="16#44.96:45.22"> the&lt;/a> &lt;a href="16#45.22:45.72"> ground.&lt;/a> &lt;/p>
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#45.72:47.2917">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#47.32:48.06"> Then&lt;/a> &lt;a href="16#48.06:48.2"> the&lt;/a> &lt;a href="16#48.2:48.44"> sun&lt;/a> &lt;a href="16#48.44:48.86"> comes&lt;/a> &lt;a href="16#48.86:49.12"> up&lt;/a> &lt;a href="16#49.12:49.4"> for&lt;/a> &lt;a href="16#49.4:49.52"> the&lt;/a> &lt;a href="16#49.52:49.84"> first&lt;/a> &lt;a href="16#49.84:50.18"> time&lt;/a> &lt;a href="16#50.18:50.56"> today.&lt;/a> &lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#50.56:52.4583">No speech&lt;/a>&lt;/p>
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#52.5:53.22"> Everything&lt;/a> &lt;a href="16#53.22:53.44"> you&lt;/a> &lt;a href="16#53.44:53.84"> see&lt;/a> &lt;a href="16#53.84:54.16"> and&lt;/a> &lt;a href="16#54.16:54.54"> hear&lt;/a> &lt;a href="16#54.54:55.04"> was&lt;/a> &lt;a href="16#55.04:55.3"> put&lt;/a> &lt;a href="16#55.3:55.8"> together&lt;/a> &lt;a href="16#55.8:56.1"> with&lt;/a> &lt;a href="16#56.1:56.7"> programs&lt;/a> &lt;a href="16#56.7:57.1"> that&lt;/a> &lt;a href="16#57.1:57.24"> are&lt;/a> &lt;a href="16#57.24:57.56"> free&lt;/a> &lt;a href="16#57.56:57.9"> for&lt;/a> &lt;a href="16#57.9:58.46"> everyone.&lt;/a> &lt;/p>
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;a href="16#47.34:48.06"> Then&lt;/a> &lt;a href="16#48.06:48.2"> the&lt;/a> &lt;a href="16#48.2:48.44"> sun&lt;/a> &lt;a href="16#48.44:48.86"> comes&lt;/a> &lt;a href="16#48.86:49.12"> up&lt;/a> &lt;a href="16#49.12:49.4"> for&lt;/a> &lt;a href="16#49.4:49.52"> the&lt;/a> &lt;a href="16#49.52:49.84"> first&lt;/a> &lt;a href="16#49.84:50.18"> time&lt;/a> &lt;a href="16#50.18:50.56"> today.&lt;/a> &lt;/p>
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">&lt;br />&lt;/p>&lt;/body>&lt;/html></property>
-  <property name="kdenlive:monitorPosition">1260</property>
+  <property name="kdenlive:monitorPosition">1136</property>
  </chain>
  <playlist id="main_bin">
   <property name="kdenlive:folder.-1.2">Sequences</property>
@@ -3196,7 +3188,7 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:docproperties.audioChannels">2</property>
   <property name="kdenlive:docproperties.binsort">0</property>
   <property name="kdenlive:docproperties.browserurl">/home/person</property>
-  <property name="kdenlive:docproperties.documentid">1798672255439</property>
+  <property name="kdenlive:docproperties.documentid">1798687641220</property>
   <property name="kdenlive:docproperties.enableTimelineZone">0</property>
   <property name="kdenlive:docproperties.enableexternalproxy">0</property>
   <property name="kdenlive:docproperties.enableproxy">1</property>
@@ -3264,22 +3256,22 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:docproperties.proxyparams"/>
   <property name="kdenlive:docproperties.proxyresize">640</property>
   <property name="kdenlive:docproperties.seekOffset">30000</property>
-  <property name="kdenlive:docproperties.sessionid">{4f122e42-f801-46e6-bc75-e1a34fc54604}</property>
+  <property name="kdenlive:docproperties.sessionid">{24de885d-415d-4fc3-96ba-9ce495181c36}</property>
   <property name="kdenlive:docproperties.storagetype">1</property>
   <property name="kdenlive:docproperties.tag1">#ff0000:Red</property>
   <property name="kdenlive:docproperties.tag2">#00ff00:Green</property>
   <property name="kdenlive:docproperties.tag3">#0000ff:Blue</property>
   <property name="kdenlive:docproperties.tag4">#ffff00:Yellow</property>
   <property name="kdenlive:docproperties.tag5">#00ffff:Cyan</property>
-  <property name="kdenlive:docproperties.uuid">{bb5076df-3872-40b3-b8b1-0fdf3fde0241}</property>
+  <property name="kdenlive:docproperties.uuid">{327e205b-51d0-4fc7-934a-58b89f07a836}</property>
   <property name="kdenlive:docproperties.version">1.1</property>
   <property name="kdenlive:expandedFolders"/>
   <property name="kdenlive:binZoom">4</property>
   <property name="kdenlive:extraBins">project_bin:-1:0</property>
   <property name="kdenlive:documentnotes"/>
   <property name="kdenlive:documentnotesversion">2</property>
-  <property name="kdenlive:docproperties.opensequences">{bb5076df-3872-40b3-b8b1-0fdf3fde0241}</property>
-  <property name="kdenlive:docproperties.activetimeline">{bb5076df-3872-40b3-b8b1-0fdf3fde0241}</property>
+  <property name="kdenlive:docproperties.opensequences">{327e205b-51d0-4fc7-934a-58b89f07a836}</property>
+  <property name="kdenlive:docproperties.activetimeline">{327e205b-51d0-4fc7-934a-58b89f07a836}</property>
   <property name="kdenlive:docproperties.layout">{
     "allDockWidgets": [
         {
@@ -3822,7 +3814,7 @@ li.checked::marker { content: "\2612"; }
             "isVisible": true,
             "multiSplitterLayout": {
                 "frames": {
-                    "36499": {
+                    "35757": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
                             "projectmonitor",
@@ -3835,13 +3827,13 @@ li.checked::marker { content: "\2612"; }
                             "x": 1046,
                             "y": 0
                         },
-                        "id": "36499",
+                        "id": "35757",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
                         "objectName": "projectmonitor",
                         "options": 0
                     },
-                    "36602": {
+                    "35860": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
                             "project_bin",
@@ -3856,13 +3848,13 @@ li.checked::marker { content: "\2612"; }
                             "x": 0,
                             "y": 0
                         },
-                        "id": "36602",
+                        "id": "35860",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
                         "objectName": "project_bin",
                         "options": 0
                     },
-                    "36787": {
+                    "36045": {
                         "currentTabIndex": 1,
                         "dockWidgets": [
                             "mixer",
@@ -3876,13 +3868,13 @@ li.checked::marker { content: "\2612"; }
                             "x": 1272,
                             "y": 364
                         },
-                        "id": "36787",
+                        "id": "36045",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
                         "objectName": "effect_stack",
                         "options": 0
                     },
-                    "36929": {
+                    "36187": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
                             "clipmonitor",
@@ -3894,13 +3886,13 @@ li.checked::marker { content: "\2612"; }
                             "x": 495,
                             "y": 0
                         },
-                        "id": "36929",
+                        "id": "36187",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
                         "objectName": "clipmonitor",
                         "options": 0
                     },
-                    "36997": {
+                    "36255": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
                             "timeline"
@@ -3911,7 +3903,7 @@ li.checked::marker { content: "\2612"; }
                             "x": 0,
                             "y": 364
                         },
-                        "id": "36997",
+                        "id": "36255",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
                         "objectName": "timeline",
@@ -3967,7 +3959,7 @@ li.checked::marker { content: "\2612"; }
                                             }
                                         },
                                         {
-                                            "guestId": "36602",
+                                            "guestId": "35860",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
@@ -3989,7 +3981,7 @@ li.checked::marker { content: "\2612"; }
                                             }
                                         },
                                         {
-                                            "guestId": "36929",
+                                            "guestId": "36187",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
@@ -4011,7 +4003,7 @@ li.checked::marker { content: "\2612"; }
                                             }
                                         },
                                         {
-                                            "guestId": "36499",
+                                            "guestId": "35757",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
@@ -4183,7 +4175,7 @@ li.checked::marker { content: "\2612"; }
                                 {
                                     "children": [
                                         {
-                                            "guestId": "36997",
+                                            "guestId": "36255",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
@@ -4205,7 +4197,7 @@ li.checked::marker { content: "\2612"; }
                                             }
                                         },
                                         {
-                                            "guestId": "36787",
+                                            "guestId": "36045",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
@@ -4344,24 +4336,24 @@ li.checked::marker { content: "\2612"; }
   <property name="kdenlive:docproperties.rendertwopass">0</property>
   <property name="kdenlive:docproperties.renderurl">film-ten-bit.mp4</property>
   <property name="xml_retain">1</property>
-  <entry in="00:00:00.000" out="00:00:00.000" producer="{bb5076df-3872-40b3-b8b1-0fdf3fde0241}"/>
+  <entry in="00:00:00.000" out="00:00:00.000" producer="{327e205b-51d0-4fc7-934a-58b89f07a836}"/>
   <entry in="00:00:00.000" out="00:00:08.292" producer="chain13"/>
   <entry in="00:00:00.000" out="00:00:12.292" producer="chain14"/>
-  <entry in="00:00:00.000" out="00:00:07.250" producer="chain15"/>
-  <entry in="00:00:00.000" out="00:00:11.625" producer="chain16"/>
+  <entry in="00:00:00.000" out="00:00:11.625" producer="chain15"/>
+  <entry in="00:00:00.000" out="00:00:07.250" producer="chain16"/>
   <entry in="00:00:00.000" out="00:00:03.958" producer="chain17"/>
-  <entry in="00:00:00.000" out="00:00:09.458" producer="chain18"/>
+  <entry in="00:00:00.000" out="00:00:07.792" producer="chain18"/>
   <entry in="00:00:00.000" out="00:00:15.292" producer="chain19"/>
   <entry in="00:00:00.000" out="00:00:04.875" producer="chain20"/>
-  <entry in="00:00:00.000" out="00:00:07.792" producer="chain21"/>
+  <entry in="00:00:00.000" out="00:00:09.458" producer="chain21"/>
   <entry in="00:00:00.000" out="00:00:05.542" producer="chain22"/>
   <entry in="00:00:00.000" out="00:00:12.667" producer="chain23"/>
   <entry in="00:00:00.000" out="00:04:59.458" producer="chain24"/>
-  <entry in="00:00:00.000" out="00:01:00.292" producer="chain25"/>
+  <entry in="00:00:00.000" out="00:00:52.333" producer="chain25"/>
   <entry in="00:00:00.000" out="00:00:04.958" producer="producer1"/>
  </playlist>
  <tractor id="tractor4" in="00:00:00.000" out="00:01:01.958">
   <property name="kdenlive:projectTractor">1</property>
-  <track in="00:00:00.000" out="00:01:01.958" producer="{bb5076df-3872-40b3-b8b1-0fdf3fde0241}"/>
+  <track in="00:00:00.000" out="00:01:01.958" producer="{327e205b-51d0-4fc7-934a-58b89f07a836}"/>
  </tractor>
 </mlt>

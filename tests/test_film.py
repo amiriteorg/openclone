@@ -48,13 +48,14 @@ class Film(unittest.TestCase):
 
     def test_what_kdenlive_heard_at_the_end_is_what_the_article_says(self):
         heard = " ".join(word for *_, words in check.captions(ROOT / "tried/premiere/captions-by-kdenlive.vtt") for word in words)
-        said, made_up = heard[:heard.index("everyone. ") + 9], heard[heard.index("everyone. ") + 10:]
+        said, made_up = heard[:heard.index("today. ") + 6], heard[heard.index("today. ") + 7:]
         said = [right for word in said.split() for right in check.ALSO_RIGHT.get(word.strip(".,"), [word])]
         plain = [[word.strip(".,:").lower() for word in words] for words in (said, check.WORDS)]
         self.assertEqual(*plain)  # "it had every word right"
         self.assertEqual(made_up, MEASURED["captions"]["made_up"])
         self.assertEqual(len(made_up.split()), MEASURED["captions"]["second"]["made_up"])
-        self.assertIn(f'it wrote: "{made_up}"', ARTICLE)
+        self.assertIn(f'For the film above, it wrote: "{made_up}"', ARTICLE)
+        self.assertIn(f'For the version before, it was: "{MEASURED["captions"]["made_up_before"][0]}"', ARTICLE)
 
     def test_the_words_that_a_cut_lets_through_are_counted(self):
         said = [{"word": word, "from": at, "to": at + 1, "sentence": 0, "slip": word == "webs"} for at, word in enumerate(("The", "webs", "are", "cities"))]
@@ -96,7 +97,7 @@ class Article(unittest.TestCase):
         for words in (f"Kdenlive, preset ProRes HQ: {bits['kdenlive_steps']['ProRes HQ']} of 128 steps left",
                       f"the same preset: all {bits['shotcut_steps']['ProRes HQ']}", f"only {bits['shotcut_as_it_is_set_at_first']['ProRes HQ']} steps left",
                       f"hum and hiss {MEASURED['clean']['second']['hum_and_hiss_quieter_db']:.0f} decibels quieter",
-                      f"by {MEASURED['lower']['second']['quieter_db']:.0f} under the voice"):
+                      f"by {MEASURED['lower']['second']['quieter_db']} under the voice"):
             self.assertIn(words, ARTICLE)
         kept = {name: bits["kdenlive_steps"][name] for name in ("ProRes 444", "x264-high10", "ProRes HQ", "DNxHR-HQ")}
         self.assertEqual(kept, {"ProRes 444": 128, "x264-high10": 126, "ProRes HQ": 32, "DNxHR-HQ": 32})
@@ -104,9 +105,10 @@ class Article(unittest.TestCase):
         self.assertEqual((black["film_in_x264_high10"]["corrected_clip"], black["film_in_8_bits"]["corrected_clip"] > .3), (0, True))
         self.assertEqual({MEASURED[film]["second"]["pictures_off"] for film in ("cut", "shotcut_film")}, {0})
         self.assertLess(max(MEASURED["colour"]["second"]["mistake_left"], MEASURED["shotcut_film"]["second"]["mistake_left"]), .2)  # four fifths are gone
-        cut_off = MEASURED["words"]["before_mending"]["cut_off_seconds"].values()
-        self.assertEqual(len(cut_off), 7)
-        self.assertIn(f"of eight pieces, seven lost up to {max(cut_off):.1f} seconds", ARTICLE)
+        *most, worst = sorted(MEASURED["words"]["before_mending"]["cut_off_seconds"].values())
+        self.assertEqual(len(most) + 1, len(plan.SAID))  # "all seven pieces"
+        self.assertIn("But all seven pieces lost the end of their last word", ARTICLE)
+        self.assertIn(f"most of them {min(most):.1f} to {max(most):.1f} seconds. One lost {worst:.1f}", ARTICLE)
         self.assertIn(f"some captions came up to {MEASURED['captions']['second']['most_seconds_off']:.1f} seconds early or late", ARTICLE)
 
     def test_the_voice_is_as_the_article_says(self):
