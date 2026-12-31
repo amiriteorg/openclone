@@ -114,7 +114,7 @@ class Find(unittest.TestCase):
     def test_an_unlisted_tool_gets_places_to_look_and_not_a_verdict(self):
         code, said, _ = ask("find", "Blobfish Pro 9000")
         self.assertEqual(code, 1)
-        for part in ("That doesn't mean that nothing open exists", "gh search repos 'Blobfish Pro 9000 alternative' --updated '>20", "codeberg.org", "alternativeto.net", "issues"):
+        for part in ("That doesn't mean that nothing open exists", f"gh search repos {openclone.in_shell('Blobfish Pro 9000 alternative')} --updated {openclone.in_shell('>2')[:2]}20", "codeberg.org", "alternativeto.net", "issues"):
             self.assertIn(part, said)
 
     def test_a_spelling_mistake(self):
