@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Written by scripts/blog.py. Edit site/article.html or blog/solidworks.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A steam engine that fits in a hand, designed without SolidWorks | openclone</title>
+<meta name="description" content="An AI designed a small steam engine in FreeCAD: seven parts that move, a strength check, a drawing for the workshop, and the instructions for a milling machine. Here is what worked, what went wrong, and the open programs for each step.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/blog/solidworks/">
+<meta property="og:title" content="A steam engine that fits in a hand, designed without SolidWorks">
+<meta property="og:description" content="An AI designed a small steam engine in FreeCAD: seven parts that move, a strength check, a drawing for the workshop, and the instructions for a milling machine. Here is what worked, what went wrong, and the open programs for each step.">
+<meta property="og:image" content="https://openclone.sh/blog/solidworks/card.png">
+<meta property="og:image:alt" content="A small steam engine on a wooden board, turning. A red flywheel and a steel crank turn, a brass cylinder swings on a green frame, and its piston goes in and out.">
+<meta property="og:url" content="https://openclone.sh/blog/solidworks/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/blog.js" type="module"></script>
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/">AI agents</a><a href="/gaps/">What's missing</a><a href="/clone/">Build</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+</header>
+<main>
+<article>
+<header>
+<h1>A steam engine that fits in a hand, designed without SolidWorks</h1>
+<p>An AI designed a small steam engine in FreeCAD: seven parts that move, a strength check, a drawing for the workshop, and the instructions for a milling machine. Here is what worked, what went wrong, and the open programs for each step.</p>
+<p class="day"><time datetime="2026-12-31">31 December 2026</time></p>
+</header>
+<div class="shots lead"><figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="/blog/solidworks/engine-still.webp"><img src="/blog/solidworks/engine.webp" alt="A small steam engine on a wooden board, turning. A red flywheel and a steel crank turn, a brass cylinder swings on a green frame, and its piston goes in and out." width="1000" height="750" fetchpriority="high"></picture></figure></div>
+<p>Begin with <strong>FreeCAD</strong>. It drew the seven parts of this engine, turned it, tested it, and wrote the drawing and the file for the milling machine. Add <strong>Blender</strong> when you want a picture like the one on top. Stay with SolidWorks or Fusion if other people send you their files every day, because those aren&#x27;t among <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Import_Export.md">the files that FreeCAD opens</a>.</p>
+<p>An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything twice, and measured the last result with other software. Nobody has built the engine yet, so we don&#x27;t know how well it runs. We have no ties to the makers of either program.</p>
+<h2>How it works</h2>
+<p>It&#x27;s about the simplest steam engine there is. The cylinder hangs on a pin and swings. When it leans to one side, a small hole in it meets the hole in the frame that brings the steam. When it leans to the other side, it meets the hole that lets the steam out. So it needs no valves.</p>
+<div class="shots">
+<figure><a href="/blog/solidworks/numbers.webp"><img src="/blog/solidworks/numbers.webp" alt="FreeCAD&#x27;s window with the engine. On the left is a list of its parts, and below that its six numbers" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>FreeCAD 26.3. The six numbers at the lower left steer the engine: change one, and the parts follow.</figcaption></figure>
+</div>
+<p>We drew it with a crank of 8 millimetres, and then typed 10. The pin, the disc, the piston and both steam holes moved to their new places. Nothing was drawn again.</p>
+<h2>Two mistakes, put in on purpose</h2>
+<p>We made the flywheel too large and the piston too long. FreeCAD turned the engine all the same, with the wheel going through the wood, and said nothing.</p>
+<div class="shots compare">
+<figure><a href="/blog/solidworks/clash-before.webp"><img src="/blog/solidworks/clash-before.webp" alt="The engine cut open. The top of the piston is inside the end of the cylinder, and the bottom of the wheel is inside the board. Both places are red" width="1400" height="823" loading="lazy" decoding="async"></a><figcaption>With our two mistakes, cut open by a program of ours. In the red places there are two parts at once.</figcaption></figure>
+<figure><a href="/blog/solidworks/clash-after.webp"><img src="/blog/solidworks/clash-after.webp" alt="The same cut, with space above the piston and below the wheel" width="1400" height="823" loading="lazy" decoding="async"></a><figcaption>With the right numbers.</figcaption></figure>
+</div>
+<p>You have to ask. Pick two parts, press Intersection in the Part tools, and you get the piece that they share. FreeCAD gave the wheel 317.25 cubic millimetres of wood, and our plan said 317.3. The piston is harder to catch: it only hits when it&#x27;s near the top. An eighth of a turn later, the same question finds nothing. So turn the machine, and ask again.</p>
+<h2>Ten kilos against the frame</h2>
+<div class="shots">
+<figure><a href="/blog/solidworks/bent.webp"><img src="/blog/solidworks/bent.webp" alt="The frame, bent far to the front, in colours from blue at the bottom to red at the top" width="1330" height="770" loading="lazy" decoding="async"></a><figcaption>The bend is shown 80 times as large as it is.</figcaption></figure>
+</div>
+<p>The frame is a plate of aluminium, 8 millimetres thick, held at the bottom. We pushed against the hole of the upper pin with the weight of ten kilos. It moves 0.11 millimetres, about as much as a sheet of paper is thick. A formula from school gives nearly the same, and that is a good habit: do a rough sum first, then ask the program.</p>
+<h2>For the workshop</h2>
+<div class="shots">
+<figure><a href="/blog/solidworks/sheet.webp"><img src="/blog/solidworks/sheet.webp" alt="A sheet of paper with the frame from the front and from the side, and eleven measures" width="1400" height="989" loading="lazy" decoding="async"></a><figcaption>The drawing. Printed on A4, the frame has its real size.</figcaption></figure>
+<figure><a href="/blog/solidworks/milling.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/blog/solidworks/milling-still.webp"><img src="/blog/solidworks/milling.webp" alt="A grey plate. A milling cutter drills four holes, and then goes around the outline until the frame is cut out" width="948" height="670" loading="lazy" decoding="async"></picture></a><figcaption>FreeCAD shows the cutting before you send it to a machine.</figcaption></figure>
+</div>
+<p>This is the same frame twice: a person reads the drawing, and a milling machine reads the file. Don&#x27;t send such a file without somebody who knows the machine. In ours, the frame comes loose at the very end, and <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/CAM_DressupTag.md">FreeCAD&#x27;s manual warns</a> that a loose part can fly off. It has a tool that leaves small bridges to hold it. We didn&#x27;t use it.</p>
+<h2>What went wrong</h2>
+<ul>
+<li><strong>The piston lost its head.</strong> We drew the rod exactly as thick as the ring at its foot is wide. The preview showed the head on top. We pressed OK, and it was gone, without a message. A thinner rod kept it. So look at the part after every OK.</li>
+<li><strong>The wrong tool.</strong> Each new step for the milling machine takes the tool of the step before. Our cut around the frame would have been done with the 2.5 millimetre drill. Look at the tool every time.</li>
+<li><strong>Measured from the edge.</strong> The first drawing said 71.5 instead of 74, because the number ended at the edge of the hole. Switch on Arc Center Marks for the drawing, and you can measure from the middle.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/solidworks/head-preview.webp"><img src="/blog/solidworks/head-preview.webp" alt="The piston in FreeCAD&#x27;s preview, with a green head on top of its rod" width="560" height="620" loading="lazy" decoding="async"></a><figcaption>The preview.</figcaption></figure>
+<figure><a href="/blog/solidworks/head-ok.webp"><img src="/blog/solidworks/head-ok.webp" alt="Only the ring and the rod. The head is gone" width="560" height="620" loading="lazy" decoding="async"></a><figcaption>After OK.</figcaption></figure>
+</div>
+<h2>A first job for tonight</h2>
+<p>Get <a href="https://www.freecad.org/download/">FreeCAD</a>, and open <a href="/blog/solidworks/engine.FCStd">our engine</a>.</p>
+<ul>
+<li><strong>Give it a longer crank.</strong> Click on VarSet in the list on the left. The six numbers show below it. Double-click on the one next to crank, and type 10.</li>
+<li><strong>Let it run.</strong> Double-click on Assembly. Click on the small arrow in front of Simulations, and double-click on Simulation. Press Generate, and then the green arrow that points to the right.</li>
+<li><strong>Break it.</strong> Press OK, and make the wheel 72. Now it goes through the wood, and nobody tells you.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/solidworks/first.webp"><img src="/blog/solidworks/first.webp" alt="FreeCAD with the engine in the middle of a turn. On the right are the buttons that make it run" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Ours, after the first two. The red line says that the parts hold each other more than they need to. That does no harm here.</figcaption></figure>
+</div>
+<p>Take <a href="/blog/solidworks/frame.pdf">the drawing</a> too. Every click is <a href="https://github.com/amiriteorg/openclone/tree/main/tried/solidworks">on GitHub</a>, with the plan and the measurements.</p>
+<h2>The usual work in SolidWorks, step by step</h2>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+</defs></svg>
+<h2 class="spoken">The steps</h2>
+<ol class="way">
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Draw a part with exact sizes</h3><p><a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Workbench.md">FreeCAD</a><br><span>Partly:</span> <a href="https://solvespace.com/features.pl">SolveSpace</a>, <a href="https://github.com/dune3d/dune3d#readme">Dune 3D</a> and <a href="https://github.com/xiangechen/chili3d#readme">Chili3D</a></p><small>You draw a flat outline, type its sizes, and give it a depth. The other three are smaller programs. Chili3D runs in your browser.</small><small class="tried"><b>Tried:</b> Seven parts. Every hole and pin has the size and the place we had planned, to a hundredth of a millimetre.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Put the parts together, and let them move</h3><p><a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Assembly_Workbench.md">FreeCAD</a><br><span>Partly:</span> <a href="https://solvespace.com/features.pl">SolveSpace</a></p><small>You say where a part turns, where it slides and what is fixed. Then you turn one part, and the others follow.</small><small class="tried"><b>Tried:</b> In 24 places of one turn, no part was more than 0.002 millimetres from where it belongs.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Find parts that hit each other</h3><p><span>Partly:</span> <a href="https://solvespace.com/features.pl">SolveSpace</a> and <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Part_Common.md">FreeCAD</a></p><small>SolveSpace has a check for the whole machine. In FreeCAD we found none: you pick two parts, and ask for the piece that they share.</small><small class="tried"><b>Tried:</b> FreeCAD measured both of our planted mistakes right. But we had to know which parts to ask about.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Change one size, and let the rest follow</h3><p><a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Std_VarSet.md">FreeCAD</a> and <a href="https://openscad.org/about.html">OpenSCAD</a></p><small>In FreeCAD you give a number a name, and use it in other sizes. In OpenSCAD you write the whole part as text, like a small program.</small><small class="tried"><b>Tried:</b> One number made the crank longer. The piston, the disc and both steam holes followed.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Check that it&#x27;s strong enough</h3><p><a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/FEM_Workbench.md">FreeCAD</a></p><small>You choose the material, say where the part is held, and push. FreeCAD hands the sums to CalculiX, another open program.</small><small class="tried"><b>Tried:</b> With ten kilos against it, our frame bends 0.112 millimetres. A formula from school says 0.113.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make the drawing for the workshop</h3><p><a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/TechDraw_Workbench.md">FreeCAD</a></p><small class="tried"><b>Tried:</b> One sheet with eleven measures, all of them right. On the paper the frame is 39.99 millimetres wide, and it should be 40.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Write the instructions for a milling machine</h3><p><a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/CAM_Workbench.md">FreeCAD</a><br><span>Partly:</span> <a href="https://solvespace.com/features.pl">SolveSpace</a></p><small>This is for flat work: holes, pockets and outlines. Its makers say that most of these tools can&#x27;t follow a shape that curves every way.</small><small class="tried"><b>Tried:</b> Four holes and one outline. A program of ours followed the file, and every cut was in its place. No real machine has tried it.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make a picture for the customer</h3><p><a href="https://docs.blender.org/manual/en/latest/render/cycles/index.html">Blender</a></p><small>FreeCAD saves the parts, and Blender gives them paint, metal and light.</small><small class="tried"><b>Tried:</b> The engine on top of this page, one full turn in 72 pictures.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Fold a part from sheet metal</h3><p><span>Partly:</span> <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/SheetMetal_Workbench.md">FreeCAD</a></p><small>It needs an add-on that others make. That one folds a plate, and unfolds it again into the flat piece you have to cut.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Open a file from SolidWorks or Fusion</h3><p><span>Partly:</span> <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Import_Export.md">FreeCAD</a></p><small>Ask for a STEP file, which FreeCAD opens. The files that SolidWorks and Fusion save for themselves aren&#x27;t on its list. A few people make add-ons for them. We haven&#x27;t checked those yet.</small></li>
+</ol>
+<p class="key">Each name leads to the page where its makers say so. An AI read those pages on 31 December 2026 and wrote this. It also did the steps marked "Tried" itself. There, what came out counts, and not what the page says.</p>
+<p>If you&#x27;d rather write a part than draw it, try <strong>OpenSCAD</strong>. For small parts, <strong>SolveSpace</strong> may be all you need, and it&#x27;s the one with a check for parts that hit each other.</p>
+<h2>What you would miss</h2>
+<ul>
+<li><strong>Your old files.</strong> Save them as STEP while you still have SolidWorks or Fusion. The shapes come along, but not the numbers and sketches behind them.</li>
+<li><strong>A check while it moves.</strong> SolidWorks can <a href="https://help.solidworks.com/2019/english/SolidWorks/motionstudies/t_detecting_interference_motion.htm">look for parts that hit each other</a> during a whole turn. In FreeCAD you ask for each pair and each position.</li>
+<li><strong>Round edges without worry.</strong> They worked on our board. But FreeCAD&#x27;s manual says that rounding an edge <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Fillet.md#known-issues">can crash the program</a>, and advises to do it last.</li>
+</ul>
+<p><strong>SolidCraft</strong> aims at all of this in one program, and you can already download it. <a href="https://github.com/tangency-labs/solidcraft#features">Its page</a> lists sheet metal and a check for parts that hit each other. But its code has only been public since October, and we haven&#x27;t tried it, so it isn&#x27;t in the steps.</p>
+<h2>The programs</h2>
+<ul>
+<li><a href="https://github.com/FreeCAD/FreeCAD">FreeCAD</a>. Runs on Mac, Windows and Linux. LGPL-2.1.</li>
+<li><a href="https://github.com/solvespace/solvespace">SolveSpace</a>. Runs on Mac, Windows and Linux. GPL-3.0.</li>
+<li><a href="https://github.com/dune3d/dune3d">Dune 3D</a>. Runs on Mac, Windows and Linux. GPL-3.0.</li>
+<li><a href="https://github.com/xiangechen/chili3d">Chili3D</a>. Runs in the browser. AGPL-3.0.</li>
+<li><a href="https://github.com/openscad/openscad">OpenSCAD</a>. Runs on Mac, Windows and Linux. GPL-2.0.</li>
+<li><a href="https://github.com/blender/blender">Blender</a>. Runs on Mac, Windows and Linux. GPL.</li>
+</ul>
+
+</article>
+</main>
+<footer>
+<p><a href="/blog/">All articles</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

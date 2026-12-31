@@ -11,6 +11,8 @@ import webpage
 MOST = 10  # tools in each list
 TIRED = 20  # projects short of people
 WIDE, HIGH, GAP = 400, 12, 2  # of a field's bar
+SYSTEMS = {"linux": "Linux", "windows": "Windows", "mac": "Mac", "web": "In a browser", "android": "Android", "ios": "iPhone and iPad"}
+MAKING = {"design", "audio", "video", "cad"}  # fields whose work people like to do on a tablet
 
 
 def weight(tools):
@@ -38,6 +40,28 @@ def fields(categories, rows):
                    + "".join(f'<td data-is="{name}">{counts[state]}</td>' for state, name in
                              (("missing", "Missing"), ("almost", "Almost"), ("covered", "Covered"))) + "</tr>")
     return "\n".join(out)
+
+
+def reached(projects, rows):
+    """Each covered paid program, with the systems that its open alternatives run on. Paid things that need a device of their own are left out."""
+    for tool in rows:
+        places = {place for key, fit in tool["matches"] if fit == "full" and projects[key]["grade"] == "clean" for place in projects[key]["places"]}
+        if webpage.STATE_OF[tool["status"]] == "covered" and places & SYSTEMS.keys():
+            yield tool, places
+
+
+def systems(projects, rows):
+    """On how many systems the covered programs have an open alternative. All bars share one scale: every covered program."""
+    found = list(reached(projects, rows))
+    out = []
+    for place, name in sorted(SYSTEMS.items(), key=lambda pair: -sum(pair[0] in places for _, places in found)):
+        many = sum(place in places for _, places in found)
+        wide = f'<rect class="here" width="{many * WIDE / len(found):.1f}" height="{HIGH}" rx="2"/>'
+        out.append(f'<tr><th scope="row">{name}</th><td class="wide"><svg class="bar" viewBox="0 0 {WIDE} {HIGH}" aria-hidden="true">'
+                   f'<rect class="rest" width="{WIDE}" height="{HIGH}" rx="2"/>{wide}</svg></td><td data-is="Paid tools">{many}</td></tr>')
+    making = [places for tool, places in found if tool["category"] in MAKING]
+    return {"programs_covered": len(found), "systems": "\n".join(out), "on_ios": sum("ios" in places for _, places in found),
+            "making": len(making), "making_ios": sum("ios" in places for places in making)}
 
 
 def work(action, queue, projects, tag):
@@ -76,7 +100,7 @@ def page(agents, projects, categories, rows, queue, tag):
     counts = {state: sum(webpage.STATE_OF[t["status"]] == state for t in rows) for state in webpage.STATES}
     without, instead = agents["without"], agent_list.stands_in(rows)
     short, people = tired(projects, rows, tag)
-    return webpage.fill("gaps.html", tools=len(rows), **counts, fields=fields(categories, rows),
+    return webpage.fill("gaps.html", tools=len(rows), **counts, fields=fields(categories, rows), **systems(projects, rows),
                         work="\n".join(work(action, queue, projects, tag) for action in webpage.PLAN), short=short, people=people,
                         without=len(without["programs"]), day=webpage.day(str(without["day"])),
                         programs=agent_list.programs(without["programs"], projects, instead, lambda key: projects[key]["url"]),
