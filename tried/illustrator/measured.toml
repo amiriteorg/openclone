@@ -1,0 +1,54 @@
+# What came out of the jobs in tried/illustrator.toml. blog/illustrator.md has the pictures.
+# These numbers are from the third run, on a desktop where nothing had been done before:
+#   python3 scripts/try/desk.py root@machine illustrator inkscape repeat
+# check.py measured the files, with librsvg, Poppler, Ghostscript and OpenCV. The runs before it gave the same numbers, except for
+# the pattern. Its tile was 25.25 mm wide instead of 25, because the cog stuck out of it. So the pattern alone was made a fourth time.
+day = 2026-12-31
+minutes = 29  # for all six jobs
+
+[trace]
+came_out = true
+farthest_from_plan_mm = 0.42
+farthest_plan_from_trace_mm = 0.09
+points = 7384
+points_in_the_head = 2035
+points_in_one_eye = 159  # the left one. The right one has 195
+pictures_left = 0
+
+[badge]
+came_out = true
+farthest_from_plan_mm = 0.000  # 25 circles and rectangles
+points_in_the_head = 117
+behind_the_mouth = "#e5532d"  # the colour of the head, so the bars are holes
+rays = "one shape and 5 linked copies"
+wrong_at_first = "The bars lay on the mouth and weren't cut out of it, because a click had missed. That was seen only in the measurement."
+
+[lettering]
+came_out = true
+upper_from_middle_degrees = -0.81
+lower_from_middle_degrees = 0.49
+still_text = true
+
+[pattern]
+came_out = true
+linked_copies = 99
+points_that_differ_one_tile_on = 0.0
+red_before_and_after_percent = [12.98, 0.90]
+mint_before_and_after_percent = [9.39, 21.48]
+
+[sizes]
+came_out = true
+files = 9
+png = ["1181 x 1181", "1004 x 650", "3508 x 4961"]
+svg_mm = ["100 x 100", "85 x 55", "297 x 420"]
+pdf_mm = ["100.19 x 100.19", "85.02 x 55.03", "297.04 x 420.16"]  # Inkscape rounds up to whole points of 0.35 mm
+
+[print]
+came_out = true
+page_mm = 100.0
+spare_edge_mm = 3
+plates_percent = { "Dark green" = 27.88, Mint = 44.90, Red = 11.54, Black = 0.00, Cyan = 0.00, Magenta = 0.00, Yellow = 0.00 }
+fonts = 0  # the letters are shapes
+pictures = 0
+wrong_at_first = "With the text as text, both lines fell off their circles. With the setting for a screen, which Scribus starts with, the three inks were lost."
+plates_with_the_setting_for_a_screen_percent = { Black = 27.88, Cyan = 72.74, Magenta = 39.41, Yellow = 84.28 }
