@@ -60,7 +60,7 @@ round() { # round X Y DIAMETER
   at 1000 200; sleep 0.4; say "$3"; key Return; still; key Escape; still
 }
 formula() { # formula 3 "VarSet.crank": the third measure in the list follows the numbers of the engine. -1 is the last one, in a list of eight or more
-  if [ "$1" -gt 0 ]; then twice 1240 $((458 + 26 * $1)); else click 1340 484; key End; sleep 0.5; twice 1240 $((666 + 26 * $1)); fi; till Insert; key ctrl+a; say "=$2"; sleep 1; still
+  if [ "$1" -gt 0 ]; then twice 1240 $((458 + 26 * $1)); else click 1340 484; key End; sleep 0.5; twice 1240 $((666 + 26 * $1)); fi; till Insert; key ctrl+a; say =; till "Expression Editor"; say "$2"; sleep 1; still
   click 1015 540; still; accept Insert
 }
 leave() { click 1294 296; still; }  # close the sketch
@@ -281,7 +281,7 @@ mill() {
 }
 simulate() { # watch it being cut, and take a picture of it again and again
   click 600 860; pick Job; click 278 27; still; click 304 195; sleep 4; still; click 1560 405; sleep 5; click 379 916; sleep 0.5; click 286 916
-  local i; for i in $(seq -w 80); do shot "cut-$i"; sleep 0.2; done
+  local i; for i in $(seq -w 120); do shot "cut-$i"; sleep 0.2; done      # with 80, the last round wasn't finished
 }
 
 # --- The picture for the customer ---
@@ -299,4 +299,5 @@ first() { # first ~/work/in/engine.FCStd
   click 90 197; still; shot first-numbers; twice 135 592; still; key ctrl+a; say 10; key Return; still; sleep 1; still          # the crank
   twice 98 341; still; sleep 2; still; click 117 355; still; key Right; still; twice 135 374; still; sleep 1; still; shot first-open
   click 1346 738; sleep 2; still; click 1417 866; for n in 1 2 3 4 5 6; do sleep 0.6; shot "first-$n"; done
+  click 1294 375; still; click 90 158; still; twice 135 666; still; key ctrl+a; say 72; key Return; still; sleep 1; still; shot first-broken       # the wheel, into the wood
 }

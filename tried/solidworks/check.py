@@ -429,7 +429,7 @@ def cuts():
             both.append(image[max(box[2], 0):box[3], max(box[0], 0):box[1]][::-1])
         tall = 1400
         both = [cv2.resize(b, (round(b.shape[1] * tall / b.shape[0]), tall), interpolation=cv2.INTER_AREA) for b in both]
-        cv2.imwrite(str(OUT / f"pictures/clash-{name}.png"), np.hstack(both))
+        cv2.imwrite(str(OUT / f"pictures/clash-{name}.png"), np.hstack(both[::-1]))        # the wheel first, so that the line in the middle of the page shows its mistake
         print(name, both[0].shape, both[1].shape)
 
 
