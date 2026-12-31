@@ -1,18 +1,21 @@
 # What came out of each step in premiere.toml, measured with check.py. "first" is the film as we made it by hand, with all the tries.
 # "second" is the same film made again from a clean desktop by "desk.py ... repeat". The published film and pictures are from the second.
-# All of that was done once before, with another voice. [voice] says why that one had to go. What has no sound in it, so ten bits, the cuts
-# from another editor and Shotcut's film, wasn't done again: those numbers are from 30 December.
+# The film was made three times. The first had another voice, and [voice] says why that one had to go. The second ended with a sentence about
+# free programs, which is gone since 31 December: the text has seven sentences now, and 73 words. Its numbers with 88 words are in git's history.
+# The first repeat of the shorter film cut away the wrong words, because the text wraps at other places, and no step noticed. We found the
+# right places by hand, corrected the steps, and repeated them. So always measure a film that was made again.
+# What has no sound in it, so ten bits, the cuts from another editor and Shotcut's film, wasn't done again: those numbers are from 30 December.
 # "said" is yes, partly, no or not tried, against "done" in premiere.toml, which was written first.
 day = 2026-12-31
 kdenlive = "26.12.0"
 shotcut = "26.11.15"
 audacity = "4.0.2"
-heard = "The first film with the old voice, by one person: the voice was really annoying. The film with the new voice was only measured"
+heard = "The first film with the old voice, by one person: the voice was really annoying. The films with the new voice were only measured"
 graphics_card = false
-minutes_of_the_second_run = 18.7  # from opening the desktop to the saved film
+minutes_of_the_second_run = 18.9  # from opening the desktop to the saved film
 
 # The voice of the first film was Piper's, model en_US-ljspeech-high. It passed everything below, and still it was annoying. Nothing had
-# measured how sharp it is: so many hundredths of the sound of each sentence are between 5000 and 9000 hertz, where an "s" hisses.
+# measured how sharp it is. These are from the film with eight sentences. The seven that are left are the same sound. So many hundredths of the sound of each sentence are between 5000 and 9000 hertz, where an "s" hisses.
 [voice]
 sharp_before = { sentences = [46.9, 28.4, 60.9, 14.1, 12.9, 21.6, 15.0, 4.0], all = 26.9 }  # after cleaning, before the film
 sharp_now = { sentences = [1.2, 3.5, 1.3, 1.7, 1.1, 3.2, 0.9, 1.1], all = 2.3 }
@@ -35,7 +38,7 @@ in_the_film = [  # the eight sentences, cut out of both finished films, with the
 [light]
 said = "yes"
 light_copy = "640 by 360, MJPEG, 17.2 MB. The original has 64.0 MB"
-second = { film_to_original_db = 38.8, light_copy_to_original_db = 26.6, closer_db = 12.2 }  # it had to be 3 closer
+second = { film_to_original_db = 37.9, light_copy_to_original_db = 26.6, closer_db = 11.3 }  # it had to be 3 closer. Measured on another computer, with clips made there
 first = { film_to_original_db = 38.8, light_copy_to_original_db = 26.6, closer_db = 12.2 }
 
 [cut]
@@ -44,18 +47,19 @@ second = { clips = 11, cuts = 10, soft = 4, pictures_off = 0 }  # looked at in t
 first = { clips = 11, cuts = 10, soft = 4, pictures_off = 0 }
 
 [words]
-said = "partly"    # the text cut away all three slips, but also the ends of words. After mending those by hand, all 88 words were there
-second = { words = 88, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
-first = { words = 88, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
+said = "partly"    # the text cut away all three slips, but also the ends of words. After mending those by hand, all 73 words were there
+second = { words = 73, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
+first = { words = 73, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
 # As the text cut them, before the ends were mended. So many seconds were missing at the end of the last words
-before_mending = { words = 88, left_of_the_slips = [], cut_off_seconds = { Station = 0.12, minutes = 0.12, day = 0.15, thunderstorms = 0.10, ground = 0.19, today = 0.28, everyone = 0.17 } }
-mending = "Seven of the eight pieces were made 8 to 13 pictures longer at their ends. The fourth lost 36: it had a pause in it, and the first sound of the next sentence, which now begins 6 pictures earlier"
+before_mending = { words = 73, left_of_the_slips = [], cut_off_seconds = { Station = 0.78, minutes = 0.12, day = 0.15, cities = 0.38, thunderstorms = 0.10, ground = 0.19, today = 0.28 } }
+most = "Station lost so much because the full stop before the sentence was marked with it"
+mending = "The seven pieces were made 25, 9, 10, 16, 8, 12 and 13 pictures longer at their ends"
 with_the_old_voice = "Up to 0.21 seconds were missing, and one word of a slip was still there"
 
 [clean]
 said = "yes"       # in Audacity: Noise reduction, 18 dB, with 1 band instead of 6
-second = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.2 }  # they had to be 15 and 20
-first = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.0 }
+second = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.3 }  # they had to be 15 and 20
+first = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.3 }
 before = { voice_over_difference_db = 25.0 }  # the noise alone. A smaller number afterwards means that the voice has changed
 other_ways = [
   { way = "The same, with the 6 bands that are chosen at first", voice_over_difference_db = 14.5 },
@@ -67,19 +71,23 @@ careful = "We chose between the ways by comparing them with the clean recording.
 
 [lower]
 said = "yes"       # Auto Duck, after several tries
-second = { music_alone_db = 7.0, music_under_the_voice_db = -1.2, quieter_db = 8.2, off_two_seconds_later_db = 0.8 }  # at least 8, at most 1
-first = { quieter_db = 8.8, off_two_seconds_later_db = 1.0 }  # the last of the tries
+second = { music_alone_db = 7.0, music_under_the_voice_db = -1.5, quieter_db = 8.5, off_two_seconds_later_db = 0.7 }  # at least 8, at most 1
+first = { music_alone_db = 7.0, music_under_the_voice_db = -1.5, quieter_db = 8.5, off_two_seconds_later_db = 0.7 }
 settings = "Auto Duck on the track with the music, below the track with the voice. Threshold -20 (the lowest there is), attenuation -14, fade in 1000 ms, fade out 250 ms. Voice 6 dB louder, music 7 dB louder, limiter 0.8"
 other_ways = "On the track with the voice it did nothing. With its presets, on the right track, the music got 1 to 2 dB quieter."
 
 [captions]
-said = "partly"    # all 88 words of the text are right, but Whisper made up more of them in the silence at the end. At most 4 mistakes were
+said = "partly"    # all 73 words of the text are right, but Whisper made up more of them in the silence at the end. At most 4 mistakes were
                    # allowed, and half a second
-second = { captions = 15, words = 102, wrong = 20, made_up = 15, wrong_without_the_made_up = 0, most_seconds_off = 0.74 }
-first = { captions = 15, words = 102, wrong = 20, made_up = 15, wrong_without_the_made_up = 0, most_seconds_off = 0.74 }
+second = { captions = 13, words = 80, wrong = 13, made_up = 8, wrong_without_the_made_up = 0, most_seconds_off = 0.96 }
+first = { captions = 13, words = 81, wrong = 14, made_up = 9, wrong_without_the_made_up = 0, most_seconds_off = 0.96 }
 counted = "wrong counts every difference. That includes 400, 90 and 16 in digits and the American kilometers: those sound the same, so they aren't in made_up"
-made_up = "The NASA merriment is an official writer, Taiwan, and you can see a new hunt."
-made_up_the_first_time = "For where are the wings that go from as reference to Alum BC1? Thank you."
+made_up = "They we go, ahh oh sts Thank you."
+made_up_the_first_time = "The green curtain is close to 8 Thank you."
+made_up_before = [  # with the new voice too, and the eighth sentence
+  "The NASA merriment is an official writer, Taiwan, and you can see a new hunt.",
+  "For where are the wings that go from as reference to Alum BC1? Thank you.",
+]
 with_the_old_voice = "Thank you, nine times in the second run and seven times in the first"
 other_ways = [  # with the old voice
   { way = "Only the part up to the last word", made_up = "So space peaksinals are Kanal 1 So It Please view it in the middle of eclipse" },
@@ -88,15 +96,15 @@ other_ways = [  # with the old voice
 
 [colour]
 said = "yes"       # Lift/gamma/gain, with the scopes
-second = { mistake_left = 0.170 }  # at most 0.25
+second = { mistake_left = 0.173 }  # at most 0.25. The picture is the same as the first: only the clips we compared it with were made again
 first = { mistake_left = 0.170 }
 gain = { red = 1.72, green = 1.38, blue = 1.08 }
 careful = "Whoever corrected it knew what the mistake was."
 
 [title]
 said = "yes"
-second = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.2, peak_db = -1.9 }
-first = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.2, peak_db = -1.8 }
+second = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.6, peak_db = -1.9 }
+first = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.6, peak_db = -1.9 }
 moves = "from picture 24 to 143, 80 points up, and it fades in and out. The first caption comes after it"
 
 # A grey ramp with 128 steps, three times brighter, and saved in a film. 8 bits hold 32 of the 128. More than 100 had to be left.

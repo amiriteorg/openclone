@@ -18,7 +18,7 @@ done = "All ten cuts are on the picture that premiere/plan.py says, four of them
 [[steps]]
 id = "words"
 does = "Cut the voice by its words"
-done = "The recording has three planted slips: a wrong number, a sentence started twice, and a pause of four seconds. They are taken out in the text, not in the sound. The words that are left are the 88 of the text, in the same order, and no other."
+done = "The recording has three planted slips: a wrong number, a sentence started twice, and a pause of four seconds. They are taken out in the text, not in the sound. The words that are left are the 73 of the text, in the same order, and no other."
 
 [[steps]]
 id = "clean"
@@ -33,7 +33,7 @@ done = "While somebody speaks, the music is at least 8 dB quieter than it was. T
 [[steps]]
 id = "captions"
 does = "Make captions from what is said"
-done = "At most four of the 88 words are wrong. Each caption begins within half a second of its first word."
+done = "At most four of the 73 words are wrong. Each caption begins within half a second of its first word."
 
 [[steps]]
 id = "colour"

@@ -34,9 +34,7 @@ SAID = [
     {"at": 840, "text": "The blue flashes are thunderstorms.", "sounds": "ðə blˈu flˈæʃᵻz ɑɹ θˈʌndəɹstˌɔɹmz."},
     {"at": 956, "text": "And the green curtain is the aurora: particles from space, hitting the air high above the ground.",
      "sounds": "ˌænd ðə ɡɹˈin kˈɜɹtᵊn ɪz ði əɹˈɔɹə: pˈɑɹTəkᵊlz fɹʌm spˈAs, hˈɪTɪŋ ði ˈɛɹ hˈI əbˈʌv ðə ɡɹˈWnd."},
-    {"at": 1150, "text": "Then the sun comes up, for the first time today.", "sounds": "ðˈɛn ðə sˈʌn kˈʌmz ˌʌp, fɔɹ ðə fˈɜɹst tˈIm tədˈA."},
-    {"at": 1246, "text": "Everything you see and hear was put together with programs that are free for everyone.",
-     "sounds": "ˈɛvəɹiθˌɪŋ ju sˈi ænd hˈɪɹ wʌz pˌʊt təɡˈɛðəɹ wɪð pɹˈOɡɹˌæmz ðæt ɑɹ fɹˈi fɔɹ ˈɛvɹiwən."},
+    {"at": 1190, "text": "Then the sun comes up, for the first time today.", "sounds": "ðˈɛn ðə sˈʌn kˈʌmz ˌʌp, fɔɹ ðə fˈɜɹst tˈIm tədˈA."},
 ]
 VOICE = {"am_michael": 0.5, "am_puck": 0.5}  # two of Kokoro's voices, half and half
 SPEED = 0.8
