@@ -56,7 +56,8 @@ def main(work, *options):
     subprocess.run([INKSCAPE, work / "label/label.svg", "--export-type=png", "--export-dpi=500", f"--export-filename={work / 'label/label.png'}"], check=True,
                    env={**os.environ, "FONTCONFIG_FILE": str(work / "font/fonts.conf")})
     blender(HERE / "sounds.py", work / "sound.wav")
-    blender(HERE / "scene.py", work, "1-360", *options)
+    for first in range(1, 361, 20):  # one Blender for all of them keeps something of each picture, and had taken 23 GB after 150
+        blender(HERE / "scene.py", work, f"{first}-{first + 19}", *options)
     blender(HERE / "film.py", work)
     samples = next((int(word[8:]) for word in options if word.startswith("samples=")), 96)
     blender(HERE / "scene.py", work, "58,130,190,262,350", *(word for word in options if not word.startswith("samples=")), f"samples={8 * samples}", "to=best")
