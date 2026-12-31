@@ -37,6 +37,8 @@ tr:target { background: var(--raised); box-shadow: .7rem 0 0 var(--raised), -.7r
 .bar .missing, i.missing { fill: var(--lamp); background: var(--lamp); }
 .bar .almost, i.almost { fill: #8a8a91; background: #8a8a91; }
 .bar .covered, i.covered { fill: #3d3d44; background: #3d3d44; }
+.bar .here { fill: var(--ink); }
+.bar .rest { fill: #3d3d44; }
 i { display: inline-block; inline-size: .6rem; block-size: .6rem; margin-inline-end: .45rem; border-radius: 2px; }
 
 @media (max-width: 68rem) {
@@ -60,6 +62,8 @@ i { display: inline-block; inline-size: .6rem; block-size: .6rem; margin-inline-
   .fielded tbody th { inline-size: auto; grid-column: 1 / -1; padding: 0; }
   .fielded .wide { grid-column: 4; grid-row: 2; align-self: center; }
   .fielded thead td { display: none; }
+  .single tbody tr { grid-template-columns: 2.2rem 1fr; }
+  .single .wide { grid-column: 2; }
   .fielded thead th:not(:first-child), .fielded td:not(.wide) { inline-size: auto; text-align: start; }
   .fielded td:not(.wide)::before { display: none; }
 }

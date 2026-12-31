@@ -145,6 +145,17 @@ class Pages(unittest.TestCase):
         self.assertEqual(weights, sorted(weights, reverse=True))
 
     def test_a_bar_is_as_long_as_what_it_counts(self):
+        places = {"a": ["mac", "ios"], "b": ["linux"], "c": ["device"], "shut": ["ios"]}
+        projects = {key: {"places": where, "grade": "closed" if key == "shut" else "clean"} for key, where in places.items()}
+        tool = lambda category, *matches: {"category": category, "status": "exists", "matches": matches}
+        rows = [tool("design", ("a", "full")), tool("audio", ("b", "full"), ("a", "part"), ("shut", "full")), tool("office", ("c", "full")),
+                {**tool("video", ("a", "full")), "status": "partial"}]
+        found = gaps.systems(projects, rows)
+        self.assertEqual({key: found[key] for key in ("programs_covered", "on_ios", "making", "making_ios")},
+                         {"programs_covered": 2, "on_ios": 1, "making": 2, "making_ios": 1})  # a part, a closed one and a device don't count
+        self.assertEqual(re.findall(r'scope="row">([^<]+)<.*?>(\d+)</td></tr>', found["systems"])[:3], [("Linux", "1"), ("Mac", "1"), ("iPhone and iPad", "1")])
+        self.assertIn('<rect class="here" width="200.0"', found["systems"])
+
         drawn = gaps.bar({"missing": 10, "almost": 0, "covered": 30}, 40)
         self.assertEqual(re.findall(r'class="(\w+)" x="([\d.]+)" width="([\d.]+)"', drawn), [("missing", "0.0", "98.0"), ("covered", "100.0", "298.0")])
 

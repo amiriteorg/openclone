@@ -19732,6 +19732,31 @@
   "tree_truncated": false,
   "url": "https://github.com/GladysAssistant/Gladys"
  },
+ "glaxnimate": {
+  "archived": false,
+  "commits_year": 100,
+  "created": "2023-11-10",
+  "description": "Simple vector animation program.",
+  "fetched": "2026-12-31",
+  "homepage": null,
+  "host_licence": "gpl-3.0",
+  "language": null,
+  "last_commit": "2026-12-31",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL",
+    "path": "COPYING"
+   }
+  ],
+  "paid_licences": [],
+  "people": 34,
+  "release": null,
+  "repo": "invent.kde.org/graphics/glaxnimate",
+  "stars": 8,
+  "tree_truncated": false,
+  "url": "https://invent.kde.org/graphics/glaxnimate"
+ },
  "glitchtip": {
   "archived": false,
   "commits_year": 100,

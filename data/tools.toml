@@ -182,7 +182,7 @@ speedtree = { name = "SpeedTree", pain = 1, effort = 3, coming = ["grove"], part
 lumion = { name = "Lumion, Enscape and Twinmotion", pain = 3, effort = 3, part = ["blender", "bonsai"], note = "Blender renders buildings well. One-click scenes from a building model are missing." }
 spine = { name = "Spine", pain = 2, effort = 2, full = ["skelform"], coming = ["rigby2d"] }
 live2d = { name = "Live2D Cubism", pain = 2, effort = 3, full = ["ayatsuri"], coming = ["umamo", "iki"], part = ["inochi-creator"], note = "Ayatsuri2D opens Live2D files and exports models for VTube Studio. It is a few months old. Umamo works with Live2D files too, and Inochi Creator has paused.", source = "https://github.com/Ayatsuri2D/ayatsuri_2d" }
-rive = { name = "Rive", pain = 2, effort = 4, coming = ["lumetrope"], part = ["lottie-tools"], note = "Lumetrope makes Lottie animations that react to the user. It is months old." }
+rive = { name = "Rive", pain = 2, effort = 4, coming = ["lumetrope"], part = ["lottie-tools", "glaxnimate"], note = "Lumetrope makes Lottie animations that react to the user. It is months old." }
 fmod = { name = "FMOD and Wwise", pain = 3, effort = 4, part = ["amplitude-audio"], note = "The sound engine exists. The app where a sound designer builds the mix does not." }
 playfab = { name = "PlayFab", pain = 2, effort = 2, full = ["nakama"] }
 unreal = { name = "Unreal Engine", pain = 3, effort = 4, part = ["godot", "o3de", "bevy", "stride"], note = "Godot covers most games. Unreal's lighting and its tools for huge worlds are missing." }
@@ -241,7 +241,7 @@ manhattan = { name = "Manhattan and Blue Yonder", pain = 4, effort = 3, full = [
 title = "Video"
 [video.tools]
 premiere = { name = "Adobe Premiere Pro", pain = 5, effort = 4, asked = true, full = ["kdenlive", "shotcut"], coming = ["filmcraft"], part = ["olive"], do = "help", base = ["filmcraft"], first = 6, why = "FilmCraft calls itself alpha. It can't open Premiere's own projects, and has had little testing with footage from real cameras.", short = true, note = "Colour deeper than 8 bits, and playback on the graphics card throughout, are still on Kdenlive's plan.", source = "https://kdenlive.org/roadmap/" }
-after-effects = { name = "Adobe After Effects", pain = 4, effort = 5, coming = ["effectcraft"], part = ["friction", "absentmotion", "natron", "blender", "synfig", "beutl"] }
+after-effects = { name = "Adobe After Effects", pain = 4, effort = 5, coming = ["effectcraft"], part = ["friction", "absentmotion", "natron", "blender", "synfig", "glaxnimate", "beutl"] }
 capcut = { name = "CapCut Pro", pain = 4, effort = 3, full = ["openreel", "absentmotion"], coming = ["concat", "opencut", "nuzky"], part = ["kdenlive", "shotcut"], note = "OpenReel does captions and recording. AbsentMotion is an app for Android and computers. On an iPhone you have to install it from a file, because it isn't in the App Store. OpenCut is being rewritten." }
 descript = { name = "Descript", pain = 3, effort = 3, full = ["rescript"], coming = ["talkcut"], part = ["audapolis", "cutscript", "pireel"], do = "help", base = ["talkcut"], note = "TalkCut is months old. Rescript forbids business use." }
 camtasia = { name = "Camtasia", pain = 3, effort = 2, full = ["openreel"], part = ["screenarc", "openscreen", "screenity", "obs", "kdenlive"] }
