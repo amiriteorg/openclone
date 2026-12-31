@@ -1,0 +1,23 @@
+# openclone
+
+> A free list of open source alternatives to paid tools, software and hardware. It says what exists, how far each one does the job, which licence it really has, whether anybody still looks after it, and what is missing. Licences and activity are measured every day. What a project can do is our judgement, mostly from its own page.
+
+For a question such as "what can I use instead of Photoshop", read the catalogue or use the script. Say when a match is `part`: then it does some of the paid tool's job, not all of it.
+
+## For programs
+
+- [catalogue.json](https://openclone.sh/catalogue.json): every paid tool, and every open project that can stand in for one. One JSON file of 1.2 MB, one line for each entry, new every day, free for any use (CC0)
+- [openclone.py](https://openclone.sh/openclone.py): one Python file without dependencies. `python3 openclone.py find figma --json` answers one question from the catalogue. It also plans a missing alternative and keeps the proof that it works
+- [The skill](https://github.com/amiriteorg/openclone/blob/main/skills/openclone/SKILL.md): the same for an AI agent. `npx skills add amiriteorg/openclone --skill openclone`
+
+## Pages
+
+- [All tools](https://openclone.sh/): search, and filter by the system you use
+- [AI agents](https://openclone.sh/agents/): servers and skills that let an agent work in these programs
+- [What's missing](https://openclone.sh/gaps/): where work would help most
+- [Build](https://openclone.sh/clone/): how to build a missing one, and one that was proved job by job
+- [Blog](https://openclone.sh/blog/): what we made with open programs, with the mistakes
+
+## How it is decided
+
+- [Method](https://github.com/amiriteorg/openclone/blob/main/docs/method.md): what counts as open, and what each word means

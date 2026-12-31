@@ -1,0 +1,57 @@
+/* The page about the cloning tool. It comes after styles.css. */
+.offer:has(.get) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; padding-block-end: clamp(2.5rem, 5vw, 4rem); }
+.get { display: grid; gap: .6rem; }
+.get h2 { font-size: 1rem; letter-spacing: -.01em; }
+.get pre + h2 { margin-block-start: .8rem; }
+pre { margin: 0; padding: .85rem 1.1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; background: var(--raised); color: var(--quiet); font: 500 .9rem/1.65 var(--mono); }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.get span { white-space: nowrap; }
+p code { white-space: nowrap; font: 500 .9em var(--mono); color: var(--ink); }
+pre b, .get code { color: var(--ink); font-weight: 500; }
+
+figure { margin: 0; }
+figure img { display: block; inline-size: 100%; block-size: auto; }
+figcaption { padding: .7rem var(--side) .8rem; color: var(--quiet); font-size: .95rem; }
+
+/* What the ten jobs made. The first two are large, and eight stand in two rows below them. */
+.proof { border-block-start: 1px solid var(--line); padding: clamp(1.75rem, 3vw, 2.5rem) var(--side) clamp(3rem, 6vw, 5rem); }
+.proof h2, .steps h2, .points h2 { font-size: clamp(1.8rem, 3.2vw, 2.75rem); letter-spacing: -.045em; line-height: 1.05; }
+.proof > p { max-inline-size: 46rem; margin-block-start: 1rem; font-size: 1.125rem; }
+.proof ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-block-start: 2rem; }
+.proof li { display: grid; grid-template-rows: auto 1fr auto; gap: .7rem; }
+.proof li:nth-child(-n + 2) { grid-column: span 2; }
+.proof li a { display: block; overflow: clip; border-radius: .5rem; background: var(--raised); outline: 1px solid transparent; outline-offset: -1px; transition: outline-color .15s; }
+.proof li a:hover { outline-color: var(--lamp); }
+.proof img { display: block; inline-size: 100%; block-size: auto; }
+.proof h3 { font-size: 1rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
+.proof li:nth-child(-n + 2) h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.proof li p { display: flex; gap: .8rem; font: 500 .875rem var(--mono); }
+.proof b, .points b { color: var(--lamp); font-weight: 500; }
+
+.points { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem 4rem; border-block-start: 1px solid var(--line); padding: clamp(1.75rem, 3vw, 2.5rem) var(--side) clamp(3rem, 6vw, 5rem); }
+.points div > p { max-inline-size: 42rem; font-size: 1.125rem; }
+.points ul { margin-block-start: 1.5rem; }
+.points li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .15rem 1rem; padding-block: .8rem; border-block-start: 1px solid var(--line); }
+.points b { font: 500 .95rem/1.6 var(--mono); }
+.points .no { color: var(--quiet); }
+.points small { grid-column: 2; color: var(--quiet); font-size: 1rem; }
+
+.steps { border-block-start: 1px solid var(--line); }
+.steps h2 { padding: clamp(1.75rem, 3vw, 2.5rem) var(--side) 1.75rem; }
+.steps li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem 4rem; align-items: start; padding: 1.75rem var(--side) 2rem; border-block-start: 1px solid var(--line); }
+.steps h3 { font-size: 1.3rem; }
+.steps p { max-inline-size: 34rem; margin-block-start: .6rem; }
+.steps + .method { border-block-start: 1px solid var(--line); }
+.method + .method { padding-block-start: 0; }
+
+@media (max-width: 62rem) {
+  .offer:has(.get), .points, .steps li { grid-template-columns: minmax(0, 1fr); }
+  .proof ol { grid-template-columns: 1fr 1fr; }
+  .steps p { max-inline-size: 42rem; }
+}
+@media (max-width: 34rem) {
+  .proof ol { gap: 1.6rem 1rem; }
+  .proof h3 { font-size: .95rem; }
+  pre { font-size: .8rem; padding-inline: .9rem; }
+  .points li { grid-template-columns: 4.6rem minmax(0, 1fr); }
+}

@@ -1,0 +1,145 @@
+# What came out of each step in premiere.toml, measured with check.py. "first" is the film as we made it by hand, with all the tries.
+# "second" is the same film made again from a clean desktop by "desk.py ... repeat". The published film and pictures are from the second.
+# The film was made three times. The first had another voice, and [voice] says why that one had to go. The second ended with a sentence about
+# free programs, which is gone since 31 December: the text has seven sentences now, and 73 words. Its numbers with 88 words are in git's history.
+# The first repeat of the shorter film cut away the wrong words, because the text wraps at other places, and no step noticed. We found the
+# right places by hand, corrected the steps, and repeated them. So always measure a film that was made again.
+# What has no sound in it, so ten bits, the cuts from another editor and Shotcut's film, wasn't done again: those numbers are from 30 December.
+# "said" is yes, partly, no or not tried, against "done" in premiere.toml, which was written first.
+day = 2026-12-31
+kdenlive = "26.12.0"
+shotcut = "26.11.15"
+audacity = "4.0.2"
+heard = "The first film with the old voice, by one person: the voice was really annoying. The films with the new voice were only measured"
+graphics_card = false
+minutes_of_the_second_run = 18.9  # from opening the desktop to the saved film
+
+# The voice of the first film was Piper's, model en_US-ljspeech-high. It passed everything below, and still it was annoying. Nothing had
+# measured how sharp it is. These are from the film with eight sentences. The seven that are left are the same sound. So many hundredths of the sound of each sentence are between 5000 and 9000 hertz, where an "s" hisses.
+[voice]
+sharp_before = { sentences = [46.9, 28.4, 60.9, 14.1, 12.9, 21.6, 15.0, 4.0], all = 26.9 }  # after cleaning, before the film
+sharp_now = { sentences = [1.2, 3.5, 1.3, 1.7, 1.1, 3.2, 0.9, 1.1], all = 2.3 }
+sharp_without_less_treble = 4.4
+now = "Kokoro, half am_michael and half am_puck, at 0.8 of its speed. In Audacity: Bass and Treble, treble -4 dB"
+compared = { kokoro = 12, mixes_of_kokoro = 4, qwen3_tts = 2 }  # voices that read the same eight sentences, with the one we took
+# Three programs that guess how good people would find a voice, and Whisper, which counts the words that it hears wrong. Of the voices
+# alone, before anything was done to them. The best of them are close to each other, and such programs agree with people only in part.
+alone = [
+  { voice = "Piper, ljspeech", utmos = 4.31, dnsmos_p808 = 4.12, audiobox_quality = 6.64, words_wrong = 1 },
+  { voice = "Kokoro, the mix we took", utmos = 4.44, dnsmos_p808 = 4.30, audiobox_quality = 7.84, words_wrong = 0 },
+  { voice = "Kokoro, af_heart", utmos = 4.49, dnsmos_p808 = 4.11, audiobox_quality = 7.63, words_wrong = 0 },
+  { voice = "Qwen3-TTS 1.7B, aiden", utmos = 4.36, dnsmos_p808 = 3.91, audiobox_quality = 7.84, words_wrong = 0 },
+]
+in_the_film = [  # the eight sentences, cut out of both finished films, with the music
+  { film = "with the old voice", utmos = 3.57, dnsmos_p808 = 3.36, audiobox_quality = 5.15, words_wrong = 0, words_a_minute = 179 },
+  { film = "with the new voice", utmos = 3.69, dnsmos_p808 = 3.54, audiobox_quality = 7.75, words_wrong = 0, words_a_minute = 155 },
+]
+
+[light]
+said = "yes"
+light_copy = "640 by 360, MJPEG, 17.2 MB. The original has 64.0 MB"
+second = { film_to_original_db = 37.9, light_copy_to_original_db = 26.6, closer_db = 11.3 }  # it had to be 3 closer. Measured on another computer, with clips made there
+first = { film_to_original_db = 38.8, light_copy_to_original_db = 26.6, closer_db = 12.2 }
+
+[cut]
+said = "yes"
+second = { clips = 11, cuts = 10, soft = 4, pictures_off = 0 }  # looked at in the project file and in the film: the beginning, middle and end of each clip
+first = { clips = 11, cuts = 10, soft = 4, pictures_off = 0 }
+
+[words]
+said = "partly"    # the text cut away all three slips, but also the ends of words. After mending those by hand, all 73 words were there
+second = { words = 73, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
+first = { words = 73, wrong = 0, left_of_the_slips = 0, cut_off = 0 }
+# As the text cut them, before the ends were mended. So many seconds were missing at the end of the last words
+before_mending = { words = 73, left_of_the_slips = [], cut_off_seconds = { Station = 0.78, minutes = 0.12, day = 0.15, cities = 0.38, thunderstorms = 0.10, ground = 0.19, today = 0.28 } }
+most = "Station lost so much because the full stop before the sentence was marked with it"
+mending = "The seven pieces were made 25, 9, 10, 16, 8, 12 and 13 pictures longer at their ends"
+with_the_old_voice = "Up to 0.21 seconds were missing, and one word of a slip was still there"
+
+[clean]
+said = "yes"       # in Audacity: Noise reduction, 18 dB, with 1 band instead of 6
+second = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.3 }  # they had to be 15 and 20
+first = { hum_and_hiss_quieter_db = 17.9, voice_over_difference_db = 27.3 }
+before = { voice_over_difference_db = 25.0 }  # the noise alone. A smaller number afterwards means that the voice has changed
+other_ways = [
+  { way = "The same, with the 6 bands that are chosen at first", voice_over_difference_db = 14.5 },
+  { way = "With the old voice: 6 bands", hum_and_hiss_quieter_db = 17.6, voice_over_difference_db = 18.1 },
+  { way = "With the old voice: three notch filters for the hum, then 6 bands", hum_and_hiss_quieter_db = 18.6, voice_over_difference_db = 13.8 },
+]
+planted = "The hum and hiss are 8 dB quieter than under the old voice, where they were so loud that cleaning left traces"
+careful = "We chose between the ways by comparing them with the clean recording. Someone with a real recording doesn't have that."
+
+[lower]
+said = "yes"       # Auto Duck, after several tries
+second = { music_alone_db = 7.0, music_under_the_voice_db = -1.5, quieter_db = 8.5, off_two_seconds_later_db = 0.7 }  # at least 8, at most 1
+first = { music_alone_db = 7.0, music_under_the_voice_db = -1.5, quieter_db = 8.5, off_two_seconds_later_db = 0.7 }
+settings = "Auto Duck on the track with the music, below the track with the voice. Threshold -20 (the lowest there is), attenuation -14, fade in 1000 ms, fade out 250 ms. Voice 6 dB louder, music 7 dB louder, limiter 0.8"
+other_ways = "On the track with the voice it did nothing. With its presets, on the right track, the music got 1 to 2 dB quieter."
+
+[captions]
+said = "partly"    # all 73 words of the text are right, but Whisper made up more of them in the silence at the end. At most 4 mistakes were
+                   # allowed, and half a second
+second = { captions = 13, words = 80, wrong = 13, made_up = 8, wrong_without_the_made_up = 0, most_seconds_off = 0.96 }
+first = { captions = 13, words = 81, wrong = 14, made_up = 9, wrong_without_the_made_up = 0, most_seconds_off = 0.96 }
+counted = "wrong counts every difference. That includes 400, 90 and 16 in digits and the American kilometers: those sound the same, so they aren't in made_up"
+made_up = "They we go, ahh oh sts Thank you."
+made_up_the_first_time = "The green curtain is close to 8 Thank you."
+made_up_before = [  # with the new voice too, and the eighth sentence
+  "The NASA merriment is an official writer, Taiwan, and you can see a new hunt.",
+  "For where are the wings that go from as reference to Alum BC1? Thank you.",
+]
+with_the_old_voice = "Thank you, nine times in the second run and seven times in the first"
+other_ways = [  # with the old voice
+  { way = "Only the part up to the last word", made_up = "So space peaksinals are Kanal 1 So It Please view it in the middle of eclipse" },
+  { way = "The voice with the music", made_up = "Open the alarm and questions and answer the Feature of Saucon" },
+]
+
+[colour]
+said = "yes"       # Lift/gamma/gain, with the scopes
+second = { mistake_left = 0.173 }  # at most 0.25. The picture is the same as the first: only the clips we compared it with were made again
+first = { mistake_left = 0.170 }
+gain = { red = 1.72, green = 1.38, blue = 1.08 }
+careful = "Whoever corrected it knew what the mistake was."
+
+[title]
+said = "yes"
+second = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.6, peak_db = -1.9 }
+first = { seconds = 62.016, pictures = 1488, size = [1920, 1080], rate = 24, codecs = ["h264", "aac"], megabytes = 57.3, lufs = -16.6, peak_db = -1.9 }
+moves = "from picture 24 to 143, 80 points up, and it fades in and out. The first caption comes after it"
+
+# A grey ramp with 128 steps, three times brighter, and saved in a film. 8 bits hold 32 of the 128. More than 100 had to be left.
+["ten-bit"]
+said = "It depends on the settings, in both programs"
+kdenlive = "Effect Color levels, white input 0.33. In the presets of the group 10 Bit"
+kdenlive_steps = { "ProRes HQ" = 32, "DNxHR-HQ" = 32, "ProRes 444" = 128, "x264-high10" = 126, "x265-main10" = 93, "SVT-AV1" = 128 }  # SVT-AV1 only in the first run
+kdenlive_careful = "x265-main10 writes a film with 8 bits a colour (yuv420p) and doesn't say so"
+shotcut_effect = "Effect Color Grading twice, highlights 100 % and 50 %. In the presets of the group ten_bit"
+shotcut_steps = { "ProRes HQ" = 128, "ProRes 444" = 128, "H.264 High 10" = 128, "HEVC Main 10" = 128 }  # Settings > Processing Mode > Native 10-bit CPU
+shotcut_linear = { "ProRes HQ" = 128 }     # Linear 10-bit CPU. It makes light brighter instead of numbers, so the picture gets less bright
+shotcut_as_it_is_set_at_first = { "ProRes HQ" = 38 }  # Native 8-bit CPU. The file says 10 bits, but the steps are gone
+second = "the same numbers in both runs, for both programs"
+
+# The same correction with Kdenlive's own colour wheels, Lift/gamma/gain. "Enable Track Compositing" is on when Kdenlive starts.
+[black]
+ramp_steps_in_prores_444 = { without_track_compositing = 128, with_track_compositing = 1 }  # 1 step: the picture is black
+film_in_8_bits = { corrected_clip = 0.3275, next_clip = 0.2794 }     # how bright a picture is, from 0 to 1
+film_in_x264_high10 = { corrected_clip = 0.0, next_clip = 0.2779 }   # black from picture 204 to 431, 9.5 seconds: the corrected clip, after the soft change to it
+seen_in = "ProRes 444 and x264-high10 in both runs, and x265-main10, which we only tried in the first. Not in ProRes HQ, and not in the normal export"
+warning = "10 bit color depth will be converted to 8 bit if you use compositing or effects not provided by avfilter."
+
+[mask]
+said = "not tried"
+why = "It needs one more download, and there was no graphics card"
+
+[otio]
+said = "partly"
+second = { cuts_in_place = 10, clips = 11, clips_with_the_right_pictures = 10 }
+wrong = "The last clip begins at its first picture instead of picture 60. It was the same all three times, and we don't know why"
+
+# The same eleven clips, ten cuts, four soft changes and the same colour correction in Shotcut, in ten bits. No sound, title or captions.
+[shotcut_film]
+said = "yes"
+second = { clips = 11, cuts = 10, soft = 4, pictures = 1488, pictures_off = 0, format = "H.264 High 10", mistake_left = 0.175, corrected_clip = 0.3267, next_clip = 0.2779 }
+first = { clips = 11, cuts = 10, soft = 4, pictures = 1488, pictures_off = 0, format = "HEVC Main 10", corrected_clip = 0.3265, next_clip = 0.2780 }
+careful = "With Native 10-bit CPU chosen, but no preset, the film was saved with 8 bits (H.264 High). Take a preset from ten_bit as well"
+tries = "The first repeat lost the colour correction, because choosing the processing mode had let go of the clip. The steps were put in another order, and the next one was complete"

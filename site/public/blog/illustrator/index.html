@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Written by scripts/blog.py. Edit site/article.html or blog/illustrator.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a pencil sketch to the print shop, without Illustrator | openclone</title>
+<meta name="description" content="An AI drew a robot badge in Inkscape, made a card, a poster and a pattern of it, and a file for the print shop in Scribus. Here is what worked, what went wrong, and the open programs for each step.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/blog/illustrator/">
+<meta property="og:title" content="From a pencil sketch to the print shop, without Illustrator">
+<meta property="og:description" content="An AI drew a robot badge in Inkscape, made a card, a poster and a pattern of it, and a file for the print shop in Scribus. Here is what worked, what went wrong, and the open programs for each step.">
+<meta property="og:image" content="https://openclone.sh/blog/illustrator/card.png">
+<meta property="og:image:alt" content="A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Below it a business card with the same badge. Next to it a poster, filled by the robot&#x27;s head. It says: Loose screw? Come in. We never sleep.">
+<meta property="og:url" content="https://openclone.sh/blog/illustrator/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/blog.js" type="module"></script>
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/">AI agents</a><a href="/gaps/">What's missing</a><a href="/clone/">Build</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+</header>
+<main>
+<article>
+<header>
+<h1>From a pencil sketch to the print shop, without Illustrator</h1>
+<p>An AI drew a robot badge in Inkscape, made a card, a poster and a pattern of it, and a file for the print shop in Scribus. Here is what worked, what went wrong, and the open programs for each step.</p>
+<p class="day"><time datetime="2026-12-30">30 December 2026</time>. Changed on <time datetime="2026-12-31">31 December 2026</time></p>
+</header>
+<div class="shots lead"><figure><img src="/blog/illustrator/badge.webp" alt="A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Below it a business card with the same badge. Next to it a poster, filled by the robot&#x27;s head. It says: Loose screw? Come in. We never sleep." width="1619" height="1250" fetchpriority="high"></figure></div>
+<p>Begin with <strong>Inkscape</strong>. It drew this badge, the card and the poster, and the pattern further down. You need a second program, <strong>Scribus</strong>, only when your work goes to a print shop. Stay with Illustrator if other people send you its files every day, because those <a href="https://inkscape-manuals.readthedocs.io/en/latest/import-other-formats.html">may open with parts missing</a>.</p>
+<p>An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything at least twice, and measured the last result with other software. We have no ties to the makers of either program.</p>
+<h2>A sketch becomes a badge</h2>
+<div class="shots compare">
+<figure><a href="/blog/illustrator/sketch-before.webp"><img src="/blog/illustrator/sketch-before.webp" alt="A pencil drawing of the badge on grey paper" width="1200" height="1200" loading="lazy" decoding="async"></a><figcaption>The sketch. A script of ours drew it to look like pencil, from the plan that the AI also drew by.</figcaption></figure>
+<figure><a href="/blog/illustrator/sketch-after.webp"><img src="/blog/illustrator/sketch-after.webp" alt="The finished badge in dark green, mint, red and cream, in the same place" width="1200" height="1200" loading="lazy" decoding="async"></a><figcaption>The badge, drawn over it in Inkscape.</figcaption></figure>
+</div>
+<p>Inkscape can turn a sketch into shapes by itself. From far away the result looks finished. Up close, one eye has 159 points. Inkscape can thin them out, but a round eye is quicker drawn again: ours is a circle, with four.</p>
+<div class="shots">
+<figure><a href="/blog/illustrator/points-trace.webp"><img src="/blog/illustrator/points-trace.webp" alt="The robot&#x27;s head, traced. Hundreds of points sit close together along every line" width="1200" height="1000" loading="lazy" decoding="async"></a><figcaption>Traced by Inkscape: 2,035 points in the head.</figcaption></figure>
+<figure><a href="/blog/illustrator/points-badge.webp"><img src="/blog/illustrator/points-badge.webp" alt="The robot&#x27;s head, drawn. A few points sit at the corners and on the circles" width="1200" height="1000" loading="lazy" decoding="async"></a><figcaption>Drawn from circles and rectangles: 117 points.</figcaption></figure>
+</div>
+<p>So trace a signature or a rough texture. Draw a logo from shapes.</p>
+<div class="shots">
+<figure><a href="/blog/illustrator/inkscape.webp"><img src="/blog/illustrator/inkscape.webp" alt="Inkscape&#x27;s window with the poster on its page. Parts of the badge and the card show beside it" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Inkscape 1.4.4. The badge, the card and the poster are three pages of one file. Numbers in the bar on top put each shape in its place.</figcaption></figure>
+</div>
+<h2>What went wrong</h2>
+<ul>
+<li><strong>The mouth only looked right.</strong> We cut five holes in it, and saw five holes. They were still five cream bars lying on top, because our click had missed. Only the measuring found that: a real hole shows the red head behind it.</li>
+<li><strong>The words fell off.</strong> Scribus takes the badge as it is, but both lines of words slide off their circles and land on each other. Turn letters into shapes in Inkscape first, with Path, Object to Path.</li>
+<li><strong>Scribus saves for a screen.</strong> That is how it&#x27;s set, and it doesn&#x27;t warn you. Our three inks came out mixed from the printer&#x27;s four standard colours. Choose Printer, under Color, before you save.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/illustrator/words-as-text.webp"><img src="/blog/illustrator/words-as-text.webp" alt="Scribus with the badge half off the page. The two lines of words lie on top of each other in a corner, and nobody can read them" width="916" height="840" loading="lazy" decoding="async"></a><figcaption>Scribus with the letters as text.</figcaption></figure>
+<figure><a href="/blog/illustrator/words-as-shapes.webp"><img src="/blog/illustrator/words-as-shapes.webp" alt="Scribus with the whole badge on a mint background, its words on their circles" width="916" height="840" loading="lazy" decoding="async"></a><figcaption>And with the letters as shapes. Paper is white here, because Scribus doesn&#x27;t know our cream paper.</figcaption></figure>
+</div>
+<h2>Change one head, and all of them change</h2>
+<div class="shots compare">
+<figure><a href="/blog/illustrator/pattern-before.webp"><img src="/blog/illustrator/pattern-before.webp" alt="A sheet of red robot heads and mint cogs" width="1400" height="880" loading="lazy" decoding="async"></a><figcaption>One head, one cog, and 99 copies of them.</figcaption></figure>
+<figure><a href="/blog/illustrator/pattern-after.webp"><img src="/blog/illustrator/pattern-after.webp" alt="The same sheet with mint heads" width="1400" height="880" loading="lazy" decoding="async"></a><figcaption>We gave a new colour to one head.</figcaption></figure>
+</div>
+<p>The copies stay linked to the first one. Inkscape does that for anything you draw: a window in a house, a leaf on a tree, a logo on ten cards.</p>
+<h2>Three inks, three plates</h2>
+<p>A shirt, a sticker or a good card is often printed with a few inks mixed for the job, and each ink needs a plate of its own. That is what the file from Scribus holds. A colour there gets its own plate when you tick Is Spot Color, under Edit, Colors and Fills.</p>
+<div class="shots">
+<figure><a href="/blog/illustrator/plates.webp"><img src="/blog/illustrator/plates.webp" alt="The dark green, the mint and the red parts of the badge apart, and then all three together" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption>The three plates, and what they print together. Cream is the paper.</figcaption></figure>
+</div>
+<p>No other plate has any ink on the badge. The three meet edge to edge. Some print shops want them to overlap a little. Ask yours, and ask which real inks they would mix for the three. We didn&#x27;t have the badge printed.</p>
+<h2>A first job for tonight</h2>
+<p>Get <a href="https://inkscape.org/release/">Inkscape</a> and the free font <a href="https://fonts.google.com/specimen/Bebas+Neue">Bebas Neue</a>, and open <a href="/blog/illustrator/badge-to-edit.svg" download>our badge with words you can change</a>.</p>
+<ul>
+<li><strong>Your own words.</strong> Take the Text tool, the A on the left, and click on the words at the bottom. Press Ctrl and A, or Command and A on a Mac, and type others.</li>
+<li><strong>Your own colour.</strong> Take the arrow at the top again, click on the robot&#x27;s head, and choose a colour from the row at the bottom.</li>
+<li><strong>A picture to send.</strong> Choose File, Export. Type 1200 as the width and badge.png as the name, and press Export. Without a width it comes out small, and without .png it&#x27;s hard to open.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/illustrator/first.webp"><img src="/blog/illustrator/first.webp" alt="The badge with a yellow head, and the words Free Coffee at the bottom" width="1400" height="740" loading="lazy" decoding="async"></a><figcaption>Ours, after these three steps. Begin with the lower words: the upper ones lose their font when you replace them all.</figcaption></figure>
+</div>
+<p>Take the others too: <a href="/blog/illustrator/badge.svg" download>the badge as it is</a>, <a href="/blog/illustrator/poster.pdf">the poster</a>, and <a href="/blog/illustrator/print.pdf">the print file</a>, a square of 100 millimetres with 3 more on each side to cut off. For that last one you need <a href="https://www.scribus.net/downloads/">Scribus</a> as well. Every click is <a href="https://github.com/amiriteorg/openclone/tree/main/tried/illustrator">on GitHub</a>, with the plan and the measurements.</p>
+<h2>The usual work in Illustrator, step by step</h2>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+</defs></svg>
+<h2 class="spoken">The steps</h2>
+<ol class="way">
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Draw a logo or an icon from simple shapes</h3><p><a href="https://wiki.inkscape.org/wiki/Release_notes/1.3#Shape_Builder_Tool">Inkscape</a><br><span>Partly:</span> <a href="https://graphite.art/learn/introduction/features-and-limitations/">Graphite</a></p><small>In Inkscape you lay shapes over each other, and click on the parts you want to keep. Graphite draws shapes too, but its makers call it alpha: it isn&#x27;t finished.</small><small class="tried"><b>Tried:</b> Every circle and rectangle of our badge sits where we had planned it, to a hundredth of a millimetre.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Draw by hand with a pen tablet</h3><p><a href="https://inkscape-manuals.readthedocs.io/en/latest/calligraphy-tool.html">Inkscape</a><br><span>Partly:</span> <a href="https://docs.krita.org/en/user_manual/vector_graphics.html">Krita</a></p><small>Krita is made for painting. Its normal brushes paint in pixels, which blur when you enlarge them. Its calligraphy tool draws shapes, which stay sharp.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Turn a sketch or a photo into shapes</h3><p><a href="https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html">Inkscape</a></p><small>It works best with dark shapes on a light background. A colour photo becomes a pile of shapes, one for each colour, and that is hard to edit.</small><small class="tried"><b>Tried:</b> No traced line was more than 0.42 millimetres from where it belongs. But the result has 7,384 points, so we drew the badge again from circles and rectangles.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Work on the lettering</h3><p><a href="https://inkscape.org/about/features/">Inkscape</a></p><small>You can set words on a curve or inside a shape, <a href="https://inkscape-manuals.readthedocs.io/en/latest/moving-and-rotating-letters.html">move single letters</a>, and turn letters into shapes.</small><small class="tried"><b>Tried:</b> Two lines of words stand on two circles, in the middle to within one degree, and you can still type other words.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make a pattern that repeats</h3><p><a href="https://inkscape-manuals.readthedocs.io/en/latest/live-path-effects.html">Inkscape</a><br><span>Partly:</span> <a href="https://graphite.art/learn/introduction/features-and-limitations/">Graphite</a></p><small>In Inkscape you change the original, and every copy changes with it. In Graphite you turn 25 copies in a circle into 10 by changing one number.</small><small class="tried"><b>Tried:</b> 99 copies of a robot head and a cog. One change to the first head changed them all.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Try other colours on the whole design</h3><p><span>Partly:</span> <a href="https://wiki.inkscape.org/wiki/Release_notes/0.48#Custom_Swatches">Inkscape</a> and <a href="https://wiki.scribus.net/canvas/Help:Manual_Importvectors">Scribus</a></p><small>In Inkscape you save a colour first. Change it later, and every shape that uses it follows. Scribus can replace the colours of a finished logo. Changing several colours together comes with <a href="https://inkscape.org/news/2026/12/02/calling-for-testers-for-inkscape-15alpha/">Inkscape 1.5</a>, which is still being tested.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make every size, and save them all at once</h3><p><a href="https://wiki.inkscape.org/wiki/Release_notes/1.2#Batch_Export">Inkscape</a></p><small>One file can hold pages of different sizes, such as a card and a poster. Inkscape saves them together, in several formats if you like.</small><small class="tried"><b>Tried:</b> One export wrote nine files: a badge, a card and a poster, each as PNG, SVG and PDF. All have the right size. The PDFs are up to 0.2 millimetres larger, because Inkscape rounds up.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>See the design on a cup, a box or a shirt</h3><p><span>Partly:</span> <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/uv/applying_image.html">Blender</a></p><small>Illustrator <a href="https://helpx.adobe.com/illustrator/desktop/manage-objects/traces-mockups-symbols/create-mockups-for-images.html">bends the design to fit a photo</a>. The open tools we found for that are small, and made for programmers. In Blender you can put the design on a 3D model, but you need the model first.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Get it ready for the print shop</h3><p><a href="https://www.scribus.net/">Scribus</a><br><span>Partly:</span> <a href="https://inkscape-manuals.readthedocs.io/en/latest/export-pdf.html">Inkscape</a></p><small>Inkscape adds the spare edge that the printer cuts off, but <a href="https://inkscape.org/learn/faq/">can&#x27;t save in the printer&#x27;s ink colours</a>. Bring the drawing into Scribus, and replace the colours there. Blurs and soft shadows <a href="https://wiki.scribus.net/canvas/Help:Manual_Importsvg">don&#x27;t come along</a>.</small><small class="tried"><b>Tried:</b> Scribus made a PDF with three inks on three plates, 3 millimetres of spare edge, and crop marks. Nothing else is printed on the badge.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Open an Illustrator file</h3><p><span>Partly:</span> <a href="https://inkscape-manuals.readthedocs.io/en/latest/import-other-formats.html">Inkscape</a> and <a href="https://wiki.scribus.net/canvas/Help:Manual_Importvectors">Scribus</a></p><small>Both open files from Illustrator 9 and later. Inkscape&#x27;s manual warns that parts of some formats don&#x27;t come in, and Scribus calls its own import experimental. To send work back, save it as SVG: <a href="https://wiki.inkscape.org/wiki/Inkscape_for_Adobe_Illustrator_users">Illustrator opens that</a>.</small></li>
+</ol>
+<p class="key">Each name leads to the page where its makers say so. An AI read those pages on 30 December 2026 and wrote this. It also did the steps marked "Tried" itself. There, what came out counts, and not what the page says.</p>
+<p>If you like to paint, add <strong>Krita</strong>: you can <a href="https://docs.krita.org/en/user_manual/vector_graphics.html">copy shapes</a> between it and Inkscape. Take Inkscape 1.4.4. Version 1.5 is there too, but <a href="https://inkscape.org/news/2026/12/02/calling-for-testers-for-inkscape-15alpha/">only for testing</a>.</p>
+<h2>What you would miss</h2>
+<ul>
+<li><strong>The printer&#x27;s colours while you draw.</strong> Illustrator can <a href="https://www.adobe.com/products/illustrator/logo-design-software.html">work in them from the start</a>. Here they come at the end, in Scribus, so look at your colours again before you print.</li>
+<li><strong>Your old files.</strong> They may open with parts missing. Keep the originals, and compare each one before you go on with it.</li>
+<li><strong>A drawing from a sentence.</strong> Illustrator can <a href="https://helpx.adobe.com/illustrator/desktop/use-generative-ai/generate-scenes-subjects-and-icons.html">make shapes from a description</a>. On the pages we read, none of these programs offers that.</li>
+</ul>
+<p>VectorCraft aims at all of this in one program, and you can already download it. Its makers <a href="https://github.com/storytold/vectorcraft#status">call it alpha</a>, and say that their list of what works also counts parts a download can still lack. So it isn&#x27;t in the steps. They also make Craft Anything, the tool we build with.</p>
+<h2>The programs</h2>
+<ul>
+<li><a href="https://gitlab.com/inkscape/inkscape">Inkscape</a>. Runs on Mac, Windows and Linux. GPL-2.0-or-later.</li>
+<li><a href="https://github.com/GraphiteEditor/Graphite">Graphite</a>. Runs on Mac, Windows, Linux and the browser. Apache-2.0.</li>
+<li><a href="https://github.com/KDE/krita">Krita</a>. Runs on Mac, Windows, Linux and Android. GPL-3.0.</li>
+<li><a href="https://github.com/scribusproject/scribus">Scribus</a>. Runs on Mac, Windows and Linux. GPL-2.0-or-later.</li>
+<li><a href="https://github.com/blender/blender">Blender</a>. Runs on Mac, Windows and Linux. GPL.</li>
+</ul>
+
+</article>
+</main>
+<footer>
+<p><a href="/blog/">All articles</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

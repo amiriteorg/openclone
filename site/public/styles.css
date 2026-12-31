@@ -280,15 +280,19 @@ footer { display: flex; justify-content: space-between; gap: .6rem 3rem; padding
   footer { display: grid; }
 }
 /* The links get a row of their own, under the logo and GitHub. */
-@media (max-width: 42rem) {
+@media (max-width: 48rem) {
   nav { flex-wrap: wrap; gap: .1rem .6rem; padding-block-end: .5rem; }
   nav::after { content: ""; order: 1; inline-size: 100%; }
   nav div { display: contents; }
   nav div a:not(.pill) { order: 2; }
+  nav div a:first-child:nth-last-child(7) { display: none; }  /* six links don't fit. The first is the logo's, or the front page's own plan */
 }
-@media (max-width: 22rem) {
+@media (max-width: 24rem) {
   nav { column-gap: .3rem; }
   nav div a:not(.pill) { font-size: .875rem; }
+}
+@media (max-width: 22rem) {
+  nav div a:not(.pill) { font-size: .8125rem; }
 }
 @media (max-width: 34rem) {
   .filters { gap: .35rem; }

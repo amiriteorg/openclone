@@ -124,6 +124,13 @@ class Text(unittest.TestCase):
             done = subprocess.run([sys.executable, str(ROOT / "scripts/brief.py"), *words], capture_output=True, text=True)
             self.assertEqual(done.returncode, code, words)
 
+    def test_a_plan_that_starts_from_nothing_names_no_project_to_start_from(self):
+        plan = spec(searched=["GitHub: x"], jobs=1) | {"jobs": [{"does": "Add a thing.", "source": [SOURCE, "https://example.org/2"]}] * 10}
+        self.assertEqual(brief.problems("x", plan, tool()), [])
+        self.assertNotIn("Start from", brief.software(plan, tool(), PROJECTS))
+        self.assertIn(f"{SOURCE} and https://example.org/2", brief.software(plan, tool(), PROJECTS))
+        self.assertEqual(len(brief.start("x", plan, tool(), PROJECTS)), 1)
+
     def test_what_is_next_follows_the_build_list(self):
         rows = [tool(id="c", name="C", first=2), tool(id="a", name="A", first=1), tool(id="z", name="Z")]
         self.assertEqual(brief.queue(rows, {"a"}, {"c"}),

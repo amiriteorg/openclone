@@ -12,7 +12,10 @@ import sys
 import tomllib
 
 import agents
+import blog
+import cloned
 import gaps
+import machine
 import webpage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -134,6 +137,7 @@ def describe(projects, overrides, facts):
             "last_commit": fact["last_commit"], "commits_year": fact["commits_year"],
             "why": (override or {}).get("why"), "source": (override or {}).get("source"),
             "fetched": fact["fetched"], "places": places.split(),
+            "paid": sorted({item["path"].rpartition("/")[0] or item["path"] for item in fact["paid_licences"]}),
         }
     return out
 
@@ -413,9 +417,11 @@ def build_page(projects, rows):
 def site(projects, categories, rows):
     """Every page of openclone.sh, by the file it goes in."""
     helpers, queue = agents.load(), sort_queue(rows)
-    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)),
+    return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(projects, rows, tag, PLACES),
             webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
-            webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag)}
+            webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag),
+            webpage.PUBLIC / "clone" / "index.html": cloned.page(),
+            machine.FILE: machine.page(projects, categories, rows)}
 
 
 def pages(projects, categories, rows):
@@ -429,7 +435,7 @@ def main(command):
     if command == "build":
         write_database(DATA / "openclone.db", projects, categories, rows)
         for path, text in wanted.items():
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
     else:
         stale = [str(path.relative_to(ROOT)) for path, text in wanted.items()

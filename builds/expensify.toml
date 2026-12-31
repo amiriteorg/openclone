@@ -2,57 +2,75 @@
 # Read from Expensify's public help pages on 24 December 2026. `base` is about ExpenseStuff, from its source
 # on the same day: its README also lists spending limits and taking a report back, and the code has neither.
 # TaxHacker, the second project to start from, reads receipts and imports spreadsheets.
+tool = "expensify"
+name = "Expensify"
 engine = "craft-anything"
 goal = """
 A self-hosted web app where a small company's people photograph receipts, hand in expense reports, get
 them approved and get their money back. It works on a phone and on a desktop."""
 
+[base]
+name = "ExpenseStuff"
+url = "https://github.com/JoshuaStorm1017/expensestuff"
+licence = "MIT"
+revision = "0aea82f776b61c541da1a6d27e344520da49542c"
+
 [[jobs]]
 does = "Add an expense by photographing a receipt or typing it in, and check what was read."
+done = "A photo of a crumpled receipt gives its shop, date, total and currency. Each can be corrected, and the photo stays with the expense."
 base = "part"
 source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Create-an-Expense"
 
 [[jobs]]
 does = "Invite people to a company and give each a role: member, approver or administrator."
+done = "Somebody invited by email signs in and sees what the role allows. A member can't open another person's report, not by its address either."
 base = "yes"
 source = "https://help.expensify.com/articles/new-expensify/workspaces/Invite-Members-to-a-Workspace"
 
 [[jobs]]
 does = "Collect expenses in a report, hand it in, and take it back to change it."
+done = "A report with five expenses is handed in, taken back, changed and handed in again. Its history shows all four, with the times."
 base = "part"
 source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Create-and-Submit-Reports"
 
 [[jobs]]
 does = "Set who approves whose reports, with a second approver above an amount."
+done = "A report under the amount needs one approval. One above it goes on to the second person, and isn't approved before that."
 base = "yes"
 source = "https://help.expensify.com/articles/new-expensify/workspaces/Add-Approvals"
 
 [[jobs]]
 does = "Approve a report, send it back, or hold one expense in it."
+done = "The one who handed it in sees what was approved, sent back or held, and why. A held expense isn't in the total to pay."
 base = "part"
 source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Approve-Expenses"
 
 [[jobs]]
 does = "Mark an approved report as paid outside the app, and show each person what they are still owed."
+done = "After one of two reports is marked as paid, what a person is still owed is the other one, to the cent."
 base = "yes"
 source = "https://help.expensify.com/articles/new-expensify/wallet-and-payments/Reimbursement-Payment-Methods"
 
 [[jobs]]
 does = "Import company card transactions from a spreadsheet and match them to receipts."
+done = "A bank's own CSV of 50 transactions comes in once, also when it is imported twice. Those with a receipt of the same day and amount are matched."
 base = "no"
 source = "https://help.expensify.com/articles/new-expensify/connect-credit-cards/connect-company-cards/Import-Company-Card-Transactions-From-a-Spreadsheet"
 
 [[jobs]]
 does = "Claim a distance driven, at a rate the company sets."
+done = "The amount is the distance times the rate on that day. A changed rate leaves older claims as they were."
 base = "no"
 source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Distance-Expenses"
 
 [[jobs]]
 does = "Set rules, such as a receipt above an amount or a spending limit, and flag expenses that break one or look like duplicates."
+done = "One without its receipt, one over the limit and one that was entered twice are each flagged with the rule. Correct ones aren't."
 base = "part"
 source = "https://help.expensify.com/articles/new-expensify/workspaces/Workspace-Rules"
 
 [[jobs]]
 does = "Give expenses categories and tax rates, and export reports as CSV and PDF for the accountant."
+done = "The CSV opens in LibreOffice with the right totals for each category and tax rate, and the PDF has the receipts."
 base = "part"
 source = "https://help.expensify.com/articles/new-expensify/reports-and-expenses/How-to-Export-Reports"
