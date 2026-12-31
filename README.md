@@ -60,6 +60,7 @@ And then, in the folder of the new program, once its work is committed:
 
 ```sh
 python3 ~/openclone.py prove                # does each job, and keeps what came out
+python3 ~/openclone.py doubt                # breaks the program in a copy, and sees whether the proofs notice
 python3 ~/openclone.py status               # what is proved for this version, and what is left
 ```
 

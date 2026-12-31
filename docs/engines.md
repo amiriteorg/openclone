@@ -37,6 +37,7 @@ keeps its skills.
 | `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. `start --go` also runs them |
 | `brief` | The text for the engine. `brief 3` is only the third job |
 | `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made. Files from an earlier run are put away first, so they can't count. The jobs run in order, and one may use what the jobs before it made |
+| `doubt` | Plants the mistakes that the plan names, one at a time and in a copy, and says which ones no proof noticed. `status` counts them for the version you have now |
 | `review` | The text for the second AI. `reviewed ../report.md --by "GPT-6.3"` keeps its check. The report has to end with the line that `review` asks for, and stay outside the program's folder |
 | `status` | What is proved for the version you have now. Any change to the program or the job makes the older proof out of date, and so does a changed or missing file, also one from an earlier job |
 | `page` | The same as a page with the pictures that the jobs made, `proof.html` |
@@ -70,6 +71,7 @@ read, so its history and licence stay.
 | `source` | The public page that describes it, or a list of them |
 | `base` | Whether the project you start from does it: `yes`, `part` or `no`. Read its code to find out |
 | `proof`, `shows` | A command that does the job and fails when it doesn't work, and the files it makes. It is started without a shell, so more than one step goes in a script that stops at the first mistake, or in `bash -c '...'` with `&&` between the steps. `check` refuses what hides a failure, such as `\|\| true`, a pipe without `pipefail` or a `$(...)` inside another command, but it can't look into your scripts. When the program has to be built, the proof builds it: git ignores the build, so nobody would notice an old one. The builder writes them, and the second AI checks that they prove something. A file has one name (`proof/1.png`, not `./proof/1.png`), and may not be part of the program |
+| `mistakes` | Mistakes that a user would notice, each under `[[jobs.mistakes]]`: `file`, a `text` that stands in it once, what to put there `instead`, and `why` it matters. `doubt` breaks a copy of the program with each of them, and the job's proof has to fail. They don't change the job, so its proof stays good |
 | `[release]` | What the five points of the [README](../README.md#when-a-release-counts) need: `install`, `import` and `scan` are commands (`import` opens what people can take out of the paid tool, so its own files or what it exports), `guides` are files, and `testers` are five people. For hardware only `guides` and `record` count: the quality record, signed by somebody who built one |
 
 ## Rules
@@ -80,6 +82,9 @@ read, so its history and licence stay.
   nothing else in a plan is ever run.
 - **A proof is only as honest as its author.** Anybody can write a command that makes a pretty file, or edit `proof.json`. So look at what came out, and let
   the second AI try to break it.
+- **Doubt the proof.** A chart program had proved ten of its ten jobs, and 30 difficult tables still found 25 faults, such as 1.234 inhabitants
+  shown as 1.2. The proofs had only looked at the examples that the builder knew, and when we planted 17 mistakes they missed 7. So break the program
+  and see whether they notice, and let one test try hundreds of random inputs.
 - **"Ready" is not finished.** An engine that says "Ready" makes a claim. A build is finished
   when it meets the five points in the [README](../README.md#when-a-release-counts), and a person says so.
 - **A second AI checks every build.** It comes from another company than the one that built it, because an AI overlooks its
