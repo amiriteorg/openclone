@@ -14,19 +14,17 @@ import tempfile
 import time
 import tomllib
 import unittest
+from pathlib import Path
 from unittest import mock
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "skills" / "openclone" / "scripts" / "openclone.py"
-sys.path.insert(0, str(ROOT / "scripts"))
+spec = importlib.util.spec_from_file_location("openclone", SCRIPT)
+openclone = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(openclone)
 
-import catalogue
-import cloned
-import machine
-
-found = importlib.util.spec_from_file_location("openclone", SCRIPT)
-openclone = importlib.util.module_from_spec(found)
-found.loader.exec_module(openclone)
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from scripts import catalogue, cloned, machine  # noqa: E402
 
 SOURCE = "https://example.org/help"
 LIST = json.loads(machine.FILE.read_text(encoding="utf-8"))

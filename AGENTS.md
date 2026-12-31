@@ -23,7 +23,7 @@
   pages, `webpage.py` writes the site, `agents.py` and `gaps.py` its lists for AI agents and of what is missing.
   `machine.py` writes the catalogue for programs, `site/public/catalogue.json`, and `cloned.py` the page about the cloning tool.
   `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list.
-  See `docs/upkeep.md`.
+  See `docs/upkeep.md`. `brief.py` is the older form of `openclone.py` below, and stays until its removal is decided.
 - `blog/` has the articles of openclone.sh/blog, one Markdown file each. `scripts/blog.py` makes their pages. One with `[[steps]]` is
   about one paid tool and the open programs for each step. Each shows something we made with them. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
