@@ -14,7 +14,7 @@ id = "robot"
 does = "Bring in the tin robot and light it"
 done = "The robot comes in from a file with all its 47 parts and in its real size. Its paint gets patches of rust, its steel mirrors the sky, and its eyes glow. A cold moon and a warm lantern light it, and both throw shadows."
 source = "https://docs.unity3d.com/Manual/ImportingModelFiles.html"
-uses = ["qwantani-moonrise-puresky", "rusty-metal-02-diff", "lantern-01-gltf"]
+uses = ["qwantani-moonrise-puresky", "rusty-metal-03-diff", "lantern-01-gltf"]
 
 [[jobs]]
 id = "moves"
@@ -94,9 +94,6 @@ desks = [["start; robot", "moves", "steer", "land", "chase", "bridge", "weather"
 
 [material]
 qwantani-moonrise-puresky = { file = "qwantani_moonrise_puresky_2k.hdr", by = "Poly Haven (Greg Zaal and Jarod Guest), CC0", page = "https://polyhaven.com/a/qwantani_moonrise_puresky", url = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_moonrise_puresky_2k.hdr", sha256 = "810443e6c76c60505e389ce52f29096d6d574251e29c1ae95de1b1972f2998d8" }
-rusty-metal-02-diff = { file = "rusty_metal_02_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/rusty_metal_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg", sha256 = "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9" }
-rusty-metal-02-nor-gl = { file = "rusty_metal_02_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/rusty_metal_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg", sha256 = "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b" }
-rusty-metal-02-rough = { file = "rusty_metal_02_rough_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/rusty_metal_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_rough_1k.jpg", sha256 = "178deb5896232f0498555676e55a3be1d6d197e2211d8d17cb8386a868bfd54a" }
 rusty-metal-03-diff = { file = "rusty_metal_03_diff_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_diff_1k.jpg", sha256 = "6bb9ede80978c6c679cef3babec452157f3638c6a90526db617644e06ba1c068" }
 rusty-metal-03-nor-gl = { file = "rusty_metal_03_nor_gl_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_nor_gl_1k.jpg", sha256 = "9c9bb22e4e432e8460bcc3157c76b2a3072e7faa64ed8fe4bc213e8f2175c126" }
 rusty-metal-03-arm = { file = "rusty_metal_03_arm_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_arm_1k.jpg", sha256 = "569728a44e2a8ded497596fd0b3c0548d9f9a48a8de92c58baf7f94ad5dd1bdd" }
