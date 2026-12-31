@@ -78,5 +78,6 @@ picture rules-window shots/rules.jpg
 
 # The whole game takes 55 seconds, so these are pieces of it
 film game-result game 460 45 720x480 2 1-12 148-168 302-322 448-470 642-654 762-780 1204-1234 1236-1262
+# After the last job we played the finished program and the finished web page by hand, in the same VM. web.png is a picture of the browser from then
 picture game-web web.png 1410x940+45+0
 picture game-window shots/game.jpg
