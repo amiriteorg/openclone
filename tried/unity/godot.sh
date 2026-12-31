@@ -598,6 +598,7 @@ slab() { # slab Floor 4.4 0.2 5.4 0 -0.1 0 planks.tres: a block that light can b
   add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; tick 1391 799; load 1538 645 "$8"; place "$5" "$6" "$7"
 }
 light() {
+  # While the "Script" tab is open, Godot doesn't draw the room again after each change of the mirror.
   # The robot moves, so no light is stored on it. It takes its light from points in the room
   open robot.tscn 851; find_node t:MeshInstance3D; wheel 130 400 up 60; still; click 130 "$(row 1)"; wheel 130 400 down 60; still; xdotool keydown shift; click 130 652; xdotool keyup shift; still
   only "global illumination"; choose 1487 273 3; find_node ""; key ctrl+s; still
@@ -613,11 +614,11 @@ light() {
   pick Room; slab Crate 0.6 0.55 0.6 -1.55 0.275 0.05 planks.tres; turn 0 12 0; pick Room; ball Ball 0.26 plaster.tres; only mesh; tick 1388 833; place -1.55 0.81 0.05; turn 0 -118 0 # its seam looks at the wall
   pick Room; bring robot.tscn; place 0.25 0 -1; turn 0 30 0
   pick Room; add DirectionalLight3D Sun; turn -16 70 0; lit ffd9a0 9; only shadow; tick 1558 520
-  pick Room; add ReflectionProbe Mirror; only ""; three 1216 365 6.6 5 7.6; tick 1385 486; only ambient; choose 1487 238 1; place 0 1.4 0
+  click 762 39; still; pick Room; add ReflectionProbe Mirror; only ""; three 1216 365 6.6 5 7.6; tick 1385 486; only ambient; choose 1487 238 1; place 0 1.4 0
   pick Room; add Camera3D; place 0.9 1.45 2.3; turn -6 16 0; only fov; put 1480 503 62; save_as room.tscn
   play; until_frame 40; filmed light-before
   # Work the light out. Godot does it without a graphics card, too
-  pick Room; add LightmapGI Light; only quality; choose 1487 237 3; only "texel scale"; put 1480 237 4; only bounce; spin 1480 237 5; only environment; choose 1487 237 4; colour 1487 269 b8d4ff; put 1480 300 6
+  click 678 39; steady 20; pick Room; add LightmapGI Light; only quality; choose 1487 237 3; only "texel scale"; put 1480 237 4; only bounce; spin 1480 237 5; only environment; choose 1487 237 4; colour 1487 269 b8d4ff; put 1480 300 6
   click 352 145; wait_for "Select lightmap bake file"; key Return; made ~/three-cogs/room.lmbake; wait_for "Godot Engine"; still 5; key ctrl+s; still 3
   play; until_frame 40; filmed light; measure light; seen room Camera3D Light; shot light
 }
