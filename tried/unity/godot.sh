@@ -798,7 +798,9 @@ won() { # and the last one: home again, in the room full of light
   pick Screen; button Menu 48 84 760; save_as won.tscn; next_scene Won; buttons Won Menu
 }
 export_to() { # export_to 1 ~/work/out/linux three-cogs.x86_64: save the whole game for the first kind of computer in the list
-  mkdir -p "$2"; click 440 $((284 + 37 * $1)); still 2; click 908 723; wait_for "Save a File"; click 700 174; key ctrl+a; say "$2"; key Return; still 2; click 720 747; key ctrl+a; say "$3"
+  local row=$((284 + 37 * $1)) try; mkdir -p "$2"
+  for try in 1 2 3 4 5; do click 440 $row; still 2; [ "$(import -window root -crop 1x1+330+$row -format '%[fx:mean>0.15]' info:)" = 0 ] || break; done # the chosen line is lighter
+  click 908 723; wait_for "Save a File"; click 700 174; key ctrl+a; say "$2"; key Return; still 2; click 720 747; key ctrl+a; say "$3"
   [ "$1" = 2 ] || click 732 781; still; click 990 824; made "$2/$3"; wait_for "Export"; still 3 # without the parts for finding mistakes. Godot remembers that
 }
 finished() { # two games that start without Godot: a program for Linux, and a web page
