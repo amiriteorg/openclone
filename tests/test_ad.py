@@ -167,6 +167,7 @@ class Programs(unittest.TestCase):
     def test_the_words_come_after_the_last_cut_and_soon_stand(self):
         self.assertGreater(min(first for *_, first in film.WORDS), plan.CUTS[-1])
         self.assertLessEqual(max(first for *_, first in film.WORDS) + film.MOVES, plan.WORDS_STAND)
+        self.assertEqual([words for words, *_ in film.WORDS], ["Joint Oil", "No. 3", "For robots", "of a certain age.", "Tin Robot Repair"])
         heights = [y for _, _, _, _, y, _ in film.WORDS]
         self.assertEqual(heights, sorted(heights, reverse=True))
 
@@ -186,7 +187,7 @@ class Sounds(unittest.TestCase):
         made = sounds.sound()
         self.assertEqual(made.shape, (2, int(plan.LAST / plan.RATE * sounds.RATE)))
         both = made.mean(axis=0)
-        for picture, low, high in ((plan.JERKS[1][0][0], 1500, 9000), (plan.lands(), 40, 160), (plan.LAMP, 1500, 9000), (plan.UP[0][1], 300, 3000)):
+        for picture, low, high in ((plan.JERKS[1][0][0], 1500, 9000), (plan.lands(), 40, 160), (plan.LAMP, 1500, 9000), (plan.UP[0][1], 300, 3000), (plan.OTHER[0][0], 1500, 9000)):
             begins = (picture - 1) / plan.RATE
             self.assertLessEqual(abs(check.starts(both, begins, low, high) - begins), 1 / plan.RATE)
         self.assertLess(abs(both[-sounds.RATE // 100:]).max(), 0.05)  # it doesn't break off
