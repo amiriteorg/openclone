@@ -267,6 +267,31 @@ class Plans(Folder):
                     self.assertEqual((code, out), (1, ""))
                     self.assertIn(said, wrong)
 
+    def test_a_plan_grows_when_its_first_ten_jobs_have_worked(self):
+        write(self.folder, plan(12))
+        early = "a first version has 10 jobs, not 12"
+        for words in (["check"], ["brief"], ["brief", "11"], ["start"], ["start", "11"]):
+            code, _, wrong = self.ask(*words)
+            self.assertEqual(code, 1, words)
+            self.assertIn(early, wrong, words)
+        self.assertEqual(self.ask("brief", "3")[0], 0, "one of the first ten can still be mended")
+        record = {"works": True, "command": "x", "asked": "a" * 16, "version": "b" * 16, "commit": "c" * 12, "on": "today", "seconds": 1, "system": "", "shows": {}, "said": ""}
+        proof = lambda works: (self.folder / "proof.json").write_text(json.dumps({"format": 1, "jobs": {str(at): record | {"works": good} for at, good in works.items()}, "release": {}, "reviews": []}), encoding="utf-8")
+        proof(dict.fromkeys(range(1, 11), True) | {4: False})
+        self.assertIn(early, self.ask("check")[2], "one of the ten doesn't work")
+        proof(dict.fromkeys(range(1, 11), True))
+        self.assertEqual(self.ask("check")[::2], (0, ""))
+        said = self.ask("brief", "11")[1]
+        self.assertIn("These worked when they were last proved. Keep them working: 1. Add thing 1. 2. Add thing 2.", said)
+        self.assertIn("Later, and not now: 12. Add thing 12.", said)
+        self.assertIn("- This time, do only job 11 above.", said)
+        self.assertNotIn("Later, and not now", self.ask("brief")[1])
+        said = self.ask("fill")[1]
+        self.assertIn("10 of its 12 jobs have worked. Find out what it still lacks.", said)
+        self.assertIn("as jobs 13 and up, 10 at most", said)
+        proof(dict.fromkeys(range(1, 10), True))
+        self.assertNotIn("still lacks", self.ask("fill")[1])
+
     def test_check_shows_every_command_that_prove_would_run(self):
         spec = plan(1, tool="helped", release={"tests": "make test", "guides": ["guide.md"]})
         spec["jobs"][0] |= {"proof": "make film", "shows": ["film.mp4"]}
