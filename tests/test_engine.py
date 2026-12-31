@@ -1,8 +1,10 @@
 """The steam engine of the SolidWorks article: the file that people can take is the engine of the plan, the measuring counts right,
-and the article says what was measured."""
+the steps click on the right name, and the article says what was measured."""
 
+import contextlib
 import importlib
 import importlib.util
+import io
 import math
 import pathlib
 import sys
@@ -20,6 +22,7 @@ from tried.solidworks import plan  # noqa: E402
 
 # The measuring needs two libraries that only the virtual machine has. The tests use what does without them.
 NUMPY = importlib.util.find_spec("numpy") is not None
+SEES = NUMPY and all(map(importlib.util.find_spec, ("cv2", "PIL"))) and pathlib.Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf").exists()
 np = importlib.import_module("numpy") if NUMPY else unittest.mock.MagicMock()
 with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=np, plan=plan):
     from tried.solidworks import check  # noqa: E402
@@ -93,6 +96,35 @@ class Measuring(unittest.TestCase):
         self.assertTrue(np.allclose(check.middle(solid), 1))
         self.assertTrue(check.closed(solid))
         self.assertFalse(check.closed((points, solid[1][:3])))
+
+
+@unittest.skipUnless(SEES, "needs OpenCV, Pillow and the font of the virtual machine")
+class Where(unittest.TestCase):
+    """The names in FreeCAD's list on the left."""
+    def setUp(self):
+        from PIL import Image, ImageDraw, ImageFont
+        from tried.solidworks import where
+        self.where = where
+        image = Image.new("L", (where.WIDE, where.TALL), 32)
+        draw = ImageDraw.Draw(image)
+        self.rows = {"Common001": 60, "Crank001": 80, "Common": 100, "Piston001": 120}
+        for name, y in self.rows.items():
+            draw.text((83, y), name, 230, ImageFont.truetype(where.FONT % ("-Bold" if name == "Crank001" else ""), 13), anchor="lm")
+        draw.text((150, 700), "Wheel001", 230, ImageFont.truetype(where.FONT % "", 13), anchor="lm")      # in the panel below the list
+        self.list = np.array(image)
+
+    def test_it_finds_the_row_of_a_name(self):
+        for name, y in self.rows.items():
+            with self.subTest(name), unittest.mock.patch.object(self.where, "look", return_value=self.list), contextlib.redirect_stdout(io.StringIO()) as said:
+                self.where.main(name)
+                across, down = map(int, said.getvalue().split())
+                self.assertAlmostEqual(down, self.where.TOP + y, delta=4)       # rows are 20 apart
+                self.assertGreater(across, 83)
+
+    def test_it_stops_when_the_name_is_not_in_the_list(self):
+        for name in ("Cylinder001", "Wheel001"):
+            with self.subTest(name), unittest.mock.patch.object(self.where, "look", return_value=self.list), self.assertRaises(SystemExit):
+                self.where.main(name)
 
 
 class Article(unittest.TestCase):
