@@ -1,0 +1,133 @@
+# Ten jobs people do in Unity, done in an open alternative. docs/trying.md explains how, and what the words mean. "done" was
+# written on 29 December 2026, before the program was started.
+# All ten make one small game: a tin robot looks for three cogs. The last job puts it together.
+tool = "unity"
+title = "Ten Unity jobs"
+maker = "Unity"
+# Which makers are close to us. It stands next to the score.
+ties = "We have no ties to Godot's makers. Godot is the only program we tried here, because no other open program on our list covers most of what Unity does."
+# What the page says before the names of those whose files we used. The robot is the one from the Maya test.
+borrowed = "The robot, the cogs and the sounds are our own. Textures, plants, lantern and sky"
+
+[[jobs]]
+id = "robot"
+does = "Bring in the tin robot and light it"
+done = "The robot comes in from a file with all its 47 parts and in its real size. Its paint gets patches of rust, its steel mirrors the sky, and its eyes glow. A cold moon and a warm lantern light it, and both throw shadows."
+source = "https://docs.unity3d.com/Manual/ImportingModelFiles.html"
+uses = ["qwantani-moonrise-puresky", "rusty-metal-03-diff", "lantern-01-gltf"]
+
+[[jobs]]
+id = "moves"
+does = "Make it stand, walk and run"
+done = "Standing, walking and running each repeat without a jump. The robot goes from standing over walking to running and back, and changes softly: no arm, leg or head ever jumps. A foot on the ground slides by less than a tenth of a step."
+source = "https://docs.unity3d.com/Manual/class-BlendTree.html"
+uses = []
+
+[[jobs]]
+id = "land"
+does = "Shape a landscape with a brush"
+done = "A brush pulls at least three hills of different heights out of flat ground, and smooths a path between them. A second brush paints grass on the hills and earth on the path, with a soft edge where they meet. The robot can walk on all of it."
+source = "https://docs.unity3d.com/Manual/terrain-RaiseLowerTerrain.html"
+uses = ["leafy-grass-diff", "grass-path-3-diff", "grass-medium-01-gltf"]
+
+[[jobs]]
+id = "steer"
+does = "Steer it, with a camera that follows"
+done = "The keyboard steers the robot uphill, downhill and around walls, and it walks through none of them. The camera follows it. When a wall gets between the two, the camera moves closer. It is never inside a wall, and the robot can always be seen."
+source = "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineThirdPersonFollow.html"
+uses = ["red-brick-03-diff"]
+
+[[jobs]]
+id = "chase"
+does = "Let a rusty robot find its own way"
+done = "A second robot runs after the first one through a maze of walls and finds its way by itself. It goes through no wall and doesn't get stuck. When a gate closes in front of it, it turns around and takes another way."
+source = "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html"
+uses = ["rusty-metal-03-diff"]
+
+[[jobs]]
+id = "bridge"
+does = "Hang a bridge that swings"
+done = "At least twelve loose planks hang between two posts, held only by hinges. The bridge sags under its own weight. When the robot walks over it, it goes down where the robot is, swings, and comes to rest again. The robot doesn't fall through, and no hinge opens by more than two centimetres."
+source = "https://docs.unity3d.com/Manual/class-HingeJoint.html"
+uses = ["weathered-brown-planks-diff", "mossy-rock-diff"]
+
+[[jobs]]
+id = "weather"
+does = "Make a campfire and rain"
+done = "Flames, smoke and sparks rise from the logs, and the sparks go out on their way. The light of the fire flickers on everything around it. Rain falls and splashes where it hits something, and under a roof it stays dry."
+source = "https://docs.unity3d.com/Manual/ParticleSystems.html"
+uses = ["stone-fire-pit-gltf", "bark-brown-02-diff"]
+
+[[jobs]]
+id = "light"
+does = "Light a room through its window"
+done = "The light of one window is all that comes into a room. Before it is worked out, everything outside the beam is almost black. Afterwards the light bounces: every corner can be seen, and a red wall colours what stands next to it. It is stored in a file, and there are no seams, spots or grain."
+source = "https://docs.unity3d.com/Manual/Lightmapping.html"
+uses = ["weathered-brown-planks-diff"]
+
+[[jobs]]
+id = "rules"
+does = "Make the rules without writing code"
+done = "Three cogs lie on the ground and a door is shut. When the robot touches a cog, the cog goes away and a number on the screen goes up. With the third one the door opens, and not before. Nobody types a line of code for these rules, and they can be seen as a picture of boxes with lines between them."
+source = "https://docs.unity3d.com/Manual/com.unity.visualscripting.html"
+uses = []
+
+[[jobs]]
+id = "game"
+does = "Put it together as a finished game"
+done = "The game has a start menu, a score, sounds and an end, and everything from the other jobs is in it. It is saved as a program and as a web page. Both start without the editor, and both can be played with the keyboard from the menu to the end."
+source = "https://unity.com/solutions/multiplatform"
+uses = []
+
+[programs.godot]
+name = "Godot"
+version = "4.8"
+start = "Godot_v4.8-stable_linux.x86_64"
+files = [
+  { name = "godot.zip", sha256 = "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893", url = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" },
+  # The makers' own second download, with what a finished game needs to start on each system.
+  { name = "templates.tpz", sha256 = "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78", url = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz" },
+]
+packages = ["xz-utils", "chromium"]  # the browser is only for the finished web page
+processors = 16  # it draws its pictures on them, because there is no graphics card
+desks = [["start; robot", "moves", "steer", "land", "chase", "bridge", "weather", "light", "rules", "game"]]
+
+[material]
+qwantani-moonrise-puresky = { file = "qwantani_moonrise_puresky_2k.hdr", by = "Poly Haven (Greg Zaal and Jarod Guest), CC0", page = "https://polyhaven.com/a/qwantani_moonrise_puresky", url = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_moonrise_puresky_2k.hdr", sha256 = "810443e6c76c60505e389ce52f29096d6d574251e29c1ae95de1b1972f2998d8" }
+rusty-metal-03-diff = { file = "rusty_metal_03_diff_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_diff_1k.jpg", sha256 = "6bb9ede80978c6c679cef3babec452157f3638c6a90526db617644e06ba1c068" }
+rusty-metal-03-nor-gl = { file = "rusty_metal_03_nor_gl_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_nor_gl_1k.jpg", sha256 = "9c9bb22e4e432e8460bcc3157c76b2a3072e7faa64ed8fe4bc213e8f2175c126" }
+rusty-metal-03-arm = { file = "rusty_metal_03_arm_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_arm_1k.jpg", sha256 = "569728a44e2a8ded497596fd0b3c0548d9f9a48a8de92c58baf7f94ad5dd1bdd" }
+leafy-grass-diff = { file = "leafy_grass_diff_1k.jpg", by = "Poly Haven (Charlotte Baglioni), CC0", page = "https://polyhaven.com/a/leafy_grass", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg", sha256 = "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a" }
+leafy-grass-nor-gl = { file = "leafy_grass_nor_gl_1k.jpg", by = "Poly Haven (Charlotte Baglioni), CC0", page = "https://polyhaven.com/a/leafy_grass", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg", sha256 = "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6" }
+grass-path-3-diff = { file = "grass_path_3_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/grass_path_3", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_3/grass_path_3_diff_1k.jpg", sha256 = "71b0a514bbb65a0ec2731e82b6bad0bb3a1e089cb671cf697bfe53f75f5da943" }
+grass-path-3-nor-gl = { file = "grass_path_3_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/grass_path_3", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_3/grass_path_3_nor_gl_1k.jpg", sha256 = "473bf439c266ffe357409fb0fb4758ed6cd1d6889df588f42e174b7cb6481cc5" }
+weathered-brown-planks-diff = { file = "weathered_brown_planks_diff_1k.jpg", by = "Poly Haven (Dimitrios Savva and Rico Cilliers), CC0", page = "https://polyhaven.com/a/weathered_brown_planks", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg", sha256 = "94833feda44e025a9139f7b5723ea84e4f0258d3b54939a79e1013c133085e29" }
+weathered-brown-planks-nor-gl = { file = "weathered_brown_planks_nor_gl_1k.jpg", by = "Poly Haven (Dimitrios Savva and Rico Cilliers), CC0", page = "https://polyhaven.com/a/weathered_brown_planks", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg", sha256 = "8d38f02f121c0e58eaedc19cd668faea21381ae3ff4d5332cd90de75e6683393" }
+weathered-brown-planks-rough = { file = "weathered_brown_planks_rough_1k.jpg", by = "Poly Haven (Dimitrios Savva and Rico Cilliers), CC0", page = "https://polyhaven.com/a/weathered_brown_planks", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_rough_1k.jpg", sha256 = "b80c45969d8299ca5f21de969f0269138a5e3e78e51fc911af809683d99c5bc9" }
+red-brick-03-diff = { file = "red_brick_03_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/red_brick_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_diff_1k.jpg", sha256 = "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f" }
+red-brick-03-nor-gl = { file = "red_brick_03_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/red_brick_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_nor_gl_1k.jpg", sha256 = "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503" }
+red-brick-03-rough = { file = "red_brick_03_rough_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/red_brick_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_rough_1k.jpg", sha256 = "cd865623c1422926848024e877103e9dfe857b2ca8221fce49264b74c9ff48b1" }
+mossy-rock-diff = { file = "mossy_rock_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/mossy_rock", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_diff_1k.jpg", sha256 = "4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540" }
+mossy-rock-nor-gl = { file = "mossy_rock_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/mossy_rock", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_nor_gl_1k.jpg", sha256 = "232cdd6a9fdfd01bb8bb1f8f604c53dbca79fa0d3d7995edf85c9945757aa8df" }
+bark-brown-02-diff = { file = "bark_brown_02_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/bark_brown_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg", sha256 = "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a" }
+bark-brown-02-nor-gl = { file = "bark_brown_02_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/bark_brown_02", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg", sha256 = "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857" }
+grass-medium-01-gltf = { file = "grass_medium_01_1k.gltf", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_medium_01/grass_medium_01_1k.gltf", sha256 = "3e5e2a314c94e16de54fd7c28e41709731fbd2b1613ab539f1544f622ddb6a85" }
+grass-medium-01-nor-gl = { file = "grass_medium_01_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_nor_gl_1k.jpg", sha256 = "cae298d3d1d7ff7c7e210ad8ac772b96706e356f9315a6b04fde373ce01ccf1e" }
+grass-medium-01-diff = { file = "grass_medium_01_diff_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_diff_1k.jpg", sha256 = "71495bd6a11fddcab0aaff38246fea1a7b802a705483f1c7cbca53955daa8050" }
+grass-medium-01-arm = { file = "grass_medium_01_arm_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_arm_1k.jpg", sha256 = "9a3a30f72bc02f4398967c5b08f2d20cce30bd423a2613b42a727034296fa3ae" }
+grass-medium-01-bin = { file = "grass_medium_01.bin", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/grass_medium_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/grass_medium_01/grass_medium_01.bin", sha256 = "f4587cabdb96a2e96d8be644923dc954a248edfaaa717a0ff224cacb898bee1f" }
+fern-02-gltf = { file = "fern_02_1k.gltf", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/fern_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf", sha256 = "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f" }
+fern-02-arm = { file = "fern_02_arm_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/fern_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_arm_1k.jpg", sha256 = "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7" }
+fern-02-diff = { file = "fern_02_diff_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/fern_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_diff_1k.jpg", sha256 = "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029" }
+fern-02-nor-gl = { file = "fern_02_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/fern_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_nor_gl_1k.jpg", sha256 = "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621" }
+fern-02-bin = { file = "fern_02.bin", by = "Poly Haven (Rob Tuytel and Rico Cilliers), CC0", page = "https://polyhaven.com/a/fern_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fern_02/fern_02.bin", sha256 = "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c" }
+stone-fire-pit-gltf = { file = "stone_fire_pit_1k.gltf", by = "Poly Haven (Sebastian Platen), CC0", page = "https://polyhaven.com/a/stone_fire_pit", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/stone_fire_pit/stone_fire_pit_1k.gltf", sha256 = "40034b326d28c06f25cf1cdb39a5ab3f3b1d1a9415d490af39621efe6c31cee6" }
+stone-fire-pit-bin = { file = "stone_fire_pit.bin", by = "Poly Haven (Sebastian Platen), CC0", page = "https://polyhaven.com/a/stone_fire_pit", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/stone_fire_pit/stone_fire_pit.bin", sha256 = "83528a314ac1ff67a583a59640612e7f8dca803dbb581188b8226d9b661ef0d6" }
+stone-fire-pit-diff = { file = "stone_fire_pit_diff_1k.jpg", by = "Poly Haven (Sebastian Platen), CC0", page = "https://polyhaven.com/a/stone_fire_pit", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stone_fire_pit/stone_fire_pit_diff_1k.jpg", sha256 = "3f2a2340a7dc7207d5b24deb7697c11c43bbd1963533b8f7c41644d32872d1ff" }
+stone-fire-pit-nor-gl = { file = "stone_fire_pit_nor_gl_1k.jpg", by = "Poly Haven (Sebastian Platen), CC0", page = "https://polyhaven.com/a/stone_fire_pit", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stone_fire_pit/stone_fire_pit_nor_gl_1k.jpg", sha256 = "6ba240fbdc1ab6dac4b06ac342e7fca9fa6064c7d4f98e75cfccad44214c533a" }
+stone-fire-pit-arm = { file = "stone_fire_pit_arm_1k.jpg", by = "Poly Haven (Sebastian Platen), CC0", page = "https://polyhaven.com/a/stone_fire_pit", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stone_fire_pit/stone_fire_pit_arm_1k.jpg", sha256 = "9812f7511ccbddcb8340fd47a6fffcf3897820fad31004241639d6d2ea523e2c" }
+lantern-01-gltf = { file = "Lantern_01_1k.gltf", by = "Poly Haven (Rajil Jose Macatangay), CC0", page = "https://polyhaven.com/a/Lantern_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Lantern_01/Lantern_01_1k.gltf", sha256 = "d3f8d7a7afec96d55d3b7f20c3e329c909d19d37047902a826bc157f77c27819" }
+lantern-01-brass-arm = { file = "Lantern_01_brass_arm_1k.jpg", by = "Poly Haven (Rajil Jose Macatangay), CC0", page = "https://polyhaven.com/a/Lantern_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Lantern_01/Lantern_01_brass_arm_1k.jpg", sha256 = "479e7105b170713373fdcca0c2f7dcce81913990f60cd4cfba1631f80f550191" }
+lantern-01-bin = { file = "Lantern_01.bin", by = "Poly Haven (Rajil Jose Macatangay), CC0", page = "https://polyhaven.com/a/Lantern_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Lantern_01/Lantern_01.bin", sha256 = "cb0c7eaaea361546201ba1c4324581ac7147c221851657b6e23d2f854beabe49" }
+lantern-01-brass-nor-gl = { file = "Lantern_01_brass_nor_gl_1k.jpg", by = "Poly Haven (Rajil Jose Macatangay), CC0", page = "https://polyhaven.com/a/Lantern_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Lantern_01/Lantern_01_brass_nor_gl_1k.jpg", sha256 = "95f89554c659712c7591a2a3d61178c9c0c0ef2c26e133005f24e2366a10f9b8" }
+lantern-01-brass-diff = { file = "Lantern_01_brass_diff_1k.jpg", by = "Poly Haven (Rajil Jose Macatangay), CC0", page = "https://polyhaven.com/a/Lantern_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Lantern_01/Lantern_01_brass_diff_1k.jpg", sha256 = "d19d4c9417719a89ad824ce3a142f38f5e58c47b8640edca5eacca66918b608e" }

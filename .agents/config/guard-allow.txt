@@ -6,3 +6,6 @@
 # The film of the Premiere article, 7.9 MB. It is larger than the guard's limit of 2,000,000 bytes, and one minute of film can't be much
 # smaller. Our host serves files of up to 25 MB. The owner said yes to this one file on 30 December 2026.
 site/public/blog/premiere/film.mp4
+
+# The film of the Unity article, 7.6 MB, for the same reason. The owner said yes to this one file on 31 December 2026.
+site/public/blog/unity/film.mp4

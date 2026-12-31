@@ -49,7 +49,8 @@ python3 scripts/try/desk.py root@machine photoshop gimp close
 ```
 
 `open` takes the steps in `tried/photoshop/gimp.sh` along to `/opt`. While you write them, `put` a newer copy there
-without starting again. `--desk 2` is a second desktop with the same program, so two people can work at once.
+without starting again. A test file of our own has no address, so pack it as `.xz` and put it next to the steps. It comes
+along too. `--desk 2` is a second desktop with the same program, so two people can work at once.
 When the connection breaks in the middle of a command, close that desktop and open it again.
 
 ## Doing the jobs again

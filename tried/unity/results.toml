@@ -1,0 +1,30 @@
+# What came out of the ten jobs. A person or an AI looked at every result. docs/trying.md has the words.
+day = 2026-12-31
+said = "Godot did eight jobs as we asked, one in part, and one not at all, because it has no brush for landscapes. Three of the jobs needed code, 32 short lines in all. The finished game runs without Godot, as a program and as a web page. The last two jobs have breaks in them: Godot crashed once, after almost four hours, and twice it missed what we typed. Each time we went on instead of starting over."
+
+# What the pictures show. The files are in site/public/unity, and pictures.sh makes them.
+[views]
+robot = { result = "The robot", near = "Enlarged", window = "In the program" }
+moves = { result = "From standing to running and back", near = "Standing, walking, running", window = "In the program" }
+land = { result = "Three hills, made of balls", search = "Looking for a landscape tool" }
+steer = { result = "Around walls and over a ramp", near = "The camera behind it", window = "The code" }
+chase = { result = "The gate closes", near = "From behind the gate", window = "In the program" }
+bridge = { result = "The bridge swings", near = "Enlarged", window = "In the program" }
+weather = { result = "Fire and rain", near = "Enlarged", window = "In the program" }
+light = { result = "With light that bounces", before = "Before", window = "In the program" }
+rules = { result = "Three cogs open the door", near = "The door is open", window = "The rules" }
+game = { result = "Pieces of the game", web = "In a web browser", window = "In the program" }
+
+[before]
+
+[programs.godot]
+robot = { verdict = "yes", note = "All 47 parts came in where they belong. The moon and the lantern both throw shadows. When Godot opens an older kind of 3D file (OBJ), it closes the robot's mouth, so we used a newer one (GLB)." }
+moves = { verdict = "yes", note = "Nothing jumps, and it changes softly from standing to walking, running and back. While it gets faster or slower, a foot slides by less than 7 hundredths of a step. While it walks or runs evenly, the feet don't slide at all." }
+land = { verdict = "no", note = "Godot has no brush for landscapes. We sank balls into the ground instead, and painted grass and a path with soft spots of colour. The robot can walk on all of it, but that is building with blocks and not shaping with a brush. Free add-ons like Terrain3D bring a brush. We didn't try them, because we only count what the program does by itself." }
+steer = { verdict = "yes", note = "This took 14 lines of code. The robot goes through no wall, and the camera always stays 20 centimetres away from them. Nothing ever stood between the camera and the robot." }
+chase = { verdict = "yes", note = "This took 14 lines of code. Godot itself works out the ways through the maze. The gate closed one metre in front of the rusty robot. It turned around at once and ran around the wall instead." }
+bridge = { verdict = "yes", note = "Fourteen planks hang from fifteen hinges, and none opens by more than 1.5 centimetres. A robot that you steer weighs nothing in Godot. So we put a zone below its feet that presses the planks down." }
+weather = { verdict = "yes", note = "Flames, smoke and sparks are all made of one soft white dot. The light of the fire flickers, and the rain stops at the roof. The film starts again with a soft change that we added." }
+light = { verdict = "yes", note = "Before, 86 of 100 points in the picture were almost black, and afterwards none. The red wall colours the ceiling next to it. We found no seams, spots or grain, even enlarged." }
+rules = { verdict = "partly", note = "It works, without a line of code. But Godot 4 no longer has boxes and lines for rules. We used the ones that it has for animations: they show the score and when the door opens. Which cog changes the score stands only in a list." }
+game = { verdict = "yes", note = "We played both to the end, the program and the web page. Four lines of code lead from one screen to the next. The web page is brighter, and its rain doesn't splash. Without a graphics card, both ran in slow motion." }
