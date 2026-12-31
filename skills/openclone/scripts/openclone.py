@@ -1041,7 +1041,7 @@ def program(name, folder):
 
 
 def run(command, folder, minutes):
-    """One command, without a shell: (seconds, whether it passed, the end of what it said). Whether it passed is None when it never started."""
+    """One command, without a shell: (seconds, whether it passed, the end of what it said). Whether it passed is None when it never started, or was stopped."""
     began = time.monotonic()
     with tempfile.TemporaryFile() as said:
         try:
@@ -1050,11 +1050,11 @@ def run(command, folder, minutes):
                 return 0, None, f"This isn't a command: {command}"
             going = subprocess.Popen([program(words[0], folder), *words[1:]], cwd=folder, stdin=subprocess.DEVNULL, stdout=said, stderr=subprocess.STDOUT, start_new_session=True)
         except (OSError, ValueError) as error:
-            return 0, None, str(error)
+            return 0, None, f"It never started: {error}"
         try:
             passed, note = going.wait(minutes * 60) == 0, ""
         except subprocess.TimeoutExpired:
-            passed, note = False, f"\nStopped after {minutes} minutes."
+            passed, note = None, f"\nStopped after {minutes} minutes."
         finally:  # also when a person stops this with ctrl+c
             if going.poll() is None:
                 if os.name == "posix":
@@ -1360,10 +1360,8 @@ Then: openclone.py doubt""")
                 raise Stop(f"Job {at} changed the program itself, and not only the copy. Look at what is different with: git status")
             lines = [line.strip() for line in text.splitlines() if line.strip()] or ["it failed without a word"]
             telling = [line for line in lines if re.search(r"error|fail|not |isn't|doesn't", line, re.IGNORECASE)] or lines[-1:]
-            if seconds >= minutes * 60:
-                return seconds, None, f"It took longer than {minutes} min. Let the proof itself say when something takes too long"
             why = " … ".join(line[:200] for line in lacks or dict.fromkeys((telling[0], telling[-1])))
-            return seconds, passed and not lacks, f"The proof never started: {why}" if passed is None else why
+            return seconds, passed and not lacks, why if passed is not None else lines[-1]  # that it never started, or was stopped
 
         for at, job in todo:
             say(f"job {at}: {job['proof']}")

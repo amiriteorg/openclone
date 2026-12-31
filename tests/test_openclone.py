@@ -1493,14 +1493,21 @@ class Doubt(Program):
 
         def run(command, folder, minutes, real=openclone.run):
             limits.append(minutes)
-            return (minutes * 60, False, "Stopped") if "bad" in (folder / "program.txt").read_text(encoding="utf-8") else real(command, folder, minutes)
+            return (minutes * 60, None, "still busy\nStopped after 1 minutes.") if "bad" in (folder / "program.txt").read_text(encoding="utf-8") else real(command, folder, minutes)
         with mock.patch.object(openclone, "run", run):
             code, said, _ = self.ask("doubt")
         self.assertEqual((code, limits), (1, [30, 1]))
-        self.assertIn("It took longer than 1 min.", said)
+        self.assertIn("  UNCLEAR      It never ends (program.txt)\n               Stopped after 1 minutes.", said)
         self.assertIn("  UNCLEAR      It never ends", said)
         self.assertIn("0 of 1 planted mistakes were noticed", said)
         self.assertIn("Planted mistakes: 0 of 1 noticed", self.ask("status")[1])
+
+    def test_a_proof_that_ends_just_in_time_has_an_answer(self):
+        self.plant({"instead": "not good"})
+        self.ask("prove", "1")
+        with mock.patch.object(openclone, "run", lambda command, folder, minutes, real=openclone.run: (minutes * 60, *real(command, folder, minutes)[1:])):
+            said = self.ask("doubt")[1]
+        self.assertIn("  NOT NOTICED  It says the wrong word (program.txt)", said)
 
     def test_a_proof_that_never_started_has_noticed_nothing(self):
         self.plant({})
@@ -1511,7 +1518,7 @@ class Doubt(Program):
         with mock.patch.object(openclone, "run", run):
             code, said, _ = self.ask("doubt")
         self.assertEqual(code, 1, said)
-        self.assertRegex(said, r"  UNCLEAR      It says the wrong word \(program\.txt\)\n +The proof never started: .*no-such-program-here")
+        self.assertRegex(said, r"  UNCLEAR      It says the wrong word \(program\.txt\)\n +It never started: .*no-such-program-here")
         self.assertEqual(self.kept()["doubts"]["1"]["unclear"], ["It says the wrong word"])
 
     def test_a_job_never_sees_what_a_later_one_made(self):
