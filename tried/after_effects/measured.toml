@@ -14,14 +14,14 @@ hand_below_the_shoulder_when_stuck_mm = 67.9
 pictures_with_an_arm_in_something = 0
 
 [drop]  # in the 20 pictures from where it lets go to where it touches the shoulder
-off_mm_at_most = 0.46
-ends_in_its_light = { 193 = 0.77 }  # it is a millimetre over the shoulder, its light lies on the rust right below it, and nobody can see which is which
-in_the_scene_off_mm_at_most = 0.25  # in all 20, from the shape itself
+off_mm_at_most = 0.46  # in 19 of them
+off_mm_in_the_last_one = 0.77  # a reflection runs from the drop into the shoulder, and check.py takes it for the drop. Looked at by two AIs
+in_the_scene_off_mm_at_most = 0.25  # in all 20, from the shape itself in Blender
 not_found_in_pictures = []
 
 [light]
 blue_to_red_before_at_least = 1.33
-red_to_blue_after_at_least = 1.79
+red_to_blue_after_at_least = 1.79  # from picture 226 on. Between the drop and the lamp, pictures 194 to 221, it is still night
 white_of_100_at_most = 0.237
 black_of_100_at_most = 2.003
 with_blue_light_only = [14, 19]  # how much more blue than red, before the colours of the pictures were changed

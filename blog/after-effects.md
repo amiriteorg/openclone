@@ -69,7 +69,7 @@ This time nobody clicked, not even the AI. It wrote the film as a program of abo
 
 ## One drop
 
-The drop falls for almost a second, because the film shows it ten times slower than it would be. We measured its lower edge in the 20 pictures before it lands. In 19 of them it was never more than 0.46 millimetres from the place where gravity would have it. In the last one, the drop throws light on the shoulder right below it, and nobody can see where the drop ends and the light begins.
+The drop falls for almost a second, because the film shows it ten times slower than it would be. We measured its lower edge in the 20 pictures before it lands. In 19 of them it was never more than 0.46 millimetres from the place where gravity would have it. In the last one, our program found 0.77. There a reflection runs from the drop into the shoulder, and the program took it for the drop. So we measured the shape in Blender too, and in all 20 pictures it was off by about a quarter of a millimetre at most.
 
 The rust isn't painted on. It follows a rule: a lot near the shoulder, little elsewhere, and none where there is oil. So we only had to let the oil spread, and the rust went by itself.
 
@@ -82,6 +82,8 @@ The can doesn't exist either, but you could make it. It's 66 millimetres wide, a
 The first part had to be a cold night. Our plan said: at least a quarter more blue than red, in every picture. With blue light alone we got 14 to 19 percent more. The bricks are red, and the robot's eyes are yellow.
 
 So we coloured the finished pictures, as you would in After Effects. Blender does that in the same go, with a few boxes joined by lines.
+
+Our plan also wanted warm light after the oil. It comes a second later than the drop, because somebody has to switch on the lamp first.
 
 ![The robot in the workshop. The night is brownish](/blog/after-effects/night-before.webp "Blue light only.")
 ![The same picture in cold blue](/blog/after-effects/night-after.webp "With the colours of the picture changed too.")
@@ -132,4 +134,4 @@ We did this on Linux, with the mouse and the keyboard. Blender looks the same on
 
 The robot, the can, the label and the words are ours. The tune and all other sounds are arithmetic, done by Python: a squeak is a tone that sticks and slips dozens of times a second. An AI can't hear them, so judge for yourself. FFmpeg made the smaller copy of the film for this page. The vice, the toolbox, the other tools, the lamp, the bricks and the wood are from [Poly Haven](https://polyhaven.com/), and the letters are Bebas Neue.
 
-Our test computers have no graphics card, so we drew this film on our own Mac, with an M3 Pro. The program that makes it is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/after-effects), with the measurements, and so is [the plan](https://github.com/amiriteorg/openclone/blob/main/tried/after-effects.toml).
+Our test computers have no graphics card, so we drew this film on our own Mac, with an M3 Pro. The program that makes it is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/after_effects), with the measurements, and so is [the plan](https://github.com/amiriteorg/openclone/blob/main/tried/after-effects.toml).

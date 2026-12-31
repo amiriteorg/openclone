@@ -17,7 +17,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import plan  # noqa: E402
 
 RATE = 48000
-LIT = 2  # millimetres over the shoulder
 
 
 # ---- the scene
@@ -193,7 +192,7 @@ def film(work):
     said["cut_changes"] = [round(float(change[n - 2]), 1) for n in said["cuts"]]
     said["largest_other_change"] = round(float(numpy.sort(change)[-len(plan.CUTS) - 1]), 1)
     red, blue = small[..., 0].mean(axis=(1, 2)), small[..., 2].mean(axis=(1, 2))
-    before, after = slice(0, plan.lands() - 1), slice(plan.LAMP + 5, plan.LAST)
+    before, after = slice(0, plan.lands() - 1), slice(plan.LAMP + 5, plan.LAST)  # the lamp goes on a second after the drop, and needs a moment
     said["blue_to_red_before"] = [round(float(value), 2) for value in ((blue / red)[before].min(), blue[before].mean() / red[before].mean())]
     said["red_to_blue_after"] = [round(float(value), 2) for value in ((red / blue)[after].min(), red[after].mean() / blue[after].mean())]
     white = black = 0.0
@@ -209,10 +208,7 @@ def film(work):
             still.append(float((words ^ stands).sum() / stands.sum() * 100))
     said["white_of_100_at_most"], said["black_of_100_at_most"] = round(white, 3), round(black, 3)
     said["drop_off_mm"] = off
-    # Just over the shoulder, the light that falls through the drop lies on the rust right below it, and hides where the drop ends
-    lit = [number for number in off if plan.SPOUT_ABOVE * 10 - plan.hangs() - plan.fallen(number) < LIT]
-    said["drop_off_mm_at_most"] = max(abs(value) for number, value in off.items() if value is not None and number not in lit)
-    said["drop_ends_in_its_light"] = {number: off[number] for number in lit}
+    said["drop_off_mm_at_most"] = max(abs(value) for value in off.values() if value is not None)
     said["drop_not_found"] = [number for number, value in off.items() if value is None]
     said["words_changed_of_100_at_most"] = round(max(still), 2)
     said["read_at_the_end"], said["read_when_they_stand"] = read(work, plan.LAST, file), read(work, plan.WORDS_STAND, file)

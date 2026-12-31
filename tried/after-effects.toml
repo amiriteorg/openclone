@@ -1,8 +1,8 @@
 # One commercial of 15 seconds, for a can of oil that a tin robot needs, made in open programs for blog/after-effects.md. It isn't a
-# test of ten jobs: "steps" says what was tried, and after-effects/measured.toml what came out. "done" was written on 31 December 2026,
+# test of ten jobs: "steps" says what was tried, and after_effects/measured.toml what came out. "done" was written on 31 December 2026,
 # before any of it was made.
 # Unlike our other tests this one ran on our own Mac, because its 360 pictures need a graphics card. Both programs are the makers' own
-# downloads. An AI wrote the scene as a program (after-effects/scene.py), and Blender carried it out. Nobody clicked.
+# downloads. An AI wrote the scene as a program (after_effects/scene.py), and Blender carried it out. Nobody clicked.
 tool = "after-effects"
 title = "Joint Oil No. 3"
 ties = "We have no ties to the makers of Blender or Inkscape."
@@ -45,7 +45,7 @@ done = "Each squeak, the drop and the tune begin at most one picture away from w
 [[steps]]
 id = "film"
 does = "Draw all pictures and save the film"
-done = "360 pictures of 1920 by 1080 points, 24 a second, with the four cuts where after-effects/plan.py has them. A picture drawn with eight times as much work differs from the one in the film by less than what the eye sees (at least 38 dB). The file is at most 8 MB, in H.264 and AAC."
+done = "360 pictures of 1920 by 1080 points, 24 a second, with the four cuts where after_effects/plan.py has them. A picture drawn with eight times as much work differs from the one in the film by less than what the eye sees (at least 38 dB). The file is at most 8 MB, in H.264 and AAC."
 
 [programs.blender]
 name = "Blender"

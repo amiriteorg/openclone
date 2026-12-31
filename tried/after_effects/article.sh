@@ -1,6 +1,6 @@
 #!/bin/bash
 # Makes the film, the pictures and the card of blog/after-effects.md. Needs ImageMagick, cwebp, img2webp and ffmpeg.
-#   tried/after-effects/article.sh WORK FIRST
+#   tried/after_effects/article.sh WORK FIRST
 # WORK is the folder of make.py, after stills.py drew "grade 58" and "hinge 276" in it. FIRST has what came out of blender-first.sh.
 # Nothing is corrected, only cut out and made smaller.
 set -euo pipefail

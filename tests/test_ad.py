@@ -2,30 +2,30 @@
 
 import importlib
 import importlib.util
+import io
 import math
 import pathlib
 import sys
+import tempfile
 import tomllib
 import unittest
 import unittest.mock
+import xml.etree.ElementTree as xml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FOLDER = ROOT / "tried/after-effects"
+FOLDER = ROOT / "tried/after_effects"
+sys.path[:0] = [str(ROOT)]
 
+from tried.after_effects import label, make, plan  # noqa: E402
 
-def load(name):
-    spec = importlib.util.spec_from_file_location(f"ad_{name}", FOLDER / f"{name}.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-# The measuring needs numpy, which Blender brings along.
+# The measuring and the sounds need numpy, which Blender brings along. The other three run inside Blender.
 NUMPY = importlib.util.find_spec("numpy") is not None
 numpy = importlib.import_module("numpy") if NUMPY else unittest.mock.MagicMock()
-plan = load("plan")
-with unittest.mock.patch.dict(sys.modules, numpy=numpy, plan=plan), unittest.mock.patch.object(sys, "path", list(sys.path)):
-    check = load("check")
+BLENDER = unittest.mock.MagicMock()
+with unittest.mock.patch.dict(sys.modules, numpy=numpy, plan=plan, bpy=BLENDER, mathutils=unittest.mock.MagicMock()), unittest.mock.patch.object(sys, "path", list(sys.path)):
+    from tried.after_effects import check, film, scene, sounds  # noqa: E402
+    with unittest.mock.patch.dict(sys.modules, scene=scene):
+        from tried.after_effects import stills  # noqa: E402
 
 ARTICLE = (ROOT / "blog/after-effects.md").read_text(encoding="utf-8")
 ASKED = {step["id"]: step["done"] for step in tomllib.loads((ROOT / "tried/after-effects.toml").read_text(encoding="utf-8"))["steps"]}
@@ -79,8 +79,7 @@ class Numbers(unittest.TestCase):
         self.assertEqual(act["pictures_with_an_arm_in_something"], 0)
         self.assertLessEqual(drop["off_mm_at_most"], 0.5)
         self.assertEqual(drop["not_found_in_pictures"], [])
-        self.assertLessEqual(drop["in_the_scene_off_mm_at_most"], 0.5)  # also in the picture where its light hides where it ends
-        self.assertEqual(list(drop["ends_in_its_light"]), [str(plan.lands() - 1)])
+        self.assertLessEqual(drop["in_the_scene_off_mm_at_most"], 0.5)  # also in the last one, where the program takes a reflection for the drop
         self.assertGreaterEqual(light["blue_to_red_before_at_least"], 1.25)
         self.assertGreaterEqual(light["red_to_blue_after_at_least"], 1.25)
         self.assertLessEqual(light["white_of_100_at_most"], 1)
@@ -97,7 +96,7 @@ class Numbers(unittest.TestCase):
 
     def test_the_article_says_what_was_measured(self):
         can, drop, light, film = (MEASURED[key] for key in ("can", "drop", "light", "film"))
-        for words in (f"never more than {drop['off_mm_at_most']} millimetres from", f"in the {plan.lands() - plan.DROP['falls']} pictures before it lands", f"is {plan.CAN['label_mm'][0]} millimetres long", f"it holds {can['holds_ml']:.0f}", f"It's {plan.CAN['across_mm']} millimetres wide",
+        for words in (f"never more than {drop['off_mm_at_most']} millimetres from", f"in the {plan.lands() - plan.DROP['falls']} pictures before it lands", f"our program found {drop['off_mm_in_the_last_one']}.", f"is {plan.CAN['label_mm'][0]} millimetres long", f"it holds {can['holds_ml']:.0f}", f"It's {plan.CAN['across_mm']} millimetres wide",
                       f"promises {plan.CAN['says_ml']} millilitres", f"we got {light['with_blue_light_only'][0]} to {light['with_blue_light_only'][1]} percent more",
                       f"needed {film['said_in_the_article']} to draw 15 seconds", f"in all {film['pictures']} pictures"):
             self.assertIn(words, ARTICLE)
@@ -113,6 +112,89 @@ class Numbers(unittest.TestCase):
         self.assertEqual(set(ASKED), {"label", "can", "act", "drop", "light", "words", "sound", "film"})
         self.assertIn("at least 38 dB", ASKED["film"])
         self.assertIn("within half a millimetre", ASKED["drop"])
+
+
+class Programs(unittest.TestCase):
+    """What the programs would hand to Inkscape and Blender."""
+
+    def test_the_label_has_the_right_size_and_all_words(self):
+        drawing = xml.fromstring(label.label())
+        self.assertEqual((drawing.get("width"), drawing.get("height")), tuple(f"{size}mm" for size in plan.CAN["label_mm"]))
+        words = [one.text for one in drawing.iter("{http://www.w3.org/2000/svg}text")]
+        for needed in ("Joint", "Oil", "One drop. Not two.", f"{plan.CAN['says_ml']} ml", "Do not drink, unless"):
+            self.assertIn(needed, words)
+
+    def test_every_file_is_pinned_and_has_a_place_of_its_own(self):
+        found = list(make.places(tomllib.loads((ROOT / "tried/after-effects.toml").read_text(encoding="utf-8"))))
+        self.assertGreater(len(found), 20)
+        self.assertEqual(len({place for _, place in found}), len(found))
+        for item, place in found:
+            self.assertRegex(item["sha256"], "^[0-9a-f]{64}$")
+            self.assertTrue(item["url"].startswith("https://"), place)
+
+    def test_a_file_that_changed_is_refused(self):
+        item = {"url": "https://example.org/brick.jpg", "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}  # of "abc"
+        with tempfile.TemporaryDirectory() as folder:
+            file = pathlib.Path(folder) / "new/brick.jpg"
+            with unittest.mock.patch.object(make.urllib.request, "urlopen", side_effect=lambda *_, **__: io.BytesIO(b"abd")), self.assertRaises(SystemExit):
+                make.get(item, file)
+            self.assertFalse(file.exists())
+            with unittest.mock.patch.object(make.urllib.request, "urlopen", side_effect=lambda *_, **__: io.BytesIO(b"abc")):
+                make.get(item, file)
+            self.assertEqual(file.read_bytes(), b"abc")
+
+    def test_every_picture_is_drawn_once_before_the_film_is_made(self):
+        asked = []
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(make, "get"), unittest.mock.patch.object(make.subprocess, "run"), \
+                unittest.mock.patch.object(make, "blender", side_effect=lambda script, *words: asked.append((script.name, *words[1:]))):
+            (pathlib.Path(folder) / "font").mkdir()
+            make.main(folder, "samples=96")
+        self.assertEqual(asked[0][0], "sounds.py")
+        end = [name for name, *_ in asked].index("film.py")
+        drawn = [picture for _, which, *_ in asked[1:end] for picture in range(int(which.split("-")[0]), int(which.split("-")[1]) + 1)]
+        self.assertEqual(drawn, list(range(1, plan.LAST + 1)))
+        self.assertEqual(asked[end + 1:], [("scene.py", "58,130,190,262,350", "samples=768", "to=best"), ("check.py", "scene"), ("check.py", "film")])
+
+    def test_the_robot_steps_from_one_foot_to_the_other_on_each_beat(self):
+        begin = plan.UP[0][1]
+        for beat in range(1, plan.CHORD):
+            self.assertAlmostEqual(scene.dance(begin + beat * plan.BEAT)["roll"], 0, 6)
+        sides = [scene.dance(begin + round((beat + 0.5) * plan.BEAT))["roll"] for beat in range(plan.CHORD)]
+        self.assertTrue(all(one * two < 0 for one, two in zip(sides, sides[1:])), sides)
+        self.assertGreater(min(map(abs, sides[1:-1])), 6)  # far over, in the middle of each step
+        self.assertEqual(set(scene.dance(plan.LAST).values()), {0})  # and it stands still at the end
+
+    def test_the_words_come_after_the_last_cut_and_soon_stand(self):
+        self.assertGreater(min(first for *_, first in film.WORDS), plan.CUTS[-1])
+        self.assertLessEqual(max(first for *_, first in film.WORDS) + film.MOVES, plan.WORDS_STAND)
+        heights = [y for _, _, _, _, y, _ in film.WORDS]
+        self.assertEqual(heights, sorted(heights, reverse=True))
+
+    def test_the_old_hinge_is_only_put_back_for_the_picture_of_the_mistake(self):
+        built, robot = [], unittest.mock.MagicMock()
+        with unittest.mock.patch.object(scene.Workshop, "build"):
+            stills.old_hinge(built.append)
+            robot.arm = {"L": unittest.mock.MagicMock(), "R": unittest.mock.MagicMock()}
+            scene.Workshop.build(robot)
+        self.assertEqual(built, [robot])
+        self.assertEqual((robot.arm["L"].location.x, robot.arm["R"].location.x), (0.40, -0.40))
+
+
+@needs_numpy
+class Sounds(unittest.TestCase):
+    def test_every_sound_begins_with_its_picture(self):
+        made = sounds.sound()
+        self.assertEqual(made.shape, (2, int(plan.LAST / plan.RATE * sounds.RATE)))
+        both = made.mean(axis=0)
+        for picture, low, high in ((plan.JERKS[1][0][0], 1500, 9000), (plan.lands(), 40, 160), (plan.LAMP, 1500, 9000), (plan.UP[0][1], 300, 3000)):
+            begins = (picture - 1) / plan.RATE
+            self.assertLessEqual(abs(check.starts(both, begins, low, high) - begins), 1 / plan.RATE)
+        self.assertLess(abs(both[-sounds.RATE // 100:]).max(), 0.05)  # it doesn't break off
+
+    def test_the_tune_ends_before_the_film(self):
+        last = max(beat for part in sounds.tune() for beat, _ in part)
+        self.assertEqual(last, plan.CHORD)
+        self.assertLess(plan.UP[0][1] + last * plan.BEAT, plan.LAST - plan.RATE)
 
 
 @needs_numpy
