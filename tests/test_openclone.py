@@ -475,7 +475,7 @@ class Text(Folder):
         self.ask("new", "nothing-like-it")
         code, said, wrong = self.ask("fill")
         self.assertEqual((code, wrong), (0, ""))
-        for part in ("`searched`", "Codeberg", "Leave `proof` and `shows` blank", "Clean room", f"check --in {self.folder.resolve() / 'clone.toml'}"):
+        for part in ("`searched`", "Codeberg", "Leave `proof` and `shows` blank", "Clean room", f"check --in {openclone.in_shell(str(self.folder.resolve() / 'clone.toml'))}"):
             self.assertIn(part, said)
         said = self.told(plan(3, tool="helped"), "fill")
         self.assertIn("read the code of B (https://example.org/b) at `revision`", said)
@@ -487,6 +487,11 @@ class Text(Folder):
             self.assertIn(words, said + wrong)
         self.told(plan(made="https://example.org/made"), "check")
         self.assertIn("built already", self.ask("fill")[2])
+
+    def test_words_are_quoted_for_the_shell_of_the_system(self):
+        words = ["python3", r"C:\My Files\openclone.py", r"C:\Users\a\clone.toml", ">2026-06-30", 'say "hi"']
+        self.assertEqual(openclone.in_shell(*words, posix=False), r'''python3 "C:\My Files\openclone.py" C:\Users\a\clone.toml ">2026-06-30" "say hi"''')
+        self.assertEqual(openclone.in_shell("python3", "/My Files/x.py", ">2026", posix=True), "python3 '/My Files/x.py' '>2026'")
 
     def test_a_coding_agent_is_started_with_one_line(self):
         write(self.folder, plan())
@@ -733,6 +738,56 @@ class Proof(Folder):
             self.assertEqual((self.folder / "out.txt").read_text(encoding="utf-8"), "mine")
         self.assertEqual(list((self.folder / ".git").glob("openclone-before-*")), [])
 
+    @unittest.skipIf(os.name == "nt", "Windows lets only some people make a link")
+    def test_nothing_outside_the_folder_is_replaced(self):
+        away, made = self.top / "away", self.folder / "made"
+        for path, text in ((away / "out.txt", "theirs"), (made / "out.txt", "mine")):
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        self.spec["jobs"][0]["shows"] = ["made/out.txt"]
+        write(self.folder, self.spec)
+        for ends in ("raise SystemExit(1)", "open('made/out.txt', 'a').write('!')"):  # the second one says that it worked
+            (self.folder / "proof.py").write_text(f"import os, shutil\nif not os.path.islink('made'): shutil.rmtree('made'); os.symlink({str(away)!r}, 'made')\n{ends}", encoding="utf-8")
+            self.commit_program()
+            code, said, _ = self.ask("prove", "1")
+            self.assertEqual(code, 1)
+            kept = pathlib.Path(re.search(r"made/out.txt couldn't be put back, and is now (.+)", said)[1].strip())
+            self.assertEqual(kept.read_text(encoding="utf-8"), "mine")
+            self.assertEqual((away / "out.txt").read_text(encoding="utf-8"), "theirs" + "!" * (ends[0] == "o"))
+            made.unlink()
+            made.mkdir()
+            (made / "out.txt").write_text("mine", encoding="utf-8")
+
+    def test_a_file_does_not_disappear_in_a_folder_of_its_name(self):
+        (self.folder / "out.txt").write_text("mine", encoding="utf-8")
+        (self.folder / "proof.py").write_text("import os\nos.mkdir('out.txt')", encoding="utf-8")
+        self.commit_program()
+        code, said, _ = self.ask("prove", "1")
+        self.assertEqual(code, 1)
+        kept = pathlib.Path(re.search(r"out.txt couldn't be put back, and is now (.+)", said)[1].strip())
+        self.assertEqual((kept.read_text(encoding="utf-8"), list((self.folder / "out.txt").iterdir())), ("mine", []))
+
+    def test_a_program_above_the_plan_counts_too(self):
+        plan_folder = self.folder / "plan"
+        plan_folder.mkdir()
+        (plan_folder / "proof.py").write_text("text = open('../program.txt').read()\nassert 'good' in text\nopen('out.txt', 'w').write(text)", encoding="utf-8")
+        write(plan_folder, self.spec)
+        self.git("rm", "-q", "--cached", "clone.toml")
+        (self.folder / "clone.toml").unlink()
+        self.git("add", "plan/proof.py", "plan/clone.toml", "program.txt")
+        self.git("commit", "-qm", "x")
+        self.assertEqual(self.ask("prove", "1", "--in", "plan")[0], 0)
+        self.assertIn("  works           1.", self.ask("status", "--in", "plan")[1])  # out.txt and proof.json in the plan's folder are no change
+        (self.folder / "program.txt").write_text("broken", encoding="utf-8")
+        self.assertIn("../program.txt", self.ask("prove", "1", "--in", "plan")[2])
+        self.git("commit", "-qam", "x")
+        self.assertNotIn("  works           1.", self.ask("status", "--in", "plan")[1])
+
+    @unittest.skipIf(os.name == "nt", "Windows lets only some people make a link")
+    def test_a_link_to_a_program_is_started_under_its_own_name(self):
+        (self.folder / "tool").symlink_to(sys.executable)  # .venv/bin/python is such a link, and finds its packages by its place
+        self.assertEqual(openclone.program("./tool", self.folder), str(self.folder.resolve() / "tool"))
+
     def test_a_file_that_no_proof_made_is_kept(self):
         said = self.ask("prove", "1")[1]
         self.assertNotIn("from before", said)
@@ -790,9 +845,10 @@ class Proof(Folder):
         self.assertEqual(openclone.split(r'sh -c "echo \"a b\"" c\ d', posix=True), ["sh", "-c", 'echo "a b"', "c d"])
 
     def test_a_command_that_does_nothing_by_another_name(self):
-        for command in ("true", "/usr/bin/true", "env A=1 true", "env sh -c true", "sh -c 'env bash -c true'", "nohup env A=1 B=2 true", "exec true", "sh -c true", "bash -c 'echo fine'", "ECHO.exe hi"):
+        for command in ("true", "/usr/bin/true", "env A=1 true", "env sh -c true", "sh -c 'env bash -c true'", "nohup env A=1 B=2 true", "exec true", "env -i true", "env -u A true", "sh -ec true", "sh -c 'true;'",
+                        "sh -c 'true && :'", "bash -o pipefail -c true", "sh -c ''", "sh -c 'node check.js || true'", "sh -c true", "bash -c 'echo fine'", "ECHO.exe hi"):
             self.assertTrue(openclone.idle(command), command)
-        for command in ("npm audit", "sh check.sh", "env", "node a=b.js", "env A=1 node a=b.js", "sh -c 'make test'", "env A=1 make", "./true-colours", ""):
+        for command in ("npm audit", "sh check.sh", "env", "node a=b.js", "env A=1 node a=b.js", "sh -c 'true; node check.js'", "env -i node check.js", "sh -e check.sh", "sh -c 'make test'", "env A=1 make", "./true-colours", ""):
             self.assertFalse(openclone.idle(command), command)
         self.spec["release"]["tests"] = "/usr/bin/true"
         write(self.folder, self.spec)
@@ -833,7 +889,10 @@ class Proof(Folder):
         text = report.read_text(encoding="utf-8")
         report.write_text(text + "\nOne more thing.\n", encoding="utf-8")
         self.assertIn("has to end with the line", self.ask("reviewed", report, "--by", "Other AI")[2])
+        report.write_text(text.rstrip() + ", but not all of it\n", encoding="utf-8")
+        self.assertIn("has to end with the line", self.ask("reviewed", report, "--by", "Other AI")[2])
         report.write_text(text + "\n \n", encoding="utf-8")
+        self.assertIn("Say who checked it", self.ask("reviewed", report, "--by", " ")[2])
         self.assertEqual(self.ask("reviewed", report, "--by", "Other AI")[0], 0)
 
     def test_a_git_hook_of_another_project_does_not_send_it_there(self):
@@ -857,6 +916,8 @@ class Proof(Folder):
         with mock.patch.object(openclone, "catalogue", side_effect=openclone.Stop("The catalogue can't be read.")):
             self.assertEqual(self.ask("brief")[::2], (1, "The catalogue can't be read.\n"))  # this one has a base
             own = plan(10, base=None, tool="paid-x")
+            write(self.folder, own)
+            self.assertIn("Fill in the plan: Paid X", self.ask("fill")[1])
             own["jobs"][0] |= {field: self.spec["jobs"][0][field] for field in ("proof", "shows")}
             write(self.folder, own)
             for word in ("check", "brief", "prove", "status"):
