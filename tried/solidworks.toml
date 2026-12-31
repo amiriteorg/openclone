@@ -1,0 +1,59 @@
+# One piece of work from SolidWorks and Fusion, done in open programs: a small steam engine, from the first sketch to the instructions for a
+# milling machine and a picture for the customer.
+# It isn't a test of ten jobs (docs/trying.md), but it follows the same rules. blog/solidworks.md tells the story.
+# "done" was written on 31 December 2026, before FreeCAD or Blender was started. The numbers are in solidworks/plan.py.
+tool = "solidworks"
+title = "A steam engine that fits in a hand"
+ties = "We have no ties to the makers of FreeCAD or Blender."
+
+[[steps]]
+id = "parts"
+does = "Draw the parts"
+done = "Seven parts: base, frame, crank, flywheel, cylinder, piston and nut. Each is drawn from sketches with numbers. Every outside measure, hole and pin has the size and the place of the plan, to a hundredth of a millimetre. Each part is one closed solid."
+
+[[steps]]
+id = "motion"
+does = "Put them together, and turn the wheel"
+done = "Turning the wheel once moves the piston 16 millimetres into the cylinder and out again. The cylinder swings 11.5 degrees to each side. In 24 places of one turn, every part is where the plan says, to a tenth of a millimetre."
+
+[[steps]]
+id = "clash"
+does = "Find the parts that hit each other"
+done = "Two numbers in the plan are wrong on purpose. The flywheel is 72 millimetres wide, so 317 cubic millimetres of it are inside the base. The piston is 6 millimetres too long, so it hits the end of its cylinder, but only while the crank is within 37.5 degrees of the top. There, 154 cubic millimetres of it are inside. The program finds both, and gives their size to one part in a hundred. After each correction nothing overlaps."
+
+[[steps]]
+id = "change"
+does = "Change one number, and let the rest follow"
+done = "One number makes the flywheel 60 wide, and one makes the piston 45 long. Then the crank goes from 8 to 10, for a longer stroke. The crank pin, its disc, the piston and both steam holes follow by themselves: the holes move from 3.00 to 3.75 millimetres from the middle. Nothing is drawn again."
+
+[[steps]]
+id = "strength"
+does = "Check that it's strong enough"
+done = "The frame is made of aluminium and held at its lower edge. 100 newtons, the weight of ten kilos, push against the hole of the swing pin. By the school formula for a bar, it bends 0.113 millimetres there. The program comes within a tenth of that."
+
+[[steps]]
+id = "drawing"
+does = "Make the drawing for the workshop"
+done = "One sheet with the frame at its true size, from the front and from the side, with at least eight measures. Their numbers are the plan's. The frame is 40 millimetres wide on the paper too, to a tenth."
+
+[[steps]]
+id = "mill"
+does = "Write the instructions for a milling machine"
+done = "The machine cuts the frame out of a plate of 8 millimetres: four holes, and once around with a 6 millimetre cutter. Read by our own program, every hole is in its place to a hundredth of a millimetre. The cutter's middle stays 3 millimetres from the outline, goes through the plate, and never moves fast inside the metal."
+
+[[steps]]
+id = "picture"
+does = "Make a picture for the customer"
+done = "The engine in brass, steel, paint and wood, from the parts that FreeCAD saved. It turns once, and the last picture runs into the first without a jump."
+
+[programs.freecad]
+name = "FreeCAD"
+version = "26.3"
+start = "FreeCAD_26.3-Linux-x86_64.AppImage"
+files = [{ name = "FreeCAD_26.3-Linux-x86_64.AppImage", sha256 = "e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2", url = "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Linux-x86_64.AppImage" },
+         { name = "blender-5.3.1-linux-x64.tar.xz", sha256 = "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe", url = "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz" }]
+packages = ["xz-utils", "libsm6", "libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgomp1", "poppler-utils"]
+processors = 12  # Blender draws its pictures on them, because there is no graphics card
+desks = [["parts", "motion", "clash", "change", "strength", "drawing", "mill", "picture"]]
+
+[material]  # everything is drawn here
