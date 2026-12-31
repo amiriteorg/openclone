@@ -19,7 +19,7 @@ open() { # find a file of the project by its name and open it. The line that you
   echo "Can't open $1."; exit 1
 }
 search() { # search 1340 142 1180 340 mesh: type this into a field that filters a list, and look whether it is there now. The field starts at 1180 and is 340 wide
-  local try; for try in 1 2 3 4 5 6 7 8 9 10; do
+  local try; for try in {1..20}; do
     click "$1" "$2"; key ctrl+a BackSpace; bright "$3" "$2" "$4" 0 || { still; continue; }
     [ -n "$5" ] || { still; return; }; say "$5"; still; ! bright "$3" "$2" "$4" 1 || return 0
   done
@@ -822,7 +822,7 @@ finished() { # two games that start without Godot: a program for Linux, and a we
 }
 game() {
   noises; world; menu; won; leads_to menu.tscn game.tscn; leads_to won.tscn menu.tscn; leads_to game.tscn won.tscn
-  click 678 39; still; pick Hero; sleep 15; still; shot game
+  click 678 39; still; pick Hero; sleep 15; still; shot game; click 762 39; still # and don't draw the whole world any more
   finished
   # Play it once from the menu to the end. The keys count from the first picture of the game itself, because how long the menu takes to go away isn't always the same
   open game.tscn 851; pick Game; TAB=762 watch; open menu.tscn 851; rm -f ~/work/out/Game.txt; play; until_frame 24; until [ -e ~/work/out/Game.txt ]; do [ "$(frames)" -lt 200 ] || { echo "The game doesn't start."; exit 1; }; key Return; sleep 0.3; done; FROM=$(frames)
