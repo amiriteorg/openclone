@@ -24,20 +24,20 @@ note = "This is where Blender does more than After Effects."
 tried = "The workshop, the can and the light. We drew all 360 pictures on one Mac."
 
 [[steps]]
-does = "Put several pictures together into one"
-full = { natron = "https://natron.readthedocs.io/en/rb-2.6/guide/compositing-merge.html", blender = "https://docs.blender.org/manual/en/5.2/compositing/introduction.html" }
-note = "Both do it with boxes and lines instead of a stack of layers. That takes some getting used to."
+does = "Take away a green background, and put pictures together"
+full = { natron = "https://natron.readthedocs.io/en/rb-2.6/guide/compositing-keying.html", blender = "https://docs.blender.org/manual/en/5.2/compositing/introduction.html" }
+note = "Both do it with boxes and lines instead of a stack of layers. That takes some getting used to. Natron has several ways to take away the green, and explains which one is for what."
 
 [[steps]]
-does = "Take away a green background"
-full = { natron = "https://natron.readthedocs.io/en/rb-2.6/guide/compositing-keying.html", blender = "https://docs.blender.org/manual/en/5.2/compositing/types/keying/keying.html" }
-note = "Natron has several ways, and explains which one is for what."
-
-[[steps]]
-does = "Cut a person out, or paint something away"
+does = "Cut a person out"
 full = { kdenlive = "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html" }
 part = { natron = "https://natron.readthedocs.io/en/rb-2.6/guide/compositing-rotopaint.html", blender = "https://docs.blender.org/manual/en/5.2/movie_clip/masking/introduction.html" }
-note = "In Kdenlive you click on the person, and it finds them in every picture. In the other two you draw the outline yourself, and Natron can paint over what shouldn't be there. We found nothing open that fills the hole by itself."
+note = "In Kdenlive you click on the person, and it finds them in every picture. In the other two you draw the outline yourself."
+
+[[steps]]
+does = "Remove something from the picture"
+part = { natron = "https://natron.readthedocs.io/en/rb-2.6/guide/compositing-rotopaint.html" }
+note = "In Natron you paint over it, with a piece of the picture next to it. After Effects can fill the hole by itself. Open AI models can too, but we know them only as tools for researchers, and tried none."
 
 [[steps]]
 does = "Follow something that moves"
@@ -63,7 +63,7 @@ note = "Its titles can have a gap for a name, which you fill in for each clip. T
 
 Begin with **Blender**. It made all of this film: the workshop, the robot, the light, the words, and the sound under them. Only the label on the can comes from another program, **Inkscape**. If you only want titles and logos that move, take **Friction**, which is much smaller. If you work on filmed pictures, take **Natron**.
 
-This time nobody clicked, not even the AI. It wrote the film as a program of LINES lines, and Blender carried that out. So this shows what Blender can do, and not how easy it is by hand. We wrote down what had to come out before we started. When the film was right, we made it once more from an empty folder, and measured that one with other software. We have no ties to the makers of Blender or Inkscape.
+This time nobody clicked, not even the AI. It wrote the film as a program of about 1,100 lines, and Blender carried that out. So this shows what Blender can do, and not how easy it is by hand. We wrote down what had to come out before we started. When the film was right, we made it once more from an empty folder, and measured that one with other software. We have no ties to the makers of Blender or Inkscape.
 
 ![A tin robot in profile, very close. A golden drop falls past its face, and both eyes follow it](/blog/after-effects/drop.webp "The drop is almost there.")
 
@@ -88,7 +88,7 @@ So we coloured the finished pictures, as you would in After Effects. Blender doe
 
 ## What went wrong
 
-- **The arm went through the body.** When the robot waved, its upper arm was inside the corner of its chest. We had looked at the pictures and seen nothing. Then a program looked for parts that touch, in all 360 pictures, and found it at once. Now the hinge sits 8 millimetres further out.
+- **The arm went through the body.** When the robot waved, its upper arm was inside the corner of its chest. We had looked at the pictures and seen nothing. Then a program looked for parts that touch, in all 360 pictures, and found it at once. Now the hinge sits almost 8 millimetres further out.
 - **Its eyes were empty.** The two black pupils lay on the bench, next to its feet.
 - **It danced in the air.** Both feet left the bench at the same time. Now it tips over the edge of one foot, like a toy that you wind up.
 - **The tune had no end.** Its last note came after the last picture. Now everything keeps the same beat: the arm is up on the first one, and the last cut is on the fifth.
@@ -101,7 +101,7 @@ So we coloured the finished pictures, as you would in After Effects. Blender doe
 
 ## What you would miss
 
-- **Your old projects.** We found no open program that opens a project from After Effects. Finish there what you have begun.
+- **Your old projects.** Finish them where you began them. [Glaxnimate](https://invent.kde.org/graphics/glaxnimate/-/blob/master/CHANGELOG.md) says that it opens them, but it's made for flat drawings that move. We didn't try it.
 - **One program for everything.** In After Effects, titles, cutting out and colours are in one window. Here you learn Blender, or two smaller programs.
 - **Speed.** Our Mac needed HOURS to draw 15 seconds. That is the price of real light and shadow. Flat titles are ready almost at once.
 
@@ -109,7 +109,20 @@ EffectCraft aims at all of After Effects in one program. Its page calls it [an a
 
 ## A first job for tonight
 
-FIRST
+You'll let words slide into a film of your own. Take a short one from your phone, and copy it to your computer. Get [Blender](https://www.blender.org/download/). Ours was 5.3.
+
+- **Begin.** Start Blender and press Continue. Choose File, New, and Video Editing. Your work happens in the lower half, where time runs from left to right. Above it you see the picture.
+- **Your film.** In the lower half, choose Add and Movie. Find your film, and press Add Movie Strip. Now it hangs on the mouse. Move to the left until it begins at the blue line, and click. If your phone was upright, press the printer icon on the right, and set Resolution X to 1080 and Y to 1920.
+- **The words.** In the lower half, choose Add and Text, and click to drop it above your film. Keep the mouse there and press the Home key, and you see all of it. The text is short: pull its right end until it's as long as you like.
+- **What they say.** Click on the row of seconds, so that the blue line stands in the middle of the text. Now you see it in the picture. On the right, press the orange icon with the name Strip. Write your words in the field, and set Size to 130.
+- **Where they stop.** Put the blue line about a second after the text begins. On the right, under Transform, press the small dot next to Position X. Blender remembers that the words are in the middle at that moment.
+- **Where they come from.** Put the blue line at the beginning of the text. Set Position X to -1600, and press the dot again. Now play it with the triangle below the picture: the words come in from the left, and stop.
+- **Save it.** The name of your film's strip ends with a number, such as 195. That's how many pictures it has. Press the printer icon, and write that number in the field End. Press the folder icon next to `/tmp/`, choose your folder for videos, and press Select File. At the top, choose Render and Render Animation. When it has counted to the end, your film is there.
+
+![Blender. In the lower half, a brown bar with words above a blue bar with a film. In the picture, the words Good night, Europe come in from the left](/blog/after-effects/first-window.webp "The words on their way in. The blue line shows which moment you see.")
+![Europe at night, from space. The words Good night, Europe slide in](/blog/after-effects/first.webp "Ours, over a piece of the film from our article about Premiere.")
+
+We did this on Linux, with the mouse and the keyboard. Blender looks the same on Windows and on a Mac.
 
 ## What is in the film
 
