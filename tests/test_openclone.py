@@ -28,6 +28,10 @@ from scripts import catalogue, cloned, machine  # noqa: E402
 
 SOURCE = "https://example.org/help"
 LIST = json.loads(machine.FILE.read_text(encoding="utf-8"))
+# The hook that runs these tests before a push names this repository in the environment. The ones that they make are elsewhere.
+for name in openclone.ELSEWHERE:
+    os.environ.pop(name, None)
+
 BASE = {"name": "B", "url": "https://example.org/b", "licence": "MIT", "revision": "a" * 40}
 
 
@@ -831,6 +835,23 @@ class Proof(Folder):
         self.assertIn("has to end with the line", self.ask("reviewed", report, "--by", "Other AI")[2])
         report.write_text(text + "\n \n", encoding="utf-8")
         self.assertEqual(self.ask("reviewed", report, "--by", "Other AI")[0], 0)
+
+    def test_a_git_hook_of_another_project_does_not_send_it_there(self):
+        other = self.top / "other"
+        other.mkdir()
+        subprocess.run(["git", "init", "-q", str(other)], check=True)
+        (other / "theirs.txt").write_text("theirs", encoding="utf-8")
+        whole = lambda: {path.relative_to(other): path.read_bytes() for path in other.rglob("*") if path.is_file()}
+        before = whole()
+        (self.folder / "proof.py").write_text("import subprocess\nopen('out.txt', 'w').write(subprocess.run(['git', 'log', '--format=%s'], capture_output=True, text=True).stdout)", encoding="utf-8")
+        self.commit_program()
+        (self.folder / "out.txt").write_text("mine", encoding="utf-8")
+        with mock.patch.dict(os.environ, {"GIT_DIR": str(other / ".git"), "GIT_WORK_TREE": str(other), "GIT_INDEX_FILE": str(other / ".git" / "index")}):
+            code, said, wrong = self.ask("prove", "1")
+        self.assertEqual((code, wrong), (0, ""))
+        self.assertTrue((self.folder / "out.txt").read_text(encoding="utf-8").startswith("x"))  # the proof's own git too
+        self.assertIn(self.git("rev-parse", "--short=12", "HEAD"), said)
+        self.assertEqual(whole(), before)
 
     def test_a_plan_without_a_base_works_without_the_catalogue(self):
         with mock.patch.object(openclone, "catalogue", side_effect=openclone.Stop("The catalogue can't be read.")):

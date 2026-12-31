@@ -1195,7 +1195,15 @@ def page(options):
     return 0
 
 
+# A git hook, and `git -c`, tell every program they start which repository to use. In any other folder that is the wrong one. From
+# `git rev-parse --local-env-vars`.
+ELSEWHERE = """GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_CONFIG GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS GIT_DIR GIT_GRAFT_FILE GIT_IMPLICIT_WORK_TREE
+    GIT_INDEX_FILE GIT_NO_REPLACE_OBJECTS GIT_OBJECT_DIRECTORY GIT_PREFIX GIT_REPLACE_REF_BASE GIT_SHALLOW_FILE GIT_WORK_TREE""".split()
+
+
 def main(words=None):
+    for name in ELSEWHERE:
+        os.environ.pop(name, None)
     parser = argparse.ArgumentParser(prog="openclone.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--catalogue", metavar="FILE", help="a catalogue.json of your own, instead of the one from openclone.sh")
     parts = parser.add_subparsers(title="commands", metavar="COMMAND", required=True)
