@@ -1,0 +1,47 @@
+# What check.py measured in the scene and in the finished film of 31 December 2026. tests/test_ad.py compares it with what
+# after-effects.toml had asked for before anything was drawn, and with what blog/after-effects.md says.
+
+[can]
+label_mm = [207.34, 96.0]
+label_ends_apart_mm = 0.0
+holds_ml = 351.6
+open_edges = 0
+
+[act]
+jerks = 5
+hand_over_the_head_mm = 2.1
+hand_below_the_shoulder_when_stuck_mm = 67.9
+pictures_with_an_arm_in_something = 0
+
+[drop]  # in the 20 pictures from where it lets go to where it touches the shoulder
+off_mm_at_most = 0.44
+not_found_in_pictures = []
+said_in_the_article = "half"
+
+[light]
+blue_to_red_before_at_least = 1.33
+red_to_blue_after_at_least = 1.83
+white_of_100_at_most = 0.241
+black_of_100_at_most = 2.007
+with_blue_light_only = [14, 19]  # how much more blue than red, before the colours of the pictures were changed
+
+[words]  # read by the text recognition of macOS in the last picture
+read_at_the_end = ["TIN", "ROBOT", "REPAIR", "JOINT", "OIL", "NO. 3", "FOR ROBOTS OF A CERTAIN AGE."]
+
+[sound]
+loudness_lufs = -15.1
+peak_db = -1.6
+late_in_pictures = { "squeak 1" = 0.86, "squeak 2" = 0.05, "squeak 3" = 0.05, "squeak 4" = 0.1, "squeak 5" = 0.05, "drop" = 0.0, "lamp" = -0.1, "tune" = -0.1, "last squeak" = 0.05 }
+
+[film]
+pictures = 360
+size = [1920, 1080]
+rate = 24
+cuts = [85, 157, 217, 301]
+megabytes = 7.68
+like_the_best_db = { 58 = 38.4, 130 = 40.6, 190 = 40.8, 262 = 38.1, 350 = 39.9 }
+said_in_the_article = "more than three hours"
+
+[program]
+files = ["film", "label", "make", "plan", "scene", "sounds"]
+lines = 1078

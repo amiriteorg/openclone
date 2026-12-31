@@ -105,7 +105,8 @@ Anybody can read what makers say about their program. We write about what came o
    moment. For a repair, show before and after.
 5. **It answers early.** The first paragraph says which program to start with, and for whom that is wrong.
 6. **You can do it again.** The steps, the project file and the measurements are in `tried/`, with where each piece of
-   material comes from. It was done twice, and the pictures come from the second time.
+   material comes from. It was done twice, and the pictures come from the second time. That happens on the test machines. Only
+   work that needs a graphics card, which they don't have, may run on our own Mac, and then the article says so.
 
 What people should not find: a sentence that would fit any program, a number without its source, or a claim we only read,
 written as if we had seen it.

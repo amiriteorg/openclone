@@ -192,7 +192,7 @@ def film(work):
     off, still, stands = {}, [], None
     for number, full in enumerate(frames(file), 1):
         white, black = max(white, float((full.min(axis=2) >= 254).mean() * 100)), max(black, float((full.max(axis=2) <= 1).mean() * 100))
-        if str(number) in line:
+        if str(number) in line and hangs() + plan.fallen(number) < plan.SPOUT_ABOVE * 10:  # from then on it lies on the shoulder
             off[number] = drop_off(full.astype(float), line[str(number)], number)
         if number >= plan.WORDS_STAND:  # the edges of the big words: they are where they were
             words = full[int(0.2 * 1080):int(0.5 * 1080), int(0.65 * 1920):, :].astype(float).max(axis=2) > 190
@@ -225,16 +225,31 @@ def film(work):
 
 
 def drop_off(full, line, number):
-    """How far the drop is from where gravity puts it, in millimetres along its way. It is the only thing in the picture that is this yellow."""
+    """How far the drop is from where gravity puts it, in millimetres along its way. It is the only thing in the picture that is this yellow.
+
+    Its lowest point is where the red is half as strong as in the drop. Counting yellow points isn't enough for that: the shine at the
+    bottom of the glass is white, and while it moves its edge is a slope 20 points long."""
     x0, y0, x1, y1 = line
     left, right, top, low = int(min(x0, x1) - 60), int(max(x0, x1) + 60), int(y0 - 10), int(y1 + 30)
     piece = full[top:low, left:right]
     amber = (piece[..., 0] > 150) & (piece[..., 0] - piece[..., 2] > 95) & (piece[..., 0] > 1.25 * piece[..., 1])
     if amber.sum() < 150:
         return None
-    rows = numpy.nonzero(amber.sum(axis=1) > 6)[0]  # its lowest point, because it still has a tail above at first
-    mm = (top + rows.max() + 1 - y0) / (y1 - y0) * plan.SPOUT_ABOVE * 10
-    return round(float(mm - plan.DROP["radius_mm"] * 2.26 - plan.fallen(number)), 2)
+    across, down = numpy.nonzero(amber.sum(axis=0) > 6)[0], numpy.nonzero(amber.sum(axis=1) > 6)[0]
+    middle, near = left + round((across.min() + across.max()) / 2), top + down.max()
+    edges = []
+    for column in range(middle - 6, middle + 7):
+        red = full[near - 14:near + 32, column, 0]
+        half = (red[:12].max() + numpy.median(red[-8:])) / 2
+        last = numpy.nonzero(red[:-1] > half)[0].max()
+        edges.append(near - 14 + last + 0.5 + (red[last] - half) / max(red[last] - red[last + 1], 1))
+    mm = (numpy.median(edges) - y0) / (y1 - y0) * plan.SPOUT_ABOVE * 10
+    return round(float(mm - hangs() - plan.fallen(number)), 2)
+
+
+def hangs():
+    """How far the lowest point of the drop is below the spout when it lets go, in millimetres."""
+    return plan.DROP["radius_mm"] * 2.26
 
 
 if __name__ == "__main__":

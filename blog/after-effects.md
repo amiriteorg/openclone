@@ -69,7 +69,7 @@ This time nobody clicked, not even the AI. It wrote the film as a program of abo
 
 ## One drop
 
-The drop takes a second to fall, because the film shows it ten times slower than it would be. In every picture it is within OFF millimetres of the place where gravity would have it.
+The drop takes a second to fall, because the film shows it ten times slower than it would be. In every picture it is within half a millimetre of the place where gravity would have it.
 
 The rust isn't painted on. It follows a rule: a lot near the shoulder, little elsewhere, and none where there is oil. So we only had to let the oil spread, and the rust went by itself.
 
@@ -103,7 +103,7 @@ So we coloured the finished pictures, as you would in After Effects. Blender doe
 
 - **Your old projects.** Finish them where you began them. [Glaxnimate](https://invent.kde.org/graphics/glaxnimate/-/blob/master/CHANGELOG.md) says that it opens them, but it's made for flat drawings that move. We didn't try it.
 - **One program for everything.** In After Effects, titles, cutting out and colours are in one window. Here you learn Blender, or two smaller programs.
-- **Speed.** Our Mac needed HOURS to draw 15 seconds. That is the price of real light and shadow. Flat titles are ready almost at once.
+- **Speed.** Our Mac needed more than three hours to draw 15 seconds. That is the price of real light and shadow. Flat titles are ready almost at once.
 
 EffectCraft aims at all of After Effects in one program. Its page calls it [an alpha](https://github.com/storytold/effectcraft#where-it-stands), begun in October 2026, and doesn't recommend it for paid work yet. So it isn't in the steps. Its makers also make Craft Anything, the tool we build with.
 

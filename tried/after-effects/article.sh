@@ -34,6 +34,6 @@ web "$TEMP/arm.png" arm 1080x720 1080x720+330+130
 
 # The first job: how it looks while it is made, and what comes out
 web "$FIRST/moving.png" first-window 1500x
-mkdir "$TEMP/first"; ffmpeg -v error -i "$FIRST/film.mp4" -t 4 -vf "scale=960:540" "$TEMP/first/%04d.png"
-img2webp -loop 0 -kmin 15 -kmax 20 -lossy -q 72 -m 6 -d 41 "$TEMP"/first/*.png -o first.webp 2> /dev/null
-web "$TEMP/first/0060.png" first-still 960x540
+mkdir "$TEMP/first"; ffmpeg -v error -i "$FIRST/film.mp4" -t 4 -vf "scale=832:468" "$TEMP/first/%04d.png"
+img2webp -loop 0 -kmin 15 -kmax 20 -lossy -q 68 -m 4 -d 41 "$TEMP"/first/*.png -o first.webp 2> /dev/null
+web "$TEMP/first/0060.png" first-still 832x468
