@@ -1314,7 +1314,7 @@ class Page(unittest.TestCase):
     def test_only_our_own_skill_is_installed(self):
         """This repository also holds the skills of the agents that work on it, and without a name all of them are installed."""
         for name in ("README.md", "docs/engines.md", "site/clone.html", "site/public/clone/index.html", "site/public/llms.txt"):
-            text = (cloned.PLAN.parents[1] / name).read_text(encoding="utf-8")
+            text = re.sub("</?span>", "", (cloned.PLAN.parents[1] / name).read_text(encoding="utf-8"))
             self.assertGreater(text.count("skills add amiriteorg/openclone"), 0, name)
             self.assertEqual(text.count("skills add amiriteorg/openclone"), text.count("npx skills add amiriteorg/openclone --skill openclone"), name)
 
