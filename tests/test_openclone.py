@@ -423,6 +423,41 @@ class Text(Folder):
                 self.assertIn("git stopped with an error", self.ask("start", "--go", "--folder", "../built")[2])
                 self.assertEqual(call.call_count, 1)
 
+    def test_a_field_that_we_add_ourselves_is_refused_in_a_plan(self):
+        for field in ("others", "paid", "first"):
+            for changes in ({field: [42]}, {field: [42], "tool": "paid-x"}):
+                write(self.folder, plan(**changes))
+                for command in ("check", "brief"):
+                    code, said, wrong = self.ask(command)
+                    self.assertEqual((code, said), (1, ""))
+                    self.assertIn(f"unknown field {field}", wrong)
+
+    def test_an_ai_can_be_asked_to_fill_in_the_plan(self):
+        self.ask("new", "nothing-like-it")
+        code, said, wrong = self.ask("fill")
+        self.assertEqual((code, wrong), (0, ""))
+        for part in ("`searched`", "Codeberg", "Leave `proof` and `shows` blank", "Clean room", f"check --in {self.folder.resolve() / 'clone.toml'}"):
+            self.assertIn(part, said)
+        said = self.told(plan(3, tool="helped"), "fill")
+        self.assertIn("read the code of B (https://example.org/b) at `revision`", said)
+        self.assertIn("Only what it doesn't do yet", said)
+        self.assertNotIn("`searched`", said)
+        self.told(plan(made="https://example.org/made"), "check")
+        self.assertIn("built already", self.ask("fill")[2])
+
+    def test_a_coding_agent_is_started_with_one_line(self):
+        write(self.folder, plan())
+        with mock.patch.object(openclone, "call", return_value=0) as call:
+            with mock.patch.object(openclone.shutil, "which", lambda name: name if name == "codex" else None):
+                self.assertEqual(self.ask("fill", "--go")[0], 0)
+            (words, folder), = [asked.args for asked in call.call_args_list]
+            self.assertEqual((words[0], len(words), folder), ("codex", 2, self.folder.resolve()))
+            self.assertNotIn("\n", words[1])
+            self.assertIn(" fill --in ", words[1])
+            with mock.patch.object(openclone.shutil, "which", lambda name: None):
+                self.assertIn("No coding agent is here", self.ask("fill", "--go")[2])
+            self.assertEqual(call.call_count, 1)
+
     def test_nothing_is_built_when_every_job_is_done(self):
         spec = plan()
         for job in spec["jobs"]:
@@ -511,6 +546,12 @@ class Proof(Folder):
     def kept(self):
         return json.loads((self.folder / "proof.json").read_text(encoding="utf-8"))
 
+    def report(self, *words):
+        """What a second AI would write, with the last line that it was asked for."""
+        path = self.top / "report.md"
+        path.write_text("word " * 60 + "\n" + self.ask("review", *words)[1].splitlines()[-1].partition(": ")[2] + "\n", encoding="utf-8")
+        return path
+
     def test_a_proof_holds_what_came_out_and_for_which_version(self):
         code, said, wrong = self.ask("prove")
         self.assertEqual((code, wrong), (0, ""), said)
@@ -543,7 +584,7 @@ class Proof(Folder):
         (self.folder / "slow.py").write_text(slow, encoding="utf-8")
         (self.folder / "meddle.py").write_text('open("program.txt", "a").write("!"); open("out.txt", "w").write("x")', encoding="utf-8")
         for why, proof, shows in (("not found|No such file|cannot find", "no-such-command", ["out.txt"]), ("it made no other.txt", self.python("proof.py"), ["other.txt"]),
-                                  ("changed program.txt", self.python("meddle.py"), ["out.txt"]), ("it made no proof.py", self.python("proof.py"), ["proof.py", "out.txt"]),
+                                  ("changed program.txt", self.python("meddle.py"), ["out.txt"]), 
                                   ("Stopped after 0.01 minutes", self.python("slow.py"), ["out.txt"])):
             with self.subTest(why):
                 self.git("checkout", "-q", "--", "program.txt")
@@ -576,12 +617,64 @@ class Proof(Folder):
         self.assertIn("  files are gone  1.", self.ask("status")[1])
 
     def test_a_program_file_among_the_shown_ones_hides_nothing(self):
-        self.spec["jobs"][0]["shows"] = ["out.txt", "readme.md"]
-        write(self.folder, self.spec)
         (self.folder / "readme.md").write_text("one", encoding="utf-8")
+        for name in ("readme.md", "README.md"):  # a Mac and Windows open the same file
+            self.spec["jobs"][0]["shows"] = ["out.txt", name]
+            write(self.folder, self.spec)
+            self.commit()
+            self.assertIn(f"{name} is part of the program", self.ask("prove", "1")[2])
+            self.assertEqual((self.folder / "readme.md").read_text(encoding="utf-8"), "one")
+            self.assertFalse((self.folder / "out.txt").exists())  # nothing ran
+
+    def test_a_proof_may_be_committed_and_made_again(self):
+        self.ask("prove", "1")
+        self.git("add", "-f", "out.txt", "proof.json")
         self.commit()
-        self.assertEqual(self.ask("prove", "1")[0], 1)
-        self.assertEqual((self.folder / "readme.md").read_text(encoding="utf-8"), "one")
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+
+    def test_one_file_has_one_name(self):
+        (self.folder / "out.txt").write_text("mine", encoding="utf-8")
+        for shows in (["out.txt", "./out.txt"], ["a//b.txt"], ["a/./b.txt"], ["out.txt", "OUT.txt"], ["Proof.JSON"], ["."]):
+            self.spec["jobs"][0]["shows"] = shows
+            write(self.folder, self.spec)
+            self.assertIn("each named once", self.ask("prove", "1")[2], shows)
+        self.assertEqual((self.folder / "out.txt").read_text(encoding="utf-8"), "mine")
+
+    def test_a_file_behind_a_linked_folder_is_left_alone(self):
+        (self.top / "outside").mkdir()
+        (self.top / "outside" / "file.txt").write_text("mine", encoding="utf-8")
+        try:
+            (self.folder / "link").symlink_to(self.top / "outside", target_is_directory=True)
+        except OSError:
+            self.skipTest("this Windows allows no links")
+        (self.folder / ".gitignore").write_text("link\n", encoding="utf-8")
+        self.spec["jobs"][0] |= {"shows": ["link/file.txt"], "proof": self.python("over.py")}
+        (self.folder / "over.py").write_text("open('link/file.txt', 'w').write('theirs')", encoding="utf-8")
+        write(self.folder, self.spec)
+        self.commit()
+        self.assertIn("lies behind a link", self.ask("prove", "1")[2])
+        self.assertEqual((self.top / "outside" / "file.txt").read_text(encoding="utf-8"), "mine")
+
+    def test_nothing_is_lost_when_a_file_cannot_come_back(self):
+        self.spec["jobs"][0] |= {"shows": ["made/out.txt"], "proof": self.python("block.py")}
+        (self.folder / "made").mkdir()
+        (self.folder / "made" / "out.txt").write_text("mine", encoding="utf-8")
+        (self.folder / "block.py").write_text("import os; os.rmdir('made'); open('made', 'w').write('x')", encoding="utf-8")
+        write(self.folder, self.spec)
+        (self.folder / ".gitignore").write_text("made\n", encoding="utf-8")
+        self.commit()
+        wrong = self.ask("prove", "1")[2]
+        kept = pathlib.Path(re.search(r"made/out.txt is now (.+)", wrong)[1].strip())
+        self.assertEqual(kept.read_text(encoding="utf-8"), "mine")
+        openclone.shutil.rmtree(kept.parent)
+
+    def test_a_page_replaces_only_itself(self):
+        (self.folder / "proof.html.new").write_text("mine", encoding="utf-8")
+        self.commit()
+        before = sorted(self.folder.iterdir())
+        self.assertEqual(self.ask("page")[0], 0)
+        self.assertEqual((self.folder / "proof.html.new").read_text(encoding="utf-8"), "mine")
+        self.assertEqual(sorted(self.folder.iterdir()), sorted([*before, self.folder / "proof.html"]))
 
     def test_a_link_out_of_the_folder_is_no_proof(self):
         (self.top / "outside.txt").write_text("x", encoding="utf-8")
@@ -593,19 +686,38 @@ class Proof(Folder):
     def test_a_proof_file_that_was_tampered_with_is_not_read(self):
         self.ask("prove")
         whole = self.kept()
-        for change in ({"shows": {"//example.org/track.png": "0"}}, {"shows": {"../x": "0"}}, {"shows": ["out.txt"]}):
+        for change in ({"shows": {"//example.org/track.png": "0"}}, {"shows": {"../x": "0"}}, {"shows": ["out.txt"]}, {"shows": {"out.txt": None}}, {"works": "yes"}, {"on": 3}):
             broken = json.loads(json.dumps(whole))
             broken["jobs"]["1"] |= change
             (self.folder / "proof.json").write_text(json.dumps(broken), encoding="utf-8")
             for command in ("status", "page"):
                 self.assertIn("isn't a proof", self.ask(command)[2])
-        (self.folder / "proof.json").write_text('{"format": 1}', encoding="utf-8")
-        self.assertIn("isn't a proof", self.ask("status")[2])
+        for text in ('{"format": 1}', "[]", "7", "{", json.dumps(whole | {"reviews": [{}]}), json.dumps(whole | {"reviews": [7]}), json.dumps(whole | {"jobs": {"1": {}}})):
+            (self.folder / "proof.json").write_text(text, encoding="utf-8")
+            self.assertIn("isn't a proof", self.ask("status")[2], text)
+
+    def test_a_proof_without_its_files_is_not_whole(self):
+        self.ask("prove")
+        kept = self.kept()
+        kept["jobs"]["1"]["shows"] = {}
+        (self.folder / "proof.json").write_text(json.dumps(kept), encoding="utf-8")
+        self.assertIn("  incomplete      1.", self.ask("status")[1])
 
     def test_the_words_of_a_command(self):
         self.assertEqual(openclone.split('"C:\\Program Files\\x.exe" tests\\film.py --to "my film.mp4"', posix=False), ["C:\\Program Files\\x.exe", "tests\\film.py", "--to", "my film.mp4"])
         self.assertEqual(openclone.split("node 'my test.ts' open", posix=True), ["node", "my test.ts", "open"])
         self.assertEqual(openclone.split('node "open'), [])
+        self.assertEqual(openclone.split(r"""node check.js --out="C:\My Files\x.png" "it's" #1""", posix=False), ["node", "check.js", r"--out=C:\My Files\x.png", "it's", "#1"])
+        self.assertEqual(openclone.split(r'sh -c "echo \"a b\"" c\ d', posix=True), ["sh", "-c", 'echo "a b"', "c d"])
+
+    def test_a_command_that_does_nothing_by_another_name(self):
+        for command in ("true", "/usr/bin/true", "env A=1 true", "sh -c true", "bash -c 'echo fine'", "ECHO.exe hi"):
+            self.assertTrue(openclone.idle(command), command)
+        for command in ("npm audit", "sh check.sh", "sh -c 'make test'", "env A=1 make", "./true-colours", ""):
+            self.assertFalse(openclone.idle(command), command)
+        self.spec["release"]["tests"] = "/usr/bin/true"
+        write(self.folder, self.spec)
+        self.assertIn("tests does nothing", self.ask("prove")[2])
 
     def test_our_own_instructions_are_not_a_report(self):
         report = self.top / "report.md"
@@ -613,14 +725,38 @@ class Proof(Folder):
         self.assertIn("isn't a report", self.ask("reviewed", report, "--by", "Other AI")[2])
 
     def test_a_check_is_about_the_jobs_as_they_were(self):
-        report = self.top / "report.md"
-        report.write_text("word " * 60 + f"\nChecked at {self.git('rev-parse', '--short=12', 'HEAD')}\n", encoding="utf-8")
-        self.ask("reviewed", report, "--by", "Other AI")
+        self.ask("reviewed", self.report(), "--by", "Other AI")
         self.assertIn("Other AI checked", self.ask("status")[1])
         self.spec["jobs"][0]["done"] = "Something harder."
         write(self.folder, self.spec)
         self.ask("prove")
         self.assertIn("nobody has checked this version", self.ask("status")[1])
+        self.assertIn("The jobs have changed", self.ask("reviewed", self.top / "report.md", "--by", "Other AI")[2])
+
+    def test_old_instructions_and_a_check_of_one_job_do_not_count_for_the_whole(self):
+        self.spec["jobs"].append({"does": "Add another.", "done": "It is there.", "source": SOURCE, "base": "no"})
+        write(self.folder, self.spec)
+        old = self.top / "old.md"
+        old.write_text(self.ask("review")[1], encoding="utf-8")
+        report = self.report("1")
+        self.assertIn("needs --job", self.ask("reviewed", report, "--by", "Other AI")[2])
+        self.assertEqual(self.ask("reviewed", report, "--by", "Other AI", "--job", "1")[0], 0)
+        self.spec["jobs"][0] |= {"does": "Add " + "something else " * 40, "done": "It is " + "over there " * 40}
+        write(self.folder, self.spec)
+        self.assertIn("other instructions", self.ask("reviewed", old, "--by", "Other AI")[2])
+
+    def test_a_report_in_the_project_is_sent_out_of_it(self):
+        report = self.folder / "report.md"
+        text = self.report().read_text(encoding="utf-8")
+        report.write_text(text, encoding="utf-8")
+        self.assertIn("../report.md", self.ask("reviewed", report, "--by", "Other AI")[2])
+        self.assertFalse((self.folder / "proof.json").exists())
+
+    def test_nothing_is_checked_before_it_is_committed(self):
+        (self.folder / "program.txt").write_text("good and new", encoding="utf-8")
+        code, said, wrong = self.ask("review")
+        self.assertEqual((code, said), (1, ""))
+        self.assertIn("commit these first: program.txt", wrong)
 
     def test_a_design_is_not_a_device(self):
         spec = plan(1, engine="bonkbuild", release={"guides": ["guide.md"], "install": "make install"})
@@ -632,6 +768,27 @@ class Proof(Folder):
         self.assertEqual(met(), [True, False, True])
         (self.folder / "quality-record.md").write_text("measured " * 120, encoding="utf-8")
         self.assertEqual(met(), [True, True, True])
+        self.assertEqual(openclone.points(spec, self.folder, kept, "x", ["works"], True)[1][0], openclone.HARD_DONE[1])  # also when it helps a project
+
+    def test_helping_with_hardware_may_name_its_record(self):
+        write(self.folder, plan(1, tool="helped", engine="bonkbuild", release={"record": "record.md", "guides": ["guide.md"]}))
+        self.assertEqual(self.ask("check")[0], 0)
+
+    @unittest.skipIf(os.name == "nt", "Windows has no groups of processes")
+    def test_ctrl_c_stops_what_was_started(self):
+        (self.folder / "slow.py").write_text("import os, pathlib, time; pathlib.Path('pid').write_text(str(os.getpid())); time.sleep(60)", encoding="utf-8")
+        class Impatient(subprocess.Popen):
+            def wait(popen, timeout=None):
+                if timeout and not getattr(popen, "asked", False):
+                    popen.asked = True
+                    while not (self.folder / "pid").exists() or not (self.folder / "pid").read_text():
+                        time.sleep(.01)
+                    raise KeyboardInterrupt
+                return super().wait(timeout)
+        with mock.patch.object(openclone.subprocess, "Popen", Impatient), self.assertRaises(KeyboardInterrupt):
+            openclone.run(self.python("slow.py"), self.folder, 1)
+        with self.assertRaises(ProcessLookupError):
+            os.kill(int((self.folder / "pid").read_text()), 0)
 
     def test_a_failure_is_kept_and_shown(self):
         (self.folder / "program.txt").write_text("bad", encoding="utf-8")
@@ -649,10 +806,10 @@ class Proof(Folder):
         self.assertIn("secret", self.kept()["jobs"]["1"]["said"])
 
     def test_a_second_ais_check_belongs_to_one_version(self):
-        report, commit = self.top / "report.md", self.git("rev-parse", "--short=12", "HEAD")
+        report = self.top / "report.md"
         report.write_text("word " * 60, encoding="utf-8")
         self.assertIn("which version", self.ask("reviewed", report, "--by", "Other AI")[2])
-        report.write_text("word " * 60 + f"\nChecked at {commit}\n", encoding="utf-8")
+        self.report()
         self.assertEqual(self.ask("reviewed", report, "--by", "Other AI")[0], 0)
         self.assertIn("Second AI: Other AI checked this version", self.ask("status")[1])
         (self.folder / "program.txt").write_text("good, and changed", encoding="utf-8")
@@ -668,9 +825,7 @@ class Proof(Folder):
         self.commit()
         self.ask("prove")
         self.assertEqual(self.ask("status")[0], 1)
-        report = self.top / "report.md"
-        report.write_text("word " * 60 + f"\nChecked at {self.git('rev-parse', '--short=12', 'HEAD')}\n", encoding="utf-8")
-        self.ask("reviewed", report, "--by", "Other AI")
+        self.ask("reviewed", self.report(), "--by", "Other AI")
         code, said, _ = self.ask("status")
         self.assertEqual(code, 0, said)
         self.assertIn("A person still has to say so", said)

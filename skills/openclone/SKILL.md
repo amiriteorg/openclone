@@ -33,17 +33,14 @@ What the catalogue says about licences, dates and activity is measured. What a p
 Only when the person wants it built:
 
 ```sh
+mkdir electric-quilt-plan && cd electric-quilt-plan  # a new, empty folder
 python3 scripts/openclone.py new electric-quilt     # writes clone.toml here
+python3 scripts/openclone.py fill                   # says how to fill it in. Follow that yourself
 python3 scripts/openclone.py check                  # says what it still lacks
 ```
 
-`new` fills in what the catalogue knows: the project to start from, or the jobs that failed in openclone's own tests. You fill in the rest:
-
-- **`jobs`:** the ten things people pay the tool for, from its maker's public help pages. Write what a user does, not a feature's name.
-- **`done`:** what anybody can check, with a file that a real person could have. "The cutting list adds up to the size of the quilt" can be checked.
-  "Cutting lists work well" can't.
-- **`base`:** read the code of the project you start from, at the version in `revision`. Its README may promise more than the code does.
-- **`searched`:** what you searched for, where, and what you found.
+`new` fills in what the catalogue knows: the project to start from, or the jobs that failed in openclone's own tests. You fill in the rest, from the
+maker's public help pages.
 
 Show the plan to the person before you build. Ten jobs is a first version. Leave the rest out.
 
@@ -61,12 +58,15 @@ python3 scripts/openclone.py start --go             # the same, and run them
 [Bonkbuild](https://github.com/amiriteorg/bonkbuild) hardware. Both start a coding agent that runs commands as the person and usually costs money, so ask
 before you use `--go`, and take a container or a spare machine when you can. Without an engine, you can follow the text from `openclone.py brief` yourself.
 
+The program gets a folder of its own beside the plan, named after the tool, with a copy of clone.toml in it. Work in that folder from here on.
+
 One job at a time. Give each job a `proof` in clone.toml: a command that does the job and fails when it doesn't work, and in `shows` the files it makes. The file has to be
 made by the program itself, from a file that a real person could have.
 
 ## 4. Prove it
 
 ```sh
+cd ../electric-quilt                                                # the program's own folder
 git add <files> && git commit                                       # a proof belongs to one version
 python3 scripts/openclone.py prove                                  # does the jobs, keeps the result in proof.json
 python3 scripts/openclone.py status                                 # what is proved for this version, and what isn't
@@ -77,7 +77,8 @@ python3 scripts/openclone.py status                                 # what is pr
 - Open the files that a job made, and look at them. A command that passes can still make an ugly or empty picture.
 - An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date.
 - Then have an AI from another company check it, in a fresh copy: `python3 scripts/openclone.py review` prints its instructions. Repeat what it finds
-  before you believe it, fix it, and keep the check with `python3 scripts/openclone.py reviewed report.md --by "<model>"`.
+  before you believe it, fix it, and keep the check with `python3 scripts/openclone.py reviewed ../report.md --by "<model>"`. The report stays outside the
+  program's folder, where it would count as a change, and has to end with the line that `review` asks for.
 
 Report what `status` says, with the jobs that aren't proved. Never call the result finished, or a full replacement, before it is.
 

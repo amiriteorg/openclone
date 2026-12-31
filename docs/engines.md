@@ -32,21 +32,22 @@ keeps its skills.
 | `find figma` | Says what to use instead and what it lacks. For a tool we don't list, where to look |
 | `next design` | What is missing and most worth building |
 | `new electric-quilt` | Writes `clone.toml`, the plan. It knows the project to start from, its newest version, and the jobs that failed in [our own tests](trying.md). It refuses when a good open one exists |
+| `fill` | The text for an AI that reads the paid tool's public pages and fills in the plan. `fill --go` starts your coding agent with it |
 | `check` | Says what the plan still lacks: ten different jobs, each with a public source and something to check |
 | `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. `start --go` also runs them |
 | `brief` | The text for the engine. `brief 3` is only the third job |
 | `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made. Files from an earlier run are put away first, so they can't count |
-| `review` | The text for the second AI. `reviewed report.md --by "GPT-6.3"` keeps its check |
+| `review` | The text for the second AI. `reviewed ../report.md --by "GPT-6.3"` keeps its check. The report has to end with the line that `review` asks for, and stay outside the program's folder |
 | `status` | What is proved for the version you have now. Any change to the program or the job makes the older proof out of date, and so does a changed or missing file |
 | `page` | The same as a page with the pictures that the jobs made, `proof.html` |
 
 ## Starting a build
 
 1. Take the next tool from the [build list](build-list.md), or ask `openclone.py next`.
-2. In an empty folder, run `openclone.py new <tool>`, and fill in the plan until `check` has nothing to say. Plans that we
-   work on are in [builds](../builds). Use one with `--in builds/expensify.toml`.
-3. Run `openclone.py start`, and then the commands that it prints.
-4. Commit what the engine made, then `prove`, look at the files yourself, and have a second AI check it.
+2. In an empty folder, run `openclone.py new <tool>`, and fill in the plan until `check` has nothing to say. `fill --go` has your
+   coding agent do that. Read what it wrote. Plans that we work on are in [builds](../builds). Use one with `--in builds/expensify.toml`.
+3. Run `openclone.py start`, and then the commands that it prints. They make a folder for the program beside this one.
+4. In that folder, commit what the engine made, then `prove`, look at the files yourself, and have a second AI check it.
 
 For a tool with a project to start from, the engine changes a fresh copy of that project in place, at the version that was
 read, so its history and licence stay.
@@ -66,7 +67,7 @@ read, so its history and licence stay.
 | `done` | What anybody can check, with a file that a real person could have |
 | `source` | The public page that describes it |
 | `base` | Whether the project you start from does it: `yes`, `part` or `no`. Read its code to find out |
-| `proof`, `shows` | A command that does the job and fails when it doesn't work, and the files it makes. The builder writes them, and the second AI checks that they prove something |
+| `proof`, `shows` | A command that does the job and fails when it doesn't work, and the files it makes. The builder writes them, and the second AI checks that they prove something. A file has one name (`proof/1.png`, not `./proof/1.png`), and may not be part of the program |
 | `[release]` | What the five points of the [README](../README.md#when-a-release-counts) need: `install`, `import` and `scan` are commands, `guides` are files, and `testers` are five people. For hardware only `guides` and `record` count: the quality record, signed by somebody who built one |
 
 ## Rules
