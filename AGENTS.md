@@ -21,7 +21,7 @@
   `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `agents.py` and `gaps.py` its lists for AI agents and of what is missing.
-  `brief.py` turns a build spec into the engine's instructions and the second AI's. `pages.py` opens the paid tools'
+  `machine.py` writes the catalogue for programs, `site/public/catalogue.json`. `pages.py` opens the paid tools'
   own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list. See `docs/upkeep.md`.
 - `blog/` has the articles of openclone.sh/blog, one Markdown file each. `scripts/blog.py` makes their pages. One with `[[steps]]` is
   about one paid tool and the open programs for each step. Each shows something we made with them. See `docs/upkeep.md`.
@@ -30,10 +30,13 @@
 - `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
   the jobs, the steps and the results. `page.py` writes a page for each tool. `start.py` starts the Windows and Mac
   downloads in `data/starts.toml`, on GitHub's machines. See `docs/trying.md`.
-- `builds/` has one spec for each alternative we build: what it has to do, with sources.
+- `skills/openclone/` is the cloning tool, which people install without this repository: `scripts/openclone.py` finds an
+  alternative, plans a build, gives the engine and the second AI their texts, and keeps the proof that each job works.
+  `SKILL.md` tells an AI agent how to use it. It may import nothing from here. See `docs/engines.md`.
+- `builds/` has one plan for each alternative we build: what it has to do, with sources.
 - `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
   `agents.html`, `gaps.html`, `tried.html` (ten jobs of one tool), `blog.html`, `article.html` and `public/`. The `index.html` files, `sitemap.xml`,
-  `feed.xml` and `chart.css` in `public/` are generated, the other files are written by hand. Its headers allow no inline scripts or styles.
+  `feed.xml`, `catalogue.json` and `chart.css` in `public/` are generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
 - `docs/catalogue.md` and `docs/build-list.md` are generated. `docs/method.md`, `docs/upkeep.md`,
@@ -59,7 +62,8 @@
 - Rebuild the pages with tried programs: `python3 scripts/try/page.py`
 - Do a program's ten jobs again: `python3 scripts/try/desk.py root@machine photoshop gimp repeat`
 - Start a program on Windows and macOS: `gh workflow run starts.yml -f program=krita`
-- What to build next: `python3 scripts/brief.py`
+- What to build next: `python3 skills/openclone/scripts/openclone.py next`
+- Check a plan: `python3 skills/openclone/scripts/openclone.py check --in builds/expensify.toml`
 - Which paid tool to write about next: `python3 scripts/blog.py next`
 - Security: `./.agents/bin/eng security`
 
@@ -85,6 +89,8 @@
 ## Public compatibility
 
 - The tables and columns of `openclone.db` and the ids in `data/*.toml`. Nothing depends on them yet.
+- `site/public/catalogue.json`, `clone.toml` and `proof.json`: copies of `openclone.py` that people installed read them. Add
+  fields freely. When one changes its meaning or goes, raise `FORMAT` in `machine.py` and `openclone.py`.
 
 ## Security constraints
 

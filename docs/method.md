@@ -123,8 +123,9 @@ stars, contributors, archived or not. A program reads each project again every w
 
 **Judged,** by reading project pages and not by using the software: whether a project does the
 whole job (`full`), aims to (`coming`) or does part of it (`part`), how much a paid tool costs
-people (`pain`), how hard the gap is to close (`effort`), and the notes. Nobody has tested these
-projects side by side.
+people (`pain`), how hard the gap is to close (`effort`), and the notes. For a few tools we also did
+the same ten jobs in several open programs, side by side: see [trying.md](trying.md). All the others are judged by
+reading alone.
 
 ## Before calling something missing
 

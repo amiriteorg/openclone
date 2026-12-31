@@ -1,0 +1,84 @@
+---
+name: openclone
+description: Finds the free, open source alternative to a paid tool or subscription, and builds one with AI when none exists. Use when someone wants to replace, cancel, self-host or stop paying for a product such as Figma, Photoshop, Notion or Zapier, asks for an open source or private alternative, or asks to clone, rebuild or recreate a paid app as open source.
+license: AGPL-3.0
+---
+
+# openclone
+
+First find out whether an open alternative exists. Most of the time it does, and building another one wastes everybody's work. Only build when
+nothing does the job.
+
+The tool is `scripts/openclone.py`, next to this file. It needs Python 3.11 and nothing else, and git for a build. Run it with its full path. It fetches
+the catalogue from openclone.sh once a day and sends nothing. `openclone.py --help` lists every command.
+
+## 1. Look for one that exists
+
+```sh
+python3 scripts/openclone.py find "electric quilt"
+```
+
+- **It names one to use or try:** tell the person what it is, what it lacks, its licence and where it runs. Say whether it is new or hardly looked after.
+  Stop there, unless they want more.
+- **"Closest", and nothing does the whole job:** say what is missing. Often the closest one is enough for that person, so ask what they use the paid tool
+  for.
+- **It isn't listed:** that isn't proof that nothing exists. Search GitHub with the words for the job, not only the product's name, then Codeberg, the web
+  and a directory. Many good projects are months old, so also sort by last update. Read a project's own page before you name it. A repository named after
+  a paid product that only holds an installer is often malware.
+
+What the catalogue says about licences, dates and activity is measured. What a project does is mostly read from its page, not tried. Say so.
+
+## 2. Write the plan
+
+Only when the person wants it built:
+
+```sh
+python3 scripts/openclone.py new electric-quilt     # writes clone.toml here
+python3 scripts/openclone.py check                  # says what it still lacks
+```
+
+`new` fills in what the catalogue knows: the project to start from, or the jobs that failed in openclone's own tests. You fill in the rest:
+
+- **`jobs`:** the ten things people pay the tool for, from its maker's public help pages. Write what a user does, not a feature's name.
+- **`done`:** what anybody can check, with a file that a real person could have. "The cutting list adds up to the size of the quilt" can be checked.
+  "Cutting lists work well" can't.
+- **`base`:** read the code of the project you start from, at the version in `revision`. Its README may promise more than the code does.
+- **`searched`:** what you searched for, where, and what you found.
+
+Show the plan to the person before you build. Ten jobs is a first version. Leave the rest out.
+
+**Clean room, always.** Work from public pages and help texts. Never read, decompile or copy the paid product's code, and don't use its name, logo,
+pictures, wording or look.
+
+## 3. Build it
+
+```sh
+python3 scripts/openclone.py start                  # what is missing here, and the commands to run
+```
+
+It prints the commands and runs none of them. [Craft Anything](https://github.com/storytold/craft-anything) builds software and
+[Bonkbuild](https://github.com/amiriteorg/bonkbuild) hardware. Both start a coding agent that runs commands as the person, so ask before you start one, and
+use a container or a spare machine when you can. Without an engine, you can follow the text from `openclone.py brief` yourself.
+
+One job at a time. Give each job a `proof` in clone.toml: a command that does the job and fails when it doesn't work, and in `shows` the files it makes.
+
+## 4. Prove it
+
+```sh
+git add <files> && git commit                                       # a proof belongs to one version
+python3 scripts/openclone.py prove                                  # does the jobs, keeps the result in proof.json
+python3 scripts/openclone.py status                                 # what is proved for this version, and what isn't
+```
+
+`prove` runs commands from the project, so use it only for a program that you would run anyway.
+
+- Open the files that a job made, and look at them. A command that passes can still make an ugly or empty picture.
+- An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date.
+- Then have an AI from another company check it, in a fresh copy: `python3 scripts/openclone.py review` prints its instructions. Repeat what it finds
+  before you believe it, fix it, and keep the check with `python3 scripts/openclone.py reviewed report.md --by "<model>"`.
+
+Report what `status` says, with the jobs that aren't proved. Never call the result finished, or a full replacement, before it is.
+
+## Ask first
+
+Ask the person before you publish anything, offer a change to somebody else's project, write to its owners, or spend money.

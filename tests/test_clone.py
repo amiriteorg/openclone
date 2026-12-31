@@ -1,0 +1,550 @@
+"""The cloning tool. An engine builds whatever the plan says, so a plan has to be complete before it starts. And a proof only
+counts for the version that it was made with."""
+
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import tomllib
+import unittest
+from unittest import mock
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "skills" / "openclone" / "scripts" / "openclone.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import catalogue
+import machine
+
+found = importlib.util.spec_from_file_location("openclone", SCRIPT)
+openclone = importlib.util.module_from_spec(found)
+found.loader.exec_module(openclone)
+
+SOURCE = "https://example.org/help"
+LIST = json.loads(machine.FILE.read_text(encoding="utf-8"))
+BASE = {"name": "B", "url": "https://example.org/b", "licence": "MIT", "revision": "a" * 40}
+
+
+def plan(jobs=10, base=BASE, **changes):
+    job = {"done": "It is there.", "source": SOURCE} | ({"base": "no"} if base else {})
+    spec = {"name": "Paid X", "engine": "craft-anything", "goal": "A thing.", "jobs": [{"does": f"Add thing {at}."} | job for at in range(1, jobs + 1)]}
+    return spec | ({"base": dict(base)} if base else {"searched": ["GitHub: x", "the web: x", "Codeberg: x"]}) | changes
+
+
+def project(key, licence, grade="clean", **more):
+    return {"name": key.upper(), "url": f"https://example.org/{key}", "licence": licence, "grade": grade, "health": "active", **more}
+
+
+def tool(key, name, **more):
+    return {"id": key, "name": name, "is": "Doing things", "field": "design", "state": "missing", "status": "none", "do": "build", "pain": 3, "effort": 2,
+            "score": 12, "maker": ["https://example.org/"], "page": f"https://openclone.sh/design/#{key}", **more}
+
+
+SMALL = {"format": 1, "fields": {"design": "Design"}, "tools": {
+    "paid-x": tool("paid-x", "Paid X", start=["b", "c"], use="b", open={"b": "part", "c": "part", "d": "part", "e": "part"}),
+    "helped": tool("helped", "Helped", do="help", state="almost", start=["b"], use="b", open={"b": "full"}, tried="https://openclone.sh/helped/", jobs=[
+        {"does": "Open a file.", "done": "It opens.", "source": SOURCE, "in": {"b": {"works": "yes", "note": "Fine."}}},
+        {"does": "Print it.", "done": "Ink on paper.", "source": SOURCE, "in": {"b": {"works": "partly", "note": 'Only "black".'}}}]),
+    "covered": tool("covered", "Covered", do="use", state="covered", use="b", open={"b": "full"}),
+}, "projects": {"b": project("b", "MIT"), "c": project("c", "GPL-3.0"), "d": project("d", "PolyForm", "restricted"), "e": project("e", "Apache-2.0")}}
+
+
+def ask(*words, folder=None):
+    """The tool as a person starts it: (what it returns, what it says, what it complains about)."""
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), contextlib.chdir(folder or ROOT):
+        try:
+            code = openclone.main([str(word) for word in words])
+        except SystemExit as end:
+            code = end.code
+    return code, out.getvalue(), err.getvalue()
+
+
+class Folder(unittest.TestCase):
+    """A place of its own, with a small catalogue."""
+
+    def setUp(self):
+        held = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(held.cleanup)
+        self.top = pathlib.Path(held.name).resolve()
+        self.folder = self.top / "work"
+        self.folder.mkdir()
+        self.list = self.top / "catalogue.json"
+        self.list.write_text(json.dumps(SMALL), encoding="utf-8")
+        found = mock.patch.object(openclone, "newest", return_value="b" * 40)
+        self.newest = found.start()
+        self.addCleanup(found.stop)
+
+    def ask(self, *words):
+        return ask("--catalogue", self.list, *words, folder=self.folder)
+
+
+class Find(unittest.TestCase):
+    def test_the_words_that_people_type(self):
+        for typed, meant in (("figma", "figma"), ("Electric Quilt", "electric-quilt"), ("free alternative to photoshop", "photoshop"), ("3ds max", "maya"),
+                             ("chat gpt", "chatgpt-team"), ("Affinity Photo", "photoshop"), ("trello", "trello")):
+            with self.subTest(typed):
+                self.assertEqual(openclone.search(LIST, typed)[0][1]["id"], meant)
+
+    def test_every_tool_is_found_by_its_own_name(self):
+        lost = [tool["id"] for tool in LIST["tools"].values() if tool["id"] not in [found["id"] for at, found in openclone.search(LIST, tool["name"]) if at == 0]]
+        self.assertEqual(lost, [])
+
+    def test_what_is_there_comes_with_what_is_wrong_with_it(self):
+        code, said, _ = ask("find", "photoshop")
+        self.assertEqual(code, 0)
+        for part in ("Krita", "GPL-3.0", "Windows", "https://openclone.sh/photoshop/", LIST["tools"]["photoshop"]["note"]):
+            self.assertIn(part, said)
+
+    def test_paid_parts_are_never_called_open(self):
+        said = ask("find", "zapier")[1]
+        self.assertIn("Activepieces (MIT, but packages/ee is under a paid licence", said)
+        self.assertIn("Nothing open does the whole job yet", said)
+
+    def test_an_unlisted_tool_gets_places_to_look_and_not_a_verdict(self):
+        code, said, _ = ask("find", "Blobfish Pro 9000")
+        self.assertEqual(code, 1)
+        for part in ("That doesn't mean that nothing open exists", "gh search repos 'Blobfish Pro 9000 alternative' --updated '>20", "codeberg.org", "alternativeto.net", "issues"):
+            self.assertIn(part, said)
+
+    def test_a_spelling_mistake(self):
+        self.assertIn("Did you mean Adobe Photoshop (photoshop)?", ask("find", "fotoshop")[1])
+
+    def test_for_a_program(self):
+        code, said, _ = ask("find", "figma", "--json")
+        read = json.loads(said)
+        self.assertEqual((code, read["tools"][0]["id"]), (0, "figma"))
+        self.assertIn(read["tools"][0]["use"], read["projects"])
+
+    def test_text_from_strangers_cannot_steer_the_terminal(self):
+        self.assertEqual(openclone.clean("\x1b[2JHi\u202e\x07 there\n"), "[2JHi there\n")
+
+    def test_next_follows_the_score(self):
+        said = ask("next", "--most", "3")[1]
+        scores = [LIST["tools"][key]["score"] for key in re.findall(r"^  ([a-z0-9-]+):", said, re.M)]
+        self.assertEqual(scores, sorted((t["score"] for t in LIST["tools"].values() if t["do"] != "use"), reverse=True)[:3])
+        self.assertIn("nothing on the list", ask("next", "zzzzz")[2].lower())
+
+
+class List(unittest.TestCase):
+    """The catalogue as programs read it."""
+
+    def test_it_holds_every_tool_and_project(self):
+        projects, _, rows = catalogue.catalogue()
+        self.assertEqual((list(LIST["tools"]), list(LIST["projects"])), ([row["id"] for row in rows], list(projects)))
+        for tool in LIST["tools"].values():
+            self.assertLessEqual({*tool.get("open", {}), *tool.get("start", []), *filter(None, [tool.get("use")])}, set(LIST["projects"]))
+
+    def test_small_changes_every_day_stay_out(self):
+        self.assertEqual([machine.rounded(n) for n in (0, 7, 42, 187, 26350, 100400)], [0, 7, 42, 190, 26000, 100000])
+        self.assertTrue(all(re.fullmatch(r"\d{4}-\d\d", p["changed"]) for p in LIST["projects"].values() if "changed" in p))
+
+    def test_paid_parts_are_named(self):
+        self.assertEqual(LIST["projects"]["activepieces"]["paid"], ["packages/ee"])
+
+    def test_the_results_of_our_ten_jobs_come_with_it(self):
+        jobs = LIST["tools"]["photoshop"]["jobs"]
+        self.assertEqual((len(jobs), jobs[1]["in"]["photocraft"]["works"]), (10, "partly"))
+        self.assertNotIn("jobs", LIST["tools"]["premiere"])  # a film has steps
+
+    def test_yesterdays_list_is_used_again_and_an_old_one_only_without_a_connection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "deep" / "catalogue.json"
+            answer = mock.MagicMock()
+            answer.__enter__.return_value.read.return_value = b'{"format": 1}'
+            with mock.patch.object(openclone.urllib.request, "urlopen", return_value=answer) as opened:
+                self.assertEqual((openclone.fetched(path), openclone.fetched(path)), (b'{"format": 1}',) * 2)
+                self.assertEqual(opened.call_count, 1)
+                self.assertEqual(opened.call_args[0][0].headers, {"User-agent": "openclone"})
+            os.utime(path, (time.time() - 3 * openclone.DAY,) * 2)
+            with mock.patch.object(openclone.urllib.request, "urlopen", side_effect=OSError("no net")), contextlib.redirect_stderr(io.StringIO()) as said:
+                self.assertEqual(openclone.fetched(path), b'{"format": 1}')
+                self.assertIn("can't be reached", said.getvalue())
+                with self.assertRaisesRegex(openclone.Stop, "no net"):
+                    openclone.fetched(path.with_name("none.json"))
+
+    def test_a_page_that_is_not_the_list_never_takes_its_place(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "catalogue.json"
+            answer = mock.MagicMock()
+            answer.__enter__.return_value.read.return_value = b"<html>Sign in to this network</html>"
+            with mock.patch.object(openclone.urllib.request, "urlopen", return_value=answer), self.assertRaises(openclone.Stop):
+                openclone.fetched(path)
+            self.assertFalse(path.exists())
+
+
+class Plans(Folder):
+    def test_every_plan_in_builds_is_ready(self):
+        paths = sorted((ROOT / "builds").glob("*.toml"))
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(path.stem):
+                code, said, wrong = ask("check", "--in", path)
+                self.assertEqual((code, wrong), (0, ""), said)
+                self.assertEqual(tomllib.loads(path.read_text(encoding="utf-8"))["tool"], path.stem)
+
+    def test_a_complete_plan_has_no_problems(self):
+        self.assertEqual(openclone.problems(plan()), [])
+        self.assertEqual(openclone.problems(plan(base=None)), [])
+        self.assertEqual(openclone.problems(plan(2, engine="bonkbuild")), [])
+        self.assertEqual(openclone.problems(plan(1), helping=True), [])
+
+    def test_what_stops_an_engine(self):
+        def job(**changes):
+            spec = plan()
+            spec["jobs"][2] |= changes
+            return spec
+
+        for said, broken, helping in [
+            ("engine must be", plan(engine="magic"), False),
+            ("goal is missing", plan(goal=" "), False),
+            ("name is missing", plan(name=None), False),
+            ("10 main jobs, not 9", plan(9), False),
+            ("at least one job", plan(0, engine="bonkbuild"), False),
+            ("job 3: source must be", job(source="http://example.org"), False),
+            ("job 3: source must be", job(source="https://see their page"), False),
+            ("job 3: source must be", job(source="https://localhost/x"), False),
+            ("job 3: source must be", job(source=None), False),
+            ("job 3: base must be", job(base="maybe"), False),
+            ("job 3: does is missing", job(does="  "), False),
+            ("job 3: done is missing", job(done=""), False),
+            ("job 3: the same as job 1", job(does="add THING 1"), False),
+            ("job 3: unknown field prof", job(prof="x"), False),
+            ("job 3: shows must be", job(shows=["../../.ssh/id_rsa"]), False),
+            ("job 3: shows must be", job(shows=["/etc/passwd"]), False),
+            ("job 3: shows must be", job(shows="a.png"), False),
+            ("unknown field extra", plan(extra=1), False),
+            ("release: unknown field ship", plan(release={"ship": "x"}), False),
+            ("at least 3 places", plan(base=None, searched=["GitHub", " "]), False),
+            ("full commit", plan(base=BASE | {"revision": "main"}), False),
+            ("base: url", plan(base=BASE | {"url": "git@example.org:b"}), False),
+            ("doesn't do yet", plan(0), True),
+            ("doesn't do yet", plan(1) | {"jobs": [{"does": "x", "done": "y", "base": "yes", "source": SOURCE}]}, True),
+            ("which project do you help", plan(1, base=None), True),
+        ]:
+            with self.subTest(said):
+                self.assertIn(said, "\n".join(openclone.problems(broken, helping)))
+        self.assertEqual(openclone.problems(plan(3), True, 4), ["there is no job 4"])
+        self.assertEqual(openclone.problems(plan(3), True, 0), ["there is no job 0"])
+
+    def test_a_new_plan_has_what_the_catalogue_knows(self):
+        code, said, wrong = self.ask("new", "paid", "x")
+        self.assertEqual((code, wrong), (0, ""), said)
+        spec = tomllib.loads((self.folder / "clone.toml").read_text(encoding="utf-8"))
+        self.assertEqual((spec["tool"], spec["base"], len(spec["jobs"])), ("paid-x", BASE | {"revision": "b" * 40}, 10))
+        code, said, wrong = self.ask("check")
+        self.assertEqual(code, 1)
+        for part in ("goal is missing", "job 1: does is missing", "job 10: source must be"):
+            self.assertIn(part, wrong)
+
+    def test_helping_starts_with_what_our_test_found(self):
+        self.ask("new", "helped")
+        spec = tomllib.loads((self.folder / "clone.toml").read_text(encoding="utf-8"))
+        self.assertEqual([(job["does"], job["base"]) for job in spec["jobs"]], [("Print it.", "part")])
+        self.assertEqual(set(spec["release"]), openclone.HELP_RELEASE)
+
+    def test_nothing_is_built_where_an_open_one_exists(self):
+        code, _, wrong = self.ask("new", "covered")
+        self.assertEqual(code, 1)
+        self.assertIn("nothing to build", wrong)
+        self.assertFalse((self.folder / "clone.toml").exists())
+        self.assertEqual(self.ask("new", "covered", "--why", 'It is "slow"\non a phone')[0], 0)
+        self.assertEqual(tomllib.loads((self.folder / "clone.toml").read_text(encoding="utf-8"))["why"], 'It is "slow" on a phone')
+
+    def test_a_plan_is_never_overwritten(self):
+        self.ask("new", "paid-x")
+        self.assertIn("exists already", self.ask("new", "paid-x")[2])
+
+    def test_a_tool_that_is_not_listed(self):
+        self.assertIn("Did you mean paid-x?", self.ask("new", "payd x")[2])
+        code, said, _ = self.ask("new", "Payd X", "--unlisted")
+        self.assertEqual(code, 0)
+        self.assertIn("Look before you build", said)
+        spec = tomllib.loads((self.folder / "clone.toml").read_text(encoding="utf-8"))
+        self.assertEqual((spec["name"], spec["searched"], spec.get("tool")), ("Payd X", [], None))
+        self.assertIn("at least 3 places", self.ask("check")[2])
+
+    def test_no_plan_and_a_broken_one(self):
+        self.assertIn("There is no", self.ask("check")[2])
+        (self.folder / "clone.toml").write_text("name = \n", encoding="utf-8")
+        code, _, wrong = self.ask("check")
+        self.assertEqual(code, 1)
+        self.assertNotIn("Traceback", wrong)
+
+
+def write(folder, spec):
+    """A plan as a file. JSON's texts and lists are TOML too."""
+    tables = {key: spec[key] for key in ("base", "release") if key in spec}
+    lines = [f"{key} = {json.dumps(value)}" for key, value in spec.items() if key not in ("base", "release", "jobs")]
+    for name, table in [*tables.items(), *(("[jobs]", job) for job in spec["jobs"])]:
+        lines += [f"[{name}]", *(f"{key} = {json.dumps(value)}" for key, value in table.items())]
+    (folder / "clone.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+class Text(Folder):
+    def told(self, spec, *words):
+        write(self.folder, spec)
+        code, said, wrong = self.ask(*words)
+        self.assertEqual((code, wrong), (0, ""))
+        return said
+
+    def test_software_names_the_base_and_leaves_out_what_is_not_open(self):
+        said = self.told(plan(tool="paid-x"), "brief")
+        self.assertIn("This folder is B (https://example.org/b), under MIT", said)
+        self.assertIn("E (Apache-2.0", said)
+        self.assertNotIn("PolyForm", said)
+        self.assertNotIn("offer to its owners", said)
+
+    def test_a_second_project_to_start_from_is_named_too(self):
+        self.assertIn("Take what B lacks from C (GPL-3.0, https://example.org/c) first", self.told(plan(tool="paid-x"), "brief"))
+
+    def test_paid_parts_of_the_base_are_left_out(self):
+        data = json.loads(json.dumps(SMALL))
+        data["projects"]["b"] |= {"grade": "open-core", "paid": ["packages/ee"]}
+        self.list.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("under another licence: packages/ee. Leave them out", self.told(plan(tool="paid-x"), "brief"))
+
+    def test_helping_a_project_is_one_small_change_to_it(self):
+        said = self.told(plan(3, tool="helped"), "brief")
+        self.assertIn("# Improve B, for: Paid X", said)
+        self.assertIn("the first job above", said)
+        self.assertIn("offer to its owners", said)
+        self.assertIn(openclone.HELP_DONE[0], said)
+        self.assertNotIn(openclone.DONE[0], said)
+
+    def test_one_job_can_be_named(self):
+        said = self.told(plan(3, tool="helped"), "brief", "2")
+        self.assertIn("Do only job 2 above, then stop", said)
+        self.assertNotIn("the first job above", said)
+        self.assertIn("there is no job 4", self.ask("brief", "4")[2])
+        self.assertIn("there is no job 0", self.ask("brief", "0")[2])
+
+    def test_nothing_is_built_when_every_job_is_done(self):
+        spec = plan()
+        for job in spec["jobs"]:
+            job["base"] = "yes"
+        write(self.folder, spec)
+        self.assertEqual(self.ask("check")[0], 0)
+        for command in ("brief", "start"):
+            self.assertIn("nothing to build", self.ask(command)[2])
+
+    def test_software_is_always_built_in_a_clean_room(self):
+        place = pathlib.Path("clone.toml")
+        for spec in (plan(), plan(base=None)):
+            command = openclone.commands(spec, place, pathlib.Path("../x"))[-1]
+            self.assertIn("--clean-room", command)
+            self.assertNotIn("--deep", command)
+
+    def test_the_build_starts_from_the_version_that_was_read(self):
+        words = "\n".join(openclone.commands(plan(), pathlib.Path("clone.toml"), pathlib.Path("../x"), only=2))
+        self.assertIn(f"switch -c open-alternative {BASE['revision']}", words)
+        self.assertIn("brief 2 --in clone.toml", words)
+
+    def test_an_address_from_a_stranger_is_one_word_for_the_shell(self):
+        words = openclone.commands(plan(base=BASE | {"url": "https://example.org/$(rm)"}), pathlib.Path("clone.toml"), pathlib.Path("../x"))[0]
+        self.assertIn("'https://example.org/$(rm)'", words)
+
+    def test_physical_things_go_to_bonkbuild_in_plain_words(self):
+        spec = plan(2, engine="bonkbuild")
+        self.assertEqual(self.told(spec, "brief"), "A thing. Add thing 1. Add thing 2.\n")
+        self.assertIn(" bonkbuild build ", openclone.commands(spec, pathlib.Path("clone.toml"), pathlib.Path("../x"))[0])
+
+    def test_start_says_when_the_base_has_moved_on(self):
+        said = (write(self.folder, plan()), self.ask("start"))[1][1]
+        self.assertIn(f"https://example.org/b/compare/{'a' * 12}...{'b' * 12}", said)
+        self.newest.return_value = "a" * 40
+        self.assertNotIn("changed since", self.ask("start")[1])
+        self.newest.return_value = ""
+        self.assertIn("unknown", self.ask("start")[1])
+
+    def test_the_second_ai_gets_the_jobs_and_no_opinion(self):
+        said = self.told(plan(2, tool="helped"), "review")
+        self.assertIn("2. Add thing 2. Done when: It is there. Described at " + SOURCE, said)
+        self.assertIn("B (https://example.org/b, MIT)", said)
+        self.assertNotRegex(said, "doesn't do this|does this already")  # what the builder's side thinks
+        self.assertNotIn("Work from public pages", said)
+
+    def test_the_second_ai_gets_only_the_job_that_was_built(self):
+        said = self.told(plan(3, tool="helped"), "review", "2")
+        self.assertIn("2. Add thing 2.", said)
+        self.assertNotIn("Add thing 3.", said)
+        self.assertIn("Only this job was built", said)
+
+    def test_finished_means_what_the_readme_promises(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for point in openclone.DONE:
+            self.assertIn(point, readme)
+
+
+MAKES = 'import pathlib, sys; pathlib.Path("out.txt").write_text(open("program.txt").read()); sys.exit("good" not in open("program.txt").read())'
+
+
+class Proof(Folder):
+    """One job that copies program.txt to out.txt, and works when "good" is in it."""
+
+    def setUp(self):
+        super().setUp()
+        (self.folder / "proof.py").write_text(MAKES, encoding="utf-8")
+        (self.folder / "program.txt").write_text("good", encoding="utf-8")
+        self.spec = plan(1, tool="helped", release={"tests": self.python("proof.py"), "guides": ["guide.md"]})
+        self.spec["jobs"][0] |= {"proof": self.python("proof.py"), "shows": ["out.txt"]}
+        write(self.folder, self.spec)
+        self.git("init", "-q")
+        self.commit()
+
+    def python(self, *words):
+        return " ".join([f'"{sys.executable}"', *words])
+
+    def git(self, *words):
+        return subprocess.run(["git", "-C", str(self.folder), "-c", "user.name=T", "-c", "user.email=t@example.org", "-c", "core.autocrlf=false",
+                               "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={self.top / 'none'}", *words], check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "x", "--allow-empty")
+
+    def kept(self):
+        return json.loads((self.folder / "proof.json").read_text(encoding="utf-8"))
+
+    def test_a_proof_holds_what_came_out_and_for_which_version(self):
+        code, said, wrong = self.ask("prove")
+        self.assertEqual((code, wrong), (0, ""), said)
+        record = self.kept()["jobs"]["1"]
+        self.assertTrue(record["works"])
+        self.assertEqual((record["commit"], list(record["shows"])), (self.git("rev-parse", "--short=12", "HEAD"), ["out.txt"]))
+        self.assertIn("  works           1. Add thing 1.", self.ask("status")[1])
+
+    def test_a_proof_stays_good_when_only_the_proof_is_committed(self):
+        self.ask("prove")
+        self.commit()
+        self.assertIn("  works           1.", self.ask("status")[1])
+
+    def test_a_changed_program_needs_a_new_proof(self):
+        self.ask("prove")
+        (self.folder / "program.txt").write_text("good and new", encoding="utf-8")
+        self.assertIn("  out of date     1.", self.ask("status")[1])
+        self.assertIn("commit these first: program.txt", self.ask("prove")[2])
+        self.commit()
+        self.assertIn("  out of date     1.", self.ask("status")[1])
+
+    def test_a_changed_job_needs_a_new_proof(self):
+        self.ask("prove")
+        self.spec["jobs"][0]["done"] = "Something harder."
+        write(self.folder, self.spec)
+        self.assertIn("  the job changed 1.", self.ask("status")[1])
+
+    def test_what_does_not_count_as_a_proof(self):
+        slow = 'import time; print("on its way", flush=True); time.sleep(60)'
+        (self.folder / "slow.py").write_text(slow, encoding="utf-8")
+        (self.folder / "meddle.py").write_text('open("program.txt", "a").write("!"); open("out.txt", "w").write("x")', encoding="utf-8")
+        for why, proof, shows in (("not found|No such file|cannot find", "no-such-command", []), ("other.txt isn't there", self.python("proof.py"), ["other.txt"]),
+                                  ("changed program.txt", self.python("meddle.py"), ["out.txt"]), ("proof.py is older than this run", self.python("proof.py"), ["proof.py", "out.txt"]),
+                                  ("Stopped after 0.01 minutes", self.python("slow.py"), [])):
+            with self.subTest(why):
+                self.git("checkout", "-q", "--", "program.txt")
+                self.spec["jobs"][0] |= {"proof": proof, "shows": shows}
+                write(self.folder, self.spec)
+                old = time.time() - 100
+                os.utime(self.folder / "proof.py", (old, old))
+                (self.folder / "out.txt").unlink(missing_ok=True)
+                self.commit()
+                with mock.patch.object(openclone, "run", lambda command, folder, minutes, run=openclone.run: run(command, folder, .01 if "slow" in command else 1)):
+                    code, _, _ = self.ask("prove", "1")
+                self.assertEqual(code, 1)
+                self.assertRegex(self.kept()["jobs"]["1"]["said"], why)
+                (self.folder / "out.txt").unlink(missing_ok=True)  # what this plan doesn't name counts as a change
+                self.git("checkout", "-q", "--", "program.txt")
+                self.assertIn("  failed          1.", self.ask("status")[1])
+
+    def test_a_failure_is_kept_and_shown(self):
+        (self.folder / "program.txt").write_text("bad", encoding="utf-8")
+        self.commit()
+        code, said, _ = self.ask("prove")
+        self.assertEqual(code, 1)
+        self.assertIn("FAILED", said)
+        self.assertIn("  failed          1.", self.ask("status")[1])
+
+    def test_the_home_folder_stays_private(self):
+        (self.folder / "proof.py").write_text(f"print({str(pathlib.Path.home() / 'secret')!r}); open('out.txt', 'w').write('x')", encoding="utf-8")
+        self.commit()
+        self.ask("prove")
+        self.assertNotIn(str(pathlib.Path.home()), self.kept()["jobs"]["1"]["said"])
+        self.assertIn("secret", self.kept()["jobs"]["1"]["said"])
+
+    def test_a_second_ais_check_belongs_to_one_version(self):
+        report, commit = self.top / "report.md", self.git("rev-parse", "--short=12", "HEAD")
+        report.write_text("word " * 60, encoding="utf-8")
+        self.assertIn("which version", self.ask("reviewed", report, "--by", "Other AI")[2])
+        report.write_text("word " * 60 + f"\nChecked at {commit}\n", encoding="utf-8")
+        self.assertEqual(self.ask("reviewed", report, "--by", "Other AI")[0], 0)
+        self.assertIn("Second AI: Other AI checked this version", self.ask("status")[1])
+        (self.folder / "program.txt").write_text("good, and changed", encoding="utf-8")
+        self.commit()
+        self.assertIn("nobody has checked this version", self.ask("status")[1])
+        self.assertIn("another version", self.ask("reviewed", report, "--by", "Other AI")[2])
+
+    def test_finished_needs_every_point_and_the_second_ai(self):
+        code, said, _ = self.ask("status")
+        self.assertEqual(code, 1)
+        self.assertIn("Not finished", said)
+        (self.folder / "guide.md").write_text("word " * 120, encoding="utf-8")
+        self.commit()
+        self.ask("prove")
+        self.assertEqual(self.ask("status")[0], 1)
+        report = self.top / "report.md"
+        report.write_text("word " * 60 + f"\nChecked at {self.git('rev-parse', '--short=12', 'HEAD')}\n", encoding="utf-8")
+        self.ask("reviewed", report, "--by", "Other AI")
+        code, said, _ = self.ask("status")
+        self.assertEqual(code, 0, said)
+        self.assertIn("A person still has to say so", said)
+
+    def test_five_testers_are_five_people(self):
+        spec = plan(1, release={"testers": ["Ann", "Ann", "Ann", "Ann", "Ann"]})
+        kept = {"release": {}}
+        self.assertFalse(openclone.points(spec, self.folder, kept, "x", ["works"], False)[2][1])
+        spec["release"]["testers"] = ["Ann", "Bo", "Cy", "Di", "Ed"]
+        self.assertTrue(openclone.points(spec, self.folder, kept, "x", ["works"], False)[2][1])
+        self.assertFalse(openclone.points(spec, self.folder, kept, "x", ["failed"], False)[2][1])
+
+    def test_the_page_shows_what_the_jobs_made(self):
+        self.spec["jobs"][0] |= {"does": "Draw <b>this</b>.", "proof": self.python("draw.py"), "shows": ["my picture #1.png", "film.mp4", "list.csv"]}
+        (self.folder / "draw.py").write_text("for name in ('my picture #1.png', 'film.mp4', 'list.csv'): open(name, 'w').write('x')", encoding="utf-8")
+        write(self.folder, self.spec)
+        self.commit()
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertEqual(self.ask("page")[0], 0)
+        text = (self.folder / "proof.html").read_text(encoding="utf-8")
+        for part in ('<img src="my%20picture%20%231.png"', '<video src="film.mp4"', '<a href="list.csv">list.csv</a>', "Draw &lt;b&gt;this&lt;/b&gt;.", "<b>works</b>", "Not yet"):
+            self.assertIn(part, text)
+        self.assertIn("  works           1.", self.ask("status")[1])  # the page isn't part of the program
+
+    def test_nothing_is_proved_before_the_first_commit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            write(pathlib.Path(folder), self.spec)
+            for command in ("prove", "status"):
+                self.assertIn("ommit", self.ask(command, "--in", folder)[2])
+
+
+class Skill(unittest.TestCase):
+    """What an AI agent reads before it uses the tool."""
+
+    def test_it_can_be_installed_and_names_real_commands(self):
+        text = (SCRIPT.parent.parent / "SKILL.md").read_text(encoding="utf-8")
+        head = re.match(r"---\nname: ([a-z-]+)\ndescription: (.+)\n(?:license: .+\n)?---\n", text)
+        self.assertEqual(head[1], SCRIPT.parent.parent.name)
+        self.assertLess(len(head[2]), 1024)
+        used = set(re.findall(r"openclone\.py ([a-z]+)", text))
+        self.assertGreaterEqual(used, {"find", "new", "check", "start", "prove", "review", "status"})
+        for command in used:
+            self.assertEqual(ask(command, "--help")[0], 0, command)
+
+
+if __name__ == "__main__":
+    unittest.main()

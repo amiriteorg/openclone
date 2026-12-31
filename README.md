@@ -7,9 +7,9 @@
 
 A free, open source alternative to every paid tool people rely on, both software and hardware. Software comes first.
 
-openclone is two things: a catalogue of what already exists, and the skills and systems for building what's missing with AI.
+openclone is two things: a catalogue of what already exists, and a tool that plans what's missing, has AI build it, and keeps the proof that it works.
 
-**Status:** December 2026. The catalogue is ready to read, and the first build has a spec. No alternative has been released.
+**Status:** December 2026. The catalogue and the tool are ready to use. No alternative has met [all five conditions](#when-a-release-counts) yet, so none counts as released.
 
 ## Find an alternative
 
@@ -25,8 +25,8 @@ A tool only counts as covered when a project is open source all the way through 
 
 First up, six projects to help:
 
-1. **SolidWorks and Fusion:** [SolidCraft](https://github.com/tangency-labs/solidcraft)
-2. **Substance 3D Painter:** [TextureCraft](https://github.com/storytold/texturecraft)
+1. **Substance 3D Painter:** [TextureCraft](https://github.com/storytold/texturecraft)
+2. **SolidWorks and Fusion:** [SolidCraft](https://github.com/tangency-labs/solidcraft)
 3. **Cleaning up AI-generated 3D models:** [Meshwright](https://github.com/GeekatplayStudio/Meshwright)
 4. **Photoshop:** [PhotoCraft](https://github.com/storytold/photocraft)
 5. **Illustrator:** [VectorCraft](https://github.com/storytold/vectorcraft)
@@ -40,7 +40,18 @@ The second is [Materialism](https://materialism.app), a KeyShot alternative that
 
 ## How it builds
 
-openclone builds software with [Craft Anything](https://github.com/storytold/craft-anything) and hardware with [Bonkbuild](https://bonklabs.org). What it adds is the catalogue, a spec of what each alternative has to do, and the rules below. [How to start a build](docs/engines.md).
+One script finds an alternative or plans a new one. It needs Python 3.11 and nothing else:
+
+```sh
+curl -O https://raw.githubusercontent.com/amiriteorg/openclone/main/skills/openclone/scripts/openclone.py
+python3 openclone.py find photoshop         # what to use instead, and what it lacks
+python3 openclone.py new electric-quilt     # nothing open does this one: write the plan of a build
+python3 openclone.py status                 # what is proved for the version you have, and what is left
+```
+
+Your AI agent can use it as a skill: `npx skills add amiriteorg/openclone`.
+
+It builds nothing itself. [Craft Anything](https://github.com/storytold/craft-anything) builds software and [Bonkbuild](https://bonklabs.org) hardware. openclone gives them a plan with ten jobs that anybody can check, starts from the best open project there is, and asks for proof of every job, for one exact version. [How to start a build](docs/engines.md).
 
 ## When a release counts
 
