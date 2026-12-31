@@ -43,7 +43,7 @@ openclone.py check                  # says what it still lacks
 `new` fills in what the catalogue knows: the project to start from, or the jobs that failed in openclone's own tests. You fill in the rest, from the
 maker's public help pages. `check` sees whether everything is there, and not whether it is right.
 
-Show the plan to the person before you build. Ten jobs is a first version. Leave the rest out.
+Show the plan to the person before you build. Ten jobs is a first version. Leave the rest out until those ten work.
 
 **Clean room, always.** Work from public pages and help texts. Never read, decompile or copy the paid product's code, and don't use its name, logo,
 pictures, wording or look.
@@ -85,6 +85,12 @@ openclone.py status                                 # what is proved for this ve
   program's folder, where it would count as a change, and has to end with the line that `review` asks for.
 
 Report what `status` says, with the jobs that aren't proved. Never call the result finished, or a full replacement, before it is.
+
+## 5. Go on
+
+When the first ten jobs work and the person wants more, or asks how close it is to the paid tool, `openclone.py fill` prints other instructions: go through the maker's whole
+list of help pages, say for each thing whether the program does it, and add the most wanted missing ones to clone.toml as jobs 11 and up. `openclone.py brief 11` is the text
+for one of them. `prove` then does all jobs, the old ones too, so nothing that worked can break unseen.
 
 ## Ask first
 

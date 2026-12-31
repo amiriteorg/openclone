@@ -32,8 +32,8 @@ keeps its skills.
 | `find figma` | Says what to use instead and what it lacks. For a tool we don't list, where to look |
 | `next design` | What is missing and most worth building |
 | `new nearpod` | Writes `clone.toml`, the plan. It knows the project to start from, its newest version, and the jobs that failed in [our own tests](trying.md). It refuses when a good open one exists |
-| `fill` | The text for an AI that reads the paid tool's public pages and fills in the plan. `fill --go` starts your coding agent with it |
-| `check` | Says what the plan still lacks: ten different jobs, each with a public source and something to check |
+| `fill` | The text for an AI that reads the paid tool's public pages and fills in the plan. `fill --go` starts your coding agent with it. When the first ten jobs work, the text asks what the paid tool has that your program still lacks |
+| `check` | Says what the plan still lacks: ten different jobs, each with a public source and something to check. More than ten only when the first ten have worked |
 | `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. `start --go` also runs them |
 | `brief` | The text for the engine. `brief 3` is only the third job |
 | `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made. Files from an earlier run are put away first, so they can't count. The jobs run in order, and one may use what the jobs before it made |
@@ -64,7 +64,7 @@ read, so its history and licence stay.
 | `later` | What people also pay for, and this version leaves out |
 | `searched` | Where you looked for an open one, with which words, and what you found. At least three places. Not needed when you start from a project |
 | `[base]` | The project to start from: `name`, `url`, `licence`, and `revision`, the full commit of the version you read |
-| `[[jobs]]` | What it has to do. Software lists the paid tool's ten main jobs, and nothing else for the first version. For a project we help, only what it lacks, most wanted first |
+| `[[jobs]]` | What it has to do. Software lists the paid tool's ten main jobs, and nothing else for the first version. When those work, more may follow, as jobs 11 and up. For a project we help, only what it lacks, most wanted first |
 | `does` | One job, in words a user would use |
 | `done` | What anybody can check, with a file that a real person could have, and what has to happen when it goes wrong. `check` refuses "Works well" |
 | `source` | The public page that describes it, or a list of them |
