@@ -196,8 +196,24 @@ change() { # a longer crank, another turn, and back again
   film longer; places; ok; foldup Simulations; shot longer; save $OUT/longer.FCStd
 }
 
-fresh() { # fresh parts: a new FreeCAD with the same settings, and a file that was saved. For when something went wrong halfway
-  local old y; for old in $(pgrep -x freecad); do kill -9 "$old"; done; sleep 2; rm -rf ~/.cache/FreeCAD
+fresh() { # fresh right: a new FreeCAD with the same settings, and a file that was saved
+  local old; for old in $(pgrep -x freecad); do kill -9 "$old"; done; sleep 2; rm -rf ~/.cache/FreeCAD
   app ~/freecad/AppRun; steady 60; big; steady 20; key ctrl+o; till "Open"; key ctrl+a; say "$OUT/$1.FCStd"; key Return; gone "Open"; sleep 3; still; bench Part; drag 130 523 130 900; still
-  y=$(row Assembly 2>/dev/null); [ -z "$y" ] || { twice 100 "$y"; still; sleep 1; still; bench Part; }   # its snapshots only do something after this
+}
+wake() { twice 100 "$(row Assembly)"; still; sleep 1; still; bench Part; }   # the assembly of a file that was opened again. Its snapshots do nothing before this
+
+# --- Is the frame strong enough? ---
+alone() { pick Assembly; key space; still; foldup Assembly; pick Frame; key space; still; click 600 850; key 0; still; key v f; still; }   # only the frame, seen from its corner
+line() { click "$1" "$2"; key Home shift+End; say "$3"; key Tab; still; }   # type over a number in the tools for strength. Ctrl+A would pick the whole engine there
+strength() { # aluminium, held at its lower edge, and 100 newtons against the hole of the swing pin
+  fresh right; alone; bench FEM; click 27 96; still
+  click 73 96; still; click 1131 797; still; line 1250 562 "70 GPa"; line 1250 593 0.33; click 1294 335; still
+  click 705 96; still; key 5; still; key v f; still; click 1230 433; still; click 864 560; still; click 1294 335; still        # seen from below
+  click 922 96; still; key 0; still; key v f; still; click 1230 433; still; click 914 398; still; click 1230 433; still          # the inside of the hole
+  line 1370 661 "100 N"; click 850 600; still; click 1150 691; still; shot force; click 1294 335; still                          # straight out of the front
+  pick Frame; click 1232 96; still; twice 1400 411; line 1400 411 3; click 1464 335; sleep 3; still; click 1238 335; still       # small pieces, of 3 at most
+  click 1507 96; still; click 1500 126; still; pick Analysis; key Right; still; pick SolverCalculiX; click 393 27; still; click 427 214; sleep 10; still
+  pick FEMMeshNetgen; key space; still; pick SolverCalculiXResult; click 221 135; still
+  click 1376 639; still; click 1280 661; still; line 1330 490 0.08; click 1238 335; still; click 600 860; still                 # its colours, and its bend 80 times as large. The program wants 0.08 for that
+  shot strength; save $OUT/strength.FCStd
 }

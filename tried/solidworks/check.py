@@ -3,7 +3,9 @@
     python3 /opt/check.py motion | …
 """
 
+import base64
 import collections
+import io
 import math
 import pathlib
 import re
@@ -11,6 +13,7 @@ import struct
 import sys
 import xml.etree.ElementTree as xml
 import zipfile
+import zlib
 
 import cv2
 import numpy as np
@@ -51,6 +54,25 @@ def around(angle):
     """A turn around the y axis, the way the hands of a clock go when you look at the front of the engine."""
     c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
     return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+def result(file):
+    """What the program for strength calculated: {name: numbers}, with a row for each point."""
+    with zipfile.ZipFile(OUT / file) as box, zipfile.ZipFile(io.BytesIO(box.read("Data.zip"))) as inner:
+        tree = xml.fromstring(inner.read(next(n for n in inner.namelist() if n.endswith("_0.vtu"))))
+    found = {}
+    for group in ("PointData", "Points"):
+        for array in next(tree.iter(group)).iter("DataArray"):
+            text, kind = "".join(array.text.split()), {"Float64": "<f8", "Float32": "<f4"}.get(array.get("type"))
+            if kind:
+                blocks = struct.unpack("<I", base64.b64decode(text[:8])[:4])[0]     # packed in blocks, and first a list of how long each is
+                head = -(-4 * (3 + blocks) // 3) * 4
+                sizes = struct.unpack(f"<{3 + blocks}I", base64.b64decode(text[:head])[:4 * (3 + blocks)])[3:]
+                data, rows, at = base64.b64decode(text[head:]), b"", 0
+                for size in sizes:
+                    rows, at = rows + zlib.decompress(data[at:at + size]), at + size
+                found[array.get("Name")] = np.frombuffer(rows, kind).reshape(-1, int(array.get("NumberOfComponents") or 1))
+    return found
 
 
 # --- What is in a mesh and in a STEP file ---
@@ -251,6 +273,18 @@ def motion(file="engine.FCStd", crank=plan.CRANK):
     print("farthest from the plan, in mm:", {k: round(float(v), 4) for k, v in worst.items()})
     print(f"the cylinder leans from {min(leans):.2f} to {max(leans):.2f} degrees, planned {plan.lean(crank):.2f}")
     print(f"the piston moves {max(depths) - min(depths):.3f} mm, planned {2 * crank:g}")
+
+
+def strength(file="strength.FCStd"):
+    """How far does the frame bend at the swing pin, next to the school formula?"""
+    found = result(file)
+    points, moved = found["Points"], found["Displacement"]
+    away = np.hypot(points[:, 0], points[:, 2] - plan.SHAFT - plan.REACH)
+    hole, foot = away < 2.5 + 0.01, points[:, 2] < 0.01
+    print(f"{len(points)} points, from {points.min(0).round(3)} to {points.max(0).round(3)}, moved at most {np.linalg.norm(moved, axis=1).max():.4f}")
+    print(f"the lower edge ({foot.sum()} points) moved {np.abs(moved[foot]).max():.4f} mm")
+    got = -moved[hole, 1].mean()
+    print(f"the hole of the swing pin ({hole.sum()} points) moved {got:.4f} mm to the front, planned {plan.bends():.4f}: {100 * (got / plan.bends() - 1):+.1f} percent")
 
 
 if __name__ == "__main__":
