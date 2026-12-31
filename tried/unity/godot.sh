@@ -261,6 +261,10 @@ start() { # the project, its files, and the settings that all scenes share
   click 1574 39; still; click 1460 71; still                             # Movie Maker mode: each picture is drawn, saved, and only then comes the next
   click 840 39; still; click 1107 112; still; click 678 39; still        # the game gets its own window, in its full size
 }
+again() { # Godot crashed once in the final run, after almost four hours, while the house was being built. This opens it again. Everything saved was still there, and we went on from there
+  app ~/godot/Godot_v4.8-stable_linux.x86_64; wait_for "Project Manager"; twice 700 225; wait_for "Three Cogs"; sleep 20; big; steady 60
+  click 1574 39; still; click 1460 71; still                             # Movie Maker mode is the only thing that it forgets
+}
 
 joints() { # the model's 47 parts hang side by side. Give it joints, and put each part below the one that it turns with
   click 153 288; wait_for "Create New Node"; say CharacterBody3D; still; key Return; wait_for "Godot Engine"; name Robot
