@@ -61,9 +61,11 @@ picture chase-near "chase-eye/$(number 84)"
 picture chase-window shots/chase.jpg
 
 STILL_CAMERA=1 film bridge-result bridge 120 74 900x600 2 24-300
+picture bridge-near "bridge/$(number 120)" 760x507+370+260
 picture bridge-window shots/bridge.jpg
 
 ROUND=8 film weather-result weather 60 56 840x560 2 8-112
+picture weather-near "weather/$(number 60)" 900x600+330+250
 picture weather-window shots/weather.jpg
 
 picture light-result "light/$(number 39)"
@@ -71,9 +73,10 @@ picture light-before "light-before/$(number 39)"
 picture light-window shots/light.jpg
 
 STILL_CAMERA=1 film rules-result rules 150 74 900x600 2 0-190
+picture rules-near "rules/$(number 150)" 840x560+560+140
 picture rules-window shots/rules.jpg
 
 # The whole game takes 55 seconds, so these are pieces of it
-film game-result game 460 45 720x480 2 1-16 148-172 300-324 446-476 640-656 760-784 1194-1224 1230-1246
-picture game-web web.png
+film game-result game 460 45 720x480 2 1-12 148-168 302-322 448-470 642-654 762-780 1204-1234 1236-1262
+picture game-web web.png 1410x940+45+0
 picture game-window shots/game.jpg
