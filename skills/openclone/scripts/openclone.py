@@ -1050,7 +1050,7 @@ def run(command, folder, minutes):
                 return 0, None, f"This isn't a command: {command}"
             going = subprocess.Popen([program(words[0], folder), *words[1:]], cwd=folder, stdin=subprocess.DEVNULL, stdout=said, stderr=subprocess.STDOUT, start_new_session=True)
         except (OSError, ValueError) as error:
-            return 0, None, f"It never started: {error}"
+            return 0, None, f"It never started: {command} ({error})"  # Windows doesn't say which file it can't find
         try:
             passed, note = going.wait(minutes * 60) == 0, ""
         except subprocess.TimeoutExpired:
