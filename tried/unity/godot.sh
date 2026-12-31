@@ -51,7 +51,7 @@ new() { # the arrow next to a setting: make something new for it. The menu has a
   echo "Nothing new at $1 $2."; exit 1
 }
 unfolded() { # something new shows its own settings at once, and the line above them gets blue
-  local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do [ "$(import -window root -crop "1x1+1180+$1" -format '%[fx:mean.b-mean.r>0.2]' info:)" = 0 ] || return 0; sleep 0.1; done; return 1
+  local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do [ "$(import -window root -crop "1x1+1175+$1" -format '%[fx:mean.b-mean.r>0.2]' info:)" = 0 ] || return 0; sleep 0.1; done; return 1
 }
 save_it() { click 1546 109; sleep 0.5; }                                             # the disk above the Inspector saves the file that is open there
 

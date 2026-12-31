@@ -90,7 +90,7 @@ files = [
 ]
 packages = ["xz-utils", "chromium"]  # the browser is only for the finished web page
 processors = 16  # it draws its pictures on them, because there is no graphics card
-desks = [["start; robot", "moves", "land", "steer", "chase", "bridge", "weather", "light", "rules", "game"]]
+desks = [["start; robot", "moves", "steer", "land", "chase", "bridge", "weather", "light", "rules", "game"]]
 
 [material]
 qwantani-moonrise-puresky = { file = "qwantani_moonrise_puresky_2k.hdr", by = "Poly Haven (Greg Zaal and Jarod Guest), CC0", page = "https://polyhaven.com/a/qwantani_moonrise_puresky", url = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_moonrise_puresky_2k.hdr", sha256 = "810443e6c76c60505e389ce52f29096d6d574251e29c1ae95de1b1972f2998d8" }
