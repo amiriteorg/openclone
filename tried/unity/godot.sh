@@ -50,7 +50,8 @@ came() { # came "Create New Node" 30: is this window in front within three secon
   local i; for i in $(seq "$2"); do case $(xdotool getactivewindow getwindowname 2>/dev/null) in *"$1"*) still; return 0 ;; esac; sleep 0.1; done; return 1
 }
 wait_for() { came "$1" 150 || { echo "The window $1 didn't come."; exit 1; }; }
-load() { local try; for try in 1 2 3; do click "$1" "$2"; ! came Select 25 || break; only "$only"; done; wait_for Select; say "$3"; still; key Return; wait_for "Godot Engine"; } # the folder with the lightning: find a file by its name
+ready() { local try; for try in 1 2 3 4; do key Return; ! came "Godot Engine" 40 || return 0; done; wait_for "Godot Engine"; } # leave the small window with the Return key. Once in a few thousand times it gets lost
+load() { local try; for try in 1 2 3; do click "$1" "$2"; ! came Select 25 || break; only "$only"; done; wait_for Select; say "$3"; still; ready; } # the folder with the lightning: find a file by its name
 new() { # the arrow next to a setting: make something new for it. The menu has a field to search in, with a blue edge while it's open
   local top try; for try in 1 2 3; do
     click "$1" "$2"; still
@@ -85,7 +86,7 @@ tick() { # turn a check box on, and look whether it is blue now. The first click
   echo "The box at $1 $2 stays empty."; exit 1
 }
 add() { # add Node3D Hips: a new node below the one that is selected
-  click 41 75; key ctrl+a; wait_for "Create New Node"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"
+  click 41 75; key ctrl+a; wait_for "Create New Node"; say "$1"; still; ready; [ -z "${2:-}" ] || name "$2"
 }
 three() { # three numbers next to each other. Click each one: when you go on with the Tab key, the first letters can get lost, and 1.15 becomes 5
   local n=0 number; for number in "$3" "$4" "$5"; do edit $(($1 + 136 * n)) "$2"; say "$number"; key Return; sleep 0.2; n=$((n + 1)); done; still
@@ -136,7 +137,7 @@ choose() { # the third entry of a menu: choose x y 3. Look whether the words in 
   done
   echo "The menu at $1 $2 stays as it is."; exit 1
 }
-bring() { [ -n "$(find $G -name "$1*" -not -path "*/.godot/*")" ] || { echo "There is no $1."; exit 1; }; click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
+bring() { [ -n "$(find $G -name "$1*" -not -path "*/.godot/*")" ] || { echo "There is no $1."; exit 1; }; click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; ready; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
 menu_of() { # menu_of 173 233: right-click at this height in the list of nodes, and choose what stands so far above the menu's lower end. The menu is longer or shorter, but its last part stays the same
   local high w; click 100 "$1" 3; still
   high=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n "s/.* X=100 Y=$1 .*HEIGHT=\([0-9]*\).*/\1/p")
@@ -166,7 +167,7 @@ ball() { # ball Spark 0.03 flame.tres: a sphere with its radius and material
   add MeshInstance3D "$1"; shape sphere; put 1470 463 "$2"; put 1470 494 "$(python3 -c "print(2 * $2)")"; load 1541 649 "$3"
 }
 new_move() { # new_move round 4: a new animation for the selected AnimationPlayer. It lasts so many seconds and then starts again, unless a third word says once
-  click 597 712; still; key Down Return; wait_for "Create New Animation"; key ctrl+a; say "$1"; key Return; wait_for "Godot Engine"
+  click 597 712; still; key Down Return; wait_for "Create New Animation"; key ctrl+a; say "$1"; ready
   put 1053 745 "$2"; [ -n "${3:-}" ] || { click 1117 745; still; }; put 697 938 0.0125
 }
 spin() { click "$1" "$2"; key ctrl+a; say "$3"; key Return; still; }                 # a number with two small arrows. It isn't marked when you click it
@@ -191,11 +192,11 @@ node_for() { # node_for 1470 211 AnimationPlayer: this setting wants another nod
 }
 from_list() { # a list of nodes is open. Choose the one with this name. Where it is the same as last time, its line is lit already, and has to be clicked
   local WINDOW X Y WIDTH HEIGHT SCREEN; say "$1"; still; key Down Return; ! came "Godot Engine" 20 || return 0
-  eval "$(xdotool getactivewindow getwindowgeometry --shell)"; click $((X + 60)) $((Y + 57 + $(import -window root -crop "1x500+$((X + 330))+$((Y + 57))" +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > 60 && $3 < 100 { print $2 + 8; exit }'))); still; key Return; wait_for "Godot Engine"
+  eval "$(xdotool getactivewindow getwindowgeometry --shell)"; click $((X + 60)) $((Y + 57 + $(import -window root -crop "1x500+$((X + 330))+$((Y + 57))" +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > 60 && $3 < 100 { print $2 + 8; exit }'))); still; ready
 }
 script() { # script walker.gd: give the selected node a new script, and type into Godot's own editor what comes in. Then look whether it is right. The scene has to be saved already
   local text line rest deep now=0; text=$(cat)
-  click 238 109; wait_for "Attach Node Script"; key ctrl+a; say "res://$1"; key Return; wait_for "Godot Engine"; sleep 1
+  click 238 109; wait_for "Attach Node Script"; key ctrl+a; say "res://$1"; ready; sleep 1
   click 900 500; key ctrl+a BackSpace
   while IFS= read -r line; do # the editor begins a new line as far in as the last one, and one step further after a colon
     rest=${line#"${line%%[!$'\t']*}"}; deep=$((${#line} - ${#rest}))
@@ -267,7 +268,7 @@ again() { # Godot crashed once in the final run, after almost four hours, while 
 }
 
 joints() { # the model's 47 parts hang side by side. Give it joints, and put each part below the one that it turns with
-  click 153 288; wait_for "Create New Node"; say CharacterBody3D; still; key Return; wait_for "Godot Engine"; name Robot
+  click 153 288; wait_for "Create New Node"; say CharacterBody3D; still; ready; name Robot
   bring robot.glb Model; make_local
   add Node3D Hips; place 0 0.64 0; add Node3D Torso; twin Leg_L; place 0.18 0 0; twin Leg_R; place -0.18 0 0
   pick Torso; add Node3D Head; place 0 0.78 0; twin Key; place 0 0.41 -0.29; twin Arm_L; place 0.45 0.6 0; twin Arm_R; place -0.45 0.6 0
@@ -476,7 +477,7 @@ call_at() { # call_at 0.7 Floor bake_navigation_mesh: at this moment of the anim
 call_here() { # once more on the same track: call_here 0.35 play
   local x top w; x=$(python3 -c "print(round(479 + 100 * $1))"); wheel 500 830 down 60; still; click "$x" "${ROW:-859}" 3; still # the menu for it is longer when a key is selected, and then it opens higher up
   top=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n "s/.* X=$x Y=\([0-9]*\) .*/\1/p" | tail -1)
-  click $((x + 40)) $((${top:-859} + 18)); wait_for "Select Method"; say "$2"; still; key Return; wait_for "Godot Engine"
+  click $((x + 40)) $((${top:-859} + 18)); wait_for "Select Method"; say "$2"; still; ready
 }
 
 tint() { # like colour, for a window that doesn't start in the field with the colour's code. Its place depends on the room that there is
@@ -673,7 +674,7 @@ E
 brass() { new_file StandardMaterial3D brass.tres; only albedo; colour 1487 397 e8b04a; only metallic; put 1480 342 0.7; only roughness; put 1480 342 0.35; only emission; tick 1559 316; only emission; colour 1487 342 ff9a20; put 1480 373 0.35; save_it; }
 cog() { # a cog that turns in the air. It is a zone that notices one robot only, the one that you play
   brass
-  key ctrl+n; still; click 153 288; wait_for "Create New Node"; say Area3D; still; key Return; wait_for "Godot Engine"; name Cog
+  key ctrl+n; still; click 153 288; wait_for "Create New Node"; say Area3D; still; ready; name Cog
   only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; only shape; new 1576 211 sphere; put 1480 273 0.5; place 0 0.7 0
   pick Cog; add Node3D Turn; place 0 0.7 0; add CSGCombiner3D Wheel; turn 90 0 0; disk Plate 0.21 0.09 0 0 0 brass.tres
   local n; for n in 0 1 2 3; do pick Wheel; block Teeth$n 0.6 0.085 0.12 0 0 0 brass.tres; turn 0 $((45 * n)) 0; done
