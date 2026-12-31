@@ -1,6 +1,6 @@
 # What came out of the ten jobs. A person or an AI looked at every result. docs/trying.md has the words.
 day = 2026-12-31
-said = "Godot did eight jobs as we asked, one in part, and one not at all, because it has no brush for landscapes. Three of the jobs needed code, 32 short lines in all. The finished game runs without Godot, as a program and as a web page. Godot crashed once in the final run, after almost four hours. We opened it again, and lost only what we hadn't saved."
+said = "Godot did eight jobs as we asked, one in part, and one not at all, because it has no brush for landscapes. Three of the jobs needed code, 32 short lines in all. The finished game runs without Godot, as a program and as a web page. The last two jobs have breaks in them: Godot crashed once, after almost four hours, and twice it missed what we typed. Each time we went on instead of starting over."
 
 # What the pictures show. The files are in site/public/unity, and pictures.sh makes them.
 [views]
