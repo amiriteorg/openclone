@@ -96,7 +96,7 @@ def scene(work):
     # the arm begins inside the ball of the shoulder, so that ball isn't in this list
     others = ["body", "body-belt", "neck", "head", "head-ear.L", "head-ear.R", "head-ear-pin.L", "head-ear-pin.R", "leg.L", "leg.R", "foot.L", "foot.R", *(f"plank-{n}" for n in range(5)),
               "can-body", "can-lid", "can-spout", "can-label"]
-    touched, angles, hand, soles, drops = {}, [], [], [], {}
+    touched, angles, hand, soles, drops, deep = {}, [], [], [], {}, 0.0
     for picture in range(1, plan.LAST + 1):
         name = next(name for name, (first, last) in plan.SCENES.items() if first <= picture <= last)
         made.light(w, 0)
@@ -115,6 +115,11 @@ def scene(work):
         tops = [max((things[one].matrix_world @ v.co).z for v in things[one].data.vertices) for one in ("hand.R", "head", "body-shoulder.R")]
         hand.append(tops)
         soles.append(min((things[one].matrix_world @ v.co).z for one in ("foot.L", "foot.R") for v in things[one].data.vertices) / made.MM)
+        if plan.DROP["falls"] <= picture < plan.lands():  # how deep it is in the ball of the shoulder, before it is there
+            bpy.context.view_layer.update()
+            shape = things["drop"].evaluated_get(bpy.context.evaluated_depsgraph_get())
+            near = min((shape.matrix_world @ v.co - Vector(plan.SHOULDER)).length for v in shape.data.vertices)
+            deep = max(deep, (made.BALL - near) / made.MM)
         if plan.DROP["falls"] <= picture < plan.lands():
             tip = made.TOP + Vector((0, 0, plan.SPOUT_ABOVE * made.CM))
             top, low = (world_to_camera_view(bpy.context.scene, camera, point) for point in (tip, made.TOP))
@@ -128,6 +133,7 @@ def scene(work):
     said["hand_over_the_head_mm"] = round((hand[last - 1][0] - hand[last - 1][1]) / made.MM, 1)
     said["hand_below_the_shoulder_when_stuck_mm"] = round((hand[70][2] - hand[70][0]) / made.MM, 1)
     said["an_arm_goes_through"] = touched
+    said["drop_in_the_shoulder_mm"] = round(deep, 2)
     said["lower_foot_over_the_bench_mm"] = [round(min(soles), 2), round(max(soles), 2)]
     said["drop_line"] = drops
     return said
@@ -192,7 +198,7 @@ def film(work):
     off, still, stands = {}, [], None
     for number, full in enumerate(frames(file), 1):
         white, black = max(white, float((full.min(axis=2) >= 254).mean() * 100)), max(black, float((full.max(axis=2) <= 1).mean() * 100))
-        if str(number) in line and hangs() + plan.fallen(number) < plan.SPOUT_ABOVE * 10:  # from then on it lies on the shoulder
+        if str(number) in line:  # until it touches the shoulder
             off[number] = drop_off(full.astype(float), line[str(number)], number)
         if number >= plan.WORDS_STAND:  # the edges of the big words: they are where they were
             words = full[int(0.2 * 1080):int(0.5 * 1080), int(0.65 * 1920):, :].astype(float).max(axis=2) > 190
@@ -244,12 +250,7 @@ def drop_off(full, line, number):
         last = numpy.nonzero(red[:-1] > half)[0].max()
         edges.append(near - 14 + last + 0.5 + (red[last] - half) / max(red[last] - red[last + 1], 1))
     mm = (numpy.median(edges) - y0) / (y1 - y0) * plan.SPOUT_ABOVE * 10
-    return round(float(mm - hangs() - plan.fallen(number)), 2)
-
-
-def hangs():
-    """How far the lowest point of the drop is below the spout when it lets go, in millimetres."""
-    return plan.DROP["radius_mm"] * 2.26
+    return round(float(mm - plan.hangs() - plan.fallen(number)), 2)
 
 
 if __name__ == "__main__":

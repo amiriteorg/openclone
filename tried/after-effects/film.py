@@ -12,8 +12,8 @@ import plan  # noqa: E402
 
 CREAM, RED, MINT = (0.957, 0.925, 0.847), (0.93, 0.33, 0.17), (0.48, 0.80, 0.68)
 # words, size, colour, how far from the left and from the bottom (parts of the picture), and the picture in which they begin to move in
-WORDS = [("Joint Oil", 176, CREAM, 0.655, 0.665, 303), ("No. 3", 176, RED, 0.655, 0.505, 306),
-         ("For robots of a certain age.", 58, CREAM, 0.657, 0.415, 310), ("Tin Robot Repair", 42, MINT, 0.657, 0.345, 313)]
+WORDS = [("Joint Oil", 176, CREAM, 0.655, 0.700, 303), ("No. 3", 176, RED, 0.655, 0.540, 305), ("For robots", 96, CREAM, 0.656, 0.430, 308),
+         ("of a certain age.", 96, CREAM, 0.656, 0.340, 310), ("Tin Robot Repair", 50, MINT, 0.657, 0.262, 313)]
 MOVES = 12  # pictures
 
 

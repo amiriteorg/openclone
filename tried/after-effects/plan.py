@@ -27,12 +27,14 @@ SHOULDER = (-0.40, 0.0, 1.24)
 SPOUT_ABOVE = 4.0      # centimetres of air between the end of the spout and the shoulder
 
 CAN_STANDS = 115       # the can has stopped
+CAN_GOES = 143         # somebody picks it up, and tips it over the robot
 LAMP = 220             # the lamp goes on
 LOUD = 2.2             # how loud the sound is made at the end
 
 BEAT = 15              # pictures from one beat of the tune to the next. The first one is when the arm is up, and the fifth is the last cut
 CHORD = 6              # on this beat the tune and the dance end
 WORDS_STAND = 325      # from here on the words at the end don't move
+SHARP = ((336, 342), (352, 358))  # the camera looks at the robot instead of the can, while its other arm squeaks
 
 
 def soft(part):
@@ -66,6 +68,11 @@ def fallen(picture):
     return GRAVITY * seconds ** 2 / 2
 
 
+def hangs():
+    """How far the lowest point of the drop is below the spout when it lets go, in millimetres."""
+    return DROP["radius_mm"] * 2.26
+
+
 def lands():
-    """The first picture in which the drop has reached the shoulder."""
-    return next(picture for picture in range(DROP["falls"], LAST) if fallen(picture) >= SPOUT_ABOVE * 10)
+    """The first picture in which the drop touches the shoulder."""
+    return next(picture for picture in range(DROP["falls"], LAST) if hangs() + fallen(picture) >= SPOUT_ABOVE * 10)

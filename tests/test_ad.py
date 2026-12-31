@@ -45,9 +45,10 @@ class Plan(unittest.TestCase):
 
     def test_the_drop_falls_as_everything_falls_only_ten_times_slower(self):
         self.assertEqual(plan.fallen(plan.DROP["falls"]), 0)
-        real = (plan.lands() - plan.DROP["falls"]) / plan.RATE / plan.DROP["slower"]
-        self.assertGreaterEqual(9810 / 2 * real ** 2, plan.SPOUT_ABOVE * 10)  # 4 centimetres lower, it has landed
-        self.assertLess(plan.fallen(plan.lands() - 1), plan.SPOUT_ABOVE * 10)
+        lowest = [plan.DROP["radius_mm"] * 2.26 + 9810 / 2 * ((picture - plan.DROP["falls"]) / plan.RATE / plan.DROP["slower"]) ** 2
+                  for picture in (plan.lands() - 1, plan.lands())]  # its lower end, below the spout: the drop hangs there before it falls
+        self.assertLess(lowest[0], plan.SPOUT_ABOVE * 10)
+        self.assertGreaterEqual(lowest[1], plan.SPOUT_ABOVE * 10)  # 4 centimetres lower is the shoulder
 
     def test_the_rusty_arm_moves_in_jerks_and_the_oiled_one_in_one_go(self):
         rusty = [plan.arm(picture) for picture in range(1, 85)]

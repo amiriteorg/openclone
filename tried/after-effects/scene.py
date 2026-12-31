@@ -21,6 +21,7 @@ WALL = 5.2                      # how far the wall is behind the robot
 COLD, WARM = (0.25, 0.47, 1.0), (1.0, 0.56, 0.24)
 OIL = (0.95, 0.42, 0.03)
 TOP = Vector(SHOULDER) + Vector((-0.030, 0, 0.0849))  # where the drop lands: on the ball of the shoulder, a little to the outside
+BALL = (TOP - Vector(SHOULDER)).length
 
 
 # ---- small helpers
@@ -281,6 +282,7 @@ class Workshop:
     def robot(self):
         bpy.ops.import_scene.gltf(filepath=str(self.work / "model/robot.glb"))
         parts = {thing.name: thing for thing in bpy.data.objects if thing.type == "MESH" and thing.name.split("-")[0].split(".")[0] in ("arm", "body", "foot", "hand", "head", "key", "leg", "neck")}
+        self.feet = [parts["foot.L"], parts["foot.R"]]
         made = {"mint": self.paint("mint-paint", (0.105, 0.42, 0.30), 0.0, 0.34, 0.6, 0.9), "steel": self.paint("tin", (0.50, 0.50, 0.49), 1.0, 0.33),
                 "red": self.paint("red-paint", (0.62, 0.045, 0.02), 0.0, 0.3, 0.7, 0.5), "brass": self.paint("brass-metal", (0.72, 0.46, 0.14), 1.0, 0.28),
                 "white": self.paint("dial", (0.78, 0.74, 0.64), 0.0, 0.4, 0.8, 0.0, 0.35), "rubber": self.paint("arms", (0.035, 0.037, 0.04), 0.0, 0.55, 0.0, 0.0, 0.8),
@@ -343,6 +345,7 @@ class Workshop:
         n = Nodes("oil")
         glass = n.end(Base_Color=(1.0, 0.72, 0.28), Roughness=0.0, IOR=1.47, Transmission_Weight=1.0, Emission_Color=(1.0, 0.36, 0.02), Emission_Strength=0.10)
         absorb = n.add("VolumeAbsorption", Color=(1.0, 0.52, 0.06), Density=14.0)
+        self.absorb, self.glass = absorb.node, n.shader
         n.tree.links.new(absorb, n.tree.nodes["Material Output"].inputs["Volume"])
         radius, around, high = DROP["radius_mm"] * MM, 64, 48
         ball = [(math.sin(a) * radius, -math.cos(a) * radius) for a in (math.pi * k / high for k in range(high + 1))]
@@ -356,6 +359,31 @@ class Workshop:
             thin = 1 - 0.80 * up ** 1.2
             tail.data[at].co = (x * thin, y * thin, z * (1 + 1.5 * up ** 2))
         self.tail = tail
+        self.flat = self.drop.shape_key_add(name="flat")
+
+    def spread(self, since, radius):
+        """The drop on the ball of the shoulder: it gets flatter and wider, as much of it as before, and runs down a little. False when it is only a film."""
+        flat = 0.74 * 0.62 ** since
+        if flat < 0.012:
+            return False
+        out = (TOP - Vector(SHOULDER)).normalized()
+        down = (Vector((0, 0, -1)) + out * out.z).normalized()
+        side = down.cross(out)  # not the other way: that turns the drop inside out, and it looks like clear glass
+        wide, runs = min(flat ** -0.5, 3), 0.35 * MM * since ** 1.5
+        for at, vertex in enumerate(self.drop.data.shape_keys.key_blocks["ball"].data):
+            x, y, z = vertex.co
+            way = side * (x * wide) + down * (y * wide + runs)
+            far = way.length
+            turn = Quaternion(out.cross(way).normalized(), far / BALL) if far > 1e-9 else Quaternion()
+            self.flat.data[at].co = turn @ out * (BALL + 2 * max(0, z) * flat - 0.8 * MM * (z < 0)) - out * BALL  # nothing of its lower side is seen: it lies on the metal
+        self.colour(min(1, flat / 0.15), 84)
+        return True
+
+    def colour(self, much, density):
+        """How yellow the oil is: a thin film has hardly any colour of its own."""
+        self.glass.inputs["Base Color"].default_value = (1, 1 - 0.28 * much, 1 - 0.72 * much, 1)
+        self.glass.inputs["Emission Strength"].default_value = 0.10 * much
+        self.absorb.inputs["Density"].default_value = density
 
 
 SPOUT = 58    # millimetres
@@ -374,6 +402,8 @@ def stand(w, **how):
     r = math.radians
     w.root.location = (get("x"), get("y"), FOOT * math.sin(abs(r(get("roll")))))  # it tips over the outer edge of one foot
     w.root.rotation_euler = (0, r(get("roll")), r(get("turn")))
+    w.flat.value = 0
+    w.colour(1, 14)
     w.torso.rotation_euler = (r(get("bow")), r(get("lean")), r(get("twist")))
     w.head.rotation_mode = "ZXY"
     w.head.rotation_euler = (r(get("nod")), r(get("tilt")), r(get("see")))
@@ -384,6 +414,8 @@ def stand(w, **how):
     for x, pupil in w.pupils.items():
         pupil.location, pupil.scale = (float(x) + get("eye_x"), -0.246, 1.745 + get("eye_z")), (get("pupil", 1.0), 1, get("pupil", 1.0))
     w.eyes.outputs[0].default_value = get("eyes", 1.0)
+    bpy.context.view_layer.update()  # and that edge isn't straight, so put its lowest point on the bench
+    w.root.location.z -= min((foot.matrix_world @ vertex.co).z for foot in w.feet for vertex in foot.data.vertices)
 
 
 def set_rust(w, rust, oil=0.0, fresh=1.0):
@@ -416,8 +448,9 @@ def can(w, p, camera):
     look_at = soft((p - first - 8) / 14)
     stand(w, right=plan.STUCK, left=4, see=30 * look_at, nod=20 * look_at, pupil=0.85 + 0.35 * soft((p - first - 32) / 8), eye_x=0.018 * look_at, eye_z=-0.02 * look_at, eyes=0.4 + 0.6 * soft((p - first - 30) / 10), tilt=6 * soft((p - first - 34) / 8))
     set_rust(w, 1.0)
-    w.oilcan.location = (0.86 + 3.4 * (1 - slide), -1.55, 0)
-    w.oilcan.rotation_euler = (0, 0, math.radians(-8 + 235 * (1 - slide)))
+    goes = max(0, p - plan.CAN_GOES) / (plan.SCENES["can"][1] - plan.CAN_GOES)
+    w.oilcan.location = (0.86 + 3.4 * (1 - slide) - 0.35 * goes ** 2, -1.55, 1.05 * goes ** 2)
+    w.oilcan.rotation_euler = (0, math.radians(-38 * goes ** 1.6), math.radians(-8 + 235 * (1 - slide)))
     w.drop.location = (40, 0, 0)
     part = (p - first) / 71
     look(camera, (0.36 + 0.08 * part, -4.28 + 0.22 * part, 0.50), (0.36, 0, 0.86))
@@ -448,9 +481,8 @@ def drop(w, p, camera):
         wobble = 0.07 * math.exp(-since / 9) * math.cos(since * 1.1)
         w.drop.location, w.drop.scale, w.tail.value = tip + Vector((0, 0, -radius * 1.26)) + fall, (1 - wobble, 1 - wobble, 1 + wobble), max(0, 1 - since / 7)
     else:
-        flat = max(0.04, 1 - 0.34 * (after + 1))
-        w.drop.location, w.drop.scale, w.tail.value = TOP + Vector((0, 0, -0.004)), (1.35 + 0.35 * after, 1.35 + 0.35 * after, flat), 0
-        if flat < 0.05:
+        w.drop.location, w.drop.scale, w.tail.value, w.flat.value = TOP, (1, 1, 1), 0, 1
+        if not w.spread(after, radius):
             w.drop.location = (40, 0, 0)
     part = (p - 157) / 59
     centre = Vector((-0.30, 0, 1.500 - 0.02 * part))
@@ -501,8 +533,10 @@ def end(w, p, camera):
     light(w, 1)
     w.warm[1].data.energy *= 0.45
     look(camera, (0.60, -4.45, 0.52), (0.60, 0, 0.86))
+    (leaves, there), (back, again) = plan.SHARP
+    robot = soft((p - leaves) / (there - leaves)) * (1 - soft((p - back) / (again - back)))
     camera.data.lens, camera.data.dof.aperture_fstop = 36, 0.45
-    camera.data.dof.focus_distance = 2.68
+    camera.data.dof.focus_distance = 1 / ((1 - robot) / 2.68 + robot / 4.25)
 
 
 ACT = {"stuck": stuck, "can": can, "drop": drop, "loose": loose, "end": end}

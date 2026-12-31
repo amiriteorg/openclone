@@ -95,6 +95,10 @@ def sound():
         put(out, seconds(plan.CAN_STANDS) + 0.16 + 0.17 * number, noise(0.16, 220, 900) * numpy.hanning(int(0.16 * RATE)), 0.07 / (number + 1), 0.3)
     put(out, seconds(plan.CAN_STANDS + 14), bell(1568, 1.6, 3.5, MUSIC_BOX), 0.075, 0.2)
     put(out, seconds(plan.CAN_STANDS + 14) + 0.09, bell(2093, 1.6, 3.5, MUSIC_BOX), 0.075, 0.2)
+    # and leaves again
+    up = noise(0.62, 300, 1900) * numpy.hanning(int(0.62 * RATE)) * (0.4 + 0.6 * time(0.62) / 0.62)
+    put(out, seconds(plan.CAN_GOES) - 0.04, up, 0.10, 0.3)
+    put(out, seconds(plan.CAN_GOES), bell(415, 0.5, 14), 0.05, 0.3)
     # the drop: a tone that sinks while it falls, ten times slower, and then it lands
     falls, lands = seconds(plan.DROP["falls"]), seconds(plan.lands())
     long = lands - falls
