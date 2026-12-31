@@ -87,7 +87,10 @@ tick() { # turn a check box on, and look whether it is blue now. The first click
 add() { # add Node3D Hips: a new node below the one that is selected
   click 41 75; key ctrl+a; wait_for "Create New Node"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"
 }
-three() { edit "$1" "$2"; say "$3"; key Tab; say "$4"; key Tab; say "$5"; key Return; still; } # three numbers next to each other
+three() { # three numbers next to each other. Click each one: when you go on with the Tab key, the first letters can get lost, and 1.15 becomes 5
+  local n=0 number; for number in "$3" "$4" "$5"; do edit $(($1 + 136 * n)) "$2"; say "$number"; key Return; sleep 0.2; n=$((n + 1)); done; still
+  case $only in position|size) echo "$only $3 $4 $5" >> ~/typed.txt ;; esac          # check.py looks whether they are all there
+}
 row() { echo $((126 + 24 * $1)); }                                                   # where the first, second … line of the list of nodes is
 reds() { # reds 1184 190 16: how far down are the red things in this narrow strip of the screen?
   local all end=$((SECONDS + 5)); while [ $SECONDS -lt $end ]; do
@@ -216,7 +219,7 @@ func _physics_process(_delta: float) -> void:
 E
   key ctrl+s; still
 }
-measure() { /opt/check/bin/python3 /opt/check.py "$1"; }                              # with other software, which reads what was saved
+measure() { /opt/check/bin/python3 /opt/check.py "$1" && /opt/check/bin/python3 /opt/check.py typed || exit 1; }                              # with other software, which reads what was saved
 connect() { # connect body_entered Count advance 1 1.0: when this happens to the selected node, call this function of the node Count. Leave out the one value that comes with the signal, and give it a number or a word instead. The node is on the second line of the list, or on LINE
   local at_x WINDOW X Y WIDTH HEIGHT SCREEN; click 1300 75; still; click 1340 109; key ctrl+a; say "$1"; still; twice 1320 $(($(reds 1204 140 5 | head -1) + 6)); wait_for "Connect a Signal"
   eval "$(xdotool getactivewindow getwindowgeometry --shell)"; at_x=$X

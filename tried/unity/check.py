@@ -1,5 +1,6 @@
 """Runs in the VM. Measures what the program saved, with other software than the program itself.
 
+    /opt/check/bin/python3 /opt/check.py typed      is every place and size that was typed into the program in what it saved
     /opt/check/bin/python3 /opt/check.py robot      are all 47 parts there, and is each one still where it was in the file
     /opt/check/bin/python3 /opt/check.py moves      does a foot slide on the ground, does a part of the body jump
     /opt/check/bin/python3 /opt/check.py land       how high are the hills, how high does the robot get
@@ -110,6 +111,21 @@ def light(picture):
 
 def film(name):
     return [cv2.imread(str(path)) for path in sorted((OUT / name).glob("*.png"))]
+
+
+def typed():
+    """Every place and size that was typed into the program: is it in a saved scene? A letter that got lost on its way moved a camera once."""
+    there = set()
+    for path in GAME.glob("*.tscn"):
+        for kind, numbers in re.findall(r"\b(Transform3D|Vector3)\(([^)]*)\)", path.read_text()):
+            there.add(tuple(round(float(number), 3) + 0.0 for number in numbers.split(",")[-3:]))
+        for numbers in re.findall(r"PackedVector3Array\(([^)]*)\)", path.read_text()):
+            values = [round(float(number), 3) + 0.0 for number in numbers.split(",") if number.strip()]
+            there.update(zip(values[::3], values[1::3], values[2::3]))
+    asked = [line.split() for line in (pathlib.Path.home() / "typed.txt").read_text().splitlines()]
+    lost = {" ".join(line) for line in asked if tuple(round(float(number), 3) + 0.0 for number in line[1:]) not in there | {(0.0, 0.0, 0.0)}}
+    print(f"places and sizes that were typed: {len(asked)}, not in any scene: {', '.join(sorted(lost)) or 'none'}")
+    sys.exit(1 if lost else 0)
 
 
 def robot():
