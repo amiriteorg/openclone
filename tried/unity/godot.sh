@@ -51,7 +51,7 @@ new() { # the arrow next to a setting: make something new for it. The menu has a
   echo "Nothing new at $1 $2."; exit 1
 }
 unfolded() { # something new shows its own settings at once, and the line above them gets blue
-  local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do [ "$(import -window root -crop "1x1+1175+$1" -format '%[fx:mean.b-mean.r>0.2]' info:)" = 0 ] || return 0; sleep 0.1; done; return 1
+  local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do [ "$(import -window root -crop "1x1+1340+$1" -format '%[fx:mean.b-mean.r>0.2]' info:)" = 0 ] || return 0; sleep 0.1; done; return 1
 }
 save_it() { click 1546 109; sleep 0.5; }                                             # the disk above the Inspector saves the file that is open there
 
@@ -119,7 +119,7 @@ choose() { # the third entry of a menu: choose x y 3. Look whether the words in 
   done
   echo "The menu at $1 $2 stays as it is."; exit 1
 }
-bring() { click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
+bring() { [ -n "$(find $G -name "$1*" -not -path "*/.godot/*")" ] || { echo "There is no $1."; exit 1; }; click 41 75; key ctrl+shift+a; wait_for "Select Scene"; say "$1"; still; key Return; wait_for "Godot Engine"; [ -z "${2:-}" ] || name "$2"; } # put another scene or a model below the selected node
 menu_of() { # menu_of 173 233: right-click at this height in the list of nodes, and choose what stands so far above the menu's lower end. The menu is longer or shorter, but its last part stays the same
   local high w; click 100 "$1" 3; still
   high=$(for w in $(xdotool search --onlyvisible --name ""); do xdotool getwindowgeometry --shell "$w" | tr '\n' ' '; echo; done | sed -n "s/.* X=100 Y=$1 .*HEIGHT=\([0-9]*\).*/\1/p")
@@ -314,7 +314,7 @@ moves() {
   # The soft changes: a line from 0 to 2.4 metres a second, with standing, walking and running on it. In between, Godot mixes the two next to each other
   add AnimationTree; only "tree root"; new 1576 211 "" 109; only "anim player"; node_for 1470 211 AnimationPlayer
   spin 326 903 0; spin 1095 903 2.4; click 337 720; move_here 300 800 3; move_here 723 800 4; move_here 1147 800 2
-  click 594 720; still; click 640 803; still; key ctrl+s; still; only ""; wheel 720 400 up 4; still; shot moves # all three keep in step
+  click 594 720; still; click 640 803; still; key ctrl+s; still; only ""; shot moves # all three keep in step
   # A road that repeats every four metres, and moves away below the robot. So the camera can stay where it is
   new_scene Stretch; box Meadow 4 0.3 9 grass.tres; place 0 -0.18 0
   pick Stretch; box Path 4 0.3 1.7 planks.tres; place 0 -0.15 0; pick Stretch; box Crate 0.5 0.45 0.5 planks.tres; place -1 0.2 -1.5; turn 0 25 0
