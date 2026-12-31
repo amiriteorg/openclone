@@ -21,8 +21,8 @@ still() { # wait until the screen stands still and FreeCAD waits for the next ha
   done
 }
 field() { # type over a number. One that begins with "=" is a formula, and a window opens for it
-  click "$1" "$2"; key ctrl+a; say "$3"; [[ $3 == =* ]] || { key Tab; return; }
-  till "Expression Editor"; agree
+  click "$1" "$2"; key ctrl+a; [[ $3 == =* ]] || { say "$3"; key Tab; return; }
+  say =; till "Expression Editor"; say "${3#=}"; still; agree      # first the window, or the first letters stay in the field
 }
 agree() { wmctrl -r "Expression Editor" -e 0,400,300,350,220; sleep 0.5; still; click 697 499; gone "Expression Editor" 10; }   # always the same size, or its button is somewhere else each time
 
@@ -32,6 +32,7 @@ begin() { # a FreeCAD that has never been used, with an empty file and the six n
   app ~/freecad/AppRun; steady 60; big; steady 20
   click 1164 590; steady 20; click 1446 726; steady 20; key ctrl+n; steady 20   # the dark look
   key ctrl+comma; till Preferences 120; click 411 639; steady 10; click 1113 626; sleep 0.5; key End Return; steady 5; click 1013 892; gone Preferences  # type positions too while drawing
+  click 24 28; still; click 99 364; till "Document Information"; click 860 559; still; click 710 845; still; click 932 716; gone "Document Information"   # public domain. By itself the file says "All rights reserved"
   click 1004 57; till "Add Property"
   number crank 8; number reach 40; number shaft 34; number port 15; number crown 19; number wheel 72
   click 950 553; gone "Add Property"; click 600 700; sleep 0.5
@@ -113,6 +114,13 @@ piston() { # an eye for the crank pin, a rod, and the thick part. Its own middle
   sketch XZ 6.2; round 0 0 9; round 0 0 4; leave; pad 3.6
   sketch XY 3; round 0 -8 3; leave; pad "=VarSet.reach - VarSet.crank + VarSet.crown - 17 mm"
   sketch XY "=VarSet.reach - VarSet.crank + VarSet.crown - 14 mm"; round 0 -8 9.9; leave; pad 14; ready 6
+}
+headless() { # not a step of the plan: what happened when the rod was drawn 3.6 thick, exactly as thick as the eye is wide. The last line shows the head, and "OK" takes it away
+  begin; part 1 Piston
+  sketch XZ 6.2; round 0 0 9; round 0 0 4; leave; pad 3.6
+  sketch XY 3; round 0 -8 3.6; leave; pad "=VarSet.reach - VarSet.crank + VarSet.crown - 17 mm"
+  sketch XY "=VarSet.reach - VarSet.crank + VarSet.crown - 14 mm"; round 0 -8 9.9; leave
+  click 257 96; still; field 1450 504 14; still; click 1535 335; still; key v f; still; shot head-there; click 1294 335; still; shot head-gone
 }
 nut() { # six sides, 8 from flat to flat
   part 7 Nut; sketch XZ -12.5; at 700 700; key g p 6; still; at 710 690; sleep 0.3; say 0; key Tab; say 0; key Return; still
@@ -274,4 +282,21 @@ mill() {
 simulate() { # watch it being cut, and take a picture of it again and again
   click 600 860; pick Job; click 278 27; still; click 304 195; sleep 4; still; click 1560 405; sleep 5; click 379 916; sleep 0.5; click 286 916
   local i; for i in $(seq -w 80); do shot "cut-$i"; sleep 0.2; done
+}
+
+# --- The picture for the customer ---
+picture() {
+  local old; for old in $(pgrep -x freecad); do kill -9 "$old"; done; . /opt/freecad-blender.sh
+  start; parts_in_place; studio; save engine
+  put 1012 924 19; rm -f $OUT/turned.obj; op "export wavefront"; file work/out turned.obj; made $OUT/turned.obj       # a quarter of a turn, to measure
+  film still 14 14 1600 1200; film turn 1 72 1000 750
+}
+
+# --- The first job of the article, as a reader does it: a FreeCAD that was never used, and the file from the page ---
+first() { # first ~/work/in/engine.FCStd
+  local old n; for old in $(pgrep -x freecad); do kill -9 "$old"; done; sleep 2; rm -rf ~/.config/FreeCAD ~/.local/share/FreeCAD ~/.cache/FreeCAD
+  app ~/freecad/AppRun; steady 60; big; steady 20; click 1446 726; steady 20; key ctrl+o; till Open; key ctrl+a; say "$1"; key Return; gone Open; sleep 3; still
+  click 90 197; still; shot first-numbers; twice 135 592; still; key ctrl+a; say 10; key Return; still; sleep 1; still          # the crank
+  twice 98 341; still; sleep 2; still; click 117 355; still; key Right; still; twice 135 374; still; sleep 1; still; shot first-open
+  click 1346 738; sleep 2; still; click 1417 866; for n in 1 2 3 4 5 6; do sleep 0.6; shot "first-$n"; done
 }

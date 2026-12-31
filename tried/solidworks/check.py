@@ -1,6 +1,6 @@
 """Runs in the VM. Measures what FreeCAD and Blender saved in ~/work/out, with other software than the programs themselves.
 
-    python3 /opt/check.py motion | …
+    python3 /opt/check.py parts | motion | clash | strength | drawing | mill | picture | cuts      # "cuts" only draws, for the article
 """
 
 import base64
@@ -292,14 +292,13 @@ def drawing(file="frame.pdf"):
     """Are the numbers on the sheet the plan's, and is the frame on the paper as large as the frame itself?"""
     said = subprocess.run(["pdftotext", "-bbox", OUT / file, "-"], capture_output=True, text=True, check=True).stdout
     words = [(float(x), float(y), text) for x, y, text in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" .*?>(.*?)</word>', said)]
-    there = "".join(sorted(text for x, y, text in words if 260 < x < 590 and 60 < y < 432))     # where the drawing is. The rest is the border and its texts
     aside, high = plan.ports()
     want = {"width": 40, "thickness": 8, "height": 94, "shaft": plan.SHAFT, "swing pin": plan.SHAFT + plan.REACH, "steam holes": high, "between them": 2 * aside,
             "shaft hole": "⌀6", "pin hole": "⌀5", "steam hole": "⌀2.5"}
     found = {name: (n if isinstance(n, str) else f"{n:.2f}".rstrip("0").rstrip(".")) for name, n in want.items()}
-    texts = [text for x, y, text in words if 260 < x < 590 and 60 < y < 432]
+    texts = [text for x, y, text in words if 260 < x < 590 and 60 < y < 432]        # where the drawing is. The rest is the border and its texts
     print("on the sheet:", texts)
-    print("missing:", [f"{name} {n}" for name, n in found.items() if n not in texts] or "none", "| R20:", "R2" in there or "R20" in there)
+    print("missing:", [f"{name} {n}" for name, n in found.items() if n not in texts] or "none", "| R20:", "R20" in texts or {"R2", "0"} <= set(texts))       # it stands at an angle, and is read in two pieces
     # The paper itself, 1000 points on an inch. The thick lines around the grey faces: from the middle of one to the middle of the next.
     subprocess.run(["pdftoppm", "-r", "1000", "-gray", "-singlefile", OUT / file, "/tmp/sheet"], check=True)
     sheet = cv2.imread("/tmp/sheet.pgm", 0)
@@ -370,6 +369,68 @@ def mill(file="right.nc"):
         off = to_outline(way)
         print(f"  {-level:4} deep: the cutter's middle is {off.min():.4f} to {off.max():.4f} mm from the outline, the ends of the loop {np.linalg.norm(way[0] - way[-1]):.4f} mm apart")
     print(f"through the plate of {thick}: {-min(m[3][2] for m in cuts) - thick:.2f} mm, planned {plan.THROUGH}")
+
+
+def middle(part):
+    """The middle of a solid's weight."""
+    points, triangles = part
+    a, b, c = (points[triangles[:, i]] for i in range(3))
+    each = np.einsum("ij,ij->i", a, np.cross(b, c))
+    return ((a + b + c) / 4 * each[:, None]).sum(0) / each.sum()
+
+
+def picture(turned="turned.obj", folder="turn"):
+    """Are the parts in Blender where the plan has them after a quarter of a turn, and does the film run without a jump?"""
+    drawn, now = mesh("right.obj"), mesh(turned)
+    turn, shaft, swing = around(90), np.array([0, 0, plan.SHAFT]), np.array([0, 0, plan.SHAFT + plan.REACH])
+    at = shaft + turn @ [0, 0, -plan.CRANK]
+    down = at - swing
+    lean = around(math.degrees(math.atan2(-down[0], -down[2])))
+    places = {"Frame": (np.zeros(3), np.eye(3)), "Base": (np.zeros(3), np.eye(3)), "Crank": (shaft, turn), "Flywheel": (shaft, turn),
+              "Cylinder": (swing, lean), "Nut": (swing, lean), "Piston": (at, lean)}
+    for name, (spot, how) in places.items():
+        points, triangles = now[next(n for n in now if n.startswith(name))]
+        points = points[:, [0, 2, 1]] * [50, -50, 50]        # Blender's file has y up, and the engine is 50 times as large there
+        want = middle(drawn[name]) @ how.T + spot
+        corners = drawn[name][0] @ how.T + spot             # the edges are round now, so a corner may be a little away from the nearest point
+        far = max(np.linalg.norm(points - c, axis=1).min() for c in corners)
+        print(f"{name}: its middle is {np.linalg.norm(middle((points, triangles)) - want):.4f} mm off, no corner is more than {far:.2f} mm from its place")
+    files = sorted((OUT / folder).glob("0*.png"))
+    shots = [cv2.imread(str(file)).astype(float) for file in files]
+    steps = [np.abs(one - two).mean() for one, two in zip(shots, shots[1:] + shots[:1])]
+    print(f"{len(files)} pictures. From one to the next, {min(steps[:-1]):.2f} to {max(steps[:-1]):.2f} of 255 change on average, and from the last to the first {steps[-1]:.2f}")
+
+
+# --- Drawings for the article ---
+
+def cuts():
+    """The engine cut open, with the wrong numbers and with the right ones. What two parts share is red."""
+    (OUT / "pictures").mkdir(exist_ok=True)
+    place = snapshots("engine.FCStd")[-24:][12]         # the crank is at the top
+    grey, dark, light = (150, 143, 138), (104, 98, 94), (205, 200, 196)
+    for name, file in ("before", "parts.obj"), ("after", "right.obj"):
+        both = []
+        # Through the middle of the cylinder, and through the middle of the flywheel
+        for y, colours, (left, right, low, high) in ((-8.01, {"Cylinder": grey, "Piston": light, "Crank": dark}, (-22, 22, 19, 106)),
+                                                    (19, {"Base": grey, "Flywheel": light, "Crank": dark}, (-52, 52, -12, 75))):
+            image, masks = np.full((*SIZE[::-1], 3), (20, 18, 18), np.uint8), {}
+            for part, colour in colours.items():
+                spot, how = place[part]
+                ends = slices(mesh(file)[part], y)
+                masks[part] = fill((np.insert(ends, 1, y, axis=2) @ how.T + spot)[:, :, [0, 2]])
+                image[masks[part]] = colour
+            for part, mask in masks.items():
+                edge = mask & ~cv2.erode(mask.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+                image[edge] = (240, 240, 238)
+            parts_ = list(masks.values())
+            shared = (parts_[0] & parts_[1]).astype(np.uint8)
+            image[cv2.morphologyEx(shared, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(bool)] = (60, 70, 250)
+            box = [int((v - o) * FINE) for v, o in ((left, LEFT), (right, LEFT), (low, LOW), (high, LOW))]
+            both.append(image[max(box[2], 0):box[3], max(box[0], 0):box[1]][::-1])
+        tall = 1400
+        both = [cv2.resize(b, (round(b.shape[1] * tall / b.shape[0]), tall), interpolation=cv2.INTER_AREA) for b in both]
+        cv2.imwrite(str(OUT / f"pictures/clash-{name}.png"), np.hstack(both))
+        print(name, both[0].shape, both[1].shape)
 
 
 if __name__ == "__main__":
