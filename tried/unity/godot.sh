@@ -305,7 +305,7 @@ moves() {
   # The soft changes: a line from 0 to 2.4 metres a second, with standing, walking and running on it. In between, Godot mixes the two next to each other
   add AnimationTree; only "tree root"; new 1576 211 "" 109; only "anim player"; node_for 1470 211 AnimationPlayer
   spin 326 903 0; spin 1095 903 2.4; click 337 720; move_here 300 800 3; move_here 723 800 4; move_here 1147 800 2
-  click 594 720; still; click 640 803; still; key ctrl+s; still; only ""; shot moves # all three keep in step
+  click 594 720; still; click 640 803; still; key ctrl+s; still; only ""; wheel 720 400 up 4; still; shot moves # all three keep in step
   # A road that repeats every four metres, and moves away below the robot. So the camera can stay where it is
   new_scene Stretch; box Meadow 4 0.3 9 grass.tres; place 0 -0.18 0
   pick Stretch; box Path 4 0.3 1.7 planks.tres; place 0 -0.15 0; pick Stretch; box Crate 0.5 0.45 0.5 planks.tres; place -1 0.2 -1.5; turn 0 25 0
@@ -325,8 +325,9 @@ moves() {
 
 wall() { twin "$1"; only size; three 1220 "$(line_of)" "$2" "$3" "$4"; place "$5" "$6" "$7"; } # wall Left 0.4 2.6 12.8 -6.2 1.3 0: another block with its own size and place
 seen() { # seen room Camera3D Light: a picture of the whole program, for the page. In the middle is what this camera sees, and to the right is this node or file
-  open "$1.tscn" 851; click 339 975; still; pick "$2"; tick 312 194; at 900 975
-  case ${3:-} in "") ;; *.tres) open "$3" ;; *) pick "$3" ;; esac; only ""; at 900 975; still 6
+  local lit; open "$1.tscn" 851; steady 30; lit=$(import -window root -crop 500x1+295+962 +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ && $3 > 50 { print $1; exit }')
+  [ -z "$lit" ] || { click $((lit + 315)) 975; still; }                               # close what is open at the bottom, so that there is more room for the picture
+  pick "$2"; steady 20; tick 312 194; case ${3:-} in "") ;; *.tres) open "$3" ;; *) pick "$3" ;; esac; only ""; at 900 975; steady 20
 }
 drive() { # lines of "36 Up Right": from this picture of the film on, these keys are held down. FROM is the picture to count from
   local frame keys k held=""; while read -r frame keys; do
@@ -481,7 +482,7 @@ bridge() {
   # The robot walks over it, seen from the side
   new_scene Swing; bring night.tscn; pick Swing; bring bridge.tscn; pick Swing; bring hero.tscn; place 0 0.02 4.6
   pick Swing; add Camera3D Side; place 7 0.95 0; turn -3 90 0; only fov; put 1480 503 42; only current; tick 1390 507; pick Swing; save_as swing.tscn; watch
-  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge; measure bridge; seen swing Side; shot bridge
+  play; printf '%s\n' "24 Up" "250" | drive; until_frame 400; filmed bridge; measure bridge; seen swing Side; click 321 975; steady 20; shot bridge # with the messages below it, the picture is as wide as the film's
 }
 flow() { # flow sparks.tres "0 1 0" 25 1.5 3 "0 0.5 0" 0.02 0.04: a new way to fly. Where to, how many degrees to each side, how fast at the least and at the most, what pulls at it, and how big
   new_file ParticleProcessMaterial "$1"; only direction; three 1221 289 $2; only spread; put 1480 261 "$3"; only initial; put 1433 368 "$5"; put 1235 368 "$4"
@@ -568,7 +569,7 @@ Head 3.8 rotation -22 -8 -4
 Head 4.6 rotation 8 12 0
 Head 6 rotation 8 12 0
 E
-  when 0; click 1139 707; play; until_frame 156; filmed weather; measure weather; seen weather Camera3D; shot weather
+  when 0; click 1139 707; play; until_frame 170; filmed weather; measure weather; seen weather Camera3D; shot weather
 }
 slab() { # slab Floor 4.4 0.2 5.4 0 -0.1 0 planks.tres: a block that light can be stored on. For that, each side of it needs its own place in a picture ("UV2")
   add MeshInstance3D "$1"; only mesh; small_picture; click 1470 230; still; three 1210 492 "$2" "$3" "$4"; tick 1391 799; load 1538 645 "$8"; place "$5" "$6" "$7"
@@ -786,7 +787,7 @@ game() {
   click 678 39; still; pick Hero; sleep 15; still; shot game
   finished
   # Play it once from the menu to the end. The keys count from the first picture of the game itself, because how long the menu takes to go away isn't always the same
-  open game.tscn 851; TAB=762 watch; open menu.tscn 851; rm -f ~/work/out/Game.txt; play; until_frame 24; until [ -e ~/work/out/Game.txt ]; do key Return; sleep 0.3; done; FROM=$(frames)
+  open game.tscn 851; pick Game; TAB=762 watch; open menu.tscn 851; rm -f ~/work/out/Game.txt; play; until_frame 24; until [ -e ~/work/out/Game.txt ]; do [ "$(frames)" -lt 200 ] || { echo "The game doesn't start."; exit 1; }; key Return; sleep 0.3; done; FROM=$(frames)
   drive <<'E'
 11 Up shift
 643 Up Right shift

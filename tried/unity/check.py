@@ -21,7 +21,6 @@ import pathlib
 import re
 import struct
 import sys
-import wave
 
 import cv2
 import numpy
@@ -291,6 +290,33 @@ def room():
     print(f"the light is stored in {', '.join(stored)}")
 
 
+def sound(path):
+    """A sound file as numbers from -1 to 1, and how many there are in a second. Godot leaves the length out when a film is stopped, so read it by hand."""
+    data = path.read_bytes()
+    at = data.index(b"fmt ") + 8
+    _, channels, rate, _, _, bits = struct.unpack_from("<HHIIHH", data, at)
+    body = data[data.index(b"data", at) + 8:]
+    body = body[: len(body) // (channels * bits // 8) * (channels * bits // 8)]
+    return numpy.frombuffer(body, {16: "<i2", 32: "<i4"}[bits]).reshape(-1, channels).mean(1) / 2 ** (bits - 1), rate
+
+
+def heard(tones, rate, name, times):
+    """Where in a long sound is this short one, and how much of what sounds there is it?"""
+    short, other = sound(GAME / f"sounds/{name}.wav")
+    short = numpy.interp(numpy.arange(int(len(short) * rate / other)) * other / rate, numpy.arange(len(short)), short)
+    size = 2 ** math.ceil(math.log2(len(tones) + len(short)))
+    same = numpy.fft.irfft(numpy.fft.rfft(tones, size) * numpy.conj(numpy.fft.rfft(short, size)), size)[: len(tones)]
+    loud = numpy.concatenate([[0], numpy.cumsum(tones ** 2)])
+    there = loud[numpy.minimum(numpy.arange(len(tones)) + len(short), len(tones))] - loud[:-1]
+    same /= numpy.sqrt(numpy.maximum(there, 1e-6) * (short ** 2).sum())
+    found = []
+    for _ in range(times):
+        best = int(same.argmax())
+        found.append((best / rate, same[best]))
+        same[max(0, best - rate // 2): best + rate // 2] = -1
+    return sorted(found)
+
+
 def play(name, cogs, door, per_second):
     rows = log(name)
     steps, _, at = rows["Hero"]
@@ -307,7 +333,7 @@ def play(name, cogs, door, per_second):
 def rules():
     play("Rules", COGS["Rules"], "House/Door", 120)
     text = "".join((GAME / f"{name}.tscn").read_text() for name in ("house", "cog"))
-    print(f"scripts in the house and the cog: {text.count('script = ')}. Boxes with an animation: {text.count('AnimationNodeAnimation')  // 2}, arrows between them: {text.count('type=\"AnimationNodeStateMachineTransition\"')}")
+    print(f"scripts in the house and the cog: {text.count('script = ')}. Boxes with an animation: {text.count('type="AnimationNodeAnimation"')}, arrows between them: {text.count('type=\"AnimationNodeStateMachineTransition\"')}")
     links = re.findall(r'\[connection signal="(\w+)" from="([^"]+)" to="([^"]+)" method="(\w+)"', text + (GAME / "rules.tscn").read_text())
     print("who touches what: " + ", ".join(f"{one}.{signal} > {two}.{what}" for signal, one, two, what in links))
 
@@ -318,13 +344,10 @@ def game():
     _, _, rusty = rows["Rusty"]
     awake = numpy.flatnonzero(numpy.linalg.norm(rusty - rusty[0], axis=1) > 0.05)
     print(f"the rusty robot starts to run after {awake[0] / 120:.1f} s. It never gets nearer than {numpy.linalg.norm(hero - rusty, axis=1).min():.2f} m. The way is {numpy.linalg.norm(numpy.diff(hero, axis=0), axis=1).sum():.0f} m long")
-    sound = next((OUT / "game").glob("*.wav"), None)
-    if sound:
-        with wave.open(str(sound)) as tape:
-            rate, channels, deep = tape.getframerate(), tape.getnchannels(), tape.getsampwidth()
-            tones = numpy.frombuffer(tape.readframes(tape.getnframes()), {2: "<i2", 4: "<i4"}[deep]).reshape(-1, channels).mean(1) / 2 ** (8 * deep - 1)
-        loud = [numpy.sqrt((part ** 2).mean()) for part in numpy.array_split(tones, max(1, len(tones) // rate))]
-        print(f"its sound: {len(tones) / rate:.1f} s. The quietest second has {20 * math.log10(max(min(loud), 1e-9)):.0f} dB, the loudest {20 * math.log10(max(loud)):.0f} dB")
+    tones, rate = sound(OUT / "game/all.wav")
+    print(f"its sound lasts {len(tones) / rate:.1f} s")
+    for name, times in (("step", 1), ("cog", 3), ("door", 1), ("won", 1)):
+        print(f"  {name}.wav is in it: {', '.join(f'after {at:.1f} s ({same:.0%} the same)' for at, same in heard(tones, rate, name, times))}")
     for folder in ("linux", "web"):
         files = [path for path in sorted((OUT / folder).glob("*")) if path.is_file()]
         print(f"{folder}: {sum(path.stat().st_size for path in files) / 1e6:.1f} MB in {len(files)} files")
