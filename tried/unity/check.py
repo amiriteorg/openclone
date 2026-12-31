@@ -137,8 +137,8 @@ def robot():
     missing = parts.keys() - there.keys()
     if missing:
         sys.exit(f"In Godot these are missing: {', '.join(sorted(missing))}")
-    moved = max(numpy.abs(there[name]["at"] - at).max() for name, at in parts.items())
-    print(f"in Godot: {len(there)} parts. The one that moved most is {moved * 1000:.3f} mm from where it was in the file")
+    moved, name = max((numpy.abs(there[name]["at"] - at).max(), name) for name, at in parts.items())
+    print(f"in Godot: {len(there)} parts. The one that moved most is {name}, {moved * 1000:.3f} mm from where it was in the file")
     for path, node in (scene("night") | scene("lantern")).items():
         if "Light" in node["kind"]:
             print(f"{path}: {node['kind']}, colour {node.get('light_color', 'white')}, throws shadows: {node.get('shadow_enabled', 'false')}")

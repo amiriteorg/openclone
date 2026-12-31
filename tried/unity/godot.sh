@@ -38,11 +38,20 @@ came() { # came "Create New Node" 30: is this window in front within three secon
 wait_for() { came "$1" 150 || { echo "The window $1 didn't come."; exit 1; }; }
 load() { local try; for try in 1 2 3; do click "$1" "$2"; ! came Select 25 || break; only "$only"; done; wait_for Select; say "$3"; still; key Return; wait_for "Godot Engine"; } # the folder with the lightning: find a file by its name
 new() { # the arrow next to a setting: make something new for it. The menu has a field to search in, with a blue edge while it's open
-  local top; click "$1" "$2"; still
-  [ -n "$3" ] || { click "$(($1 - 80))" "$(($2 + $4))"; still; return; }                 # a short menu without that field: how far down is the entry?
-  say "$3"; still
-  top=$(import -window root -crop "1x220+$(($1 - 60))+$2" +repage -depth 8 txt:- | tr '(,)' '   ' | awk '/^0/ && $5 - $3 > 60 { print $2; exit }')
-  click "$(($1 - 80))" "$(($2 + ${top%:} + 47))"; still
+  local top try; for try in 1 2 3; do
+    click "$1" "$2"; still
+    if [ -n "$3" ]; then
+      say "$3"; still
+      top=$(import -window root -crop "1x220+$(($1 - 60))+$2" +repage -depth 8 txt:- | tr '(,)' '   ' | awk '/^0/ && $5 - $3 > 60 { print $2; exit }')
+      click "$(($1 - 80))" "$(($2 + ${top%:} + 47))"
+    else click "$(($1 - 80))" "$(($2 + $4))"; fi                                       # a short menu without that field: how far down is the entry?
+    still; [ "$1" -gt 1570 ] || return 0; ! unfolded "$2" || return 0
+    key Escape; still; only "$only"; sleep 2                                         # the click got lost
+  done
+  echo "Nothing new at $1 $2."; exit 1
+}
+unfolded() { # something new shows its own settings at once, and the line above them gets blue
+  local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do [ "$(import -window root -crop "1x1+1180+$1" -format '%[fx:mean.b-mean.r>0.2]' info:)" = 0 ] || return 0; sleep 0.1; done; return 1
 }
 save_it() { click 1546 109; sleep 0.5; }                                             # the disk above the Inspector saves the file that is open there
 
@@ -88,7 +97,7 @@ group() { # group head 1 16 Head 0 -1.42 0: cut out the nodes on lines 1 to 16, 
   key ctrl+x; still; pick "$4"; key ctrl+v; still; place "$5" "$6" "$7"
 }
 called() { # give the file its name in the window that asks for it. An older one is replaced
-  wait_for "$1"; key ctrl+a; say "$2"; key Return; ! came "Please Confirm" 6 || key Return; wait_for "Godot Engine"; sleep 0.5
+  local try; wait_for "$1"; key ctrl+a; say "$2"; still; for try in 1 2 3; do key Return; ! came "Please Confirm" 6 || key Return; ! came "Godot Engine" 30 || break; done; wait_for "Godot Engine"; sleep 0.5
 }
 save_as() { key ctrl+s; called "Save Scene As" "$1"; }
 new_file() { # new_file StandardMaterial3D planks.tres: a new file in the project's own folder. It opens in the Inspector
@@ -102,7 +111,7 @@ surface() { # surface planks.tres weathered_brown_planks 0.5: a material from a 
   only normal; tick 1559 316; only normal; load 1549 373 "$2_nor"
   only uv1; put 1220 371 "$3"; tick 1397 463; save_it
 }
-words() { import -window root -crop "110x16+$(($1 - 85))+$(($2 - 8))" +repage png:- | convert - -threshold 50% rgb:- | md5sum; }
+words() { import -window root -crop "340x16+$(($1 - 230))+$(($2 - 8))" +repage png:- | convert - -threshold 50% rgb:- | md5sum; }
 choose() { # the third entry of a menu: choose x y 3. Look whether the words in the field are other ones now. The first click after some changes gets lost
   local before try; for try in 1 2 3; do
     at 1200 20; still; before=$(words "$1" "$2"); click "$1" "$2"; still; click "$(($1 - 40))" "$(($2 + 36 + 23 * ($3 - 1)))"; still
@@ -246,7 +255,7 @@ joints() { # the model's 47 parts hang side by side. Give it joints, and put eac
     x=${side#* }; side=${side% *}
     group arm_$side 1 1 Arm_$side ${x}0.45 -1.24 0; group hand-cuff_$side 1 1 Arm_$side ${x}0.45 -1.24 0; group hand_$side 1 1 Arm_$side ${x}0.45 -1.24 0
     group leg_$side 1 1 Leg_$side ${x}0.18 -0.64 0
-    group foot-cuff_$side 1 1 Foot_$side ${x}0.18 -0.2 0; group foot_$side 1 1 Foot_$side ${x}0.18 -0.2 0
+    group foot_$side 1 1 Foot_$side ${x}0.18 -0.2 0; group foot-cuff_$side 1 1 Foot_$side ${x}0.18 -0.2 0 # in this order, because the search takes foot and Foot for the same
   done
   group head 1 16 Head 0 -1.42 0; group key 1 3 Key 0 -1.05 0.29; group body-hip 1 2 Hips 0 -0.64 0; group body 1 13 Torso 0 -0.64 0; group neck 1 1 Torso 0 -0.64 0
 }
