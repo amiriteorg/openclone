@@ -47,10 +47,10 @@ curl -O https://raw.githubusercontent.com/amiriteorg/openclone/main/skills/openc
 python3 openclone.py find photoshop         # what to use instead, and what it lacks
 ```
 
-Nothing open does Electric Quilt's work yet, for example. So, in a new and empty folder:
+Nothing open runs a live lesson as Nearpod does yet, for example. So, in a new and empty folder:
 
 ```sh
-python3 openclone.py new electric-quilt     # writes the plan of a build, with blanks
+python3 openclone.py new nearpod            # writes the plan of a build, with blanks
 python3 openclone.py fill --go              # your coding agent reads the public help pages and fills them in
 python3 openclone.py check                  # says what is still missing
 python3 openclone.py start --go             # builds it with Craft Anything, in a folder beside this one

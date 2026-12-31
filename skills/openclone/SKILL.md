@@ -15,7 +15,7 @@ the catalogue from openclone.sh once a day and sends nothing. `openclone.py --he
 ## 1. Look for one that exists
 
 ```sh
-python3 scripts/openclone.py find "electric quilt"
+python3 scripts/openclone.py find nearpod
 ```
 
 - **It names one to use or try:** tell the person what it is, what it lacks, its licence and where it runs. Say whether it is new or hardly looked after.
@@ -33,14 +33,14 @@ What the catalogue says about licences, dates and activity is measured. What a p
 Only when the person wants it built:
 
 ```sh
-mkdir electric-quilt-plan && cd electric-quilt-plan  # a new, empty folder
-python3 scripts/openclone.py new electric-quilt     # writes clone.toml here
+mkdir nearpod-plan && cd nearpod-plan               # a new, empty folder
+python3 scripts/openclone.py new nearpod            # writes clone.toml here
 python3 scripts/openclone.py fill                   # says how to fill it in. Follow that yourself
 python3 scripts/openclone.py check                  # says what it still lacks
 ```
 
 `new` fills in what the catalogue knows: the project to start from, or the jobs that failed in openclone's own tests. You fill in the rest, from the
-maker's public help pages.
+maker's public help pages. `check` sees whether everything is there, and not whether it is right.
 
 Show the plan to the person before you build. Ten jobs is a first version. Leave the rest out.
 
@@ -66,7 +66,7 @@ made by the program itself, from a file that a real person could have.
 ## 4. Prove it
 
 ```sh
-cd ../electric-quilt                                                # the program's own folder
+cd ../nearpod                                                       # the program's own folder
 git add <files> && git commit                                       # a proof belongs to one version
 python3 scripts/openclone.py prove                                  # does the jobs, keeps the result in proof.json
 python3 scripts/openclone.py status                                 # what is proved for this version, and what isn't

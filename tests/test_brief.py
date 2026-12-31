@@ -125,9 +125,10 @@ class Text(unittest.TestCase):
             self.assertEqual(done.returncode, code, words)
 
     def test_a_plan_that_starts_from_nothing_names_no_project_to_start_from(self):
-        plan = spec(searched=["GitHub: x"], jobs=1) | {"jobs": [{"does": "Add a thing.", "source": SOURCE}] * 10}
+        plan = spec(searched=["GitHub: x"], jobs=1) | {"jobs": [{"does": "Add a thing.", "source": [SOURCE, "https://example.org/2"]}] * 10}
         self.assertEqual(brief.problems("x", plan, tool()), [])
         self.assertNotIn("Start from", brief.software(plan, tool(), PROJECTS))
+        self.assertIn(f"{SOURCE} and https://example.org/2", brief.software(plan, tool(), PROJECTS))
         self.assertEqual(len(brief.start("x", plan, tool(), PROJECTS)), 1)
 
     def test_what_is_next_follows_the_build_list(self):

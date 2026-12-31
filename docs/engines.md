@@ -31,7 +31,7 @@ keeps its skills.
 | --- | --- |
 | `find figma` | Says what to use instead and what it lacks. For a tool we don't list, where to look |
 | `next design` | What is missing and most worth building |
-| `new electric-quilt` | Writes `clone.toml`, the plan. It knows the project to start from, its newest version, and the jobs that failed in [our own tests](trying.md). It refuses when a good open one exists |
+| `new nearpod` | Writes `clone.toml`, the plan. It knows the project to start from, its newest version, and the jobs that failed in [our own tests](trying.md). It refuses when a good open one exists |
 | `fill` | The text for an AI that reads the paid tool's public pages and fills in the plan. `fill --go` starts your coding agent with it |
 | `check` | Says what the plan still lacks: ten different jobs, each with a public source and something to check |
 | `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. `start --go` also runs them |
@@ -60,15 +60,17 @@ read, so its history and licence stay.
 | `engine` | `craft-anything` or `bonkbuild` |
 | `made` | Where the program is that was built from this plan, so that nobody builds it again |
 | `goal` | One or two sentences: what it is, for whom, and where it runs |
+| `example` | One thing that a real person would make with it, with its measures and files. All jobs use it, so that they fit together |
+| `later` | What people also pay for, and this version leaves out |
 | `searched` | Where you looked for an open one, with which words, and what you found. At least three places. Not needed when you start from a project |
 | `[base]` | The project to start from: `name`, `url`, `licence`, and `revision`, the full commit of the version you read |
 | `[[jobs]]` | What it has to do. Software lists the paid tool's ten main jobs, and nothing else for the first version. For a project we help, only what it lacks, most wanted first |
 | `does` | One job, in words a user would use |
-| `done` | What anybody can check, with a file that a real person could have |
-| `source` | The public page that describes it |
+| `done` | What anybody can check, with a file that a real person could have, and what has to happen when it goes wrong. `check` refuses "Works well" |
+| `source` | The public page that describes it, or a list of them |
 | `base` | Whether the project you start from does it: `yes`, `part` or `no`. Read its code to find out |
 | `proof`, `shows` | A command that does the job and fails when it doesn't work, and the files it makes. The builder writes them, and the second AI checks that they prove something. A file has one name (`proof/1.png`, not `./proof/1.png`), and may not be part of the program |
-| `[release]` | What the five points of the [README](../README.md#when-a-release-counts) need: `install`, `import` and `scan` are commands, `guides` are files, and `testers` are five people. For hardware only `guides` and `record` count: the quality record, signed by somebody who built one |
+| `[release]` | What the five points of the [README](../README.md#when-a-release-counts) need: `install`, `import` and `scan` are commands (`import` opens what people can take out of the paid tool, so its own files or what it exports), `guides` are files, and `testers` are five people. For hardware only `guides` and `record` count: the quality record, signed by somebody who built one |
 
 ## Rules
 

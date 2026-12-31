@@ -43,7 +43,7 @@ def problems(key, spec, tool, only=None):
     """Everything to fix before an engine may start."""
     if tool is None:
         return [f"{key}: not in the catalogue"]
-    found = [f"{key}: unknown field {field}" for field in set(spec) - {"tool", "name", "engine", "goal", "why", "made", "searched", "base", "jobs", "release"}]
+    found = [f"{key}: unknown field {field}" for field in set(spec) - {"tool", "name", "engine", "goal", "example", "later", "why", "made", "searched", "base", "jobs", "release"}]
     if tool["action"] == "use":
         found.append(f"{key}: an open alternative exists, so there is nothing to build")
     if spec.get("engine") not in ENGINES:
@@ -61,11 +61,16 @@ def problems(key, spec, tool, only=None):
     elif spec.get("engine") == "craft-anything" and len(jobs) != JOBS:
         found.append(f"{key}: list the paid tool's {JOBS} main jobs, not {len(jobs)}")
     for number, job in enumerate(jobs, 1):
-        if not job.get("does") or not job.get("source", "").startswith("https://"):
+        if not job.get("does") or not pages(job) or not all(page.startswith("https://") for page in pages(job)):
             found.append(f"{key}: job {number} needs does and an https source")
         if starts(spec, tool) and job.get("base") not in IN_BASE:
             found.append(f"{key}: job {number} needs base: {', '.join(IN_BASE)}")
     return found
+
+
+def pages(job):
+    found = job.get("source") or []
+    return [found] if isinstance(found, str) else found
 
 
 def starts(spec, tool):
@@ -99,7 +104,7 @@ def software(spec, tool, projects, only=None):
     out += ["## What it has to do", ""]
     for number, job in enumerate(spec["jobs"], 1):
         known = f" {base['name']} {IN_BASE[job['base']]}." if base else ""
-        out.append(f"{number}. {job['does']}{known} Described at {job['source']}")
+        out.append(f"{number}. {job['does']}{known} Described at {' and '.join(pages(job))}")
     out += ["", "## Rules", "",
             "- Work from public pages and help texts only. Never read or copy the paid product's code.",
             "- Don't use its name, logo, pictures, wording or look. Design your own.",
@@ -126,7 +131,7 @@ def check(spec, tool, projects, only=None):
     if base:
         out += [f"It started from {base['name']} ({base['url']}, {base['licence']}).", ""]
     out += ["## What it has to do", ""]
-    out += [f"{number}. {job['does']} Described at {job['source']}" for number, job in enumerate(spec["jobs"], 1)]
+    out += [f"{number}. {job['does']} Described at {' and '.join(pages(job))}" for number, job in enumerate(spec["jobs"], 1)]
     if only:
         out += ["", f"Only job {only} was built. Check that one, and that nothing else broke."]
     return "\n".join(out + [

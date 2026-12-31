@@ -32,9 +32,9 @@ BASE = {"name": "B", "url": "https://example.org/b", "licence": "MIT", "revision
 
 
 def plan(jobs=10, base=BASE, **changes):
-    job = {"done": "It is there.", "source": SOURCE} | ({"base": "no"} if base else {})
-    spec = {"name": "Paid X", "engine": "craft-anything", "goal": "A thing.", "jobs": [{"does": f"Add thing {at}."} | job for at in range(1, jobs + 1)]}
-    return spec | ({"base": dict(base)} if base else {"searched": ["GitHub: x", "the web: x", "Codeberg: x"]}) | changes
+    job = {"source": SOURCE} | ({"base": "no"} if base else {})
+    spec = {"name": "Paid X", "engine": "craft-anything", "goal": "A thing.", "jobs": [{"does": f"Add thing {at}.", "done": f"The saved file holds thing {at}, once and in its place."} | job for at in range(1, jobs + 1)]}
+    return spec | ({"base": dict(base)} if base else {"searched": [f"{place}, for paid things: nothing open" for place in ("GitHub", "the web", "Codeberg")]}) | changes
 
 
 def project(key, licence, grade="clean", **more):
@@ -210,7 +210,13 @@ class Plans(Folder):
             ("job 3: source must be", job(source="http://example.org"), False),
             ("job 3: source must be", job(source="https://see their page"), False),
             ("job 3: source must be", job(source="https://localhost/x"), False),
-            ("job 3: source must be", job(source=None), False),
+            ("job 3: source is missing", job(source=None), False),
+            ("job 3: source is missing", job(source=[]), False),
+            ("job 3: source must be", job(source=[SOURCE, "their page"]), False),
+            ("job 3: does, source and base are missing", job(does="", source="", base=""), False),
+            ("all jobs: done is missing", plan() | {"jobs": [entry | {"done": ""} for entry in plan()["jobs"]]}, False),
+            ("job 3: done must say what anybody can check", job(done="It works very well."), False),
+            ("job 3: the same as job 1", job(done="The saved file holds THING 1, once and in its place!"), False),
             ("job 3: base must be", job(base="maybe"), False),
             ("job 3: does is missing", job(does="  "), False),
             ("job 3: done is missing", job(done=""), False),
@@ -231,6 +237,8 @@ class Plans(Folder):
             ("unknown field extra", plan(extra=1), False),
             ("release: unknown field ship", plan(release={"ship": "x"}), False),
             ("at least 3 places", plan(base=None, searched=["GitHub", " "]), False),
+            ("at least 3 places", plan(base=None, searched=["a", "b", "c"]), False),
+            ("at least 3 places", plan(base=None, searched=["GitHub, for paid things: nothing open"] * 3), False),
             ("full commit", plan(base=BASE | {"revision": "main"}), False),
             ("base: url", plan(base=BASE | {"url": "git@example.org:b"}), False),
             ("doesn't do yet", plan(0), True),
@@ -259,6 +267,32 @@ class Plans(Folder):
         spec["jobs"][0] |= {"proof": "make film", "shows": ["film.mp4"]}
         write(self.folder, spec)
         self.assertIn("somebody else's:\n  make film\n  make test\n", self.ask("check")[1])
+
+    def test_check_shows_the_jobs_and_leaves_the_judgement_to_a_person(self):
+        write(self.folder, plan())
+        said = self.ask("check")[1]
+        self.assertIn("  10. Add thing 10.\nWhether these are the right jobs", said)
+        self.assertNotIn("complete", said)
+
+    def test_the_example_the_pages_and_what_waits_reach_the_engine(self):
+        spec = plan(example="A quilt of 62 x 76 inches.", later=["applique", "stencils"])
+        spec["jobs"][3]["source"] = [SOURCE, "https://example.org/more"]
+        write(self.folder, spec)
+        for command in ("brief", "review"):
+            said = self.ask(command, "4")[1]
+            self.assertIn("same example: A quilt of 62 x 76 inches.", said)
+            self.assertIn(f"Described at {SOURCE} and https://example.org/more", said)
+        self.assertIn("Not in this version, so don't begin with it: applique; stencils.", self.ask("brief", "4")[1])
+        self.assertNotEqual(openclone.planned(spec), openclone.planned(spec | {"example": "Another."}))
+
+    def test_a_new_plan_can_be_read_with_every_blank_in_its_place(self):
+        for words, helping in ((["paid-x"], False), (["nothing-like-it"], False), (["helped"], True)):
+            (self.folder / "clone.toml").unlink(missing_ok=True)
+            self.ask("new", *words)
+            spec = tomllib.loads((self.folder / "clone.toml").read_text(encoding="utf-8"))
+            self.assertEqual("later" in spec and "example" in spec, not helping, words)
+            self.assertEqual([issue for issue in openclone.shape(spec) + openclone.strange(spec)], [])
+            self.assertTrue(set(spec["jobs"][0]) <= openclone.JOB_FIELDS)
 
     def test_a_link_with_the_name_of_our_file_is_replaced_and_not_followed(self):
         away = self.top / "away.txt"
@@ -298,7 +332,7 @@ class Plans(Folder):
         self.assertEqual((spec["tool"], spec["base"], len(spec["jobs"])), ("paid-x", BASE | {"revision": "b" * 40}, 10))
         code, said, wrong = self.ask("check")
         self.assertEqual(code, 1)
-        for part in ("goal is missing", "job 1: does is missing", "job 10: source must be"):
+        for part in ("goal is missing", "all jobs: does, done, source and base are missing"):
             self.assertIn(part, wrong)
 
     def test_helping_starts_with_what_our_test_found(self):
@@ -498,7 +532,7 @@ class Text(Folder):
 
     def test_the_second_ai_gets_the_jobs_and_no_opinion(self):
         said = self.told(plan(2, tool="helped"), "review")
-        self.assertIn("2. Add thing 2. Done when: It is there. Described at " + SOURCE, said)
+        self.assertIn("2. Add thing 2. Done when: The saved file holds thing 2, once and in its place. Described at " + SOURCE, said)
         self.assertIn("B (https://example.org/b, MIT)", said)
         self.assertNotRegex(said, "doesn't do this|does this already")  # what the builder's side thinks
         self.assertNotIn("Work from public pages", said)
@@ -575,7 +609,7 @@ class Proof(Folder):
 
     def test_a_changed_job_needs_a_new_proof(self):
         self.ask("prove")
-        self.spec["jobs"][0]["done"] = "Something harder."
+        self.spec["jobs"][0]["done"] = "The saved file holds it twice, and says who wrote it."
         write(self.folder, self.spec)
         self.assertIn("  the job changed 1.", self.ask("status")[1])
 
@@ -727,14 +761,14 @@ class Proof(Folder):
     def test_a_check_is_about_the_jobs_as_they_were(self):
         self.ask("reviewed", self.report(), "--by", "Other AI")
         self.assertIn("Other AI checked", self.ask("status")[1])
-        self.spec["jobs"][0]["done"] = "Something harder."
+        self.spec["jobs"][0]["done"] = "The saved file holds it twice, and says who wrote it."
         write(self.folder, self.spec)
         self.ask("prove")
         self.assertIn("nobody has checked this version", self.ask("status")[1])
         self.assertIn("The jobs have changed", self.ask("reviewed", self.top / "report.md", "--by", "Other AI")[2])
 
     def test_old_instructions_and_a_check_of_one_job_do_not_count_for_the_whole(self):
-        self.spec["jobs"].append({"does": "Add another.", "done": "It is there.", "source": SOURCE, "base": "no"})
+        self.spec["jobs"].append({"does": "Add another.", "done": "The saved file holds both, and a third line says so.", "source": SOURCE, "base": "no"})
         write(self.folder, self.spec)
         old = self.top / "old.md"
         old.write_text(self.ask("review")[1], encoding="utf-8")
