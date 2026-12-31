@@ -19,11 +19,11 @@ open() { # find a file of the project by its name and open it. The line that you
   echo "Can't open $1."; exit 1
 }
 search() { # search 1340 142 1180 340 mesh: type this into a field that filters a list, and look whether it is there now. The field starts at 1180 and is 340 wide
-  local try; for try in 1 2 3 4; do
+  local try; for try in 1 2 3 4 5 6 7 8 9 10; do
     click "$1" "$2"; key ctrl+a BackSpace; bright "$3" "$2" "$4" 0 || { still; continue; }
     [ -n "$5" ] || { still; return; }; say "$5"; still; ! bright "$3" "$2" "$4" 1 || return 0
   done
-  echo "Can't search for $5."; exit 1
+  echo "Can't search for \"$5\"."; exit 1
 }
 bright() { # is there bright text in this field? The grey hint in an empty one is darker
   local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do
@@ -41,7 +41,7 @@ marked() { # marked x y width height: is there a field with marked text in this 
   return 1
 }
 edit() { # click a number, and look whether it is marked now. The first click in a new panel sometimes gets lost
-  local try; for try in 1 2 3 4; do click "$1" "$2"; ! marked $(($1 - 100)) $(($2 - 12)) 210 24 || return 0; done
+  local try; for try in 1 2 3 4 5 6 7 8 9 10; do click "$1" "$2"; ! marked $(($1 - 100)) $(($2 - 12)) 210 24 || return 0; done
   echo "The field at $1 $2 doesn't open."; exit 1
 }
 put() { edit "$1" "$2"; say "$3"; key Return; still; }                             # type a value into a field
@@ -74,7 +74,7 @@ material() { # material steel c3c6ca 1 0.25: colour, metal, roughness
   only albedo; colour 1487 397 "$2"; only metallic; put 1480 342 "$3"; only roughness; put 1480 342 "$4"
 }
 name() { # give the selected node a name
-  local try; for try in 1 2 3 4; do key F2; marked 0 130 288 530 && { say "$1"; key Return; still; return; }; click 41 75; still; done
+  local try; for try in 1 2 3 4 5 6 7 8 9 10; do key F2; marked 0 130 288 530 && { say "$1"; key Return; still; return; }; click 41 75; still; done
   echo "Can't give the name $1."; exit 1
 }
 tick() { # turn a check box on, and look whether it is blue now. The first click of a new panel sometimes gets lost
