@@ -105,7 +105,8 @@ Anybody can read what makers say about their program. We write about what came o
    moment. For a repair, show before and after.
 5. **It answers early.** The first paragraph says which program to start with, and for whom that is wrong.
 6. **You can do it again.** The steps, the project file and the measurements are in `tried/`, with where each piece of
-   material comes from. It was done twice, and the pictures come from the second time.
+   material comes from. It was done twice, and the pictures come from the second time. That happens on the test machines. Only
+   work that needs a graphics card, which they don't have, may run on our own Mac, and then the article says so.
 
 What people should not find: a sentence that would fit any program, a number without its source, or a claim we only read,
 written as if we had seen it.
@@ -115,8 +116,8 @@ written as if we had seen it.
 - Put pictures next to the page in `site/public/blog/<name>/`, as WebP. Describe each one for people who can't see it. A
   moving picture needs a `-still.webp` next to it.
 - Two pictures named `x-before.webp` and `x-after.webp`, on two lines and of one size, become one with a line to drag.
-- A film with sound is an `.mp4` (H.264 and AAC, at most 8 MB), with its first picture as `.webp` and its captions as `.vtt`,
-  all with one name. `![what it shows](/blog/premiere/film.mp4 "A line below it")` shows it.
+- A film with sound is an `.mp4` (H.264 and AAC, at most 8 MB), with one of its pictures as `.webp`, which stands there
+  until somebody presses Play, and its captions as `.vtt`, all with one name. `![what it shows](/blog/premiere/film.mp4 "A line below it")` shows it.
 - A computer's voice can say every word right and still be annoying. Measure how much of it is between 5 and 9 kilohertz, where an "s"
   hisses: `tried/premiere/measured.toml` has a bad one and a good one. And let a person listen before it goes on the page.
 - One article may add 12 MB to the repository. Say where larger files come from, and leave them out.

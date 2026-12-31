@@ -1,0 +1,110 @@
+# One commercial of 15 seconds, for a can of oil that a tin robot needs, made in open programs for blog/after-effects.md. It isn't a
+# test of ten jobs: "steps" says what was tried, and after_effects/measured.toml what came out. "done" was written on 31 December 2026,
+# before any of it was made.
+# Unlike our other tests this one ran on our own Mac, because its 360 pictures need a graphics card. Both programs are the makers' own
+# downloads. An AI wrote the scene as a program (after_effects/scene.py), and Blender carried it out. Nobody clicked.
+tool = "after-effects"
+title = "Joint Oil No. 3"
+ties = "We have no ties to the makers of Blender or Inkscape."
+
+[[steps]]
+id = "label"
+does = "Draw the label"
+done = "It is 207.35 by 96 millimetres, so that it goes once around a can of 66 millimetres: its two ends meet within a tenth of a millimetre. In the last scene of the finished film, a program that reads text finds the words JOINT OIL on the can."
+
+[[steps]]
+id = "can"
+does = "Build the can"
+done = "Can, lid and spout are closed surfaces without a gap. The can holds what its label says, give or take a twentieth."
+
+[[steps]]
+id = "act"
+does = "Let the robot act"
+done = "Rusty, its arm goes up in at least four jerks, stands still between them, and gets stuck below the shoulder. Oiled, the same arm goes up above the head in one go. In no picture does an arm go through the body or the bench."
+
+[[steps]]
+id = "drop"
+does = "Let a drop of oil fall"
+done = "It is shown ten times slower than it would fall. In every picture it is within half a millimetre of where gravity puts it, and it lands on the shoulder that was stuck."
+
+[[steps]]
+id = "light"
+does = "Turn a cold night into a warm evening"
+done = "Before the oil, the whole picture has at least a quarter more blue than red. After it, at least a quarter more red than blue. At most 1 of 100 points is pure white, and at most 5 are pure black."
+
+[[steps]]
+id = "words"
+does = "Set the words at the end"
+done = "They come in moving, then stand still for at least a second and a half. Nothing covers them, and a program that reads text finds each one."
+
+[[steps]]
+id = "sound"
+does = "Put a sound to everything that moves"
+done = "Each squeak, the drop and the tune begin at most one picture away from what is seen. The whole is between -18 and -14 LUFS, and no peak is above -1 dB."
+
+[[steps]]
+id = "film"
+does = "Draw all pictures and save the film"
+done = "360 pictures of 1920 by 1080 points, 24 a second, with the four cuts where after_effects/plan.py has them. A picture drawn with eight times as much work differs from the one in the film by less than what the eye sees (at least 38 dB). The file is at most 8 MB, in H.264 and AAC."
+
+[programs.blender]
+name = "Blender"
+version = "5.2.1 LTS"
+start = "Blender.app"
+desks = []  # none: see above
+files = [{ name = "blender-5.2.1-macos-arm64.dmg", sha256 = "6409e21de80994db5f4c4a34486b6fd43cea21085b912f7491c53e923acb65a3", url = "https://download.blender.org/release/Blender5.2/blender-5.2.1-macos-arm64.dmg" }]
+
+[programs.inkscape]
+name = "Inkscape"
+version = "1.4.4"
+start = "Inkscape.app"
+desks = []
+files = [
+  { name = "Inkscape-1.4.4_arm64.dmg", sha256 = "eacca94ab01e59467cdd5452a2867c3734450f9a4cfb3346956cc9b07f34f3f1", url = "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg" },
+  # The lettering, under the SIL Open Font License
+  { name = "BebasNeue-Regular.ttf", sha256 = "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", url = "https://raw.githubusercontent.com/google/fonts/1e42f687f08eac15a39bde41db3d32198d269067/ofl/bebasneue/BebasNeue-Regular.ttf" },
+]
+
+[material]  # the robot is ours, and lies in ../unity. The label, the can, the workshop and the sounds are made by the steps
+bench-vice-01-1k-gltf = { file = "bench_vice_01_1k.gltf", by = "Poly Haven (Yann Kervran and Antanas Kep), CC0", page = "https://polyhaven.com/a/bench_vice_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bench_vice_01/bench_vice_01_1k.gltf", sha256 = "52e61b473f1a7840ddbdabf024cca8dd32e07f694bd247e3a74e8ef5d9a101e2" }
+bench-vice-01-diff-1k = { file = "bench_vice_01_diff_1k.jpg", by = "Poly Haven (Yann Kervran and Antanas Kep), CC0", page = "https://polyhaven.com/a/bench_vice_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bench_vice_01/bench_vice_01_diff_1k.jpg", sha256 = "e453c1bc7c283fb6a9c8da0638173809dfafb8310f5e81112705f5ecf88b5ab7" }
+bench-vice-01-bin = { file = "bench_vice_01.bin", by = "Poly Haven (Yann Kervran and Antanas Kep), CC0", page = "https://polyhaven.com/a/bench_vice_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/bench_vice_01/bench_vice_01.bin", sha256 = "47b80c649a7791a7f3ea95d3dca929506a8c2e89506d3982a1a3380dcd3333ee" }
+bench-vice-01-arm-1k = { file = "bench_vice_01_arm_1k.jpg", by = "Poly Haven (Yann Kervran and Antanas Kep), CC0", page = "https://polyhaven.com/a/bench_vice_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bench_vice_01/bench_vice_01_arm_1k.jpg", sha256 = "49d396c052622c12864e3cbfa7dc982e0bb4117bc37fccc15703a97af1b9f24c" }
+bench-vice-01-nor-gl-1k = { file = "bench_vice_01_nor_gl_1k.jpg", by = "Poly Haven (Yann Kervran and Antanas Kep), CC0", page = "https://polyhaven.com/a/bench_vice_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bench_vice_01/bench_vice_01_nor_gl_1k.jpg", sha256 = "691b3a3888e689785bdd792522769839cd662d841071e2ea11184b70c012a65e" }
+metal-toolbox-1k-gltf = { file = "metal_toolbox_1k.gltf", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/metal_toolbox", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_toolbox/metal_toolbox_1k.gltf", sha256 = "9b8d240f1e41e83119771a063e4f4b4bb9ddfefd47f9f5baeda998107aa135c5" }
+metal-toolbox-nor-gl-1k = { file = "metal_toolbox_nor_gl_1k.jpg", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/metal_toolbox", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_nor_gl_1k.jpg", sha256 = "7ba19a233bcfff9c3d95b62c3a992c8e19cb2d6355c98d6e12bdc756a8af44cf" }
+metal-toolbox-diff-1k = { file = "metal_toolbox_diff_1k.jpg", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/metal_toolbox", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_diff_1k.jpg", sha256 = "21e1d21880e49db3fde0457d53b78a70db61234a201da9f0181dd0880b110473" }
+metal-toolbox-arm-1k = { file = "metal_toolbox_arm_1k.jpg", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/metal_toolbox", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_arm_1k.jpg", sha256 = "97676b2324b105b710904b20bfdeb32bfce3c6b4ccaaf215827b37961fc22763" }
+metal-toolbox-bin = { file = "metal_toolbox.bin", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/metal_toolbox", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/metal_toolbox/metal_toolbox.bin", sha256 = "fe5551028e5b398c78c86911abf549010f83831c30b01593ca3eb3d8ba7ceae7" }
+screwdrivers-02-1k-gltf = { file = "screwdrivers_02_1k.gltf", by = "Poly Haven (BKS), CC0", page = "https://polyhaven.com/a/screwdrivers_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/screwdrivers_02/screwdrivers_02_1k.gltf", sha256 = "9ca01adafef10d8abd0e8bca4672c874e3d3950c8c81b1b74627a47fe152de23" }
+screwdrivers-02-nor-gl-1k = { file = "screwdrivers_02_nor_gl_1k.jpg", by = "Poly Haven (BKS), CC0", page = "https://polyhaven.com/a/screwdrivers_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/screwdrivers_02/screwdrivers_02_nor_gl_1k.jpg", sha256 = "f28e09515852e2f756563f18f8b8b898921299fde849b5b6e600d823203a1cf0" }
+screwdrivers-02-diff-1k = { file = "screwdrivers_02_diff_1k.jpg", by = "Poly Haven (BKS), CC0", page = "https://polyhaven.com/a/screwdrivers_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/screwdrivers_02/screwdrivers_02_diff_1k.jpg", sha256 = "2ddfa1712536ee93b588ed920f5e629bdcfeb76d0dc11b021e50e8df3af0f7e9" }
+screwdrivers-02-arm-1k = { file = "screwdrivers_02_arm_1k.jpg", by = "Poly Haven (BKS), CC0", page = "https://polyhaven.com/a/screwdrivers_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/screwdrivers_02/screwdrivers_02_arm_1k.jpg", sha256 = "57b5d74d119f0d4e3953d8d40a0e72ac387d7278bf2c2114c59388a287057c72" }
+screwdrivers-02-bin = { file = "screwdrivers_02.bin", by = "Poly Haven (BKS), CC0", page = "https://polyhaven.com/a/screwdrivers_02", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/screwdrivers_02/screwdrivers_02.bin", sha256 = "d9994fae21cbef33482300099053d85056d8f6c41885476d3a6f548f169c3ac7" }
+adjustable-wrench-1k-gltf = { file = "adjustable_wrench_1k.gltf", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/adjustable_wrench", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/adjustable_wrench/adjustable_wrench_1k.gltf", sha256 = "1fc7df249bd4aa5f8cad48eb0b23381bad305b17a3095d06758d76ac1605fea1" }
+adjustable-wrench-nor-gl-1k = { file = "adjustable_wrench_nor_gl_1k.jpg", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/adjustable_wrench", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/adjustable_wrench/adjustable_wrench_nor_gl_1k.jpg", sha256 = "68eb00858eefe4d80a75640c81dc4b202a3b946fd5800d7d2ea3cad29d8e0120" }
+adjustable-wrench-diff-1k = { file = "adjustable_wrench_diff_1k.jpg", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/adjustable_wrench", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/adjustable_wrench/adjustable_wrench_diff_1k.jpg", sha256 = "d4725eb3c741e337c28c0ed57712ecdfb5f3ee34f130907e34cea0b8e7809595" }
+adjustable-wrench-arm-1k = { file = "adjustable_wrench_arm_1k.jpg", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/adjustable_wrench", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/adjustable_wrench/adjustable_wrench_arm_1k.jpg", sha256 = "0fe9de7c2fce586621364cc02549d524e31b99831d93b330a51175b42e4a276a" }
+adjustable-wrench-bin = { file = "adjustable_wrench.bin", by = "Poly Haven (Mateusz Sadek), CC0", page = "https://polyhaven.com/a/adjustable_wrench", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/adjustable_wrench/adjustable_wrench.bin", sha256 = "6a61050c0eb32f4139c49168fe403f04d255e9ca9255bc293e4cd4f503bd5883" }
+hanging-industrial-lamp-1k-gltf = { file = "hanging_industrial_lamp_1k.gltf", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_industrial_lamp/hanging_industrial_lamp_1k.gltf", sha256 = "97e31aac7c350bc40294e78f39f66d5aa998ac2703be1d09b5dab9ae7027876f" }
+hanging-industrial-lamp-emissive-1k = { file = "hanging_industrial_lamp_emissive_1k.jpg", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_emissive_1k.jpg", sha256 = "ebf7fed3b0c1d6104d91b77195c7eb0e3da6927562ec4a612700b8afd7574099" }
+hanging-industrial-lamp-nor-gl-1k = { file = "hanging_industrial_lamp_nor_gl_1k.jpg", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_nor_gl_1k.jpg", sha256 = "ef524876a1a4c5b6d7fb4c652d21e55474ee85b50b8896537fd60e82b288b5f0" }
+hanging-industrial-lamp-diff-1k = { file = "hanging_industrial_lamp_diff_1k.jpg", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_diff_1k.jpg", sha256 = "22cafeccd4421495c860f8c522bb9e45eaa19fda6ec3a2365dcb5b1db66aad96" }
+hanging-industrial-lamp-arm-1k = { file = "hanging_industrial_lamp_arm_1k.jpg", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_arm_1k.jpg", sha256 = "888d78437900b43874af5195694c7b867568c9a96ef528846ad7d001f9e096ae" }
+hanging-industrial-lamp-glass-nor-gl-1k = { file = "hanging_industrial_lamp_glass_nor_gl_1k.jpg", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_glass_nor_gl_1k.jpg", sha256 = "5393af7d78e85689cba7c7b198fafddcee540d3125ebd133799d56f19945d8bf" }
+hanging-industrial-lamp-bin = { file = "hanging_industrial_lamp.bin", by = "Poly Haven (Kuutti Siitonen), CC0", page = "https://polyhaven.com/a/hanging_industrial_lamp", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/hanging_industrial_lamp/hanging_industrial_lamp.bin", sha256 = "12e8293535e816f1e8bebc94e95da092599909d3c1b9b6cc7384d90307db06ca" }
+wooden-hammer-01-1k-gltf = { file = "wooden_hammer_01_1k.gltf", by = "Poly Haven (James Ray Cock), CC0", page = "https://polyhaven.com/a/wooden_hammer_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_hammer_01/wooden_hammer_01_1k.gltf", sha256 = "c2149d9f54bd2115af7edeac528e4890e8e68f0d2e3e939367268547837c6b29" }
+wooden-hammer-01-nor-gl-1k = { file = "wooden_hammer_01_nor_gl_1k.jpg", by = "Poly Haven (James Ray Cock), CC0", page = "https://polyhaven.com/a/wooden_hammer_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_hammer_01/wooden_hammer_01_nor_gl_1k.jpg", sha256 = "ee7c8f5206c22e358aeab11a5054a5769f72e70b4ac437624d7757e0499b4dd9" }
+wooden-hammer-01-bin = { file = "wooden_hammer_01.bin", by = "Poly Haven (James Ray Cock), CC0", page = "https://polyhaven.com/a/wooden_hammer_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_hammer_01/wooden_hammer_01.bin", sha256 = "06a8e9c61402fba101a538b7e30f87a76bbea45b65a0b4972789c56050660ec8" }
+wooden-hammer-01-arm-1k = { file = "wooden_hammer_01_arm_1k.jpg", by = "Poly Haven (James Ray Cock), CC0", page = "https://polyhaven.com/a/wooden_hammer_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_hammer_01/wooden_hammer_01_arm_1k.jpg", sha256 = "f4a09a140d3bfe8d542f0facf15d0fcfcf34a58b4e5772b8970c526079c01652" }
+wooden-hammer-01-diff-1k = { file = "wooden_hammer_01_diff_1k.jpg", by = "Poly Haven (James Ray Cock), CC0", page = "https://polyhaven.com/a/wooden_hammer_01", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_hammer_01/wooden_hammer_01_diff_1k.jpg", sha256 = "f4b2f9e151acd26028dc731677a776b885f51fc26e8f9155ae7ba5a959daed77" }
+weathered-brown-planks-diff-2k = { file = "weathered_brown_planks_diff_2k.jpg", by = "Poly Haven (Dimitrios Savva and Rico Cilliers), CC0", page = "https://polyhaven.com/a/weathered_brown_planks", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_brown_planks/weathered_brown_planks_diff_2k.jpg", sha256 = "070ebc4c56a6729ca73a791f7cd3bab7670eb03bfa9ac0218864a554228bcc30" }
+weathered-brown-planks-nor-gl-2k = { file = "weathered_brown_planks_nor_gl_2k.jpg", by = "Poly Haven (Dimitrios Savva and Rico Cilliers), CC0", page = "https://polyhaven.com/a/weathered_brown_planks", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_brown_planks/weathered_brown_planks_nor_gl_2k.jpg", sha256 = "1c4882afd62de8da66b6e0730894e1a08db1e0cdd2370bd8bce77a6935d8812b" }
+weathered-brown-planks-rough-2k = { file = "weathered_brown_planks_rough_2k.jpg", by = "Poly Haven (Dimitrios Savva and Rico Cilliers), CC0", page = "https://polyhaven.com/a/weathered_brown_planks", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_brown_planks/weathered_brown_planks_rough_2k.jpg", sha256 = "6897855d0e2758b612fd8cf478aed01b4992d856987a8b4951e5758a48003df2" }
+rusty-metal-03-diff-1k = { file = "rusty_metal_03_diff_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_diff_1k.jpg", sha256 = "6bb9ede80978c6c679cef3babec452157f3638c6a90526db617644e06ba1c068" }
+rusty-metal-03-nor-gl-1k = { file = "rusty_metal_03_nor_gl_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_nor_gl_1k.jpg", sha256 = "9c9bb22e4e432e8460bcc3157c76b2a3072e7faa64ed8fe4bc213e8f2175c126" }
+rusty-metal-03-arm-1k = { file = "rusty_metal_03_arm_1k.jpg", by = "Poly Haven (Amal Kumar), CC0", page = "https://polyhaven.com/a/rusty_metal_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_arm_1k.jpg", sha256 = "569728a44e2a8ded497596fd0b3c0548d9f9a48a8de92c58baf7f94ad5dd1bdd" }
+red-brick-03-diff-1k = { file = "red_brick_03_diff_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/red_brick_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_diff_1k.jpg", sha256 = "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f" }
+red-brick-03-nor-gl-1k = { file = "red_brick_03_nor_gl_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/red_brick_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_nor_gl_1k.jpg", sha256 = "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503" }
+red-brick-03-rough-1k = { file = "red_brick_03_rough_1k.jpg", by = "Poly Haven (Rob Tuytel), CC0", page = "https://polyhaven.com/a/red_brick_03", url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_rough_1k.jpg", sha256 = "cd865623c1422926848024e877103e9dfe857b2ca8221fce49264b74c9ff48b1" }
+qwantani-moonrise-puresky-1k = { file = "qwantani_moonrise_puresky_1k.hdr", by = "Poly Haven (Greg Zaal and Jarod Guest), CC0", page = "https://polyhaven.com/a/qwantani_moonrise_puresky", url = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_moonrise_puresky_1k.hdr", sha256 = "6505b4c9869ed519772d90cc88e1fe9aa8e0fdfa86c7d7826c55f94a253fce6d" }
