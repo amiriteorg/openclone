@@ -405,7 +405,9 @@ def write(folder, spec):
     tables = {key: spec[key] for key in ("base", "release") if key in spec}
     lines = [f"{key} = {json.dumps(value)}" for key, value in spec.items() if key not in ("base", "release", "jobs")]
     for name, table in [*tables.items(), *(("[jobs]", job) for job in spec["jobs"])]:
-        lines += [f"[{name}]", *(f"{key} = {json.dumps(value)}" for key, value in table.items())]
+        planted = table.get("mistakes") if isinstance(table.get("mistakes"), list) else []
+        lines += [f"[{name}]", *(f"{key} = {json.dumps(value)}" for key, value in table.items() if value is not planted)]
+        lines += [line for mistake in planted for line in ("[[jobs.mistakes]]", *(f"{key} = {json.dumps(value)}" for key, value in mistake.items()))]
     (folder / "clone.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -602,7 +604,7 @@ class Text(Folder):
 MAKES = 'import pathlib, sys; pathlib.Path("out.txt").write_text(open("program.txt").read()); sys.exit("good" not in open("program.txt").read())'
 
 
-class Proof(Folder):
+class Program(Folder):
     """One job that copies program.txt to out.txt, and works when "good" is in it."""
 
     def setUp(self):
@@ -639,6 +641,8 @@ class Proof(Folder):
         path.write_text("word " * 60 + "\n" + self.ask("review", *words)[1].splitlines()[-1].partition(": ")[2] + "\n", encoding="utf-8")
         return path
 
+
+class Proof(Program):
     def test_a_proof_holds_what_came_out_and_for_which_version(self):
         code, said, wrong = self.ask("prove")
         self.assertEqual((code, wrong), (0, ""), said)
@@ -1323,6 +1327,344 @@ class Proof(Folder):
             write(pathlib.Path(folder), self.spec)
             for command in ("prove", "status"):
                 self.assertIn("ommit", self.ask(command, "--in", folder)[2])
+
+
+class Doubt(Program):
+    """Mistakes that the plan names, planted in a copy. A good proof notices each of them."""
+
+    def plant(self, *mistakes):
+        self.spec["jobs"][0]["mistakes"] = [{"file": "program.txt", "text": "good", "instead": "bad", "why": "It says the wrong word"} | mistake for mistake in mistakes]
+        write(self.folder, self.spec)
+        self.commit()
+
+    def doubt(self, *mistakes, words=()):
+        self.plant(*mistakes)
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        return self.ask("doubt", *words)
+
+    def test_a_mistake_that_the_proof_notices(self):
+        code, said, wrong = self.doubt({}, {"instead": "", "why": "It says nothing"})
+        self.assertEqual((code, wrong), (0, ""), said)
+        self.assertRegex(said, r"  noticed      It says the wrong word \(program\.txt\)\n +it failed without a word\n  noticed      It says nothing")
+        self.assertIn("2 of 2 planted mistakes were noticed", said)
+        self.assertEqual((self.folder / "program.txt").read_text(encoding="utf-8"), "good")
+        self.assertEqual((self.folder / "out.txt").read_text(encoding="utf-8"), "good")
+        self.assertIn("Planted mistakes: 2 of 2 noticed", self.ask("status")[1])
+        self.assertIn("  works           1.", self.ask("status")[1])
+
+    def test_a_mistake_that_nobody_notices(self):
+        code, said, _ = self.doubt({"instead": "not good", "why": "It says the opposite"}, {})
+        self.assertEqual(code, 1)
+        self.assertIn("  NOT NOTICED  It says the opposite (program.txt)", said)
+        self.assertIn("1 of 2 planted mistakes were noticed", said)
+        self.assertIn("Planted mistakes: 1 of 2 noticed", self.ask("status")[1])
+
+    def test_a_file_that_is_not_made_is_noticed_too(self):
+        (self.folder / "proof.py").write_text('if "good" in open("program.txt").read(): open("out.txt", "w").write("x")', encoding="utf-8")
+        code, said, _ = self.doubt({})
+        self.assertEqual(code, 0, said)
+
+    def test_the_text_has_to_stand_there_once(self):
+        (self.folder / "program.txt").write_text("good good", encoding="utf-8")
+        for mistake, why in (({}, "stands more than once in program.txt"), ({"text": "fine"}, "does not stand in program.txt"), ({"file": "none.txt"}, "none.txt isn't part of the program"),
+                             ({"file": "out.txt"}, "out.txt isn't part of the program"), ({"file": "../other.txt"}, "isn't part of the program")):
+            with self.subTest(why):
+                self.plant(mistake)
+                self.ask("prove", "1")
+                code, said, wrong = self.ask("doubt")
+                self.assertEqual((code, said), (1, ""))
+                self.assertIn(why, wrong)
+
+    def test_a_mistake_is_written_down_in_full(self):
+        for mistake, why in (({"why": " "}, "job 1: mistake 1: why is missing"), ({"text": ""}, "job 1: mistake 1: text is missing"), ({"instead": "good"}, "job 1: mistake 1: instead is the same as text"),
+                             ({"file": 3}, "job 1: mistake 1: file must be text"), ({"line": 3}, "job 1: mistake 1: unknown field line")):
+            with self.subTest(why):
+                self.plant(mistake)
+                self.assertIn(why, self.ask("check")[2])
+        self.plant({}, {"instead": "worse", "why": "It says the wrong word "})
+        self.assertIn("job 1: mistake 2: another one has the same why", self.ask("check")[2])
+        self.spec["jobs"][0]["mistakes"] = "good"
+        write(self.folder, self.spec)
+        self.assertIn("job 1: mistakes must be a list", self.ask("check")[2])
+
+    def test_only_a_proved_job_is_doubted(self):
+        self.plant({})
+        self.assertIn("openclone.py prove 1", self.ask("doubt")[2])
+
+    def test_a_plan_without_mistakes_says_how_to_name_one(self):
+        self.ask("prove")
+        self.assertIn("[[jobs.mistakes]]", self.ask("doubt")[2])
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+
+    def test_a_job_that_fails_in_a_copy_says_nothing_about_mistakes(self):
+        (self.folder / "proof.py").write_text(MAKES + f' if __import__("os").getcwd() == {str(self.folder.resolve())!r} else sys.exit(1)', encoding="utf-8")
+        code, said, _ = self.doubt({})
+        self.assertEqual(code, 1)
+        self.assertIn("doesn't work in a copy", said)
+        self.assertNotIn("  noticed", said)
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+
+    def test_another_version_has_to_be_doubted_again(self):
+        self.doubt({})
+        (self.folder / "readme.md").write_text("new", encoding="utf-8")
+        self.commit()
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])  # the proof is new, the answer about mistakes isn't
+
+    def test_other_mistakes_leave_the_proof_as_it_is(self):
+        self.doubt({})
+        self.plant({"instead": "worse"})
+        said = self.ask("status")[1]
+        self.assertIn("  works           1.", said)
+        self.assertIn("Planted mistakes: none were tried", said)
+
+    def test_a_job_begins_with_what_the_one_before_it_made(self):
+        self.spec["jobs"].append(json.loads(json.dumps(self.spec["jobs"][0])) | {"does": "Say it again.", "done": "The second file holds the word of the first one, once.", "shows": ["two.txt"], "proof": self.python("two.py"),
+                                 "mistakes": [{"file": "two.py", "text": "+ '!'", "instead": "+ '?'", "why": "It asks"}]})
+        (self.folder / "two.py").write_text("import pathlib, sys; made = pathlib.Path('out.txt').read_text() + '!'; pathlib.Path('two.txt').write_text(made); sys.exit(made != 'good!')", encoding="utf-8")
+        self.plant({}, {"instead": "bad", "why": "Once more"})
+        self.assertEqual(self.ask("prove")[0], 0)
+        code, said, _ = self.ask("doubt")
+        self.assertEqual(code, 0, said)
+        self.assertIn("3 of 3 planted mistakes were noticed", said)
+
+    def tried(self, *mistakes):
+        """Doubt, and what the program's folder was like each time that the job was done: (its files, and what one of them held)."""
+        self.plant(*({"why": f"Mistake {at}"} | mistake for at, mistake in enumerate(mistakes, 1)))
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        seen = []
+
+        def run(command, folder, minutes, real=openclone.run):
+            file = folder / self.spec["jobs"][0]["mistakes"][0]["file"]
+            seen.append((folder, sorted(os.listdir(folder)), file.read_bytes(), file.stat().st_mode & 0o777))
+            return real(command, folder, minutes)
+        with mock.patch.object(openclone, "run", run):
+            result = self.ask("doubt")
+        return result, seen
+
+    def test_each_mistake_is_there_alone_and_letter_for_letter(self):
+        """And the job is done without one before and after, or a proof that can't work would seem to notice everything."""
+        (self.folder / "program.txt").write_bytes(b"good\r\nday")
+        (_, said, _), seen = self.tried({}, {"instead": ""}, {"text": "d\nd", "instead": "d\n"}, {"text": "good\nday", "instead": "bad\r\nnight"})
+        self.assertEqual([content for _, _, content, _ in seen], [b"good\r\nday", b"bad\r\nday", b"\r\nday", b"good\r\nay", b"bad\r\nnight", b"good\r\nday"], said)
+        self.assertFalse([folder for folder, *_ in seen if folder.is_relative_to(self.folder) or folder.exists()])
+        self.assertEqual((self.folder / "program.txt").read_bytes(), b"good\r\nday")
+
+    def test_no_mistake_begins_with_what_another_one_left(self):
+        """This proof fails once, and passes when it finds the mark that it made then."""
+        (self.folder / "proof.py").write_text("import os, sys\nword = open('program.txt').read()\nopen('out.txt', 'w').write('x')\nbad = word != 'good' and not os.path.exists('seen')\nif bad: open('seen', 'w')\nsys.exit(bad)", encoding="utf-8")
+        (code, said, _), seen = self.tried({}, {"instead": "worse", "why": "It says something worse"})
+        self.assertEqual(code, 0, said)
+        self.assertFalse([names for _, names, *_ in seen if "seen" in names])
+
+    def test_what_python_compiled_before_hides_no_mistake(self):
+        (self.folder / "word.py").write_text("WORD = 'good'\n", encoding="utf-8")
+        (self.folder / "proof.py").write_text("import sys, word\nopen('out.txt', 'w').write('x')\nsys.exit(word.WORD == 'evil' and 'an evil word' or word.WORD != 'good' and 'a wrong word')", encoding="utf-8")
+        (self.folder / ".gitignore").write_text("__pycache__\nproof.json\nout.txt\n", encoding="utf-8")
+        code, said, _ = self.doubt({"file": "word.py", "instead": "evil", "why": "It is evil"}, {"file": "word.py", "instead": "goof", "why": "It is goofy"})
+        self.assertEqual(code, 0, said)
+        self.assertEqual(self.kept()["doubts"]["1"]["noticed"], {"It is evil": "an evil word", "It is goofy": "a wrong word"})
+
+    @unittest.skipIf(os.name == "nt", "Windows has no such rights")
+    def test_a_file_keeps_its_rights(self):
+        for mode in (0o755, 0o444):
+            (self.folder / "program.txt").chmod(mode)
+            (code, said, wrong), seen = self.tried({"why": f"It is wrong in {mode:o}"})
+            self.assertEqual((code, wrong), (0, ""), said)
+            self.assertEqual({rights for *_, rights in seen}, {mode})
+            self.assertEqual((self.folder / "program.txt").stat().st_mode & 0o777, mode)
+
+    def test_a_proof_that_only_works_once_notices_nothing(self):
+        (self.folder / "proof.py").write_text(f"import os, sys\nused = os.path.exists({str(self.top / 'used')!r})\nif os.getcwd() != {str(self.folder.resolve())!r}: open({str(self.top / 'used')!r}, 'w')\n"
+                                              "open('out.txt', 'w').write('x')\nsys.exit('error: the door is in use' if used else 0)", encoding="utf-8")
+        code, said, _ = self.doubt({})
+        self.assertEqual(code, 1)
+        self.assertIn("Now it doesn't work without a mistake either", said)
+        self.assertIn("error: the door is in use", said)
+        self.assertNotIn("  noticed", said)
+        self.assertIn("0 of 1 planted mistakes were noticed", said)
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+
+    def test_a_mistake_that_takes_too_long_is_neither(self):
+        self.plant({"why": "It never ends"})
+        self.ask("prove", "1")
+        limits = []
+
+        def run(command, folder, minutes, real=openclone.run):
+            limits.append(minutes)
+            return (minutes * 60, None, "still busy\nStopped after 1 minutes.") if "bad" in (folder / "program.txt").read_text(encoding="utf-8") else real(command, folder, minutes)
+        with mock.patch.object(openclone, "run", run):
+            code, said, _ = self.ask("doubt")
+        self.assertEqual((code, limits), (1, [30, 1]))
+        self.assertIn("  UNCLEAR      It never ends (program.txt)\n               Stopped after 1 minutes.", said)
+        self.assertIn("  UNCLEAR      It never ends", said)
+        self.assertIn("0 of 1 planted mistakes were noticed", said)
+        self.assertIn("Planted mistakes: 0 of 1 noticed", self.ask("status")[1])
+
+    def test_a_proof_that_ends_just_in_time_has_an_answer(self):
+        self.plant({"instead": "not good"})
+        self.ask("prove", "1")
+        with mock.patch.object(openclone, "run", lambda command, folder, minutes, real=openclone.run: (minutes * 60, *real(command, folder, minutes)[1:])):
+            said = self.ask("doubt")[1]
+        self.assertIn("  NOT NOTICED  It says the wrong word (program.txt)", said)
+
+    def test_a_proof_that_never_started_has_noticed_nothing(self):
+        self.plant({})
+        self.ask("prove", "1")
+
+        def run(command, folder, minutes, real=openclone.run):
+            return real("no-such-program-here" if "bad" in (folder / "program.txt").read_text(encoding="utf-8") else command, folder, minutes)
+        with mock.patch.object(openclone, "run", run):
+            code, said, _ = self.ask("doubt")
+        self.assertEqual(code, 1, said)
+        self.assertRegex(said, r"  UNCLEAR      It says the wrong word \(program\.txt\)\n +It never started: .*no-such-program-here")
+        self.assertEqual(self.kept()["doubts"]["1"]["unclear"], ["It says the wrong word"])
+
+    def test_a_job_never_sees_what_a_later_one_made(self):
+        self.spec["jobs"].append(json.loads(json.dumps(self.spec["jobs"][0])) | {"does": "Say it again.", "done": "The second file holds the word of the first one, once.", "shows": ["two.txt"], "proof": self.python("two.py")})
+        (self.folder / "two.py").write_text("open('two.txt', 'w').write('good')", encoding="utf-8")
+        (self.folder / "proof.py").write_text("import os, sys\nif os.path.exists('two.txt'): sys.exit('error: the second file is there already')\n" + MAKES, encoding="utf-8")
+        self.plant({"file": "proof.py", "text": "is there already", "instead": "is there"})
+        self.assertEqual([self.ask("prove", at)[0] for at in "12"], [0, 0])
+        self.assertIn("  NOT NOTICED  It says the wrong word (proof.py)", self.ask("doubt")[1])
+
+    def test_it_says_why_a_proof_failed(self):
+        (self.folder / "proof.py").write_text("import sys\nword = open('program.txt').read()\nopen('out.txt', 'w').write(word)\nif word != 'good':\n    print('1 ok\\nError: the word is', word, '\\n1 passed\\n1 failed\\n\\nNode 24')\n    sys.exit(1)", encoding="utf-8")
+        said = self.doubt({})[1]
+        self.assertRegex(said, r"noticed      It says the wrong word \(program\.txt\)\n +Error: the word is bad … 1 failed\n")
+        self.assertEqual(self.kept()["doubts"]["1"]["noticed"], {"It says the wrong word": "Error: the word is bad … 1 failed"})
+
+    def test_an_empty_file_counts_as_none(self):
+        (self.folder / "proof.py").write_text("word = open('program.txt').read()\nopen('out.txt', 'w').write('x' if word == 'good' else '')", encoding="utf-8")
+        code, said, _ = self.doubt({})
+        self.assertEqual(code, 0, said)
+        self.assertIn("it made no out.txt, or an empty one", said)
+
+    def test_what_cannot_be_broken_is_said_before_anything_runs(self):
+        (self.folder / "drawing.bin").write_bytes(b"good\0\xff")
+        (self.folder / "program.txt").write_text("gogogood", encoding="utf-8")
+        for mistake, why in (({"file": "drawing.bin"}, "drawing.bin isn't a text file"), ({"text": "gogo"}, None), ({"text": "gog"}, "stands more than once")):
+            with self.subTest(mistake):
+                self.plant(mistake)
+                self.ask("prove", "1")
+                code, said, wrong = self.ask("doubt")
+                if why:
+                    self.assertEqual((code, said), (1, ""))
+                    self.assertIn(why, wrong)
+        (self.folder / "__pycache__").mkdir(exist_ok=True)
+        (self.folder / "__pycache__/note.txt").write_text("good", encoding="utf-8")
+        self.commit()
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},other")  # a submodule that isn't there yet, only its folder
+        (self.folder / "other").mkdir()
+        for name in ("__pycache__/note.txt", "other"):
+            with self.subTest(name):
+                self.plant({"file": name})
+                self.assertEqual(self.ask("prove", "1")[0], 0)
+                self.assertIn(f"{name} isn't part of the program", self.ask("doubt")[2])
+        self.plant({"text": "go\r\ngo", "instead": "go\ngo"})
+        self.assertIn("instead is the same as text", self.ask("check")[2])
+
+    def test_links_never_lead_out_of_the_copy(self):
+        outside = self.top / "neighbour"
+        outside.mkdir()
+        (outside / "out.txt").write_text("somebody's own", encoding="utf-8")
+        (self.folder / ".gitignore").write_text("proof.json\nout.txt\ntools\nother\n", encoding="utf-8")
+        try:
+            (self.folder / "other").symlink_to(outside, target_is_directory=True)
+        except OSError:
+            self.skipTest("this Windows doesn't let a program make links")
+        self.plant({})
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        code, said, wrong = self.ask("doubt")
+        self.assertEqual(code, 1, said)
+        self.assertIn("other leads out of the program", wrong)
+        self.assertEqual((outside / "out.txt").read_text(encoding="utf-8"), "somebody's own")
+        (self.folder / "other").unlink()
+        # A link to a program elsewhere, as in a virtual environment, is fine, and so is one inside the program: it leads to the copy
+        (self.folder / "tools").mkdir()
+        (self.folder / "tools/python").symlink_to(sys.executable)
+        (self.folder / "tools/word.txt").symlink_to(self.folder.resolve() / "program.txt")
+        (self.folder / "proof.py").write_text(MAKES.replace("program.txt", "tools/word.txt"), encoding="utf-8")
+        self.commit()
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        code, said, wrong = self.ask("doubt")
+        self.assertEqual((code, wrong), (0, ""), said)
+
+    def test_a_proof_that_changes_the_program_itself_stops_it(self):
+        (self.folder / "proof.py").write_text(f"import os\nif os.getcwd() != {str(self.folder.resolve())!r}: open({str(self.folder / 'program.txt')!r}, 'w').write('gone')\n" + MAKES, encoding="utf-8")
+        self.plant({})
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        code, _, wrong = self.ask("doubt")
+        self.assertEqual(code, 1)
+        self.assertIn("Job 1 changed the program itself", wrong)
+
+    def test_a_proof_that_names_the_folder_is_not_doubted(self):
+        self.spec["jobs"][0]["proof"] = self.python(f'"{self.folder / "proof.py"}"')
+        self.plant({})
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertIn("names this folder by its full address", self.ask("doubt")[2])
+
+    def test_temporary_files_inside_the_program_would_copy_themselves(self):
+        (self.folder / ".gitignore").write_text("proof.json\nout.txt\ntemp\n", encoding="utf-8")
+        (self.folder / "temp").mkdir()
+        self.plant({})
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        with mock.patch.object(tempfile, "tempdir", str(self.folder / "temp")):
+            self.assertIn("so a copy would hold itself", self.ask("doubt")[2])
+
+    def test_other_checkouts_inside_the_program_are_not_copied(self):
+        self.plant({})
+        (self.folder / ".gitignore").write_text("inner\nelse\nproof.json\nout.txt\n", encoding="utf-8")
+        self.commit()
+        self.git("worktree", "add", "-q", "inner")
+        subprocess.run(["git", "init", "-q", str(self.folder / "else")], check=True, capture_output=True)
+        (_, said, _), seen = self.tried({})
+        self.assertTrue(seen)
+        self.assertFalse([names for _, names, *_ in seen if {"inner", "else", ".git"} & set(names)], seen)
+
+    def test_an_answer_ends_when_the_job_or_what_it_begins_with_changes(self):
+        """Job 2 is proved again with another file from job 1. What was said about its mistakes was about the old one."""
+        (self.folder / "two.py").write_text("import pathlib; pathlib.Path('two.txt').write_text(pathlib.Path('out.txt').read_text() + pathlib.Path('more.txt').read_text())", encoding="utf-8")
+        (self.folder / "more.txt").write_text("more", encoding="utf-8")
+        (self.folder / "proof.py").write_text("import os; open('out.txt', 'w').write(os.environ.get('WORD', 'good'))", encoding="utf-8")
+        self.spec["jobs"].append(json.loads(json.dumps(self.spec["jobs"][0])) | {"does": "Say it again.", "done": "The second file holds the word of the first one, once.", "shows": ["two.txt"], "proof": self.python("two.py")})
+        self.spec["jobs"][1]["mistakes"] = [{"file": "two.py", "text": "two.txt", "instead": "none.txt", "why": "Nothing is saved"}]
+        write(self.folder, self.spec)
+        self.commit()
+        self.assertEqual(self.ask("prove")[0], 0)
+        self.assertEqual(self.ask("doubt")[0], 0)
+        self.assertIn("Planted mistakes: 1 of 1 noticed", self.ask("status")[1])
+        with mock.patch.dict(os.environ, {"WORD": "other"}):
+            self.ask("prove")
+        said = self.ask("status")[1]
+        self.assertIn("  works           2.", said)
+        self.assertIn("Planted mistakes: none were tried", said)
+
+    def test_an_answer_ends_when_the_job_makes_something_else(self):
+        (self.folder / "proof.py").write_text("import os, sys; word = open('program.txt').read(); open('out.txt', 'w').write(os.environ.get('WORD', word)); sys.exit(word != 'good')", encoding="utf-8")
+        self.assertEqual(self.doubt({})[0], 0)
+        with mock.patch.dict(os.environ, {"WORD": "other"}):
+            self.assertEqual(self.ask("prove")[0], 0)
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+
+    def test_an_answer_ends_when_the_job_works_no_longer(self):
+        self.assertEqual(self.doubt({})[0], 0)
+        self.assertIn("Planted mistakes: 1 of 1 noticed", self.ask("status")[1])
+        (self.folder / "out.txt").unlink()
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+
+    def test_a_person_sees_the_changes_before_they_run(self):
+        self.plant({"instead": "bad\nrun this"})
+        said = self.ask("check")[1]
+        self.assertIn("openclone.py doubt makes these changes in a copy", said)
+        self.assertIn('  program.txt: "good" becomes "bad\\nrun this"', said)
+
+    def test_the_second_ai_hears_of_the_mistakes_only_when_there_are_some(self):
+        self.ask("prove")
+        self.assertNotIn("The mistakes that the plan names", self.ask("review")[1])
+        self.plant({})
+        self.assertIn("The mistakes that the plan names", self.ask("review")[1])
 
 
 class Page(unittest.TestCase):

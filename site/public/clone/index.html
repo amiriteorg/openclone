@@ -117,6 +117,20 @@ job 6: node tests/window.ts …
 Not finished.</code></pre>
 </li>
 <li>
+<div><h3>It doubts the proof</h3><p>A proof that passes when the program is broken looks at too little. So name mistakes that a user would notice. The script plants each in a copy, does the job there, and says whether its proof failed. We tried it on a chart maker that we are building. All ten jobs had worked, and still 8 of 17 mistakes got past the proof of the job that they broke.</p></div>
+<pre tabindex="0"><code><b>openclone.py doubt 6</b>
+job 6: node scripts/proof/job6.mjs
+  trying 2, about 13 s each
+  noticed      Empty cells come
+  first when a reader sorts …
+    FAIL  ascending sort announced
+    with empty cell last …
+  NOT NOTICED  The largest number
+  gets the lightest colour …
+
+1 of 2 planted mistakes were noticed, …</code></pre>
+</li>
+<li>
 <div><h3>It asks what is still missing</h3><p>Ten jobs are a first version. When those work, <code>fill</code> sends you or your agent through the maker's whole list of help pages, to try each thing in your program and to add the most wanted missing ones to the plan. The old jobs are proved again with the new ones.</p></div>
 <pre tabindex="0"><code><b>openclone.py fill</b>
 # What KeyShot does, and this

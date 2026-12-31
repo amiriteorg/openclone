@@ -10,6 +10,7 @@ the proof that it works.
     openclone.py start                     what this computer needs, and the commands that start the build. --go runs them
     openclone.py brief [JOB]               the text that the engine builds from
     openclone.py prove [JOB]               do the jobs, and keep what came out of them in proof.json
+    openclone.py doubt [JOB]               break the program in a copy, and see whether the proofs notice
     openclone.py review [JOB]              the text for a second AI, which checks the build
     openclone.py reviewed REPORT --by WHO  keep that check, with the version that it is about
     openclone.py status                    what is proved for the version you have now, and what is left
@@ -57,7 +58,8 @@ JOBS = 10
 SEARCHES = 3  # places to look before anything is built from nothing
 LEAST = {"done": 8, "searched": 5}  # words. "Works well" says nothing that anybody could check
 FIELDS = {"tool", "name", "engine", "goal", "example", "why", "made", "searched", "base", "jobs", "later", "release"}
-JOB_FIELDS = {"does", "done", "source", "base", "proof", "shows"}
+JOB_FIELDS = {"does", "done", "source", "base", "proof", "shows", "mistakes"}
+MISTAKE = ("file", "text", "instead", "why")  # where, what stands there once, what to put there, and what a user would notice
 # openclone's README lists the same five. An engine saying "Ready" is not one of them.
 DONE = [
     "It installs with one command on a clean Linux, macOS or Windows machine.",
@@ -463,6 +465,11 @@ def shape(spec):
     for number, job in enumerate(spec.get("jobs", []), 1):
         found += wrong(f"job {number}: ", job, dict.fromkeys(("does", "done", "base", "proof"), str) | {"shows": list}) + texts(f"job {number}: ", job, ["shows", "source"])
         found += [f"job {number}: source must be text in quotes, or a list"] if not isinstance(job.get("source", ""), (str, list)) else []
+        planted = job.get("mistakes", [])
+        if not isinstance(planted, list) or not all(isinstance(mistake, dict) for mistake in planted):
+            found.append(f"job {number}: mistakes must be a list, each under [[jobs.mistakes]]")
+            continue
+        found += [issue for at, mistake in enumerate(planted, 1) for issue in wrong(f"job {number}: mistake {at}: ", mistake, dict.fromkeys(MISTAKE, str))]
     release = spec.get("release", {})
     return found + wrong("release: ", release, dict.fromkeys((*COMMANDS, "record"), str) | {"guides": list, "testers": list}) + texts("release: ", release, ["guides", "testers"])
 
@@ -603,6 +610,13 @@ def problems(spec, helping=False, only=None):
         for name in {same(name) for name in shows if isinstance(name, str)}:
             if makers.setdefault(name, number) != number:
                 found.append(f"job {number}: {name} is made by job {makers[name]} already. The later one would replace it, so give each job files of its own")
+        reasons = [str(mistake.get("why")).strip() for mistake in job.get("mistakes", [])]
+        for at, mistake in enumerate(job.get("mistakes", []), 1):
+            where = f"job {number}: mistake {at}: "
+            found += [f"{where}another one has the same why, and then nobody knows which was noticed"] if reasons[at - 1] in reasons[:at - 1] else []
+            found += [f"{where}unknown field {field}" for field in sorted(set(mistake) - set(MISTAKE))]
+            found += [f"{where}{field} is missing" for field in MISTAKE if field not in mistake or field != "instead" and blank(mistake[field])]
+            found += [f"{where}instead is the same as text"] if "text" in mistake and mistake["text"].replace("\r\n", "\n") == mistake.get("instead", "").replace("\r\n", "\n") else []
         if job.get("proof", "").strip():
             if not shows:
                 found.append(f"job {number}: a proof has to make a file that somebody can look at. Name it in `shows`")
@@ -702,6 +716,10 @@ def check(options):
     todo = proofs_of(spec)
     if todo:
         say("openclone.py prove runs these commands on this computer. Read them first when the plan is somebody else's:", *(f"  {command}" for _, _, command, _, _ in todo))
+    mistakes = [mistake for job in spec["jobs"] for mistake in job.get("mistakes", [])]
+    if mistakes:
+        say("openclone.py doubt makes these changes in a copy, and does the jobs there. That is code that runs on this computer too, so read it as well:",
+            *(f"  {mistake['file']}: {json.dumps(mistake['text'], ensure_ascii=False)} becomes {json.dumps(mistake['instead'], ensure_ascii=False)}" for mistake in mistakes))
     say("Next: openclone.py " + ("status" if proofs or spec.get("made") else "start"))
     return 0
 
@@ -810,7 +828,11 @@ def software(spec, helping=False, only=None):
             "- Everything is open source, the server included. No paid parts and no tracking.",
             "- Finish one job before you start the next, with tests that fail without it.",
             f"- For each job, make a command that does it with a file that a real person could have, and fails when it doesn't work. Write the command in "
-            f"{PLAN} as the job's `proof`, and the files that it makes in `shows`. It is started without a shell. If the program has to be built first, the command builds it. Leave the other fields as they are.",
+            f"{PLAN} as the job's `proof`, and the files that it makes in `shows`. It is started without a shell. If the program has to be built first, the command builds it.",
+            f"- For each job, name two mistakes that a user would notice and its proof has to notice. Put each in {PLAN} under [[jobs.mistakes]]: `file`, a `text` that stands in it once, "
+            "what to put there `instead`, and `why`. `openclone.py doubt` plants them in a copy. Leave the other fields of the plan as they are.",
+            "- Make one test that does the main job with hundreds of random inputs, and checks what always has to be true, such as that nothing gets lost and that the parts add up. "
+            "When it fails, it prints the number that makes the same input again.",
             "- Say plainly which jobs are unfinished or untested.",
             *([f"- {base['name']} is looked after. Do only " + (f"job {only} above, " if only else "the first job above that it doesn't do yet, ")
                + "then stop, and keep the change small enough to offer to its owners."] if helping else
@@ -846,7 +868,10 @@ def second(spec, commit="", only=None):
     out += ["", "## How to check it", "",
             "- Do each job in the program itself, the way a user would, with a file that a real person could have. Say whether it works, "
             "partly works or doesn't, and what you saw: the command and what it printed, or the file and what is in it.",
-            f"- {PLAN} names a command that proves each job. Would it still pass if the job didn't work? Break the job in a copy, and see.",
+            f"- {PLAN} names a command that proves each job. Would it still pass if the job didn't work? Break the job in a copy, and see."
+            + (" The mistakes that the plan names are the builder's own choice, so choose others." if any(job.get("mistakes") for _, job in jobs) else ""),
+            "- Try what the builder may not have thought of: nothing at all, one line, ten thousand, the same name twice, another language, text that looks like code, "
+            "and stopping in the middle.",
             "- Run its tests. Then look for tests that would pass without the feature too.",
             "- Read the code for mistakes, lost data, security holes, and errors that are never shown.",
             "- Look for anything taken from the paid product: code, name, logo, pictures or wording. Check that the licence and "
@@ -1016,20 +1041,20 @@ def program(name, folder):
 
 
 def run(command, folder, minutes):
-    """One command, without a shell: (seconds, whether it passed, the end of what it said)."""
+    """One command, without a shell: (seconds, whether it passed, the end of what it said). Whether it passed is None when it never started, or was stopped."""
     began = time.monotonic()
     with tempfile.TemporaryFile() as said:
         try:
             words = split(command)
             if not words:
-                return 0, False, f"This isn't a command: {command}"
+                return 0, None, f"This isn't a command: {command}"
             going = subprocess.Popen([program(words[0], folder), *words[1:]], cwd=folder, stdin=subprocess.DEVNULL, stdout=said, stderr=subprocess.STDOUT, start_new_session=True)
         except (OSError, ValueError) as error:
-            return 0, False, str(error)
+            return 0, None, f"It never started: {command} ({error})"  # Windows doesn't say which file it can't find
         try:
             passed, note = going.wait(minutes * 60) == 0, ""
         except subprocess.TimeoutExpired:
-            passed, note = False, f"\nStopped after {minutes} minutes."
+            passed, note = None, f"\nStopped after {minutes} minutes."
         finally:  # also when a person stops this with ctrl+c
             if going.poll() is None:
                 if os.name == "posix":
@@ -1117,6 +1142,7 @@ def takes(folder, names, before):
 
 SOME, SHORT, LONG, COMMIT = r"(?s).*\S.*", "[0-9a-f]{16}", "[0-9a-f]{64}", "[0-9a-f]{7,40}"  # what a text in proof.json looks like
 RECORD = {"works": bool, "command": SOME, "asked": SHORT, "version": SHORT, "commit": COMMIT, "on": SOME, "seconds": (int, float), "system": str, "shows": dict, "said": str}
+DOUBTED = {"asked": SHORT, "version": SHORT, "commit": COMMIT, "on": SOME, "began": dict, "made": dict, "noticed": dict, "missed": list, "unclear": list}
 CHECKED = {"by": SOME, "job": (int, type(None)), "on": SOME, "commit": COMMIT, "version": SHORT, "plan": SHORT, "report": LONG}
 
 
@@ -1128,6 +1154,7 @@ def whole(found):
             and all(fits(record, RECORD) and isinstance(record.get("began", {}), dict)
                     and all(inside(name) and like(number, kind) for part, kind in ((record["shows"], LONG), (record.get("began", {}), f"({LONG})?")) for name, number in part.items())
                     for record in [*found["jobs"].values(), *found["release"].values()])
+            and isinstance(found.get("doubts", {}), dict) and all(fits(record, DOUBTED) for record in found.get("doubts", {}).values())  # older proofs have none
             and all(fits(check, CHECKED) for check in found["reviews"]))
 
 
@@ -1198,7 +1225,7 @@ def prove(options):
                 made = {name: number for name in names if inside_of(folder, name) and (number := fingerprint(folder, name))}
         wrong = astray or [f"it made no {name}, or an empty one" for name in names if name not in made]
         wrong += [f"it changed {name}, which is part of the program" for name in loose(folder, spec)]
-        works = passed and not wrong
+        works = bool(passed and not wrong)
         failed += not works
         kept[part][key] = {"works": works, "command": command, "asked": about, "version": now, "commit": commit,
                            "on": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "seconds": seconds, "system": f"{platform.system()} {platform.machine()}",
@@ -1212,6 +1239,180 @@ def prove(options):
     if ignored:
         say(f"Git ignores {', '.join(ignored[:4])}{' and more' if len(ignored) > 4 else ''}, so a proof doesn't notice a change there. If the program is built first, let the proof build it.")
     return 1 if failed else 0
+
+
+def planted(job, example=""):
+    """What a doubt was about. Other mistakes need a new one, and leave the proof as it is."""
+    return hashlib.sha256(json.dumps([asked(job, example), job.get("mistakes")]).encode()).hexdigest()[:16]
+
+
+def with_mistake(content, mistake):
+    """The file with the mistake in it, as bytes. The text has to stand there once, or nobody knows what was broken."""
+    name = mistake["file"]
+    text, instead = (mistake[field].replace("\r\n", "\n") for field in ("text", "instead"))
+    try:
+        if "\0" in content.decode("utf-8"):
+            raise ValueError
+    except ValueError:
+        raise Stop(f"{name} isn't a text file, so no mistake can be planted there: {mistake['why']}") from None
+    if b"\r\n" in content:  # Git for Windows writes files like this
+        text, instead = text.replace("\n", "\r\n"), instead.replace("\n", "\r\n")
+    at = content.find(text.encode())
+    if at < 0 or at != content.rfind(text.encode()):
+        raise Stop(f"The text to break {'stands more than once' if at >= 0 else 'does not stand'} in {name}. It has to be there once: {mistake['why']}")
+    return content[:at] + instead.encode() + content[at + len(text.encode()):]
+
+
+def apart(top, to):
+    """A copy of the program that doesn't lead back to it, or to anywhere else. Without Git's own folder, other checkouts, and what Python compiled before."""
+    def is_link(path):
+        return path.is_symlink() or getattr(path.lstat(), "st_reparse_tag", 0) == 0xA0000003  # what Windows calls a junction
+
+    def other(path):
+        """Whether it is a checkout of its own. A submodule belongs to the program."""
+        own = path / ".git"
+        return own.is_dir() or own.is_file() and ".git/modules/" not in own.read_text(encoding="utf-8", errors="replace")
+
+    for where, folders, files in os.walk(top):
+        here = pathlib.Path(where)
+        there = to / here.relative_to(top)
+        there.mkdir(parents=True, exist_ok=True)
+        links = [name for name in folders + files if is_link(here / name)]
+        folders[:] = [name for name in folders if name not in links and name not in (".git", "__pycache__") and not other(here / name)]
+        for name in files:
+            if name not in links and name != ".git" and (here / name).is_file():
+                shutil.copy2(here / name, there / name)
+        for name in links:
+            try:
+                leads = (here / name).resolve(strict=True)
+            except (OSError, RuntimeError):
+                continue  # to nowhere
+            inner = leads.is_relative_to(top)
+            if not inner and not (leads.is_file() and os.access(leads, os.X_OK)):  # a program, such as the Python of a virtual environment, is only started
+                raise Stop(f"{(here / name).relative_to(top)} leads out of the program, to {leads}. A copy would lead there too, so nothing was planted.")
+            try:
+                os.symlink(os.path.relpath(to / leads.relative_to(top), there) if inner else leads, there / name, target_is_directory=leads.is_dir())
+            except OSError:
+                raise Stop(f"{(here / name).relative_to(top)} is a link, and this computer doesn't let a program make one. So there is no copy to break.") from None
+
+
+def doubt(options):
+    """Plant the mistakes that the plan names, and see whether the proofs notice. A proof that passes with the program broken says too little.
+    Every mistake gets a new copy, so that none begins with what another one left. The job is also done in a copy without a mistake, before and after:
+    when that fails, something else is wrong, and the proof would seem to notice everything."""
+    spec, folder, kept, states, _, _, _, _ = today(options)
+    settled(folder, spec, "A doubt")
+    jobs = list(enumerate(spec["jobs"], 1))
+    if options.job and not 1 <= options.job <= len(jobs):
+        raise Stop(f"there is no job {options.job}")
+    todo = [(at, job) for at, job in jobs if job.get("mistakes") and options.job in (None, at)]
+    if not todo:
+        raise Stop(f"""No mistakes to plant yet. Name some that a user would notice, and that the proof has to notice, under their job in {PLAN}:
+
+  [[jobs.mistakes]]
+  file = "src/cut.js"              # a file of the program
+  text = "side + 2 * seam"         # what stands in it, once
+  instead = "side + seam"          # what to put there
+  why = "Every piece is cut too small"
+
+Then: openclone.py doubt""")
+    unproved = [at for at, _ in todo if states[at - 1] != "works"]
+    if unproved:
+        raise Stop(f"Only a proof that works can be doubted. First: {', '.join(f'openclone.py prove {at}' for at in unproved)}")
+    program_files = {name for name in git(folder, "ls-files", "-z").split("\0") if name} - aside(spec)
+    for _, job in todo:
+        for mistake in job["mistakes"]:
+            place = folder / mistake["file"]
+            if mistake["file"] not in program_files or "__pycache__" in mistake["file"].split("/") or not inside_of(folder, mistake["file"]) or place.is_symlink() or not place.is_file():
+                raise Stop(f"{mistake['file']} isn't part of the program, so a mistake there breaks nothing: {mistake['why']}")
+            with_mistake(place.read_bytes(), mistake)
+    top, files = pathlib.Path(git(folder, "rev-parse", "--show-toplevel")).resolve(), [job.get("shows", []) for job in spec["jobs"]]
+    straight = [at for at, job in todo if any(str(place) in job["proof"] for place in (top, folder.absolute()))]
+    if straight:
+        raise Stop(f"The proof of job {straight[0]} names this folder by its full address, so in a copy it would still do the job here. Name files from the plan's folder on.")
+    now, commit = version(folder, spec), git(folder, "rev-parse", "--short=12", "HEAD")
+    noticed = total = failed = 0
+    with tempfile.TemporaryDirectory(prefix="openclone-doubt-", ignore_cleanup_errors=True) as away:
+        away = pathlib.Path(away).resolve()
+        if away.is_relative_to(top):
+            raise Stop(f"Temporary files go to {away.parent}, inside the program, so a copy would hold itself. Set TMPDIR, or TEMP on Windows, to a folder outside.")
+
+        def attempt(at, job, minutes, mistake=None):
+            """Do the job in a new copy: (seconds, whether it worked, why it didn't). Whether it worked is None when nobody can tell: it took too long, or never started."""
+            copy = pathlib.Path(tempfile.mkdtemp(dir=away)) / top.name
+            apart(top, copy)
+            here = copy / folder.resolve().relative_to(top)
+            for name in sum(files[at - 1:], []):  # what the jobs before it made stays, as in `prove`
+                if not inside_of(here, name):
+                    raise Stop(f"{name} lies behind a link. Name a file in this folder")
+                if (here / name).is_symlink() or (here / name).is_file():
+                    (here / name).unlink()
+            if mistake:
+                place = here / mistake["file"]
+                content, mode = with_mistake(place.read_bytes(), mistake), place.stat().st_mode
+                place.chmod(mode | 0o200)
+                place.write_bytes(content)
+                place.chmod(mode)
+            seconds, passed, text = run(job["proof"], here, minutes)
+            lacks = [f"it made no {name}, or an empty one" for name in job["shows"] if not fingerprint(here, name)] if passed else []
+            shutil.rmtree(copy.parent, ignore_errors=True)
+            if loose(folder, spec) or version(folder, spec) != now:
+                raise Stop(f"Job {at} changed the program itself, and not only the copy. Look at what is different with: git status")
+            lines = [line.strip() for line in text.splitlines() if line.strip()] or ["it failed without a word"]
+            telling = [line for line in lines if re.search(r"error|fail|not |isn't|doesn't", line, re.IGNORECASE)] or lines[-1:]
+            why = " … ".join(line[:200] for line in lacks or dict.fromkeys((telling[0], telling[-1])))
+            return seconds, passed and not lacks, why if passed is not None else lines[-1]  # that it never started, or was stopped
+
+        for at, job in todo:
+            say(f"job {at}: {job['proof']}")
+            kept.setdefault("doubts", {}).pop(str(at), None)
+            began = finds(folder, sum(files[:at - 1], []))
+            seconds, good, why = attempt(at, job, options.minutes)
+            found, lines = {"noticed": {}, "missed": [], "unclear": []}, []
+            if good:
+                say(f"  trying {len(job['mistakes'])}, about {max(1, round(seconds))} s each")
+            for mistake in job["mistakes"] if good else []:
+                _, passed, why = attempt(at, job, min(options.minutes, max(1, round(seconds / 60 * 5))), mistake)  # a mistake may make it go on for ever
+                named = f"{mistake['why']} ({mistake['file']})"
+                if passed:
+                    found["missed"].append(mistake["why"])
+                    lines.append(f"  NOT NOTICED  {named}")
+                elif passed is None:
+                    found["unclear"].append(mistake["why"])
+                    lines += [f"  UNCLEAR      {named}", f"               {why}"]
+                else:
+                    found["noticed"][mistake["why"]] = why
+                    lines += [f"  noticed      {named}", f"               {why}"]
+            if good and found["noticed"]:
+                _, good, why = attempt(at, job, options.minutes)
+            total += len(job["mistakes"])
+            if good:
+                say(*lines)  # not before, because only now it is certain that the mistakes made the proof fail
+                noticed += len(found["noticed"])
+                kept["doubts"][str(at)] = {"asked": planted(job, spec.get("example")), "version": now, "commit": commit, "on": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "began": began, "made": kept["jobs"][str(at)]["shows"]} | found
+            else:
+                failed += 1
+                say("  Now it doesn't work without a mistake either, so this says nothing about mistakes. Does it need something that only works once, or fail now and then by itself?" if found["noticed"]
+                    else "  It doesn't work in a copy without a mistake, so this says nothing about mistakes. Does it need Git, or a file from somewhere else?", f"               {why}")
+            keep(folder, kept)
+    say("", f"{noticed} of {total} planted mistakes were noticed, at {commit}. Read why: a proof that stopped for another reason hasn't noticed anything.")
+    if noticed < total and not failed:
+        say("A proof that passes when the program is broken doesn't look at that part. Let it, then: openclone.py prove")
+        ignored = unseen(folder, spec)
+        if ignored:
+            say(f"Git ignores {', '.join(ignored[:4])}{' and more' if len(ignored) > 4 else ''}. If the program is built first, let the proof build it, or a mistake never gets there.")
+    return 0 if noticed == total else 1
+
+
+def doubts(spec, kept, now, states, folder):
+    """How many of the planted mistakes were noticed in this version, as a sentence. Only where the job still works, begins with the same files and makes the same ones."""
+    files = [job.get("shows", []) for job in spec["jobs"]]
+    records = [record for at, job in enumerate(spec["jobs"], 1) if (record := kept.get("doubts", {}).get(str(at))) and states[at - 1] == "works"
+               and record["version"] == now and record["asked"] == planted(job, spec.get("example")) and record["began"] == finds(folder, sum(files[:at - 1], [])) and record["made"] == kept["jobs"][str(at)]["shows"]]
+    if not records:
+        return "none were tried on this version. openclone.py doubt"
+    seen, others = sum(len(record["noticed"]) for record in records), sum(len(record["missed"]) + len(record["unclear"]) for record in records)
+    return f"{seen} of {seen + others} noticed, in {len(records)} of {len(spec['jobs'])} jobs"
 
 
 def reviewed(options):
@@ -1307,11 +1508,12 @@ def today(options):
 
 
 def status(options):
-    spec, _, _, states, met, checked, title, at = today(options)
+    spec, folder, kept, states, met, checked, title, at = today(options)
     say(f"{title}, at {at}", "")
     say(*(f"  {found:<15} {number}. {job['does']}" for number, (found, job) in enumerate(zip(states, spec["jobs"]), 1)))
     say("", "It is finished when:", *(f"  {'yes' if yes else 'no ':<15} {point} ({why})" for point, yes, why in met))
-    say("", f"Second AI: {', '.join(checked)} checked this version" if checked else "Second AI: nobody has checked this version. openclone.py review")
+    say("", f"Planted mistakes: {doubts(spec, kept, '' if loose(folder, spec) else version(folder, spec), states, folder)}")
+    say(f"Second AI: {', '.join(checked)} checked this version" if checked else "Second AI: nobody has checked this version. openclone.py review")
     done = all(yes for _, yes, _ in met) and bool(checked)
     say("", "Finished, as far as this can tell. A person still has to say so." if done else "Not finished.")
     return 0 if done else 1
@@ -1412,6 +1614,9 @@ def main(words=None):
     part = command("brief", brief, "The text that the engine builds from.", where)
     part.add_argument("job", nargs="?", type=int, help="only this one")
     part = command("prove", prove, f"Do the jobs with the commands in the plan, and keep what came out in {PROOF}.", where)
+    part.add_argument("job", nargs="?", type=int, help="only this one")
+    part.add_argument("--minutes", type=int, default=30, help="the most that one command may take")
+    part = command("doubt", doubt, "Break the program in a copy, with the mistakes that the plan names, and see whether the proofs notice.", where)
     part.add_argument("job", nargs="?", type=int, help="only this one")
     part.add_argument("--minutes", type=int, default=30, help="the most that one command may take")
     part = command("review", review, "The text for a second AI, from another company than the one that built it.", where)
