@@ -18,7 +18,21 @@ open() { # find a file of the project by its name and open it. The line that you
   done
   echo "Can't open $1."; exit 1
 }
-only() { only=$1; click 1340 142; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }                       # in the Inspector, show only the settings with this in their name
+search() { # search 1340 142 1180 340 mesh: type this into a field that filters a list, and look whether it is there now. The field starts at 1180 and is 340 wide
+  local try; for try in 1 2 3 4; do
+    click "$1" "$2"; key ctrl+a BackSpace; bright "$3" "$2" "$4" 0 || { still; continue; }
+    [ -n "$5" ] || { still; return; }; say "$5"; still; ! bright "$3" "$2" "$4" 1 || return 0
+  done
+  echo "Can't search for $5."; exit 1
+}
+bright() { # is there bright text in this field? The grey hint in an empty one is darker
+  local end=$((SECONDS + 3)); while [ $SECONDS -lt $end ]; do
+    [ "$(import -window root -crop "$3x16+$1+$(($2 - 8))" -format '%[fx:maxima>0.6]' info:)" != "$4" ] || return 0
+    xdotool mousemove_relative 1 0; sleep 0.05; xdotool mousemove_relative -- -1 0; sleep 0.05
+  done
+  return 1
+}
+only() { only=$1; search 1340 142 1180 340 "$1"; }                       # in the Inspector, show only the settings with this in their name
 marked() { # marked x y width height: is there a field with marked text in this part of the screen? What you type then replaces it
   local end=$((SECONDS + 2)); while [ $SECONDS -lt $end ]; do
     [ "$(import -window root -crop "$3x$4+$1+$2" +repage png:- | convert - -fill black +opaque '#335077' -fill white -opaque '#335077' -format '%[fx:mean*w*h>40]' info:)" = 1 ] && return 0
@@ -83,7 +97,7 @@ reds() { # reds 1184 190 16: how far down are the red things in this narrow stri
 line_of() { echo $(($(reds 1172 190 28 | tail -1) + 4)); }                          # the row with a red x. It depends on the kind of node, and a camera has a picture above it
 place() { only position; three 1220 "$(line_of)" "$@"; }                             # x, y and z in metres
 twin() { click 41 75; key ctrl+d; still; name "$1"; }                                         # copy the selected node
-find_node() { click 145 109; key ctrl+a BackSpace; [ -z "$1" ] || say "$1"; still; }  # show only the nodes with this in their name
+find_node() { search 145 109 80 105 "$1"; }  # show only the nodes with this in their name
 lit_rows() { # how far down are the rows of the list of nodes that are selected?
   import -window root -crop 1x540+214+136 +repage -depth 8 txt:- | tr '(,):' '    ' | awk '/^[0-9]/ { if ($3 > 60 && $3 < 100 && $3 == $4) n++; else { if (n > 15) print $2 + 126; n = 0 } }'
 }
@@ -439,10 +453,10 @@ gate() { # A gate of iron bars waits below the ground. When you step on a plate 
   open maze.tscn 851; pick Floor; add AnimatableBody3D Gate; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 2.4 2.6 0.2
   pick Gate; cylinder B1 0.05 0.05 2.6 steel.tres; place -1.05 0 0; local n; for n in 2 3 4 5 6 7; do twin B$n; place "$(python3 -c "print(round(-1.4 + 0.35 * $n, 2))")" 0 0; done
   pick Gate; box Beam 2.4 0.12 0.1 steel.tres; place 0 0.9 0; twin Beam2; place 0 -0.7 0
-  pick Floor; only navigation; new 1576 211 "" 62; still; click 414 145; sleep 3; still # "Bake NavigationMesh"
   pick Maze; add Area3D Plate; only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; pick Plate; place 0 1 -1.6
   pick Maze; add AnimationPlayer Close; new_move close 1.5 once; pick Gate; place 0 -1.6 0; key_position; when 0.6; place 0 1.3 0; key_position
   call_at 0.7 Floor bake_navigation_mesh; when 0
+  pick Floor; only navigation; new 1576 211 "" 62; still; click 414 145; sleep 3; still # "Bake NavigationMesh", while the gate is down
   pick Plate; connect body_entered Close play 1 close; key ctrl+s; still
 }
 key_position() { key_here $(($(line_of) - 29)); }                                    # from here on it stands there
