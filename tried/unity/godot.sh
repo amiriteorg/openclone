@@ -453,10 +453,10 @@ gate() { # A gate of iron bars waits below the ground. When you step on a plate 
   open maze.tscn 851; pick Floor; add AnimatableBody3D Gate; add CollisionShape3D; only shape; click 1470 211; still; three 1210 301 2.4 2.6 0.2
   pick Gate; cylinder B1 0.05 0.05 2.6 steel.tres; place -1.05 0 0; local n; for n in 2 3 4 5 6 7; do twin B$n; place "$(python3 -c "print(round(-1.4 + 0.35 * $n, 2))")" 0 0; done
   pick Gate; box Beam 2.4 0.12 0.1 steel.tres; place 0 0.9 0; twin Beam2; place 0 -0.7 0
+  pick Gate; place 0 -1.6 0; pick Floor; only navigation; new 1576 211 "" 62; still; click 414 145; sleep 3; still # "Bake NavigationMesh", while the gate is down
   pick Maze; add Area3D Plate; only mask; click 1192 307; click 1239 307; still; add CollisionShape3D; pick Plate; place 0 1 -1.6
   pick Maze; add AnimationPlayer Close; new_move close 1.5 once; pick Gate; place 0 -1.6 0; key_position; when 0.6; place 0 1.3 0; key_position
   call_at 0.7 Floor bake_navigation_mesh; when 0
-  pick Floor; only navigation; new 1576 211 "" 62; still; click 414 145; sleep 3; still # "Bake NavigationMesh", while the gate is down
   pick Plate; connect body_entered Close play 1 close; key ctrl+s; still
 }
 key_position() { key_here $(($(line_of) - 29)); }                                    # from here on it stands there
