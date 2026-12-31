@@ -58,11 +58,11 @@ def log(name):
     """What watch.gd wrote: for each thing its steps, its three directions, and where it is."""
     rows = collections.defaultdict(dict)
     for line in (OUT / f"{name}.txt").read_text().splitlines():
-        step, thing, rest = line.split(" ", 2)
+        step, thing, rest = (line + "  ").split(" ", 2)
         numbers = re.findall(r"-?\d[\d.]*(?:e-?\d+)?", rest)
-        if len(numbers) == 12:
+        if len(numbers) == 12:  # the last line can be cut off in the middle, and the last step too
             rows[thing][int(step)] = [float(number) for number in numbers]
-    steps = sorted(set.intersection(*map(set, rows.values())))  # the last step can be cut off in the middle
+    steps = sorted(set.intersection(*map(set, rows.values())))
     found = {}
     for thing, lines in rows.items():
         lines = numpy.array([lines[step] for step in steps])

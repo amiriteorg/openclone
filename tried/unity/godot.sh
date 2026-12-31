@@ -365,7 +365,7 @@ func _physics_process(delta: float) -> void:
 	var real := get_real_velocity()
 	$AnimationTree.set("parameters/blend_position", Vector2(real.x, real.z).length())
 E
-  key ctrl+s; still; click 762 39; still; shot steer; click 678 39; still
+  key ctrl+s; still; click 762 39; still; click 900 700; key ctrl+Home; still; shot steer; click 678 39; still
   maze
   new_scene Steer; bring night.tscn; pick Steer; bring maze.tscn; pick Steer; bring hero.tscn; place 0 0.02 7.6; save_as steer.tscn
   pick Steer; watch
