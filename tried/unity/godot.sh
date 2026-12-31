@@ -779,7 +779,7 @@ world() { # everything from the other jobs, one island after the other
   pick Game; sound Music music.wav -12; plays; pick Game; sound Caught caught.wav -4; pick Game; sound Fire fire.wav -2 3D; plays; place 1.2 0.5 -34.2; pick Game; sound Rain rain.wav -8 3D; plays; place 0 3 -35
   save_as game.tscn; next_scene Game
   # What happens when you fall, when you are caught, and when you step on the plate
-  pick Game; add AnimationPlayer Wake; new_move fell 0.5 once; pick Hero; place 0 0.1 6; key_position
+  pick Game; add AnimationPlayer Wake; new_move fell 0.5 once; pick Hero; place 0 0.02 6; key_position
   pick Wake; new_move caught 0.5 once; pick Hero; place -1.6 0.1 -33; key_position; pick Rusty; place -4.7 0.02 -46; key_position; only process; key_here 413; call_at 0 Caught play
   pick Wake; new_move wake 0.5 once; pick Rusty; only process; choose 1484 413 1; key_here 413; key ctrl+s; still
   pick Below; connect body_entered Wake play 1 fell; pick Touch; connect body_entered Wake play 1 caught; pick Inside; connect body_entered Next go 1
