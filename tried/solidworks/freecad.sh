@@ -117,5 +117,87 @@ nut() { # six sides, 8 from flat to flat
   part 7 Nut; sketch XZ -12.5; at 700 700; key g p 6; still; at 710 690; sleep 0.3; say 0; key Tab; say 0; key Return; still
   at 1000 300; sleep 0.3; say 4.6188; key Tab; say 30; key Return; still; key Escape; still; round 0 0 5; leave; pad 4; ready 7
 }
-save() { click 600 700; key ctrl+shift+s; till "Save FreeCAD"; key ctrl+a; say "$1"; key Return; gone "Save FreeCAD"; still; }
+save() { rm -f "$1"; click 600 700; key ctrl+shift+s; till "Save FreeCAD"; key ctrl+a; say "$1"; key Return; gone "Save FreeCAD"; still; }
 parts() { begin; frame; base; crank; flywheel; cylinder; piston; nut; save $OUT/parts.FCStd; }
+
+# --- Putting it together, and turning it ---
+bench() { click 376 57; still; key Home; say "$1"; [ "$1" != Part ] || key Down; key Return; still; sleep 1; still; }   # bench Assembly: another set of tools. "Part" finds "Part Design" first
+ok() { click 1294 375; still; }
+row() { /opt/check/bin/python3 /opt/where.py "$1" | cut -d" " -f2; }                       # row Crank001: how far down that name is in the list on the left
+pick() { local y; y=$(row "$1"); [ -n "$y" ] || exit 1; click 118 "$y"; still; }
+both() { local one two; one=$(row "$1"); two=$(row "$2"); [ -n "$one$two" ] || exit 1; click 118 "$one"; xdotool keydown ctrl; click 118 "$two"; xdotool keyup ctrl; still; }
+unfold() { pick "$1"; key Right; still; click 125 $(($(row "$1") + 18)); key Right; still; }   # a part in the list, and then its own middle, with its planes. XY is 90 points lower than the part, XZ 108
+foldup() { pick "$1"; key Left; still; click 600 850; still; }
+hinge() { # hinge Crank001 875 567: the part turns around the round edge at that place
+  unfold "$1"; click 600 850; still; click 452 96; still; click 145 $(($(row "$1") + 108)); still; at "$2" "$3"; still; click "$2" "$3"; still
+}
+match() { # match 418 108 Crank001 Flywheel001: join the same plane of two parts, the upper one first, with the tool at that place
+  unfold "$4"; unfold "$3"; click 600 850; still; click "$1" 96; still
+  click 145 $(($(row "$3") + $2)); still; xdotool keydown ctrl; click 145 $(($(row "$4") + $2)); xdotool keyup ctrl; still; ok; foldup "$4"; foldup "$3"
+}
+together() { # the frame and the base stand still
+  local name; bench Assembly; click 600 700; click 27 96; still; click 61 96; still
+  for name in Frame Base Crank Flywheel Cylinder Piston Nut; do   # look each up by its name, because the list has another order after the file was opened again
+    click 1350 453; key ctrl+a; say $name; still; click 1189 499; still; [ $name != Frame ] || { till "Ground Part"; accept "Ground Part"; still; }
+  done; ok
+  click 600 850; key v f; still; drag 130 521 130 900; still; pick Base001; click 337 96; still
+  hinge Crank001 875 567; ok; foldup Crank001                       # in the hole of the shaft
+  match 418 108 Crank001 Flywheel001                                # fixed to each other
+  hinge Cylinder001 874 411; ok; foldup Cylinder001                 # on its pin
+  match 520 90 Cylinder001 Piston001                                # the piston slides in the cylinder
+  hinge Piston001 851 633; field 1300 596 -12; still; ok; foldup Piston001    # and turns on the crank pin, 12 behind the end of it
+  match 418 108 Cylinder001 Nut001                                  # the nut is fixed to the cylinder's pin
+}
+turn() { # one turn in 72 steps, a film of it, and in 24 places a snapshot, which keeps where every part is
+  click 1165 907; still; click 1557 488; still; click 1400 609; key ctrl+a; say "initialValue + 2*pi*time"; click 1422 651; still
+  field 1430 667 "0.0138888889 s"; still; click 1350 738; still; sleep 2; still
+  film "$1"; places; ok
+}
+film() { rm -f "$OUT/$1.mp4"; click 1567 739; till "Save Animation"; key ctrl+a; say "$OUT/$1.mp4"; key Return; gone "Save Animation"; made $OUT/$1.mp4; still; }
+places() { local i
+  click 1276 793; for i in $(seq 75); do key Left; done; key Right; still   # its first two pictures are the same
+  for i in $(seq 24); do click 222 96; still; key Right Right Right; still; done
+}
+motion() { together; pick Joints; key space; still; click 600 850; turn turn; save $OUT/engine.FCStd; }
+
+# --- Which parts hit each other? There is no button for it. So this asks for the shape that two parts share, and how large it is ---
+share() { click 600 850; both "$1" "$2"; click 1111 96; still; }
+weigh() { click 600 850; pick "$1"; click 168 28; still; click 218 124; still; sleep 1; still; click 1462 296; still; shot "$2"; click 1350 296; still; }    # its volume, which stays in the file too
+unshare() { click 600 850; pick "$1"; key Delete; till "Delete Intersection"; key Return; gone "Delete Intersection"; }     # take the shared shape away again, and keep the two parts
+back() { # back 12: to that snapshot, counted from 0
+  local y; pick Snapshots; y=$(row Snapshots); key Right; still; twice 134 $((y + 18 + 18 * $1)); still; sleep 1; still; click 600 850; still; foldup Snapshots
+}
+change_to() { # change_to wheel 60: one of the numbers of the engine. The panel under the list has to be large for a moment
+  local y; case $1 in crank) y=701 ;; crown) y=720 ;; wheel) y=796 ;; esac
+  click 600 850; drag 130 875 130 650; still; click 90 159; still; twice 170 $y; still; key ctrl+a; say "$2"; key Return; still; sleep 1; still
+  shot "$1-$2"; click 600 850; still; drag 130 651 130 900; still
+}
+write() { rm -f "$OUT/$1"  # write right.step STEP: all seven parts, each as it was drawn, in a kind of file that other programs read
+  click 600 850; click 89 177; xdotool keydown shift; click 83 285; xdotool keyup shift; still; key ctrl+e; till "Export File"
+  click 640 651; still; key Home; say "$2"; key Return; still; twice 720 621; key ctrl+a; say "$OUT/$1"; key Return; sleep 1; still
+  [ "$2" != STEP ] || { click 878 582; gone "STEP Export"; }; made "$OUT/$1"; still; click 600 850; still
+}
+clash() {
+  bench Part; write parts.step STEP; write parts.obj Alias
+  share Base001 Flywheel001; weigh Common wheel-in-base; unshare Common                  # they hit each other all the time
+  back 12; share Piston001 Cylinder001; weigh Common piston-at-top; unshare Common       # when the crank is at the top
+  back 14; share Piston001 Cylinder001; weigh Common piston-after-30; unshare Common
+  back 15; share Piston001 Cylinder001; weigh Common piston-after-45; unshare Common
+  save $OUT/clash.FCStd
+  # Two numbers put it right. Then the same questions again.
+  change_to wheel 60; change_to crown 13; write right.step STEP; write right.obj Alias
+  share Base001 Flywheel001; weigh Common wheel-right; unshare Common
+  back 12; share Piston001 Cylinder001; weigh Common piston-right; unshare Common; save $OUT/right.FCStd
+}
+
+change() { # a longer crank, another turn, and back again
+  change_to crank 10; write longer.step STEP; write longer.obj Alias
+  bench Assembly; back 0; pick Simulations; key Right; still; twice 130 $(($(row Simulations) + 18)); still; click 1350 738; still; sleep 2; still
+  film longer; places; ok; foldup Simulations; shot longer; save $OUT/longer.FCStd
+}
+
+fresh() { # fresh parts: a new FreeCAD with the same settings, and a file that was saved. For when something went wrong halfway
+  local old y; for old in $(pgrep -x freecad); do kill -9 "$old"; done; sleep 2; rm -rf ~/.cache/FreeCAD
+  app ~/freecad/AppRun; steady 60; big; steady 20; key ctrl+o; till "Open"; key ctrl+a; say "$OUT/$1.FCStd"; key Return; gone "Open"; sleep 3; still; bench Part; drag 130 523 130 900; still
+  y=$(row Assembly 2>/dev/null); [ -z "$y" ] || { twice 100 "$y"; still; sleep 1; still; bench Part; }   # its snapshots only do something after this
+}
