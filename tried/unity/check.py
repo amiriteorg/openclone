@@ -8,7 +8,7 @@
     /opt/check/bin/python3 /opt/check.py ways       does the map of ways go through the middle of the maze
     /opt/check/bin/python3 /opt/check.py chase      does the rusty robot go through a wall, does it ever stand still, where does it turn around
     /opt/check/bin/python3 /opt/check.py bridge     how far do the hinges open, how low does the bridge hang, when is it still again
-    /opt/check/bin/python3 /opt/check.py weather    how much does the light of the fire change, how high do the sparks fly
+    /opt/check/bin/python3 /opt/check.py weather    how much does the light of the fire change, how high do the sparks fly, is it dry below the roof
     /opt/check/bin/python3 /opt/check.py light      how much of the room is black, before and after, and is there grain
     /opt/check/bin/python3 /opt/check.py rules      when is each cog touched, when does the door open, is there any code
     /opt/check/bin/python3 /opt/check.py game       the same for the whole game, its sound, and the size of the two finished games
@@ -306,6 +306,17 @@ def weather():
             found += cv2.connectedComponents(hot.astype(numpy.uint8))[0] - 1
         counts.append(found / len(pictures))
     print(f"bright orange spots above the fire, in each half metre from 1 m upwards: {', '.join(f'{count:.1f}' for count in counts)}")
+    grey = numpy.array([cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY) for picture in pictures]).astype(float)
+    usual, splashes = numpy.median(grey, axis=0), []
+    for near, far in ((0.3, -0.2), (1.75, 1.2)):  # a piece of ground below the roof, and one in front of it
+        place = numpy.zeros(size, numpy.uint8)
+        cv2.fillPoly(place, [numpy.array([spot(-2.2, 0, far), spot(-0.9, 0, far), spot(-0.9, 0, near), spot(-2.2, 0, near)])], 1)
+        found = 0
+        for picture in grey:
+            _, _, spots, middles = cv2.connectedComponentsWithStats((picture - usual > 18).astype(numpy.uint8))
+            found += sum(1 for (_, _, wide, high, area), (x, y) in zip(spots[1:], middles[1:]) if area >= 12 and high <= 1.8 * wide and place[int(y), int(x)])  # a drop that still falls is long
+        splashes.append(found / len(pictures))
+    print(f"splashes on the ground in each picture: {splashes[0]:.2f} below the roof, {splashes[1]:.2f} in front of it")
 
 
 def room():
