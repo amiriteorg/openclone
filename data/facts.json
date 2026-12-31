@@ -1789,6 +1789,35 @@
   "tree_truncated": false,
   "url": "https://github.com/AmplitudeAudio/sdk"
  },
+ "androbd": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 313,
+  "created": "2015-05-23",
+  "description": "Android OBD diagnostics with any ELM327 adapter",
+  "fetched": "2026-12-31",
+  "homepage": "http://fr3ts0n.github.io/AndrOBD/",
+  "host_licence": "GPL-3.0",
+  "language": "Java",
+  "last_commit": "2026-12-29",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": {
+   "date": "2026-12-29",
+   "tag": "V3.0.4"
+  },
+  "repo": "fr3ts0n/AndrOBD",
+  "stars": 2256,
+  "tree_truncated": false,
+  "url": "https://github.com/fr3ts0n/AndrOBD"
+ },
  "android-mcp": {
   "archived": false,
   "branch": null,
@@ -2893,6 +2922,35 @@
   "stars": 965,
   "tree_truncated": false,
   "url": "https://github.com/AsahiLinux/asahi-installer"
+ },
+ "asbplayer": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 747,
+  "created": "2020-11-21",
+  "description": "Browser-based media player and Chrome extension for subtitle sentence mining",
+  "fetched": "2026-12-31",
+  "homepage": "https://docs.asbplayer.dev",
+  "host_licence": "AGPL-3.0",
+  "language": "TypeScript",
+  "last_commit": "2026-12-31",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 74,
+  "release": {
+   "date": "2026-12-17",
+   "tag": "v1.25.0"
+  },
+  "repo": "asbplayer/asbplayer",
+  "stars": 1579,
+  "tree_truncated": false,
+  "url": "https://github.com/asbplayer/asbplayer"
  },
  "asimov": {
   "archived": false,
@@ -44095,6 +44153,32 @@
   "tree_truncated": false,
   "url": "https://github.com/overleaf/overleaf"
  },
+ "overleaf-cep": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 2005,
+  "created": "2024-06-19",
+  "description": "A web-based collaborative LaTeX editor (CE extended with free premium features)",
+  "fetched": "2026-12-31",
+  "homepage": null,
+  "host_licence": "AGPL-3.0",
+  "language": "JavaScript",
+  "last_commit": "2026-12-31",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "AGPL-3.0",
+    "path": "LICENSE"
+   }
+  ],
+  "paid_licences": [],
+  "people": 100,
+  "release": null,
+  "repo": "yu-i-i/overleaf-cep",
+  "stars": 673,
+  "tree_truncated": false,
+  "url": "https://github.com/yu-i-i/overleaf-cep"
+ },
  "overleaf-cli": {
   "archived": false,
   "branch": null,
@@ -48735,6 +48819,40 @@
   "stars": 696,
   "tree_truncated": false,
   "url": "https://github.com/qelectrotech/qelectrotech-source-mirror"
+ },
+ "qfield": {
+  "archived": false,
+  "branch": null,
+  "commits_year": 2437,
+  "created": "2014-11-26",
+  "description": "A simplified touch optimized interface for QGIS",
+  "fetched": "2026-12-31",
+  "homepage": "http://www.qfield.org",
+  "host_licence": "GPL-2.0",
+  "language": "C++",
+  "last_commit": "2026-12-31",
+  "licences": [
+   {
+    "kind": "open",
+    "name": "GPL-2.0",
+    "path": "LICENSE"
+   },
+   {
+    "kind": "open",
+    "name": "GPL-2.0",
+    "path": "LICENSE.txt"
+   }
+  ],
+  "paid_licences": [],
+  "people": 55,
+  "release": {
+   "date": "2026-12-21",
+   "tag": "v4.4.2"
+  },
+  "repo": "opengisch/QField",
+  "stars": 1444,
+  "tree_truncated": false,
+  "url": "https://github.com/opengisch/QField"
  },
  "qgis": {
   "archived": false,

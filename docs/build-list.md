@@ -30,8 +30,10 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Lumion, Enscape and Twinmotion** | 9 | 3 | 3 |  | Blender renders buildings well. One-click scenes from a building model are missing. |
 | **Polycam and Luma AI** | 9 | 3 | 3 |  | They build the 3D scene on a computer. An app that scans with the phone is missing. |
 | **Lattice and Culture Amp** | 9 | 3 | 3 |  | Reviews and goals are covered. Staff surveys with results to compare are not. |
+| **MileIQ and Everlance** | 9 | 3 | 3 |  | Traccar records each drive. Sorting drives into work and private, and the report for the tax, are missing. ([source](https://www.traccar.org/reports/)) |
 | **OneTrust** | 9 | 3 | 3 |  | Impact checks, policies and cookie banners exist separately. A map of all personal data, and handling people's requests for theirs, are missing. |
 | **BioRender** | 9 | 3 | 3 |  | Bioicons has the pictures and Inkscape draws. One app with both is missing. |
+| **Photomath Plus** | 9 | 3 | 3 |  | SageMath solves what you type. We found only first tries that read a sum from a photo and show the steps. ([source](https://doc.sagemath.org/html/en/tutorial/tour_algebra.html)) |
 | **Strava** | 9 | 3 | 3 |  | Endurain and FitTrackee keep and share your activities. You record them with another app. |
 | **Truecaller and RoboKiller** | 9 | 3 | 3 |  | SpamBlocker is for Android and SpamSniper for the iPhone. Naming an unknown caller works only in India, with CallGuard. |
 | **Flightradar24 and FlightAware** | 9 | 3 | 3 |  | Live planes and past flights are covered. Timetables and delays aren't. |
@@ -64,9 +66,11 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Crunchbase and PitchBook** | 8 | 4 | 4 |  | We found only lists of company names. Who invested, and how much, is missing. |
 | **Datawrapper and Flourish** | 8 | 2 | 2 |  | RAWGraphs saves a picture of the chart. Charts that readers can use in an article are the gap. |
 | **Readwise Reader** | 8 | 2 | 2 |  | Highlights, spaced review and one inbox for everything you read. |
+| **Eat This Much** | 8 | 2 | 2 |  | Mealie fills a week from your recipes by category and tag, and not by price or calories. ([source](https://mealie.io/documentation/getting-started/features/)) |
 | **Bird Buddy and Haikubox** | 8 | 2 | 2 |  | BirdNET-Go may not be used for business, so it isn't open source. |
 | **Among Us** | 8 | 2 | 2 |  | Impostor is only a server for the paid game. |
 | **MaxMind GeoIP** | 8 | 2 | 2 |  | It gathers free lists by country, city and network. The makers of the city list say their paid one is more exact. ([source](https://github.com/sapics/ip-location-db)) |
+| **Lingopie** | 8 | 2 | 2 |  | asbplayer makes cards from the subtitles of a film that you have. Lingopie comes with the films. ([source](https://github.com/asbplayer/asbplayer)) |
 | **Star Adventurer and other telescope mounts** | 8 | 2 | 2 |  | OnStepX is the controller for a mount you have. OpenAstroTracker is a whole one, and its licence forbids selling it. |
 | **Breville and Decent espresso machines** | 8 | 2 | 2 |  | It adds a screen and controls to a Gaggia. Its licence forbids selling it, so it isn't open source. |
 | **Eight Sleep** | 8 | 2 | 2 |  | It frees a Pod you already have from the maker's servers. |
@@ -79,6 +83,7 @@ Nothing open does the whole job. Start from the project named, if there is one.
 | **Envoy** | 8 | 2 | 2 |  | Visitas signs visitors in on a tablet and is made for small workshops. |
 | **Synthesia and HeyGen** | 6 | 3 | 4 |  | The best-known project limits what you may do with it. |
 | **Unreal Engine** | 6 | 3 | 4 |  | Godot covers most games. Unreal's lighting and its tools for huge worlds are missing. |
+| **Shapr3D** | 6 | 3 | 4 |  | Both make exact parts on a computer. We found no open program for an iPad and a pencil. ([source](https://www.freecad.org/download/)) |
 | **Factorio and Satisfactory** | 6 | 3 | 4 |  | Mindustry mixes factories with enemy waves, and shapez has only shapes. A big factory in 3D is missing. |
 | **DeepL Pro** | 6 | 3 | 4 |  | Translation quality is the gap. |
 | **Airbnb** | 6 | 3 | 4 |  | The first three are for free stays with people, and QloApps is for one hotel. Nothing open found where many owners rent out homes. |
@@ -360,10 +365,10 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Riverside** | 6 | 2 | 3 | [Tapry](https://github.com/tapry/tapry) (new) | Tapry records each guest on their own machine. One person has built it in weeks. |
 | **CorelDRAW** | 6 | 2 | 3 | [Inkscape](https://gitlab.com/inkscape/inkscape) | Inkscape can't export in CMYK, the colours print shops use. ([source](https://inkscape.org/learn/faq/)) |
 | **Cricut Design Space and Silhouette Studio** | 6 | 2 | 3 | [StencilCraft](https://github.com/storytold/stencilcraft) (new) |  |
+| **OBDeleven and VCDS** | 6 | 2 | 3 | [Caruspex](https://github.com/SenseiIssei/Caruspex) (new) | Caruspex says it covers every brand. It is a few months old. |
 | **Tabletop Simulator** | 6 | 2 | 3 | [Tabletop Club](https://github.com/drwhut/tabletop-club) |  |
 | **Live2D Cubism** | 6 | 2 | 3 | [Ayatsuri2D](https://github.com/Ayatsuri2D/ayatsuri_2d) (new) | Ayatsuri2D opens Live2D files and exports models for VTube Studio. It is a few months old. Umamo works with Live2D files too, and Inochi Creator has paused. ([source](https://github.com/Ayatsuri2D/ayatsuri_2d)) |
 | **PlanSwift and Xactimate** | 6 | 2 | 3 | [OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff) (new) |  |
-| **OBDeleven and VCDS** | 6 | 2 | 3 | [Caruspex](https://github.com/SenseiIssei/Caruspex) (new) | Caruspex says it covers every brand. It is a few months old. |
 | **TeamSnap and SportsEngine** | 6 | 2 | 3 | [OpenSport](https://github.com/TheRealPress1/opensport) (new) | OpenSport is from this year and holds one team per installation. |
 | **StudioBinder and Movie Magic** | 6 | 2 | 3 | [Open Shot Designer](https://github.com/koosoli/OpenShotDesigner) (new) |  |
 | **Factory I/O and Emulate3D** | 6 | 2 | 3 | [Open Industry Project](https://github.com/Open-Industry-Project/Open-Industry-Project) (new) |  |
