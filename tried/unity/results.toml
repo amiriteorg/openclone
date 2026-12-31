@@ -19,7 +19,7 @@ game = { result = "Pieces of the game", web = "In a web browser", window = "In t
 
 [programs.godot]
 robot = { verdict = "yes", note = "All 47 parts came in where they belong. The moon and the lantern both throw shadows. When Godot opens an older kind of 3D file (OBJ), it closes the robot's mouth, so we used a newer one (GLB)." }
-moves = { verdict = "yes", note = "Nothing jumps, and it changes softly from standing to walking, running and back. While it gets faster or slower, a foot slides by up to 6 hundredths of a step. While it walks or runs evenly, the feet don't slide at all." }
+moves = { verdict = "yes", note = "Nothing jumps, and it changes softly from standing to walking, running and back. While it gets faster or slower, a foot slides by less than 7 hundredths of a step. While it walks or runs evenly, the feet don't slide at all." }
 land = { verdict = "no", note = "Godot has no brush for landscapes. We sank balls into the ground instead, and painted grass and a path with soft spots of colour. The robot can walk on all of it, but that is building with blocks and not shaping with a brush. Free add-ons like Terrain3D bring a brush. We didn't try them, because we only count what the program does by itself." }
 steer = { verdict = "yes", note = "This took 14 lines of code. The robot goes through no wall, and the camera always stays 20 centimetres away from them. Nothing ever stood between the camera and the robot." }
 chase = { verdict = "yes", note = "This took 14 lines of code. Godot itself works out the ways through the maze. The gate closed one metre in front of the rusty robot. It turned around at once and ran around the wall instead." }

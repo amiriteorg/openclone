@@ -3,7 +3,7 @@ title = "Three Cogs: a small 3D game, made without Unity"
 day = 2026-12-31
 said = "An AI made this small game in Godot: a tin robot, a bridge, rain, and a chase through a maze. Here is what worked, what went wrong, and the open programs for each step."
 picture = "/blog/unity/film.mp4"
-about = "The whole game in 55 seconds. A tin robot runs over moonlit hills and a hanging bridge, warms its hands at a campfire in the rain, escapes a rusty robot in a maze, and comes home with three cogs"
+about = "The whole game in 55 seconds. A tin robot runs over moonlit hills and a hanging bridge and past a campfire in the rain, escapes a rusty robot in a maze, and comes home with three cogs"
 
 [[steps]]
 does = "Get models and textures into the game"
@@ -27,13 +27,13 @@ tried = "Without it, 86 of 100 points in the picture were almost black. With it,
 does = "Animate the characters"
 full = { godot = "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html" }
 note = "One number, the speed, mixes standing, walking and running. If a figure has to bend like a body, give it bones in [Blender](https://docs.blender.org/manual/en/latest/animation/introduction.html) first. Our robot is made of stiff parts and needs none."
-tried = "When the robot walks or runs evenly, its feet don't slide at all. While it speeds up, they slide by up to 6 hundredths of a step."
+tried = "When the robot walks or runs evenly, its feet don't slide at all. While it speeds up or slows down, they slide by less than 7 hundredths of a step."
 
 [[steps]]
 does = "Let things fall, swing and collide"
 full = { godot = "https://docs.godotengine.org/en/stable/tutorials/physics/using_jolt_physics.html", gdevelop = "https://wiki.gdevelop.io/gdevelop5/behaviors/physics3d/" }
 note = "Both use the same open physics program, Jolt."
-tried = "In Godot, a bridge of 14 planks that swings when the robot runs over it, and the wall further up on this page."
+tried = "In Godot, a bridge of 14 planks that swings when the robot runs over it, and the wall in the first job further down."
 
 [[steps]]
 does = "Write the rules in C#"
@@ -52,7 +52,7 @@ tried = "The three cogs and the door work in Godot without a line of code, with 
 does = "Add music and sounds"
 full = { godot = "https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html", audacity = "https://www.audacityteam.org/", lmms = "https://lmms.io/" }
 note = "LMMS is for making the music, and Audacity for cutting and cleaning sounds. Godot plays them, also from a place in the world, so that they get louder when you come near."
-tried = "In the film's sound, the three dings and the door come at the moment when you see them. We used only Godot."
+tried = "In the film, each ding comes when the number of cogs goes up. With the third one you hear the door open, long before you see it. We used only Godot."
 
 [[steps]]
 does = "Finish it for computers, phones and the web"
@@ -67,7 +67,7 @@ note = "Godot can't do this by itself. W4 Games has versions of it for Nintendo 
 
 Begin with **Godot**. The whole game in this film was put together in it, and 32 short lines of code were enough. If you never want to write a line, look at **GDevelop** first: we didn't try it, but its makers built it for that. Stay with Unity if your game has to come out on a console soon, or if one is already half finished there.
 
-An AI built the game with mouse and keyboard, in Godot's own window. The robot, the cogs and the sounds were made before. We wrote down what had to come out before Godot was started for the first time. When it was right, we built it once more from the beginning, and measured that one with other software. It was ten jobs, and [what came out of each one](/unity/) has its own page. We have no ties to the makers of Godot or GDevelop.
+An AI built the game. It wrote down each click and each key, and a program did them in Godot's own window. The robot and the sounds were ours already, and all the rest was put together there. We wrote down what had to come out before Godot was started for the first time. When it was right, we built it once more from the beginning, and measured that one with other software. It was ten jobs, and [what came out of each one](/unity/) has its own page. We have no ties to the makers of Godot or GDevelop.
 
 ## A score that is really an animation
 
@@ -83,7 +83,7 @@ It works, but it's a trick. If you want to make many rules this way, take GDevel
 
 ## Rusty caught us
 
-The rusty robot in the maze finds its own way. Godot makes a map of where it can walk, and 14 lines of code send it after you. When the gate closes in front of it, it turns round and runs 27 metres to come at you from the other side.
+The rusty robot in the maze finds its own way. Godot makes a map of where it can walk, and 14 lines of code send it after you. In our test, the gate closed one metre in front of it. It turned round at once, and came from the other side. In all it ran 27 metres.
 
 At first it only stood there. The map isn't made by itself: there is a button for it, Bake NavigationMesh, and we hadn't pressed it.
 
@@ -94,7 +94,7 @@ In the film, the robot follows keys that were planned to the split second. After
 ## What went wrong
 
 - **It rained through the roof.** The drops stopped at the roof, but their splashes landed on the robot's head. A drop falls 40 centimetres from one picture to the next, so it was already below the roof when Godot noticed. We had the rain worked out 120 times a second, and made the splashes bounce.
-- **The bridge was made of rubber.** Its 14 planks hang from 15 hinges, and one hinge opened by almost 3 centimetres. The bridge got so steep at its end that the robot was stuck in front of the last plank. Godot works out such things 60 times a second, and that was too few. With 120, no hinge opens by more than 1.5 centimetres.
+- **The bridge was made of rubber.** Its 14 planks hang from 15 hinges, and one hinge opened by almost 3 centimetres. The bridge got so steep at its end that the robot was stuck in front of the last plank. Godot works out such things 60 times a second. Now it does so 120 times, and puts the hinges right more thoroughly each time. The robot may also climb steeper planks. No hinge opens by more than 1.5 centimetres now. And because a robot that you steer weighs nothing for Godot, a zone below its feet presses the planks down.
 - **The copies forgot things.** We set up one cog and copied it twice. Each copy had lost a part of what happens when you touch it, and nothing on the screen said so. Now we copy first, and set up each cog afterwards.
 - **Godot crashed.** It happened once, almost four hours into the final run. We opened it again, and every tab was back. Only the eight walls of a house were gone, because we hadn't saved them. We built them again and went on.
 
@@ -103,17 +103,29 @@ And the room in which the robot comes home was black at first. We had wanted to 
 ![A black room. The upper half of a tin robot hangs in the dark, next to a few bright edges](/blog/unity/room-before.webp "Our first try, with the walls inside out.")
 ![The same room in warm red light. The robot stands on wooden boards, and its shadow falls on the red wall](/blog/unity/room-after.webp "The same room, when the light was right.")
 
+## The usual work in Unity, step by step
+
+[steps]
+
+By our count, Godot does seven of these ten steps, and part of one more. (In [our test](/unity/) it did eight of ten jobs. That is another list: the ten things that this game needed.) For the landscape you need an add-on, and for a console you need a company.
+
+## What you would miss
+
+- **Your old project.** [Unidot](https://github.com/V-Sekai/unidot_importer) is a free add-on that turns Unity's packages into scenes for Godot. Its page names only Godot 4.0 to 4.2, and says that you have to move scripts and shaders over by hand. We didn't try it. Finish in Unity what you have begun there.
+- **Hills with a brush.** Our balls are fine for three round hills. We wouldn't build a valley with them.
+- **One look everywhere.** Godot draws a web page in a simpler way than a program. In ours, the moon is a white hole, the fire is pale, and the rain doesn't splash.
+
 ## A first job for tonight
 
-You'll build a wall, and throw a ball at it. You need no code for that. Get [Godot](https://godotengine.org/download/), the normal version and not the one with .NET. Unpack it and open it.
+You'll build a wall, and throw a ball at it. You need no code for that. Get [Godot](https://godotengine.org/download/), the normal version and not the one with .NET. Ours was 4.8. Unpack it and open it.
 
-In Godot, everything is in a list at the top left. To make a new thing, click on the one that it belongs to, press Ctrl and A, type its name, and press Enter. That's what we mean by "make".
+In Godot, everything is in a list at the top left. To make a new thing, click on the one that it belongs to, press Ctrl and A, type a part of its name, and press Enter. That's what we mean by "make".
 
 - **Begin.** Press Create New Project, and then Create. At the top left, choose 3D Scene. Now the list has a first line, Node3D.
 - **The floor.** Make "csgbox". On the right, set the x and the z of Size to 20, and tick Use Collision, so that things can land on it.
-- **One block.** Click Node3D and make "node3d". Press F2, and call it Tower. Make "rigid", which is a thing that can fall. Make "mesh", which is the block you see. Click RigidBody3D again and make "collisionshape", which is the block that others bump into.
+- **One block.** Click Node3D and make "node3d". Press F2, and call it Tower. Make "rigid", which gives you a RigidBody3D, a thing that can fall. Make "mesh", a MeshInstance3D: the block you see. Click RigidBody3D again and make "collisionshape", a CollisionShape3D: the block that others bump into. In our Godot both were blocks at once. If Mesh or Shape is empty in yours, on the right, click there and choose BoxMesh or BoxShape3D.
 - **A tower.** Click RigidBody3D again, and roll the mouse wheel back until there is room above the block. Hold Ctrl and pull the green arrow up by one step. The block now stands on the floor. Press Ctrl and D for a copy, and pull that up by one more step. Go on until there are five.
-- **A wall.** Click Tower. Press Ctrl and D, hold Ctrl, and pull the red arrow one step away from the first tower. Go on until there are five towers.
+- **A wall.** Click Tower. Press Ctrl and D, hold Ctrl, and pull the red arrow one step to the right, away from the first tower. Go on until there are five towers.
 - **The ball.** Click Node3D and make "rigid" and "mesh" again. On the right, press the arrow next to the little picture of the block, and choose SphereMesh. Set Radius to 1 and Height to 2. Click the empty field next to Material, and choose StandardMaterial3D. Open Albedo, click the white field, choose a colour, and press Enter.
 - **Its other half.** Click the last RigidBody3D in the list and make "collisionshape". Press the arrow next to Shape, choose SphereShape3D, and set Radius to 1.
 - **The push.** Click the last RigidBody3D again. Set Mass to 20. Open Linear, and set the z of Velocity to -20. Open Transform, and set Position to 2, 3 and 9.
@@ -126,20 +138,8 @@ In Godot, everything is in a list at the top left. To make a new thing, click on
 
 We did this on Linux. Godot's manual says that a Mac takes Cmd instead of Ctrl. Our first ball was as big as one block, and only made a hole in the wall. That's why yours is twice as wide.
 
-## The usual work in Unity, step by step
-
-[steps]
-
-By our count, Godot does seven of the ten steps, and part of one more. For the landscape you need an add-on, and for a console you need a company.
-
-## What you would miss
-
-- **Your old project.** [Unidot](https://github.com/V-Sekai/unidot_importer) is a free add-on that turns Unity's packages into scenes for Godot. Its page names only Godot 4.0 to 4.2, and all code has to be rewritten by hand. We didn't try it. Finish in Unity what you have begun there.
-- **Hills with a brush.** Our balls are fine for three round hills. We wouldn't build a valley with them.
-- **One look everywhere.** Godot draws a web page in a simpler way than a program. In ours, the moon is a white hole, the fire is pale, and the rain doesn't splash.
-
 ## What is in the game
 
 The robot, the cogs, the music box and all other sounds are ours, made for tests like this one. The grass, rust, bricks, planks, plants, lantern and sky are from [Poly Haven](https://polyhaven.com/), where everything is free to use. The program for Linux has 121 MB, and the web page 77.
 
-Our test computer has no graphics card. So Godot drew the film picture by picture, in 8 minutes, and the finished game ran in slow motion when we played it. We can't say how fast the game is on yours. The clicks that build it are [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/unity), with the plan and the measurements.
+Our test computer has no graphics card. So Godot drew the film picture by picture, in 8 minutes, and the finished game ran in slow motion when we played it. We can't say how fast the game is on yours. All the clicks that build it are [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/unity), with the measurements, and so is [the plan](https://github.com/amiriteorg/openclone/blob/main/tried/unity.toml). The finished game itself isn't there.

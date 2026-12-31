@@ -14,12 +14,12 @@ foot_slides_while_even_cm = 0.0
 foot_slides_at_most_hundredths_of_a_step = 6.4  # in the first and last steps, while the speed changes
 
 [chase]
-rusty_runs_m = 27.0  # from the gate that shuts, around the wall, to our robot
+rusty_runs_m = 27.0  # all of its way: to the gate, which shuts one metre in front of it, back, around the wall, and to our robot
 
 [bridge]
 planks = 14
 hinges = 15
-steps_a_second = { first_try = 60, now = 120 }
+steps_a_second = { first_try = 60, now = 120 }  # and more exact each time: 40 velocity steps and 10 position steps
 widest_hinge_mm = { first_try = 28.8, now = 14.8 }
 
 [rain]

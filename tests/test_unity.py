@@ -172,9 +172,9 @@ class Article(unittest.TestCase):
         bridge, game, light = (MEASURED[key] for key in ("bridge", "game", "light"))
         self.assertEqual((round(bridge["widest_hinge_mm"]["first_try"]), round(bridge["widest_hinge_mm"]["now"])), (29, 15))
         for words in (f"All {MEASURED['robot']['parts']} parts of the robot", f"Its {bridge['planks']} planks hang from {bridge['hinges']} hinges",
-                      f"by up to {MEASURED['moves']['foot_slides_at_most_hundredths_of_a_step']:.0f} hundredths of a step",
-                      f"runs {MEASURED['chase']['rusty_runs_m']:.0f} metres", "opened by almost 3 centimetres", "opens by more than 1.5 centimetres",
-                      f"{bridge['steps_a_second']['first_try']} times a second", f"With {bridge['steps_a_second']['now']},",
+                      f"by less than {math.ceil(MEASURED['moves']['foot_slides_at_most_hundredths_of_a_step'])} hundredths of a step",
+                      f"In all it ran {MEASURED['chase']['rusty_runs_m']:.0f} metres", "opened by almost 3 centimetres", "opens by more than 1.5 centimetres",
+                      f"{bridge['steps_a_second']['first_try']} times a second", f"does so {bridge['steps_a_second']['now']} times",
                       f"falls {MEASURED['rain']['a_drop_falls_in_one_picture_cm']} centimetres", "It took four tries",
                       f"{light['almost_black_of_100_points']['before']} of 100 points", f"has {game['linux_mb']:.0f} MB, and the web page {game['web_page_mb']:.0f}.",
                       f"in {game['minutes_to_draw_the_film']} minutes", f"The whole game in {MEASURED['film']['seconds']:.0f} seconds"):
@@ -188,7 +188,7 @@ class Article(unittest.TestCase):
         self.assertIn(f"Our {sum(lines.values())} lines are GDScript", ARTICLE)
 
     def test_the_first_job_is_the_one_that_we_did(self):
-        job = ARTICLE.partition("## A first job for tonight")[2].partition("## The usual work")[0]
+        job = ARTICLE.partition("## A first job for tonight")[2].partition("\n## ")[0]
         self.assertEqual(set(re.findall(r'"(\w+)"', job.partition("- **Begin.**")[2].partition("![")[0])), set(re.findall(r"make (\w+);", FIRST)))
         ball = MEASURED["first"]["ball"]
         for words, typed in (("the x and the z of Size to 20", " 244 20;"), ("Azimuth to 150", " 150;"), (f"Mass to {ball['mass']}", " 214 20;"),

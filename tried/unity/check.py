@@ -378,7 +378,8 @@ def play(name, cogs, door, per_second):
 def rules():
     play("Rules", COGS["Rules"], "House/Door", 120)
     text = "".join((GAME / f"{name}.tscn").read_text() for name in ("house", "cog"))
-    print(f"scripts in the house and the cog: {text.count('script = ')}. Boxes with an animation: {text.count('type="AnimationNodeAnimation"')}, arrows between them: {text.count('type=\"AnimationNodeStateMachineTransition\"')}")
+    boxes, arrows = (text.count(f'type="AnimationNode{kind}"') for kind in ("Animation", "StateMachineTransition"))
+    print(f"scripts in the house and the cog: {text.count('script = ')}. Boxes with an animation: {boxes}, arrows between them: {arrows}")
     links = re.findall(r'\[connection signal="(\w+)" from="([^"]+)" to="([^"]+)" method="(\w+)"', text + (GAME / "rules.tscn").read_text())
     print("who touches what: " + ", ".join(f"{one}.{signal} > {two}.{what}" for signal, one, two, what in links))
 
