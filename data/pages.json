@@ -196,7 +196,7 @@
   "status": 200
  },
  "https://asana.com/": {
-  "checked": "2026-12-29",
+  "checked": "2026-12-31",
   "ending": [],
   "final": "https://asana.com/",
   "named": true,
@@ -2629,6 +2629,13 @@
   "named": true,
   "status": 200
  },
+ "https://lingopie.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://lingopie.com/",
+  "named": true,
+  "status": 200
+ },
  "https://linktr.ee/": {
   "checked": "2026-12-30",
   "ending": [],
@@ -2831,6 +2838,13 @@
   "ending": [],
   "final": "https://mestrelab.com/",
   "named": false,
+  "status": 200
+ },
+ "https://mileiq.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://mileiq.com/",
+  "named": true,
   "status": 200
  },
  "https://miro.com/": {
@@ -3446,7 +3460,7 @@
   "status": 200
  },
  "https://rekordbox.com/en/": {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "ending": [],
   "final": "https://rekordbox.com/en/",
   "named": true,
@@ -3656,7 +3670,7 @@
   "status": 200
  },
  "https://serato.com/": {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "ending": [],
   "final": "https://serato.com/",
   "named": true,
@@ -3859,6 +3873,13 @@
   "checked": "2026-12-30",
   "ending": [],
   "final": "https://start.docuware.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://store.avenza.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://store.avenza.com/",
   "named": true,
   "status": 200
  },
@@ -6118,6 +6139,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.eatthismuch.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://www.eatthismuch.com/",
+  "named": true,
+  "status": 200
+ },
  "https://www.ecobee.com/en-us/": {
   "checked": "2026-12-26",
   "ending": [],
@@ -6266,6 +6294,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.esri.com/en-us/arcgis/products/arcgis-field-maps/overview": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://www.esri.com/en-us/arcgis/products/arcgis-field-maps/overview",
+  "named": true,
+  "status": 200
+ },
  "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview": {
   "checked": "2026-12-26",
   "ending": [],
@@ -6305,6 +6340,13 @@
   "checked": "2026-12-26",
   "ending": [],
   "final": "https://www.eveonline.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.everlance.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://www.everlance.com/",
   "named": true,
   "status": 200
  },
@@ -7923,7 +7965,7 @@
   "status": 200
  },
  "https://www.microsoft.com/en-us/microsoft-365": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-31",
   "ending": [],
   "final": "https://www.microsoft.com/en-us/microsoft-365",
   "named": true,
@@ -8509,7 +8551,7 @@
   "status": 200
  },
  "https://www.overleaf.com/": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-31",
   "ending": [],
   "final": "https://www.overleaf.com/",
   "named": true,
@@ -8684,6 +8726,13 @@
   "ending": [],
   "final": "https://www.phoronix.com/news/OpenRadioss-OpenCourant",
   "named": false,
+  "status": 200
+ },
+ "https://www.photomath.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://www.photomath.com/",
+  "named": true,
   "status": 200
  },
  "https://www.pic-time.com/": {
@@ -9349,6 +9398,13 @@
   "checked": "2026-12-28",
   "ending": [],
   "final": "https://www.shapesxr.com/",
+  "named": true,
+  "status": 200
+ },
+ "https://www.shapr3d.com/": {
+  "checked": "2026-12-31",
+  "ending": [],
+  "final": "https://www.shapr3d.com/",
   "named": true,
   "status": 200
  },
