@@ -217,3 +217,25 @@ strength() { # aluminium, held at its lower edge, and 100 newtons against the ho
   click 1376 639; still; click 1280 661; still; line 1330 490 0.08; click 1238 335; still; click 600 860; still                 # its colours, and its bend 80 times as large. The program wants 0.08 for that
   shot strength; save $OUT/strength.FCStd
 }
+
+# --- The drawing for the workshop. On the screen a millimetre of the paper is 3.84 points ---
+measure() { # measure 830 670 782 580: the tool, one or two edges or corners of the drawing, and where the number goes
+  click 500 760; still; click 567 96; still
+  while [ $# -gt 2 ]; do click "$1" "$2"; still; shift 2; done
+  at $(($1 + 5)) $(($2 + 5)); sleep 0.3; click "$1" "$2"; still; key Escape; still
+}
+write_in() { twice "$1" "$2"; till "Change Editable Field"; key ctrl+a; say "$3"; key Return; gone "Change Editable Field"; }   # one of the texts at the bottom of the sheet
+drawing() {
+  fresh right; alone; bench TechDraw; key 1; still; key v f; still
+  click 61 96; till "Select a template"; say ISO/A4_Landscape_ISO5457_minimal.svg; key Return; gone "Select a template"; sleep 1; still
+  pick Frame; click 210 96; still; sleep 1; still; click 1320 628; still; click 1293 295; still; click 500 850; key v f; still   # from the front, and next to it from the side
+  click 926 500; still; drag 869 311 850 240; still; click 500 760; still                                  # up, away from the texts
+  click 907 560; still; click 107 956; still; drag 130 875 130 560; still; click 110 734; still; drag 130 561 130 885; still; click 146 956; still    # show the middles of the holes. Without this it measures from their edges
+  measure 890 630 907 670; measure 1050 630 1056 670; measure 1050 270 1050 630 1095 470                    # 40 wide, 8 thick, 94 high
+  measure 907 500 830 630 782 580; measure 907 346 830 630 759 540; measure 896 288 830 630 710 470         # how high the holes are
+  measure 896 288 919 288 907 225; measure 895 500 950 540; measure 898 341 950 380; measure 892 284 800 235; measure 961 292 995 250
+  shot measures
+  write_in 890 730 Aluminium; write_in 789 775 "Steam engine: frame"; write_in 1120 775 openclone; write_in 1114 822 "-"; write_in 781 868 1; write_in 1341 866 A
+  rm -f $OUT/frame.pdf; click 293 27; still; click 300 49; still; click 580 220; till "Export Page"; key ctrl+a; say $OUT/frame.pdf; key Return; gone "Export Page"; made $OUT/frame.pdf; still
+  shot drawing; save $OUT/drawing.FCStd
+}

@@ -10,6 +10,7 @@ import math
 import pathlib
 import re
 import struct
+import subprocess
 import sys
 import xml.etree.ElementTree as xml
 import zipfile
@@ -285,6 +286,35 @@ def strength(file="strength.FCStd"):
     print(f"the lower edge ({foot.sum()} points) moved {np.abs(moved[foot]).max():.4f} mm")
     got = -moved[hole, 1].mean()
     print(f"the hole of the swing pin ({hole.sum()} points) moved {got:.4f} mm to the front, planned {plan.bends():.4f}: {100 * (got / plan.bends() - 1):+.1f} percent")
+
+
+def drawing(file="frame.pdf"):
+    """Are the numbers on the sheet the plan's, and is the frame on the paper as large as the frame itself?"""
+    said = subprocess.run(["pdftotext", "-bbox", OUT / file, "-"], capture_output=True, text=True, check=True).stdout
+    words = [(float(x), float(y), text) for x, y, text in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" .*?>(.*?)</word>', said)]
+    there = "".join(sorted(text for x, y, text in words if 260 < x < 590 and 60 < y < 432))     # where the drawing is. The rest is the border and its texts
+    aside, high = plan.ports()
+    want = {"width": 40, "thickness": 8, "height": 94, "shaft": plan.SHAFT, "swing pin": plan.SHAFT + plan.REACH, "steam holes": high, "between them": 2 * aside,
+            "shaft hole": "⌀6", "pin hole": "⌀5", "steam hole": "⌀2.5"}
+    found = {name: (n if isinstance(n, str) else f"{n:.2f}".rstrip("0").rstrip(".")) for name, n in want.items()}
+    texts = [text for x, y, text in words if 260 < x < 590 and 60 < y < 432]
+    print("on the sheet:", texts)
+    print("missing:", [f"{name} {n}" for name, n in found.items() if n not in texts] or "none", "| R20:", "R2" in there or "R20" in there)
+    # The paper itself, 1000 points on an inch. The thick lines around the grey faces: from the middle of one to the middle of the next.
+    subprocess.run(["pdftoppm", "-r", "1000", "-gray", "-singlefile", OUT / file, "/tmp/sheet"], check=True)
+    sheet = cv2.imread("/tmp/sheet.pgm", 0)
+    each = 25.4 / 1000
+    grey = (np.abs(sheet.astype(int) - 243) < 3).astype(np.uint8)
+    count, _, boxes, _ = cv2.connectedComponentsWithStats(grey)
+    faces = sorted((b for b in boxes[1:] if b[4] > 100_000), key=lambda b: b[0])
+    left, right = min(b[0] for b in faces if b[2] > 1000), max(b[0] + b[2] for b in faces if b[2] > 1000)
+    row = sheet[int(np.median([b[1] + b[3] for b in faces])) - 400]
+    dark = [(g[0] + g[-1]) / 2 for g in np.split(np.flatnonzero(row < 80), np.flatnonzero(np.diff(np.flatnonzero(row < 80)) > 1) + 1)
+            if len(g) > 12]     # only the thick ones
+    near = [d for d in dark if left - 60 < d < right + 60]
+    print(f"on the paper: the frame is {(near[-1] - near[0]) * each:.2f} mm wide, planned {plan.FRAME[0]}")
+    sides = [d for d in dark if right + 60 < d < right + 1500]
+    print(f"from the side: {(sides[1] - sides[0]) * each:.2f} mm thick, planned {plan.FRAME[1]}")
 
 
 if __name__ == "__main__":
