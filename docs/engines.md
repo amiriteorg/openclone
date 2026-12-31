@@ -37,7 +37,7 @@ keeps its skills.
 | `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. `start --go` also runs them |
 | `brief` | The text for the engine. `brief 3` is only the third job |
 | `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made. Files from an earlier run are put away first, so they can't count. The jobs run in order, and one may use what the jobs before it made |
-| `doubt` | Plants each mistake that the plan names in a copy of its own, does the job there, and says whether the job's proof failed, and why. Before and after, the job is also done in a copy without a mistake. `status` counts them for the version you have now |
+| `doubt` | Plants each mistake that the plan names in a copy of its own, does the job there, and says whether the job's proof failed, and why. The job is first done in a copy without a mistake, and once more at the end when a mistake was noticed, so that nothing else made the proof fail. `status` counts them for the version you have now |
 | `review` | The text for the second AI. `reviewed ../report.md --by "GPT-6.3"` keeps its check. The report has to end with the line that `review` asks for, and stay outside the program's folder |
 | `status` | What is proved for the version you have now. Any change to the program or the job makes the older proof out of date, and so does a changed or missing file, also one from an earlier job |
 | `page` | The same as a page with the pictures that the jobs made, `proof.html` |

@@ -1381,6 +1381,8 @@ class Doubt(Program):
             with self.subTest(why):
                 self.plant(mistake)
                 self.assertIn(why, self.ask("check")[2])
+        self.plant({}, {"instead": "worse", "why": "It says the wrong word "})
+        self.assertIn("job 1: mistake 2: another one has the same why", self.ask("check")[2])
         self.spec["jobs"][0]["mistakes"] = "good"
         write(self.folder, self.spec)
         self.assertIn("job 1: mistakes must be a list", self.ask("check")[2])
@@ -1407,6 +1409,8 @@ class Doubt(Program):
         (self.folder / "readme.md").write_text("new", encoding="utf-8")
         self.commit()
         self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])  # the proof is new, the answer about mistakes isn't
 
     def test_other_mistakes_leave_the_proof_as_it_is(self):
         self.doubt({})
@@ -1427,7 +1431,7 @@ class Doubt(Program):
 
     def tried(self, *mistakes):
         """Doubt, and what the program's folder was like each time that the job was done: (its files, and what one of them held)."""
-        self.plant(*mistakes)
+        self.plant(*({"why": f"Mistake {at}"} | mistake for at, mistake in enumerate(mistakes, 1)))
         self.assertEqual(self.ask("prove", "1")[0], 0)
         seen = []
 
@@ -1478,6 +1482,7 @@ class Doubt(Program):
         self.assertEqual(code, 1)
         self.assertIn("Now it doesn't work without a mistake either", said)
         self.assertIn("error: the door is in use", said)
+        self.assertNotIn("  noticed", said)
         self.assertIn("0 of 1 planted mistakes were noticed", said)
         self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
 
@@ -1492,9 +1497,30 @@ class Doubt(Program):
         with mock.patch.object(openclone, "run", run):
             code, said, _ = self.ask("doubt")
         self.assertEqual((code, limits), (1, [30, 1]))
+        self.assertIn("It took longer than 1 min.", said)
         self.assertIn("  UNCLEAR      It never ends", said)
         self.assertIn("0 of 1 planted mistakes were noticed", said)
         self.assertIn("Planted mistakes: 0 of 1 noticed", self.ask("status")[1])
+
+    def test_a_proof_that_never_started_has_noticed_nothing(self):
+        self.plant({})
+        self.ask("prove", "1")
+
+        def run(command, folder, minutes, real=openclone.run):
+            return real("no-such-program-here" if "bad" in (folder / "program.txt").read_text(encoding="utf-8") else command, folder, minutes)
+        with mock.patch.object(openclone, "run", run):
+            code, said, _ = self.ask("doubt")
+        self.assertEqual(code, 1, said)
+        self.assertRegex(said, r"  UNCLEAR      It says the wrong word \(program\.txt\)\n +The proof never started: .*no-such-program-here")
+        self.assertEqual(self.kept()["doubts"]["1"]["unclear"], ["It says the wrong word"])
+
+    def test_a_job_never_sees_what_a_later_one_made(self):
+        self.spec["jobs"].append(json.loads(json.dumps(self.spec["jobs"][0])) | {"does": "Say it again.", "done": "The second file holds the word of the first one, once.", "shows": ["two.txt"], "proof": self.python("two.py")})
+        (self.folder / "two.py").write_text("open('two.txt', 'w').write('good')", encoding="utf-8")
+        (self.folder / "proof.py").write_text("import os, sys\nif os.path.exists('two.txt'): sys.exit('error: the second file is there already')\n" + MAKES, encoding="utf-8")
+        self.plant({"file": "proof.py", "text": "is there already", "instead": "is there"})
+        self.assertEqual([self.ask("prove", at)[0] for at in "12"], [0, 0])
+        self.assertIn("  NOT NOTICED  It says the wrong word (proof.py)", self.ask("doubt")[1])
 
     def test_it_says_why_a_proof_failed(self):
         (self.folder / "proof.py").write_text("import sys\nword = open('program.txt').read()\nopen('out.txt', 'w').write(word)\nif word != 'good':\n    print('1 ok\\nError: the word is', word, '\\n1 passed\\n1 failed\\n\\nNode 24')\n    sys.exit(1)", encoding="utf-8")
@@ -1519,6 +1545,16 @@ class Doubt(Program):
                 if why:
                     self.assertEqual((code, said), (1, ""))
                     self.assertIn(why, wrong)
+        (self.folder / "__pycache__").mkdir(exist_ok=True)
+        (self.folder / "__pycache__/note.txt").write_text("good", encoding="utf-8")
+        self.commit()
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},other")  # a submodule that isn't there yet, only its folder
+        (self.folder / "other").mkdir()
+        for name in ("__pycache__/note.txt", "other"):
+            with self.subTest(name):
+                self.plant({"file": name})
+                self.assertEqual(self.ask("prove", "1")[0], 0)
+                self.assertIn(f"{name} isn't part of the program", self.ask("doubt")[2])
         self.plant({"text": "go\r\ngo", "instead": "go\ngo"})
         self.assertIn("instead is the same as text", self.ask("check")[2])
 
@@ -1597,6 +1633,13 @@ class Doubt(Program):
         said = self.ask("status")[1]
         self.assertIn("  works           2.", said)
         self.assertIn("Planted mistakes: none were tried", said)
+
+    def test_an_answer_ends_when_the_job_makes_something_else(self):
+        (self.folder / "proof.py").write_text("import os, sys; word = open('program.txt').read(); open('out.txt', 'w').write(os.environ.get('WORD', word)); sys.exit(word != 'good')", encoding="utf-8")
+        self.assertEqual(self.doubt({})[0], 0)
+        with mock.patch.dict(os.environ, {"WORD": "other"}):
+            self.assertEqual(self.ask("prove")[0], 0)
+        self.assertIn("Planted mistakes: none were tried", self.ask("status")[1])
 
     def test_an_answer_ends_when_the_job_works_no_longer(self):
         self.assertEqual(self.doubt({})[0], 0)
