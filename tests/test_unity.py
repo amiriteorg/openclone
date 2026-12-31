@@ -7,10 +7,12 @@ import io
 import json
 import math
 import pathlib
+import re
 import struct
 import sys
 import tarfile
 import tempfile
+import tomllib
 import unittest
 import unittest.mock
 
@@ -25,6 +27,11 @@ numpy = importlib.import_module("numpy") if NUMPY else unittest.mock.MagicMock()
 BLENDER = unittest.mock.MagicMock()
 with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=numpy, bpy=BLENDER):
     from tried.unity import check, robot, sounds  # noqa: E402
+
+ARTICLE = (ROOT / "blog/unity.md").read_text(encoding="utf-8")
+MEASURED = tomllib.loads((ROOT / "tried/unity/measured.toml").read_text(encoding="utf-8"))
+STEPS = (ROOT / "tried/unity/godot.sh").read_text(encoding="utf-8")
+FIRST = (ROOT / "tried/unity/godot-first.sh").read_text(encoding="utf-8")
 
 needs_numpy = unittest.skipUnless(NUMPY, "needs numpy, which the virtual machine has")
 
@@ -158,6 +165,48 @@ class Measuring(unittest.TestCase):
         long[2 * rate: 2 * rate + len(tones)] = tones
         [(at, same)] = check.heard(long, rate, "cog", 1)
         self.assertEqual((round(at, 3), round(same, 3)), (2, 1))
+
+
+class Article(unittest.TestCase):
+    def test_the_article_says_what_was_measured(self):
+        bridge, game, light = (MEASURED[key] for key in ("bridge", "game", "light"))
+        self.assertEqual((round(bridge["widest_hinge_mm"]["first_try"]), round(bridge["widest_hinge_mm"]["now"])), (29, 15))
+        for words in (f"All {MEASURED['robot']['parts']} parts of the robot", f"Its {bridge['planks']} planks hang from {bridge['hinges']} hinges",
+                      f"by up to {MEASURED['moves']['foot_slides_at_most_hundredths_of_a_step']:.0f} hundredths of a step",
+                      f"runs {MEASURED['chase']['rusty_runs_m']:.0f} metres", "opened by almost 3 centimetres", "opens by more than 1.5 centimetres",
+                      f"{bridge['steps_a_second']['first_try']} times a second", f"With {bridge['steps_a_second']['now']},",
+                      f"falls {MEASURED['rain']['a_drop_falls_in_one_picture_cm']} centimetres", "It took four tries",
+                      f"{light['almost_black_of_100_points']['before']} of 100 points", f"has {game['linux_mb']:.0f} MB, and the web page {game['web_page_mb']:.0f}.",
+                      f"in {game['minutes_to_draw_the_film']} minutes", f"The whole game in {MEASURED['film']['seconds']:.0f} seconds"):
+            self.assertIn(words, ARTICLE)
+
+    def test_the_lines_of_code_are_the_ones_that_were_typed(self):
+        typed = {name: sum(bool(line.strip()) for line in text.splitlines()) for name, _, text in re.findall(r"script (\w+\.gd) <<'(\w)'\n(.*?)^\2$", STEPS, re.S | re.M)}
+        lines = MEASURED["game"]["lines_of_code"]
+        self.assertEqual({name: typed[name] for name in lines}, lines)
+        self.assertIn(f"{sum(lines.values())} short lines of code", ARTICLE)
+        self.assertIn(f"Our {sum(lines.values())} lines are GDScript", ARTICLE)
+
+    def test_the_first_job_is_the_one_that_we_did(self):
+        job = ARTICLE.partition("## A first job for tonight")[2].partition("## The usual work")[0]
+        self.assertEqual(set(re.findall(r'"(\w+)"', job.partition("- **Begin.**")[2].partition("![")[0])), set(re.findall(r"make (\w+);", FIRST)))
+        ball = MEASURED["first"]["ball"]
+        for words, typed in (("the x and the z of Size to 20", " 244 20;"), ("Azimuth to 150", " 150;"), (f"Mass to {ball['mass']}", " 214 20;"),
+                             (f"z of Velocity to {ball['velocity']}", f" 434 {ball['velocity']};"),
+                             ("Position to 2, 3 and 9", " 846 2; put 1458 846 3; put 1545 846 9"),
+                             (f"Set Radius to {ball['radius']} and Height to {ball['height']}", " 464 1; put 1490 495 2")):
+            self.assertIn(words, job)
+            self.assertIn(typed, FIRST)
+
+    def test_the_captions_name_a_sound_when_it_can_be_heard(self):
+        film = MEASURED["film"]
+        said = re.findall(r"00:00:([\d.]+) --> 00:00:([\d.]+)\n(.+)", (ROOT / "site/public/blog/unity/film.vtt").read_text(encoding="utf-8"))
+        times = [(float(start), float(end)) for start, end, _ in said]
+        self.assertTrue(all(start < end for start, end in times))
+        self.assertTrue(all(end <= then for (_, end), (then, _) in zip(times, times[1:])))
+        self.assertLessEqual(times[-1][1], film["seconds"])
+        for start, (heard, _) in zip([*film["cogs"], film["last_tune"]], [time for time, words in zip(times, said) if "Ding" in words[2] or "tune" in words[2]], strict=True):
+            self.assertAlmostEqual(start, heard, delta=0.1)
 
 
 if __name__ == "__main__":

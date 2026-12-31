@@ -1,0 +1,54 @@
+# The numbers in blog/unity.md, and where each one was measured. They are from the final run of the ten jobs, with check.py, unless it
+# says something else. What came out of each job is in results.toml.
+day = 2026-12-31
+godot = "4.8"
+graphics_card = false
+
+[robot]
+parts = 47
+farthest_from_its_place_mm = 0.000
+mouth_after_an_obj_file = false  # Godot closes faces that have a hole in them. The final run uses a GLB file
+
+[moves]
+foot_slides_while_even_cm = 0.0
+foot_slides_at_most_hundredths_of_a_step = 6.4  # in the first and last steps, while the speed changes
+
+[chase]
+rusty_runs_m = 27.0  # from the gate that shuts, around the wall, to our robot
+
+[bridge]
+planks = 14
+hinges = 15
+steps_a_second = { first_try = 60, now = 120 }
+widest_hinge_mm = { first_try = 28.8, now = 14.8 }
+
+[rain]
+a_drop_falls_in_one_picture_cm = 40  # worked out from its speed, for the first try
+
+[light]
+almost_black_of_100_points = { before = 86, after = 0 }
+
+[rules]
+tries = 4
+
+[game]
+lines_of_code = { "walker.gd" = 14, "chaser.gd" = 14, "next.gd" = 4 }  # GDScript, without empty lines. watch.gd only measures, and isn't in the game
+linux_mb = 120.8
+web_page_mb = 77.4
+minutes_to_draw_the_film = 8
+crashes = 1  # in the house for the rules, almost four hours after the start. Eight walls weren't saved. We went on in the same project
+played_by_hand = "The program on Linux and the web page in Chromium, both from the menu to the end, in slow motion"
+
+# The film, with the sound that Godot saved with it. In seconds: where our own sounds were found again in it. The score changes with each ding.
+[film]
+seconds = 55.25
+pictures = 1326
+cogs = [6.252, 19.212, 32.172]
+door = 32.172
+last_tune = 51.468
+heard = "Nobody has listened to it yet"
+
+# The wall and the ball, from the start screen on, with godot-first.sh. Done three times, each time on a new desktop.
+[first]
+blocks = 25
+ball = { radius = 1, height = 2, mass = 20, velocity = -20, position = [2, 3, 9] }
