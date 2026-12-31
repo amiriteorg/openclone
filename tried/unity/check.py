@@ -5,6 +5,7 @@
     /opt/check/bin/python3 /opt/check.py moves      does a foot slide on the ground, does a part of the body jump
     /opt/check/bin/python3 /opt/check.py land       how high are the hills, how high does the robot get
     /opt/check/bin/python3 /opt/check.py steer      does the robot go through a wall, is the camera in one, is the robot always in sight
+    /opt/check/bin/python3 /opt/check.py ways       does the map of ways go through the middle of the maze
     /opt/check/bin/python3 /opt/check.py chase      does the rusty robot go through a wall, does it ever stand still, where does it turn around
     /opt/check/bin/python3 /opt/check.py bridge     how far do the hinges open, how low does the bridge hang, when is it still again
     /opt/check/bin/python3 /opt/check.py weather    how much does the light of the fire change, how high do the sparks fly
@@ -222,6 +223,23 @@ def steer():
     for what, high in (("head", 1.42), ("chest", 0.95)):
         clear = numpy.min([away(eye + (at + [0, high, 0] - eye) * part, walls) for part in numpy.linspace(0, 1, 60)], 0)
         print(f"between the camera and the {what} there is a wall in {(clear < 0).sum()} of {len(at)} steps")
+
+
+def ways():
+    """The map is made of flat pieces with corners. A point is inside a piece if it is on the same side of all its edges."""
+    text = (GAME / "maze.tscn").read_text()
+    corners = re.search(r"^vertices = PackedVector3Array\((.+)\)", text, re.M)
+    if not corners:
+        sys.exit("there is no map of ways")
+    corners = numpy.array(corners[1].split(","), float).reshape(-1, 3)[:, ::2]
+    pieces = [corners[[int(number) for number in piece.split(",")]] for piece in re.findall(r"PackedInt32Array\(([\d, ]+)\)", re.search(r"^polygons = (.+)", text, re.M)[1])]
+    def inside(point, piece):
+        edges, to = numpy.roll(piece, -1, axis=0) - piece, point - piece
+        side = edges[:, 0] * to[:, 1] - edges[:, 1] * to[:, 0]
+        return (side >= 0).all() or (side <= 0).all()
+    shut = [step / 10 for step in range(-40, 41) if not any(inside(numpy.array([0.01, step / 10]), piece) for piece in pieces)]
+    print(f"the map of ways has {len(pieces)} pieces. {'It goes through the middle of the maze' if not shut else f'In the middle it is shut from {shut[0]} to {shut[-1]}'}")
+    sys.exit(1 if shut else 0)
 
 
 def chase():
