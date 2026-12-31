@@ -21,8 +21,9 @@
   `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
   pages, `webpage.py` writes the site, `agents.py` and `gaps.py` its lists for AI agents and of what is missing.
-  `machine.py` writes the catalogue for programs, `site/public/catalogue.json`. `pages.py` opens the paid tools'
-  own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list. See `docs/upkeep.md`.
+  `machine.py` writes the catalogue for programs, `site/public/catalogue.json`, and `cloned.py` the page about the cloning tool.
+  `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list.
+  See `docs/upkeep.md`.
 - `blog/` has the articles of openclone.sh/blog, one Markdown file each. `scripts/blog.py` makes their pages. One with `[[steps]]` is
   about one paid tool and the open programs for each step. Each shows something we made with them. See `docs/upkeep.md`.
 - `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
@@ -33,9 +34,9 @@
 - `skills/openclone/` is the cloning tool, which people install without this repository: `scripts/openclone.py` finds an
   alternative, plans a build, gives the engine and the second AI their texts, and keeps the proof that each job works.
   `SKILL.md` tells an AI agent how to use it. It may import nothing from here. See `docs/engines.md`.
-- `builds/` has one plan for each alternative we build: what it has to do, with sources.
+- `builds/` has one plan for each alternative we build: what it has to do, with sources. `keyshot.json` is the proof that the page shows.
 - `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
-  `agents.html`, `gaps.html`, `tried.html` (ten jobs of one tool), `blog.html`, `article.html` and `public/`. The `index.html` files, `sitemap.xml`,
+  `agents.html`, `gaps.html`, `clone.html`, `tried.html` (ten jobs of one tool), `blog.html`, `article.html` and `public/`. The `index.html` files, `sitemap.xml`,
   `feed.xml`, `catalogue.json` and `chart.css` in `public/` are generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.

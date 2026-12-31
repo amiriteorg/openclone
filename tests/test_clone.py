@@ -21,6 +21,7 @@ SCRIPT = ROOT / "skills" / "openclone" / "scripts" / "openclone.py"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import catalogue
+import cloned
 import machine
 
 found = importlib.util.spec_from_file_location("openclone", SCRIPT)
@@ -530,6 +531,41 @@ class Proof(Folder):
             write(pathlib.Path(folder), self.spec)
             for command in ("prove", "status"):
                 self.assertIn("ommit", self.ask(command, "--in", folder)[2])
+
+
+class Page(unittest.TestCase):
+    """openclone.sh/clone. It may only say what the proof says."""
+
+    def setUp(self):
+        self.plan, self.kept = tomllib.loads(cloned.PLAN.read_text(encoding="utf-8")), json.loads(cloned.PROOF.read_text(encoding="utf-8"))
+
+    def with_proof(self, kept):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(cloned, "PROOF", pathlib.Path(folder) / "keyshot.json"):
+            cloned.PROOF.write_text(json.dumps(kept), encoding="utf-8")
+            return cloned.page()
+
+    def test_every_job_has_its_picture_and_what_was_measured(self):
+        page = cloned.page()
+        for at, job in enumerate(self.plan["jobs"], 1):
+            self.assertIn(job["does"].replace("'", "&#x27;"), page)
+            self.assertIn(f'<img src="/clone/{at}.webp"', page)
+            self.assertTrue((ROOT / "site/public/clone" / f"{at}.webp").exists(), at)
+            self.assertIn(f"</b> {round(self.kept['jobs'][str(at)]['seconds'])} s<", page)
+        self.assertIn(self.kept["jobs"]["1"]["commit"][:7], page)
+
+    def test_a_job_that_failed_or_was_done_in_another_version_stops_the_page(self):
+        for change in ({"works": False}, {"commit": "0" * 12}, {"version": "0" * 16}):
+            kept = json.loads(json.dumps(self.kept))
+            kept["jobs"]["7"] |= change
+            with self.assertRaisesRegex(ValueError, "keyshot.json"):
+                self.with_proof(kept)
+
+    def test_a_release_point_is_met_only_with_proof(self):
+        met = lambda plan, kept: [answer for _, answer, _ in cloned.missing(plan, kept)]
+        self.assertEqual(met(self.plan, self.kept), [False, False, False, True, False])
+        self.assertEqual(met(self.plan, self.kept | {"release": {}}), [False] * 5)
+        named = self.plan | {"release": self.plan["release"] | {"testers": list("abcde"), "guides": list("abc"), "install": "make"}}
+        self.assertEqual(met(named, self.kept), [False, False, True, True, True])
 
 
 class Skill(unittest.TestCase):

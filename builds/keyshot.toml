@@ -1,9 +1,9 @@
-# What an open alternative to KeyShot has to do. docs/engines.md explains the fields.
-# Read from KeyShot's public manual for 2026 on 27 December 2026. Its manual has far more: this is the way from a CAD file to
-# a finished picture, and what makes that useful for real products. Showing products on the web, VR and rendering
-# on many computers are paid extras there, and come later here.
-# `base` is about the first version of Materialism, on the same day. Each "yes" passes its own test, `npm run test:window`.
-# Nobody outside the project has done these jobs for real work yet.
+# What Materialism has to do as an open alternative to KeyShot, and how each job is proved. openclone's tool reads it:
+# https://github.com/amiriteorg/openclone/blob/main/docs/engines.md
+#   python3 openclone.py prove     does all ten in the Chrome on this computer, about six minutes. It needs a graphics card
+#   python3 openclone.py status    what is proved for this version, and what a release still lacks
+# The jobs were read from KeyShot's public manual for 2026 on 27 December 2026. Showing products on the web, VR and rendering on
+# many computers are paid extras there.
 tool = "keyshot"
 name = "KeyShot"
 engine = "craft-anything"
@@ -12,68 +12,85 @@ Materialism: a studio in the browser where a product designer opens a CAD or 3D 
 lights it, sees a ray-traced picture right away, and saves pictures and turntables. Nothing to install, and the files never
 leave the computer."""
 
-[base]
-name = "Materialism"
-url = "https://github.com/amiriteorg/materialism"
-licence = "Apache-2.0"
-revision = "cd611737ed1fd6dd8982a33263acacbace477f9b"
+searched = [
+  "GitHub: KeyShot alternative, product rendering, WebGPU renderer. Kaamos, FormShot, Rendre and Pathtråcer have the same aim and are as young.",
+  "The web: open source product rendering. Blender does it, and has no quick way from a CAD file to a picture.",
+  "openclone's list. The owner asked for one of our own all the same.",
+]
 
 [[jobs]]
 does = "Open a CAD or 3D file with its parts and names, and update it later without losing the materials."
 done = "An assembly in STEP opens with its parts and their names. After the file is changed and opened again, every part that stayed keeps its material."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/import.html"
+proof = "node tests/window.ts proof/open open:"
+shows = ["proof/open/1-open.png"]
 
 [[jobs]]
 does = "Drag a material onto a part, and change it on every part that shares it."
 done = "Dropped on one bolt, a material is on that bolt. Changed there, it changes on all parts that share it, and on no other."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/assigning-materials.html"
+proof = "node tests/window.ts proof/drag drag:"
+shows = ["proof/drag/2-trying.png"]
 
 [[jobs]]
 does = "See the ray-traced picture sharpen while you work, on the graphics card."
 done = "A first picture shows within a second of moving the camera, and it gets sharper by itself until it is finished."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/real-time-view.html"
+proof = "node tests/window.ts proof/sharpen sharpen:"
+shows = ["proof/sharpen/3-turned.png"]
 
 [[jobs]]
 does = "Light the product with a studio picture, and place a highlight by clicking the spot it should hit."
 done = "After a click on an edge of the product, the light's reflection is at that spot."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/hdri-editor-pins.html"
+proof = "node tests/window.ts proof/light light:"
+shows = ["proof/light/4-lamp.png"]
 
 [[jobs]]
 does = "Choose a lens, save camera angles, and blur what is behind the part you click."
 done = "A saved angle comes back exactly. The clicked part is sharp and what stands behind it isn't."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html"
+proof = "node tests/window.ts proof/camera camera:"
+shows = ["proof/camera/5-sharp.png", "proof/camera/5-blurred.png"]
 
 [[jobs]]
 does = "Save a finished picture at print size, without noise, and with a transparent background if you want."
 done = "The file has the size in pixels that was asked for. With a transparent background, every pixel beside the product is empty."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/still-image-output.html"
+proof = "node tests/window.ts proof/save save:"
+shows = ["proof/save/Table radio - Oak and aluminium.png"]
 
 [[jobs]]
 does = "Put a logo or label on a part, with a material of its own."
 done = "The label stays in its place when the part moves, isn't stretched, and is glossy on a matt part."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/labels.html"
+proof = "node tests/window.ts proof/label label:"
+shows = ["proof/label/7-label.png", "proof/label/7-label-moved.png"]
 
 [[jobs]]
 does = "Change a material's colour, roughness, texture and finish, and keep it in your own library."
 done = "The changed material is still there after closing the browser, and gives the same picture on another model."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/material-library.html"
+proof = "node tests/window.ts proof/library library:"
+shows = ["proof/library/8-library-picture.png"]
 
 [[jobs]]
 does = "Keep colours, versions and camera shots of one product together, and render them all at once."
 done = "Three colours in two shots give six pictures from one click, and each has its right colour and angle."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/studios.html"
+proof = "node tests/window.ts proof/sheet sheet:"
+shows = ["proof/sheet/9-all.png", "proof/sheet/Table radio - pictures.zip"]
 
 [[jobs]]
 does = "Make a film of a turntable, moving parts or a product that comes apart."
 done = "The film plays in an ordinary player, and its last picture runs on into its first."
-base = "yes"
 source = "https://manuals.keyshot.com/kss2026/en-us/manual/part-animations.html"
+proof = "node tests/window.ts proof/film film:"
+shows = ["proof/film/10-apart.png", "proof/film/Table radio.mp4"]
+
+[release]
+install = ""  # it runs at materialism.app. Hosting it yourself hasn't been tried on a clean machine
+import = ""   # it opens the same CAD files, and not KeyShot's own scenes and materials
+scan = "npm audit"
+guides = []
+testers = []

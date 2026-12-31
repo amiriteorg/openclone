@@ -16,6 +16,10 @@ version; and the rules for calling it finished. One script does all four:
 
 If an engine lacks something, change it there. Don't build a second one here.
 
+[openclone.sh/clone](https://openclone.sh/clone/) shows it with a real program. `builds/keyshot.toml` and `builds/keyshot.json` are
+copies of `clone.toml` and `proof.json` from [Materialism](https://github.com/amiriteorg/materialism), and `site/public/clone/`
+has what its ten jobs made. When you copy a newer proof, copy its pictures with it.
+
 ## The tool
 
 It needs Python 3.11 and works without a copy of this repository. It then reads the catalogue from
@@ -34,6 +38,7 @@ keeps its skills.
 | `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made |
 | `review` | The text for the second AI. `reviewed report.md --by "GPT-6.3"` keeps its check |
 | `status` | What is proved for the version you have now. Any change to the program makes the older proofs out of date |
+| `page` | The same as a page with the pictures that the jobs made, `proof.html` |
 
 ## Starting a build
 

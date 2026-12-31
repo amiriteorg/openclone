@@ -13,6 +13,7 @@ import tomllib
 
 import agents
 import blog
+import cloned
 import gaps
 import machine
 import webpage
@@ -419,6 +420,7 @@ def site(projects, categories, rows):
     return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(projects, rows, tag, PLACES),
             webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
             webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag),
+            webpage.PUBLIC / "clone" / "index.html": cloned.page(),
             machine.FILE: machine.page(projects, categories, rows)}
 
 
