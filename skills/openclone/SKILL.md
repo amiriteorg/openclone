@@ -72,11 +72,16 @@ could pass. A job may use what the jobs before it made.
 cd ../nearpod                                                       # the program's own folder
 git add <files> && git commit                                       # a proof belongs to one version
 openclone.py prove                                  # does the jobs, keeps the result in proof.json
+openclone.py doubt                                  # breaks the program in a copy, and says which mistakes the proofs missed
 openclone.py status                                 # what is proved for this version, and what isn't
 ```
 
-`prove` runs the commands in clone.toml, and `check` lists them. When somebody else wrote the plan, show them to the person first.
+`prove` runs the commands in clone.toml, and `doubt` also runs the program with the changes that the plan names. A copy is not a sandbox. `check` lists
+the commands and the changes. When somebody else wrote the plan, show them to the person first.
 
+- A proof that passes when the program is broken looks at too little. For each job, name two mistakes that a user would notice, under `[[jobs.mistakes]]` in clone.toml:
+  `file`, a `text` that stands in it once, what to put there `instead`, and a `why` that no other one has. `doubt` plants each in a copy of its own and says why the proof failed. Read that:
+  a proof that stopped for another reason hasn't noticed anything.
 - Open the files that a job made, and look at them. A command that passes can still make an ugly or empty picture.
 - An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date. "input changed"
   means that an earlier job has made another file since, so prove that job again.
