@@ -63,7 +63,8 @@ The program gets a folder of its own beside the plan, named after the tool, with
 
 One job at a time. Give each job a `proof` in clone.toml: a command that does the job and fails when it doesn't work, and in `shows` the files it makes. The file has to be
 made by the program itself, from a file that a real person could have. The command is started without a shell, so put several steps in a script that stops at
-the first mistake. A job may use what the jobs before it made.
+the first mistake. When the program has to be built first, the command builds it, or an old build
+could pass. A job may use what the jobs before it made.
 
 ## 4. Prove it
 

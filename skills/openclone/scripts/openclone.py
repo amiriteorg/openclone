@@ -140,7 +140,7 @@ def catalogue(place=None):
     else:
         found = fetched(pathlib.Path(os.environ.get("XDG_CACHE_HOME") or pathlib.Path.home() / ".cache") / "openclone" / "catalogue.json")
     data = json.loads(found)
-    if data.get("format") != FORMAT:
+    if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise Stop("The catalogue has a new form. Get the newest openclone.py.")
     return data
 
@@ -466,11 +466,12 @@ def shape(spec):
     return found + wrong("release: ", release, dict.fromkeys((*COMMANDS, "record"), str) | {"guides": list, "testers": list}) + texts("release: ", release, ["guides", "testers"])
 
 
-SHELLS = ("sh", "bash", "zsh", "dash")
-# Text in quotes, a character after a backslash, a comment, and output that goes elsewhere (2). Between those are the signs that join two steps (1).
+SHELLS, WINDOWS = ("sh", "bash", "zsh", "dash"), ("cmd", "powershell", "pwsh")
+AROUND_IT = ("env", "nohup", "time", "command", "exec", "timeout", "nice", "xvfb-run")  # these start another program
+# Text in quotes, a character after a backslash, a comment, and output that goes elsewhere (1). Between those are the signs that join two steps (2).
 JOINS = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?<![^\s;&|()])#[^\n]*|(&?>>?[&|]?|<&?)|(\|[|&]?|&&|[;&\n])""", re.S)
 IDLE = "does nothing"
-LOOSE = "can pass although a part of it failed. In bash -c, join steps only with &&, and start with `set -o pipefail;` when there is a pipe. Or put it in a script"
+LOOSE = "can pass although a part of it failed. In bash -c, join steps with &&, and begin with `set -o pipefail;` when there is a pipe. Or put it in a script"
 BARE = "is started without a shell, where && and > are words like any other. Put it in bash -c '...' or in a script"
 
 
@@ -478,39 +479,51 @@ def hollow(command):
     """Why a command would pass even if the program didn't work, or "". A cleverer one gets through, so the second AI has to look too."""
     if any(found[1] or found[2] and found[2] != "\n" for found in JOINS.finditer(command)):
         return BARE
-    words = split(command)
-    name = lambda word: re.split(r"[\\/]", word)[-1].lower().removesuffix(".exe")
-    while words and name(words[0]) in ("env", "nohup", "time", "command", "exec", "cmd", "powershell", "pwsh", *SHELLS):
-        who, words = name(words[0]), words[1:]
-        if who in ("cmd", "powershell", "pwsh"):
-            at = next((at for at, word in enumerate(words) if word.lower() in ("/c", "-c", "-command")), None)
-            return "" if at is None else in_line(" ".join(words[at + 1:]))
-        line = safe = False
-        while words and (words[0][:1] in ("-", "+") or who not in SHELLS and "=" in words[0]):
-            letters = words[0][1:] if who in SHELLS and words[0][1:].isalpha() else ""
-            line, safe = line or "c" in letters and words[0][0] == "-", safe or words[0][0] == "-" and words[1:2] == ["pipefail"]
-            words = words[2 if "o" in letters or who not in SHELLS and words[0] in ("-u", "-C", "-o") else 1:]
-        if line:
-            return in_line(words[0] if words else "", safe)
-        if who in SHELLS:
-            return "" if words else IDLE  # a script of the project's own
-    return IDLE if words and name(words[0]) in NOTHING else ""
+    words, name = split(command), lambda word: re.split(r"[\\/]", word)[-1].lower().removesuffix(".exe")
+    for at, word in enumerate(words):  # anywhere, because `timeout 30` or `docker run` may stand in front of it
+        if name(word) in SHELLS + WINDOWS and (line := given(name(word), words[at + 1:])):
+            return in_line(*line)
+    while words and name(words[0]) in AROUND_IT:
+        words = words[1:]
+        while words and (words[0][:1] == "-" or "=" in words[0] or re.fullmatch(r"[\d.]+[smhd]?", words[0])):
+            words = words[2 if words[0] in ("-u", "-C", "-o", "-n", "-s", "-k") else 1:]
+    return IDLE if words and (name(words[0]) in NOTHING or name(words[0]) in SHELLS and len(words) == 1) else ""
 
 
-def in_line(line, safe=False):
-    """The same for what a shell gets to read. safe is whether a pipe fails with each of its parts."""
+def given(who, words):
+    """What a shell reads in its own command: (the line, whether a pipe fails with each of its parts, whether it stops where a step fails). None for a script."""
+    if who in WINDOWS:
+        at = next((at for at, word in enumerate(words) if word.lower() in ("/c", "-c", "-command")), None)
+        return None if at is None else (" ".join(words[at + 1:]), False, False)
+    line = safe = stops = False
+    while words and words[0][:1] in ("-", "+"):
+        letters, named = words[0][1:] if words[0][1:].isalpha() else "", words[1:2]
+        if words[0][0] == "-":
+            line, safe, stops = line or "c" in letters, safe or named == ["pipefail"], stops or "e" in letters or "o" in letters and named == ["errexit"]
+        words = words[2 if "o" in letters else 1:]
+    return (words[0] if words else "", safe, stops) if line else None
+
+
+def in_line(line, safe, stops):
+    """The same as hollow, for the line that a shell reads."""
     line = JOINS.sub(lambda found: "" if found[0].startswith("#") else found[0], line).strip("; \t\n")
-    begins = re.match(r"(?:set(?:\s+-[a-z]+|\s+pipefail)+\s*(?:;|&&|\n)\s*)*", line)[0]
-    line, safe, parts, signs, at = line[len(begins):], safe or "pipefail" in begins, [], set(), 0
+    begins = re.match(r"(?:set(?:\s+-[a-z]+|\s+(?:pipefail|errexit|nounset))+\s*(?:;|&&|\n)\s*)*", line)[0]
+    line, safe, stops, parts, signs, at = line[len(begins):], safe or "pipefail" in begins, stops or bool(re.search(r"-[a-z]*e|errexit", begins)), [], [], 0
     for found in JOINS.finditer(line):
         if found[2]:
             parts.append(line[at:found.start()])
-            signs.add(found[2])
+            signs.append(";" if found[2] == "\n" else found[2].replace("|&", "|"))
             at = found.end()
-    parts = [hollow(JOINS.sub(lambda found: "" if found[1] else found[0], part)) if part.strip() else IDLE for part in (*parts, line[at:])]
-    if set(parts) == {IDLE}:
+    parts.append(line[at:])
+    why = [hollow(JOINS.sub(lambda found: "" if found[1] else found[0], part)) if part.strip() else IDLE for part in parts]
+    if set(why) == {IDLE}:
         return IDLE
-    return LOOSE if signs - {"&&"} - ({"|", "|&"} if safe else set()) else next((why for why in parts if why and why != IDLE), "")
+    # Where a shell stops at the first failure, it still goes on after one in front of && and after `if` or `!`
+    last = max((at for at, sign in enumerate(signs, 1) if sign == ";"), default=0)
+    goes_on = "&&" in signs[:last] or any(re.match(r"\s*(?:(?:do|then|else)\s+)?(?:if|elif|while|until|!|set)(?!\S)", part) for part in parts)
+    if set(signs) - {"&&"} - ({"|"} if safe else set()) - ({";"} if stops and not goes_on else set()):
+        return LOOSE
+    return next((reason for reason in why if reason and reason != IDLE), "")
 
 
 def same(name):
@@ -743,7 +756,7 @@ def software(spec, helping=False, only=None):
             "- Everything is open source, the server included. No paid parts and no tracking.",
             "- Finish one job before you start the next, with tests that fail without it.",
             f"- For each job, make a command that does it with a file that a real person could have, and fails when it doesn't work. Write the command in "
-            f"{PLAN} as the job's `proof`, and the files that it makes in `shows`. It is started without a shell. Leave the other fields as they are.",
+            f"{PLAN} as the job's `proof`, and the files that it makes in `shows`. It is started without a shell. If the program has to be built first, the command builds it. Leave the other fields as they are.",
             "- Say plainly which jobs are unfinished or untested.",
             *([f"- {base['name']} is looked after. Do only " + (f"job {only} above, " if only else "the first job above that it doesn't do yet, ")
                + "then stop, and keep the change small enough to offer to its owners."] if helping else
@@ -915,6 +928,12 @@ def loose(folder, spec):
     return [name for name in names if name not in skip]
 
 
+def unseen(folder, spec):
+    """What git ignores, and so no version holds: an old build would pass for the program. What the jobs make is known already."""
+    ignored = git(folder, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "-z", "--", ":/").split("\0")
+    return [name for name in ignored if name and not name.endswith(".DS_Store") and not any(f"{made}/".startswith(name) for made in aside(spec))]
+
+
 def settled(folder, spec, what):
     changed = loose(folder, spec)
     if changed:
@@ -974,8 +993,8 @@ def inside_of(folder, name):
 
 
 def prints(folder, names):
-    """The files that are there, each with the number that only its content has."""
-    return {name: number for name in names if inside_of(folder, name) and (number := fingerprint(folder, name))}
+    """Each file with the number that only its content has, or "" when there is none."""
+    return {name: fingerprint(folder, name) if inside_of(folder, name) else "" for name in names}
 
 
 def fingerprint(folder, name):
@@ -1037,7 +1056,7 @@ def whole(found):
     fits = lambda part, kinds: isinstance(part, dict) and all(field in part and like(part[field], kind) for field, kind in kinds.items())
     return (fits(found, {"format": int, "jobs": dict, "release": dict, "reviews": list}) and found["format"] == FORMAT
             and all(fits(record, RECORD) and isinstance(record.get("began", {}), dict)
-                    and all(inside(name) and like(number, LONG) for name, number in [*record["shows"].items(), *record.get("began", {}).items()])
+                    and all(inside(name) and like(number, kind) for part, kind in ((record["shows"], LONG), (record.get("began", {}), f"({LONG})?")) for name, number in part.items())
                     for record in [*found["jobs"].values(), *found["release"].values()])
             and all(fits(check, CHECKED) for check in found["reviews"]))
 
@@ -1104,9 +1123,9 @@ def prove(options):
         astray = takes(folder, names, before)  # again, because a job before this one may have put a link there
         if not astray:
             with cleared(folder, [*names, *sum(files[at:], [])], before) as set_aside:
-                began = prints(folder, sum(files, []))  # what earlier jobs made: the rest is away
+                began = prints(folder, sum(files[:at - 1], []))
                 seconds, passed, text = run(command, folder, options.minutes)
-                made = prints(folder, names)
+                made = {name: number for name, number in prints(folder, names).items() if number}
         wrong = astray or [f"it made no {name}, or an empty one" for name in names if name not in made]
         wrong += [f"it changed {name}, which is part of the program" for name in loose(folder, spec)]
         works = passed and not wrong
@@ -1120,6 +1139,9 @@ def prove(options):
         if not passed:
             say(*(f"  | {part}" for part in text.splitlines()[-12:]))
     say("", f"{len(todo) - failed} of {len(todo)} work, at {commit}. Look at what they made yourself. Then: openclone.py status")
+    ignored = unseen(folder, spec)
+    if ignored:
+        say(f"Git ignores {', '.join(ignored[:4])}{' and more' if len(ignored) > 4 else ''}, so a proof doesn't notice a change there. If the program is built first, let the proof build it.")
     return 1 if failed else 0
 
 
@@ -1156,8 +1178,8 @@ def reviewed(options):
     return 0
 
 
-def state(record, about, now, folder, names=()):
-    """What one proof is worth today. names are the files that it has to have made."""
+def state(record, about, now, folder, names, earlier):
+    """What one proof is worth today. names are the files that it has to have made, and earlier those of the jobs before it."""
     if not record:
         return "no proof yet"
     if record["asked"] != about:
@@ -1171,8 +1193,7 @@ def state(record, about, now, folder, names=()):
     seen = [fingerprint(folder, name) for name in record["shows"]]
     if seen != list(record["shows"].values()):
         return "files changed" if all(seen) else "files are gone"
-    began = record.get("began", {})  # an older openclone.py didn't write it
-    return "works" if prints(folder, began) == began else "input changed"
+    return "works" if prints(folder, earlier) == record.get("began", {}) else "input changed"
 
 
 def guides(folder, names):
@@ -1183,7 +1204,8 @@ def guides(folder, names):
 def points(spec, folder, kept, now, states, helping):
     """Each point of the release, whether it is met, and why."""
     release = spec.get("release", {})
-    command = lambda key: state(kept["release"].get(key), ordered(release[key]), now, folder) if release.get(key) else "not filled in"
+    made = [name for job in spec["jobs"] for name in job.get("shows", [])]
+    command = lambda key: state(kept["release"].get(key), ordered(release[key]), now, folder, [], made) if release.get(key) else "not filled in"
     works, there = sum(found == "works" for found in states), guides(folder, release.get("guides", []))
     if helping and spec["engine"] != "bonkbuild":
         return [(HELP_DONE[0], works == len(states), f"{works} of {len(states)} work"), (HELP_DONE[1], command("tests") == "works", command("tests")),
@@ -1206,7 +1228,8 @@ def today(options):
         raise Stop(f"{folder} holds no commit yet, so nothing is built. Next: openclone.py start")
     kept, now, changed = proved(folder), version(folder, spec), loose(folder, spec)
     now = "" if changed else now  # what no commit holds has no proof
-    states = [state(kept["jobs"].get(str(at)), asked(job, spec.get("example")), now, folder, job.get("shows", [])) for at, job in enumerate(spec["jobs"], 1)]
+    files = [job.get("shows", []) for job in spec["jobs"]]
+    states = [state(kept["jobs"].get(str(at)), asked(job, spec.get("example")), now, folder, files[at - 1], sum(files[:at - 1], [])) for at, job in enumerate(spec["jobs"], 1)]
     met = points(spec, folder, kept, now, states, helping)
     checked = [found["by"] for found in kept["reviews"] if found["version"] == now and not found["job"] and found["plan"] == planned(spec)]
     title = (f"{spec['base']['name']}, for {spec['name']}" if helping else f"An open alternative to {spec['name']}")

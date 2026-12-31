@@ -848,11 +848,13 @@ class Proof(Folder):
     def test_a_command_that_does_nothing_by_another_name(self):
         for command in ("true", "/usr/bin/true", "env A=1 true", "env sh -c true", "sh -c 'env bash -c true'", "nohup env A=1 B=2 true", "exec true", "env -i true", "env -u A true", "sh -ec true", "sh -c 'true;'",
                         "sh -c 'true && :'", "bash -o pipefail -c true", "bash -euo pipefail -c true", "bash -u -c true", "bash -c -e true", "sh -c ''", "sh -c '# later'", "sh -c 'true; true'", "sh -c true", "sh",
-                        "bash -c 'echo fine'", "bash -c 'set -e; true'", "ECHO.exe hi", 'cmd /c "exit 0"', "powershell -NoProfile -Command exit"):
+                        "bash -c 'echo fine'", "bash -c 'set -e; true'", "ECHO.exe hi", "timeout 30 true", "nice -n 5 true", "timeout 30 bash -c true", 'cmd /c "exit 0"', "powershell -NoProfile -Command exit"):
             self.assertEqual(openclone.hollow(command), "does nothing", command)
         for command in ("npm audit", "sh check.sh", "bash -e check.sh", "env", "node a=b.js", "env A=1 node a=b.js", "env -i node check.js", "sh -c 'make test'", "env A=1 make", "./true-colours", "",
                         "bash -c 'cd app && node check.js && echo fine'", "bash -c 'set -o pipefail; node check.js 2>&1 | tee log.txt'", "bash -o pipefail -c 'node check.js | tee log.txt'",
                         "bash -c 'set -euo pipefail\nnode check.js |& tee log.txt'", "bash -c 'node check.js --title \"a; b | c\" &> log.txt'", "sh -c 'node check.js --colour a#b'", "sh -c 'node check.js; '",
+                        "bash -c 'set -e; cp a.txt b.txt; cmp a.txt b.txt'", "bash -ec 'cp a.txt b.txt\ncmp a.txt b.txt && echo same'", "bash -o errexit -c 'node a.js; node b.js'", "bash -euo pipefail -c 'node a.js | tee log.txt; node b.js'",
+                        "bash -c 'set -o errexit; node a.js; for file in out/*; do node look.js $file; done'", "bash -c 'node check.js > log.txt && ! grep -q wrong log.txt'", "timeout 30 node check.js", "grep bash -c notes.txt",
                         "sh -c 'node check.js  # and no more; not now'", "node check.js 'a && b' \"c | d\"", 'cmd /c "npm test"'):
             self.assertEqual(openclone.hollow(command), "", command)
         self.spec["release"]["tests"] = "/usr/bin/true"
@@ -861,10 +863,12 @@ class Proof(Folder):
 
     def test_a_command_that_passes_although_a_part_of_it_failed(self):
         for line in ("node check.js || true", "node check.js || true # go on", "node check.js || echo no", "node check.js | tee log.txt", "node check.js |& tee log.txt", "node check.js; ls out", "node check.js & wait",
-                     "node check.js &", "node check.js\nls out", "set -e; node a.js && node b.js; ls out", "true; node check.js", "bash -c \"node check.js | tee log.txt\"", "node a#b.js | tee log.txt", "set +o pipefail; node check.js | tee log.txt"):
-            for command in (f"bash -c '{line}'", f"env A=1 bash -ec '{line}'"):
+                     "node check.js &", "node check.js\nls out", "set -e; node a.js && node b.js; ls out", "set -e; if node check.js; then ls out; fi", "set -e; ! node check.js; ls out", "set -e; node check.js | tee log.txt; ls out", "set +e; node check.js; ls out",
+                     "set -e; node check.js & wait", "true; node check.js", "bash -c \"node check.js | tee log.txt\"", "node a#b.js | tee log.txt", "set +o pipefail; node check.js | tee log.txt"):
+            for command in (f"bash -c '{line}'", f"env A=1 bash -uc '{line}'", f"timeout 30 bash -c '{line}'", f"nice -n 5 xvfb-run -a /bin/bash -c '{line}'", f"docker run --rm image sh -c '{line}'"):
                 self.assertIn("can pass", openclone.hollow(command), command)
-        for command in ('cmd /d /c "npm test & dir"', "bash +o pipefail -c 'node check.js | tee log.txt'"):
+        for command in ('cmd /d /c "npm test & dir"', "bash +o pipefail -c 'node check.js | tee log.txt'", "bash +e -c 'node check.js; ls out'", "bash -ec 'set +e; node check.js; ls out'",
+                        "bash -ec 'for file in a b; do ! node look.js $file; done'"):
             self.assertIn("can pass", openclone.hollow(command), command)
         self.spec["jobs"][0]["proof"] = "bash -c 'node make.js | tee log.txt'"
         write(self.folder, self.spec)
@@ -915,6 +919,46 @@ class Proof(Folder):
         self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")
         self.assertEqual(self.ask("prove", "2")[0], 1)
 
+    def test_a_proof_knows_which_files_were_not_there_yet(self):
+        self.two_jobs("open('one.txt', 'w').write('x')", "import os; assert not os.path.exists('one.txt'); open('two.txt', 'w').write('x')")
+        self.assertEqual(self.ask("prove", "2")[0], 0)
+        self.assertIn("  works           2.", self.ask("status")[1])
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")
+
+    def test_a_proof_from_before_this_was_written_down_is_not_trusted(self):
+        self.two_jobs("open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
+        self.ask("prove")
+        kept = self.kept()
+        for record in kept["jobs"].values():
+            del record["began"]
+        (self.folder / "proof.json").write_text(json.dumps(kept), encoding="utf-8")
+        self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")  # the first job has no job before it
+
+    def test_a_new_job_in_front_of_another_is_noticed(self):
+        self.two_jobs("open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
+        self.ask("prove")
+        self.spec["jobs"].insert(0, self.spec["jobs"][0] | {"does": "Begin.", "done": "The saved file holds what it began with, and nothing else.", "shows": ["none.txt"]})
+        write(self.folder, self.spec)
+        kept = self.kept()
+        kept["jobs"] = {"2": kept["jobs"]["1"], "3": kept["jobs"]["2"]}
+        (self.folder / "proof.json").write_text(json.dumps(kept), encoding="utf-8")
+        self.assertEqual(self.ask("status")[1].count("  input changed "), 2)
+
+    def test_what_git_ignores_is_named(self):
+        self.assertNotIn("ignores", self.ask("prove", "1")[1])
+        (self.folder / ".gitignore").write_text("dist\nmade\n", encoding="utf-8")
+        for name in ("dist/app.js", "made/out.txt"):
+            (self.folder / name).parent.mkdir()
+            (self.folder / name).write_text("x", encoding="utf-8")
+        self.spec["jobs"][0] |= {"shows": ["made/out.txt"], "proof": self.python("over.py")}
+        (self.folder / "over.py").write_text("open('made/out.txt', 'w').write('x')", encoding="utf-8")
+        (self.folder / "out.txt").unlink()
+        write(self.folder, self.spec)
+        self.commit()
+        said = self.ask("prove", "1")[1]
+        self.assertIn("Git ignores dist/, so", said)
+
     def test_a_job_that_needs_a_later_one_fails(self):
         self.two_jobs("import os; assert not os.path.exists('two.txt'); open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
         for _ in range(2):  # the second time there is a two.txt from before
@@ -939,6 +983,8 @@ class Proof(Folder):
         write(self.folder, plan(10, base=None, tool="paid-x"))
         broken = self.top / "broken.json"
         broken.write_text("{", encoding="utf-8")
+        (self.top / "list.json").write_text("[]", encoding="utf-8")
+        self.assertEqual(ask("--catalogue", self.top / "list.json", "find", "paid")[::2], (1, "The catalogue has a new form. Get the newest openclone.py.\n"))
         for file in (self.top / "nowhere.json", broken):
             for words in (["check"], ["find", "paid"]):
                 code, _, wrong = ask("--catalogue", file, *words, folder=self.folder)
