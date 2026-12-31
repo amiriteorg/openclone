@@ -617,6 +617,7 @@ class Proof(Folder):
     def test_a_proof_holds_what_came_out_and_for_which_version(self):
         code, said, wrong = self.ask("prove")
         self.assertEqual((code, wrong), (0, ""), said)
+        self.assertRegex(said, r"^job 1: .*\n  works, .*\ntests: .*\n  works, .*\n\n2 of 2 work")  # one line for each, and none of them empty
         record = self.kept()["jobs"]["1"]
         self.assertTrue(record["works"])
         self.assertEqual((record["commit"], list(record["shows"])), (self.git("rev-parse", "--short=12", "HEAD"), ["out.txt"]))
@@ -799,6 +800,24 @@ class Proof(Folder):
         self.assertEqual(kept.read_text(encoding="utf-8"), "mine")
         self.assertIn("  works           1.", self.ask("status")[1])  # and it isn't a change to the program
 
+    def test_what_was_made_again_the_same_needs_no_word(self):
+        """After an engine's build all files are there already, and proving it said so 31 times."""
+        self.spec["jobs"][0] |= {"shows": ["out.txt", "a/more.txt", "b/more.txt"], "proof": self.python("three.py")}
+        (self.folder / "three.py").write_text("import os\nfor name in ('out.txt', 'a/more.txt', 'b/more.txt'):\n    os.makedirs(os.path.dirname(name) or '.', exist_ok=True); open(name, 'w').write('good')", encoding="utf-8")
+        write(self.folder, self.spec)
+        self.commit()
+        for old, lines in (("good", 0), ("mine", 1)):
+            for name in self.spec["jobs"][0]["shows"]:
+                (self.folder / name).parent.mkdir(exist_ok=True)
+                (self.folder / name).write_text(old, encoding="utf-8")
+            (self.folder / "proof.json").unlink(missing_ok=True)
+            code, said, _ = self.ask("prove", "1")
+            self.assertEqual((code, said.count("from before")), (0, lines), said)
+            left = list((self.folder / ".git").glob("openclone-before-*"))
+            self.assertEqual(len(left), lines)
+        self.assertIn(f"3 files from before are now in {left[0]}", said)
+        self.assertEqual(sorted((path.name, path.read_text(encoding="utf-8")) for path in left[0].rglob("*") if path.is_file()), [("more.txt", "mine"), ("more.txt", "mine"), ("out.txt", "mine")])
+
     def test_a_page_replaces_only_itself(self):
         (self.folder / "proof.html.new").write_text("mine", encoding="utf-8")
         self.commit()
@@ -947,8 +966,8 @@ class Proof(Folder):
 
     def test_what_git_ignores_is_named(self):
         self.assertNotIn("ignores", self.ask("prove", "1")[1])
-        (self.folder / ".gitignore").write_text("dist\nmade\n", encoding="utf-8")
-        for name in ("dist/app.js", "made/out.txt"):
+        (self.folder / ".gitignore").write_text("dist\nmade\ncapture\n.tool\n*.log\n", encoding="utf-8")
+        for name in (".tool/x", "capture/page.png", "dist/app.js", "made/out.txt"):
             (self.folder / name).parent.mkdir()
             (self.folder / name).write_text("x", encoding="utf-8")
         self.spec["jobs"][0] |= {"shows": ["made/out.txt"], "proof": self.python("over.py")}
@@ -956,8 +975,9 @@ class Proof(Folder):
         (self.folder / "out.txt").unlink()
         write(self.folder, self.spec)
         self.commit()
+        (self.folder / "build.log").write_text("x", encoding="utf-8")
         said = self.ask("prove", "1")[1]
-        self.assertIn("Git ignores dist/, so", said)
+        self.assertIn("Git ignores dist/, .tool/, so", said)  # an engine's own folders and a log say nothing
 
     def test_a_job_that_needs_a_later_one_fails(self):
         self.two_jobs("import os; assert not os.path.exists('two.txt'); open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
@@ -1164,14 +1184,14 @@ class Proof(Folder):
         self.assertFalse(openclone.points(spec, self.folder, kept, "x", ["failed"], False)[2][1])
 
     def test_the_page_shows_what_the_jobs_made(self):
-        self.spec["jobs"][0] |= {"does": "Draw <b>this</b>.", "proof": self.python("draw.py"), "shows": ["my picture #1.png", "film.mp4", "list.csv"]}
-        (self.folder / "draw.py").write_text("for name in ('my picture #1.png', 'film.mp4', 'list.csv'): open(name, 'w').write('x')", encoding="utf-8")
+        self.spec["jobs"][0] |= {"does": "Draw <b>this</b>.", "proof": self.python("draw.py"), "shows": ["my picture #1.png", "film.mp4", "list.csv", "made/two pages.pdf"]}
+        (self.folder / "draw.py").write_text("import os; os.makedirs('made', exist_ok=True)\nfor name in ('my picture #1.png', 'film.mp4', 'list.csv', 'made/two pages.pdf'): open(name, 'w').write('x')", encoding="utf-8")
         write(self.folder, self.spec)
         self.commit()
         self.assertEqual(self.ask("prove", "1")[0], 0)
         self.assertEqual(self.ask("page")[0], 0)
         text = (self.folder / "proof.html").read_text(encoding="utf-8")
-        for part in ('<img src="my%20picture%20%231.png"', '<video src="film.mp4"', '<a href="list.csv">list.csv</a>', "Draw &lt;b&gt;this&lt;/b&gt;.", "<b>works</b>", "Not yet"):
+        for part in ('<img src="my%20picture%20%231.png"', '<video src="film.mp4"', '<iframe src="made/two%20pages.pdf#', '<a href="list.csv">list.csv</a>, <a href="made/two%20pages.pdf">two pages.pdf</a>', "Draw &lt;b&gt;this&lt;/b&gt;.", "<b>works</b>", "Not yet"):
             self.assertIn(part, text)
         self.assertIn("  works           1.", self.ask("status")[1])  # the page isn't part of the program
 

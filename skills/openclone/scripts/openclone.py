@@ -51,6 +51,7 @@ AGENTS = ("claude", "codex")  # coding agents that take their first message as a
 ENGINES = {"craft-anything": "https://github.com/storytold/craft-anything/releases",
            "bonkbuild": "https://github.com/amiriteorg/bonkbuild"}
 BONKBUILD = "bonkbuild[agents] @ git+https://github.com/amiriteorg/bonkbuild"
+ENGINES_OWN = ("capture/", "checks/", "inbox/", "investigation.cany/")  # notes that Craft Anything keeps in the project
 IN_BASE = {"yes": "does this already", "part": "does part of this", "no": "doesn't do this"}
 JOBS = 10
 SEARCHES = 3  # places to look before anything is built from nothing
@@ -761,7 +762,7 @@ def software(spec, helping=False, only=None):
             *([f"- {base['name']} is looked after. Do only " + (f"job {only} above, " if only else "the first job above that it doesn't do yet, ")
                + "then stop, and keep the change small enough to offer to its owners."] if helping else
               [f"- This time, do only job {only} above."] if only else []),
-            "- Never commit agent-session files, *.log, feed.json, usage.json, craft.json, capture/, checks/, inbox/ or investigation.cany/.", "",
+            "- Never commit agent-session files, *.log, feed.json, usage.json, craft.json, " + ", ".join(ENGINES_OWN[:-1]) + f" or {ENGINES_OWN[-1]}.", "",
             "## It is finished when", ""]
     out += [f"{number}. {point}" for number, point in enumerate(HELP_DONE if helping else DONE, 1)]
     return "\n".join(out)
@@ -929,9 +930,9 @@ def loose(folder, spec):
 
 
 def unseen(folder, spec):
-    """What git ignores, and so no version holds: an old build would pass for the program. What the jobs make is known already."""
+    """Folders that git ignores, so no version holds them: an old build would pass for the program. What the jobs and an engine make is known already."""
     ignored = git(folder, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "-z", "--", ":/").split("\0")
-    return [name for name in ignored if name and not name.endswith(".DS_Store") and not any(f"{made}/".startswith(name) for made in aside(spec))]
+    return sorted((name for name in ignored if name.endswith("/") and name not in ENGINES_OWN and not any(made.startswith(name) for made in aside(spec))), key=lambda name: name[0] == ".")
 
 
 def settled(folder, spec, what):
@@ -1011,19 +1012,20 @@ def cleared(folder, names, known):
     """What was there is put away first, so that it can't pass for the work of this run. It comes back when nothing new is made. What no proof
     made before, so somebody's own file or changes, is never thrown away. This gives the list of what was kept, and where."""
     away = pathlib.Path(tempfile.mkdtemp(prefix="openclone-before-", dir=git(folder, "rev-parse", "--absolute-git-dir")))  # no commit sees it there
-    old, kept = {}, []
+    old, kept, replaced = {}, [], []
     try:
         for at, name in enumerate(names):
             if inside_of(folder, name) and ((folder / name).is_file() or (folder / name).is_symlink()):  # behind a link is somebody else's file
-                ours = fingerprint(folder, name) in known.get(name, ())
-                shutil.move(folder / name, away / str(at))
-                old[name] = away / str(at), ours
+                number, was = fingerprint(folder, name), away / str(at) / pathlib.PurePosixPath(name).name
+                was.parent.mkdir()
+                shutil.move(folder / name, was)
+                old[name] = was, number, number in known.get(name, ())
         yield kept
     finally:
-        for name, (was, ours) in old.items():
-            place = folder / name
-            if fingerprint(folder, name):
-                kept += [] if ours else [f"the {name} from before is now {was}"]
+        for name, (was, number, ours) in old.items():
+            place, new = folder / name, fingerprint(folder, name)
+            if new:
+                replaced += [] if ours or new == number else [f"the {name} from before is now {was}"]
                 continue
             try:
                 if not inside_of(folder, name) or place.is_dir() and not place.is_symlink():
@@ -1034,6 +1036,7 @@ def cleared(folder, names, known):
                 shutil.move(was, place)
             except OSError:
                 kept.append(f"{name} couldn't be put back, and is now {was}")
+        kept += replaced if len(replaced) < 2 else [f"{len(replaced)} files from before are now in {away}"]
         if not kept:
             shutil.rmtree(away, ignore_errors=True)
 
@@ -1134,8 +1137,7 @@ def prove(options):
                            "on": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "seconds": seconds, "system": f"{platform.system()} {platform.machine()}",
                            "began": began, "shows": made, "said": "\n".join([text, *wrong]).strip()}
         keep(folder, kept)
-        say(f"  {'works' if works else 'FAILED'}, {seconds} s" + (f", made {', '.join(made)}" if made else ""), *(f"  {why}" for why in wrong))
-        say(*(f"  {what}" for what in set_aside))
+        say(f"  {'works' if works else 'FAILED'}, {seconds} s" + (f", made {', '.join(made)}" if made else ""), *(f"  {why}" for why in wrong), *(f"  {what}" for what in set_aside))
         if not passed:
             say(*(f"  | {part}" for part in text.splitlines()[-12:]))
     say("", f"{len(todo) - failed} of {len(todo)} work, at {commit}. Look at what they made yourself. Then: openclone.py status")
@@ -1253,18 +1255,19 @@ body { max-width: 76rem; margin: 0 auto; padding: 3rem 1.5rem; background: light
 h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; } p { margin: .5rem 0; color: var(--quiet); } b { color: var(--yes); } b.no { color: inherit; }
 ol, ul { margin: 2rem 0; padding: 0; list-style: none; } ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2rem 1.5rem; }
 ul li { padding: .6rem 0; border-top: 1px solid var(--line); } h2 { margin: .7rem 0 0; font-size: 1.05rem; line-height: 1.35; }
-img, video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border: 1px solid var(--line); border-radius: .4rem; } code, a { overflow-wrap: anywhere; font-size: .85rem; }
+.seen { display: flex; flex-wrap: wrap; gap: .5rem; } .seen > * { width: 100%; } .seen > * + * { width: calc(50% - .25rem); }
+img, video, iframe { display: block; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border: 1px solid var(--line); border-radius: .4rem; } code, a { overflow-wrap: anywhere; font-size: .85rem; }
 """
 
 
 def picture(name):
-    """A file that a job made, as a person can look at it."""
+    """A file that a job made, as a person can look at it. "" when a browser can't show it."""
     where, kind = urllib.parse.quote(name), pathlib.PurePosixPath(name).suffix.lower()
     if kind in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"):
         return f'<a href="{where}"><img src="{where}" alt="" loading="lazy"></a>'
     if kind in (".mp4", ".webm"):
         return f'<video src="{where}" controls preload="metadata"></video>'
-    return f'<a href="{where}">{escape(name)}</a>'
+    return f'<iframe src="{where}#toolbar=0&amp;navpanes=0" title="{escape(name)}" loading="lazy"></iframe>' if kind == ".pdf" else ""
 
 
 def page(options):
@@ -1274,8 +1277,9 @@ def page(options):
     for number, (found, job) in enumerate(zip(states, spec["jobs"]), 1):
         record = kept["jobs"].get(str(number), {})
         when_ = f"{record['on']}, {record['seconds']} s, {record['system']}, at {record['commit']}" if record else ""
-        cards.append(f"<li>{''.join(map(picture, record.get('shows', {})))}<h2>{number}. {escape(job['does'])}</h2>\n<p><b{'' if found == 'works' else ' class=no'}>{found}</b> "
-                     f"{escape(when_)}</p>\n<p>Done when: {escape(job['done'])}</p>\n<p><code>{escape(job.get('proof', ''))}</code></p></li>")
+        links = [f'<a href="{urllib.parse.quote(name)}">{escape(pathlib.PurePosixPath(name).name)}</a>' for name in record.get("shows", {})]
+        cards.append(f"<li><div class=seen>{''.join(map(picture, record.get('shows', {})))}</div><h2>{number}. {escape(job['does'])}</h2>\n<p><b{'' if found == 'works' else ' class=no'}>{found}</b> "
+                     f"{escape(when_)}</p>\n<p>Done when: {escape(job['done'])}</p>\n<p>{', '.join(links)}</p>\n<p><code>{escape(job.get('proof', ''))}</code></p></li>")
     points_ = [f"<li><b{'' if yes else ' class=no'}>{'Yes' if yes else 'Not yet'}</b> {escape(point)} <span>({escape(why)})</span></li>" for point, yes, why in met]
     points_.append(f"<li><b{'' if checked else ' class=no'}>{'Yes' if checked else 'Not yet'}</b> An AI from another company checked this version{escape(': ' + ', '.join(checked) if checked else '')}.</li>")
     text = (f'<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{escape(title)}</title>\n'
