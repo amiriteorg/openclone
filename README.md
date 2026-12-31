@@ -65,7 +65,7 @@ python3 ~/openclone.py status               # what is proved for this version, a
 
 Both `--go` start a coding agent that runs commands on your computer and usually costs money. Without `--go` you see what would happen.
 
-Your AI agent can use it as a skill: `npx skills add amiriteorg/openclone`.
+Your AI agent can use it as a skill: `npx skills add amiriteorg/openclone --skill openclone`.
 
 It builds nothing itself. [Craft Anything](https://github.com/storytold/craft-anything) builds software and [Bonkbuild](https://bonklabs.org) hardware. openclone gives them a plan with ten jobs that anybody can check, starts from the best open project there is, and asks for proof of every job, for one exact version. [How to start a build](docs/engines.md).
 
