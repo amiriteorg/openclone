@@ -1,0 +1,70 @@
+# What came out of the steps in tried/solidworks.toml. blog/solidworks.md has the pictures.
+# These numbers are from the second run, on a desktop where nothing had been done before:
+#   python3 scripts/try/desk.py root@machine solidworks freecad repeat
+# check.py measured the files that FreeCAD and Blender saved, with NumPy, OpenCV and Poppler, and followed the machine's instructions
+# itself. The first run gave the same numbers. The film of the milling was too short, so it was taken again from the second run's file.
+day = 2026-12-31
+minutes = 48  # for all eight steps
+
+[parts]
+came_out = true
+parts = 7
+round_faces = 37
+farthest_round_face_mm = 0.0000    # in the STEP file
+farthest_outside_mm = 0.0112       # in the OBJ file, where a circle has flat pieces
+closed_solids = 7
+wrong_at_first = "The rod of the piston was 3.6 thick, exactly as thick as the ring at its foot is wide. The preview showed the piston's head. After OK it was gone, without a message. With a rod of 3 it stayed. The function headless in freecad.sh shows it again."
+
+[motion]
+came_out = true
+places = 24
+farthest_from_plan_mm = 0.0019
+leans_degrees = 11.52
+piston_moves_mm = 16.000
+wrong_at_first = "FreeCAD says Over-constrained in red all the time, and the engine turns as it should."
+
+[clash]
+came_out = true
+wheel_in_base_mm3 = 317.25            # what FreeCAD said
+piston_in_end_mm3 = 153.95            # at the top. 30 degrees later it was 52.90, and 45 degrees later the question found nothing
+by_check_mm3 = [315.4, 154.1]         # the same two, counted by check.py in slices of 0.25 mm. Its wheel is a little smaller, because the circle has flat pieces
+overlaps_after_the_correction = 0     # in 24 places
+wrong_at_first = "FreeCAD turned both mistakes without a warning. After the engine was turned, the shared piece stayed as it was until it was deleted and made again."
+
+[change]
+came_out = true
+steam_holes_mm = [3.00, 3.75]         # from the middle, before and after
+piston_long_mm = [45, 43]
+leans_degrees = 14.48
+piston_moves_mm = 20.000
+overlaps = 0                          # in 8 places
+
+[strength]
+came_out = true
+bends_mm = 0.112                      # at the hole of the swing pin
+from_the_formula_percent = -1.3
+most_mm = 0.157                       # at the top
+points = 26952
+
+[drawing]
+came_out = true
+measures = 11
+wide_on_paper_mm = 39.99
+thick_on_paper_mm = 8.00
+wrong_at_first = "The height of the swing pin was 71.5 instead of 74, because the measure ended at the edge of the hole. With Arc Center Marks switched on, it can end in the middle."
+
+[mill]
+came_out = true
+holes = 4
+farthest_hole_mm = 0.0001
+cutter_from_outline_mm = [3.0000, 3.0000]   # from the nearest to the farthest, 2, 4, 6, 8 and 8.5 mm deep
+through_the_plate_mm = 0.50
+fast_inside_the_metal = 0             # one fast move begins in the slot, and goes straight up
+wrong_at_first = "Each step takes the tool of the step before. The cut around the frame would have been done with the 2.5 mm drill."
+
+[picture]
+came_out = true
+pictures = 72
+farthest_middle_mm = 0.0008           # the middle of each part's weight, a quarter of a turn on, next to the plan
+change_between_pictures = [0.10, 0.43]      # on average, of 255
+change_from_last_to_first = 0.40
