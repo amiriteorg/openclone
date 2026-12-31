@@ -37,6 +37,7 @@ video { display: block; inline-size: 100%; block-size: auto; border-radius: .5re
 .film button::before { content: ""; border-inline-start: .8rem solid; border-block: .5rem solid transparent; }
 .film button[aria-disabled] { background: var(--raised); color: var(--ink); cursor: progress; }
 .film button[aria-disabled]::before { display: none; }
+@media (width < 40rem) { .film { place-items: end start; } .film button { margin: .6rem; padding: .7rem 1rem .7rem .8rem; font-size: .9375rem; } } /* in the middle of a small picture it would cover what the film is about */
 
 /* Before and after, on top of each other. Without blog.js they stand next to each other. */
 .wipe { --at: 50%; position: relative; overflow: clip; border-radius: .5rem; background: var(--raised); cursor: ew-resize; touch-action: pan-y; user-select: none; }

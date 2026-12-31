@@ -9,7 +9,7 @@ about = "A commercial of 15 seconds. On a workbench at night, a rusty tin robot 
 does = "Make titles and logos move"
 full = { friction = "https://friction.graphics/", blender = "https://docs.blender.org/manual/en/5.2/video_editing/edit/montage/strips/text.html", synfig = "https://www.synfig.org/" }
 note = "Friction is made for this. It bends letters and lines, and saves a film or a moving drawing for a website."
-tried = "In Blender, four lines of text slid in and stopped where they should. We didn't try Friction."
+tried = "In Blender, five lines of text slid in and stopped where they should. We didn't try Friction."
 
 [[steps]]
 does = "Bring a character to life"
@@ -32,7 +32,7 @@ note = "Both do it with boxes and lines instead of a stack of layers. That takes
 does = "Cut a person out"
 full = { kdenlive = "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html" }
 part = { natron = "https://natron.readthedocs.io/en/rb-2.6/guide/compositing-rotopaint.html", blender = "https://docs.blender.org/manual/en/5.2/movie_clip/masking/introduction.html" }
-note = "In Kdenlive you click on the person, and it finds them in every picture. In the other two you draw the outline yourself."
+note = "In Kdenlive you click on the person, and it can follow them through the clip. Check the outline afterwards. In the other two you draw it yourself."
 
 [[steps]]
 does = "Remove something from the picture"
@@ -61,7 +61,7 @@ part = { kdenlive = "https://docs.kdenlive.org/en/titles_and_graphics/titles/tit
 note = "Its titles can have a gap for a name, which you fill in for each clip. That is far from a template with sliders and colours."
 +++
 
-Begin with **Blender**. It made all of this film: the workshop, the robot, the light, the words, and the sound under them. Only the label on the can comes from another program, **Inkscape**. If you only want titles and logos that move, take **Friction**, which is much smaller. If you work on filmed pictures, take **Natron**.
+Begin with **Blender**. It drew every picture of this film, wrote the words over them and put the sound below. Only the label on the can went through another program, **Inkscape**. If you only want titles and logos that move, take **Friction**, which is much smaller. If you work on filmed pictures, take **Natron**.
 
 This time nobody clicked, not even the AI. It wrote the film as a program of about 1,100 lines, and Blender carried that out. So this shows what Blender can do, and not how easy it is by hand. We wrote down what had to come out before we started. When the film was right, we made it once more from an empty folder, and measured that one with other software. We have no ties to the makers of Blender or Inkscape.
 
@@ -69,17 +69,17 @@ This time nobody clicked, not even the AI. It wrote the film as a program of abo
 
 ## One drop
 
-The drop takes a second to fall, because the film shows it ten times slower than it would be. In every picture it is within half a millimetre of the place where gravity would have it.
+The drop falls for almost a second, because the film shows it ten times slower than it would be. We measured its lower edge in the 20 pictures before it lands. It was never more than 0.44 millimetres from the place where gravity would have it.
 
 The rust isn't painted on. It follows a rule: a lot near the shoulder, little elsewhere, and none where there is oil. So we only had to let the oil spread, and the rust went by itself.
 
-The can doesn't exist either, but you could make it. It's 66 millimetres wide, and its label would go around it once, to a hundredth of a millimetre. The label promises 350 millilitres. We measured the inside, and it holds 352.
+The can doesn't exist either, but you could make it. It's 66 millimetres wide, and its label is 207.35 millimetres long: just enough to go around once. The label promises 350 millilitres. We measured the inside, and it holds 352.
 
-![The label of the can, laid flat. Joint Oil No. 3. One drop. Not two](/blog/after-effects/label.webp "The whole label, drawn in Inkscape. Do not drink, unless you are a robot.")
+![The label of the can, laid flat. Joint Oil No. 3. One drop. Not two](/blog/after-effects/label.webp "The whole label, as Inkscape saved it. Do not drink, unless you are a robot.")
 
 ## From night to evening
 
-The first part had to be a cold night. Our plan said: at least a quarter more blue than red, in every picture. With blue light alone we got 14 to 19 of 100. The bricks are red, and the robot's eyes are yellow.
+The first part had to be a cold night. Our plan said: at least a quarter more blue than red, in every picture. With blue light alone we got 14 to 19 percent more. The bricks are red, and the robot's eyes are yellow.
 
 So we coloured the finished pictures, as you would in After Effects. Blender does that in the same go, with a few boxes joined by lines.
 
@@ -90,7 +90,9 @@ So we coloured the finished pictures, as you would in After Effects. Blender doe
 
 - **The arm went through the body.** When the robot waved, its upper arm was inside the corner of its chest. We had looked at the pictures and seen nothing. Then a program looked for parts that touch, in all 360 pictures, and found it at once. Now the hinge sits almost 8 millimetres further out.
 - **Its eyes were empty.** The two black pupils lay on the bench, next to its feet.
-- **It danced in the air.** Both feet left the bench at the same time. Now it tips over the edge of one foot, like a toy that you wind up.
+- **It danced in the air.** Both feet left the bench at the same time. Now it tips over the edge of one foot, like a toy that you wind up, and that foot touches the bench in every picture.
+- **The drop sank into the shoulder.** Before it falls, it hangs 8 millimetres below the spout. We had begun our sum at the spout itself, so the drop was there two pictures before the plop. An AI from another company looked through our film and found it.
+- **The oil looked like clear glass.** We had turned the flat drop inside out, so the light came in the wrong way.
 - **The tune had no end.** Its last note came after the last picture. Now everything keeps the same beat: the arm is up on the first one, and the last cut is on the fifth.
 
 ![The robot waves. A red circle shows where its arm goes into its body](/blog/after-effects/arm.webp "We put the mistake back in for this picture.")
@@ -103,7 +105,7 @@ So we coloured the finished pictures, as you would in After Effects. Blender doe
 
 - **Your old projects.** Finish them where you began them. [Glaxnimate](https://invent.kde.org/graphics/glaxnimate/-/blob/master/CHANGELOG.md) says that it opens them, but it's made for flat drawings that move. We didn't try it.
 - **One program for everything.** In After Effects, titles, cutting out and colours are in one window. Here you learn Blender, or two smaller programs.
-- **Speed.** Our Mac needed more than three hours to draw 15 seconds. That is the price of real light and shadow. Flat titles are ready almost at once.
+- **Speed.** Our Mac needed more than three hours to draw 15 seconds. Words over a film are quick: the 8 seconds you make below were ready in 7, on a computer without a graphics card.
 
 EffectCraft aims at all of After Effects in one program. Its page calls it [an alpha](https://github.com/storytold/effectcraft#where-it-stands), begun in October 2026, and doesn't recommend it for paid work yet. So it isn't in the steps. Its makers also make Craft Anything, the tool we build with.
 
@@ -113,19 +115,21 @@ You'll let words slide into a film of your own. Take a short one from your phone
 
 - **Begin.** Start Blender and press Continue. Choose File, New, and Video Editing. Your work happens in the lower half, where time runs from left to right. Above it you see the picture.
 - **Your film.** In the lower half, choose Add and Movie. Find your film, and press Add Movie Strip. Now it hangs on the mouse. Move to the left until it begins at the blue line, and click. If your phone was upright, press the printer icon on the right, and set Resolution X to 1080 and Y to 1920.
-- **The words.** In the lower half, choose Add and Text, and click to drop it above your film. Keep the mouse there and press the Home key, and you see all of it. The text is short: pull its right end until it's as long as you like.
+- **The words.** In the lower half, choose Add and Text, and click to drop it above your film. Keep the mouse there and press the Home key, and you see all of it. On a small Mac keyboard, that is Fn and the left arrow. The text is short: pull its right end until it's as long as you like.
 - **What they say.** Click on the row of seconds, so that the blue line stands in the middle of the text. Now you see it in the picture. On the right, press the orange icon with the name Strip. Write your words in the field, and set Size to 130.
-- **Where they stop.** Put the blue line about a second after the text begins. On the right, under Transform, press the small dot next to Position X. Blender remembers that the words are in the middle at that moment.
-- **Where they come from.** Put the blue line at the beginning of the text. Set Position X to -1600, and press the dot again. Now play it with the triangle below the picture: the words come in from the left, and stop.
+- **Where they stop.** Put the blue line about a second after the text begins. On the right, under Transform, press the small dot next to Position X. It turns into a diamond, and Blender remembers that the words are in the middle at that moment.
+- **Where they come from.** Put the blue line at the beginning of the text. Set Position X to -2000, and press the dot again. The words are gone, because they wait outside the picture. Now play it with the triangle below the picture: the words come in from the left, and stop.
 - **Save it.** The name of your film's strip ends with a number, such as 195. That's how many pictures it has. Press the printer icon, and write that number in the field End. Below it is a field with a folder icon. Press the icon, choose your folder for videos, and press Select File. At the top, choose Render and Render Animation. When it has counted to the end, your film is there.
 
 ![Blender. In the lower half, a brown bar with words above a blue bar with a film. In the picture, the words Good night, Europe come in from the left](/blog/after-effects/first-window.webp "The words on their way in. The blue line shows which moment you see.")
+![Position X says -2000 px, and the dot next to it is a white diamond](/blog/after-effects/first-dot.webp "Position X at the beginning, after the dot became a diamond.")
+
 ![Europe at night, from space. The words Good night, Europe slide in](/blog/after-effects/first.webp "Ours, over a piece of the film from our article about Premiere.")
 
 We did this on Linux, with the mouse and the keyboard. Blender looks the same on Windows and on a Mac.
 
 ## What is in the film
 
-The robot, the can, the label and the words are ours. The tune and all other sounds are arithmetic: a squeak is a tone that sticks and slips 50 times a second. Nobody had listened to them when we wrote this, so judge for yourself. The vice, the toolbox, the other tools, the lamp, the bricks and the wood are from [Poly Haven](https://polyhaven.com/), and the letters are Bebas Neue.
+The robot, the can, the label and the words are ours. The tune and all other sounds are arithmetic, done by Python: a squeak is a tone that sticks and slips dozens of times a second. An AI can't hear them, so judge for yourself. FFmpeg made the smaller copy of the film for this page. The vice, the toolbox, the other tools, the lamp, the bricks and the wood are from [Poly Haven](https://polyhaven.com/), and the letters are Bebas Neue.
 
 Our test computers have no graphics card, so we drew this film on our own Mac, with an M3 Pro. The program that makes it is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/after-effects), with the measurements, and so is [the plan](https://github.com/amiriteorg/openclone/blob/main/tried/after-effects.toml).

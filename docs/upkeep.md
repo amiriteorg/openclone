@@ -116,8 +116,8 @@ written as if we had seen it.
 - Put pictures next to the page in `site/public/blog/<name>/`, as WebP. Describe each one for people who can't see it. A
   moving picture needs a `-still.webp` next to it.
 - Two pictures named `x-before.webp` and `x-after.webp`, on two lines and of one size, become one with a line to drag.
-- A film with sound is an `.mp4` (H.264 and AAC, at most 8 MB), with its first picture as `.webp` and its captions as `.vtt`,
-  all with one name. `![what it shows](/blog/premiere/film.mp4 "A line below it")` shows it.
+- A film with sound is an `.mp4` (H.264 and AAC, at most 8 MB), with one of its pictures as `.webp`, which stands there
+  until somebody presses Play, and its captions as `.vtt`, all with one name. `![what it shows](/blog/premiere/film.mp4 "A line below it")` shows it.
 - A computer's voice can say every word right and still be annoying. Measure how much of it is between 5 and 9 kilohertz, where an "s"
   hisses: `tried/premiere/measured.toml` has a bad one and a good one. And let a person listen before it goes on the page.
 - One article may add 12 MB to the repository. Say where larger files come from, and leave them out.

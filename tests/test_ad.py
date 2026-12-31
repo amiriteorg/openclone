@@ -95,8 +95,8 @@ class Numbers(unittest.TestCase):
 
     def test_the_article_says_what_was_measured(self):
         can, drop, light, film = (MEASURED[key] for key in ("can", "drop", "light", "film"))
-        for words in (f"within {drop['said_in_the_article']} a millimetre", f"it holds {can['holds_ml']:.0f}", f"It's {plan.CAN['across_mm']} millimetres wide",
-                      f"promises {plan.CAN['says_ml']} millilitres", f"we got {light['with_blue_light_only'][0]} to {light['with_blue_light_only'][1]} of 100",
+        for words in (f"never more than {drop['off_mm_at_most']} millimetres from", f"in the {plan.lands() - plan.DROP['falls']} pictures before it lands", f"is {plan.CAN['label_mm'][0]} millimetres long", f"it holds {can['holds_ml']:.0f}", f"It's {plan.CAN['across_mm']} millimetres wide",
+                      f"promises {plan.CAN['says_ml']} millilitres", f"we got {light['with_blue_light_only'][0]} to {light['with_blue_light_only'][1]} percent more",
                       f"needed {film['said_in_the_article']} to draw 15 seconds", f"in all {film['pictures']} pictures"):
             self.assertIn(words, ARTICLE)
         for gap in ("OFF", "HOURS"):

@@ -20,8 +20,8 @@ first() {
   click 358 568; still; click 384 745; still; click 384 745; still; at 700 850; key Home; still; pull 364 787 745
   line 480; click 1339 185; still; twice 1440 200; still; key ctrl+a; say "Good night, Europe"; at 850 740; still; put 1500 327 130; picture words
   # The movement: where it ends first, and then where it begins
-  line 375; click 1572 766; still; line 266; put 1500 766 -1600; click 1572 766; still; picture begin
-  line 325; picture moving
+  line 375; click 1572 766; still; line 266; put 1500 766 -2000; click 1572 766; still; picture begin
+  line 335; picture moving
   # Save: how many pictures, where to, Render Animation
   put 1287 539 195; click 1339 121; still; click 1572 524; still; steady 8; click 172 283; still; steady 8; picture folder
   click 1089 669; still; click 119 32; still; click 160 78; sleep 1; picture saving
