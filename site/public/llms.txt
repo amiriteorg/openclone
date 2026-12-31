@@ -8,7 +8,7 @@ For a question such as "what can I use instead of Photoshop", read the catalogue
 
 - [catalogue.json](https://openclone.sh/catalogue.json): every paid tool, and every open project that can stand in for one. One JSON file of 1.2 MB, one line for each entry, new every day, free for any use (CC0)
 - [openclone.py](https://openclone.sh/openclone.py): one Python file without dependencies. `python3 openclone.py find figma --json` answers one question from the catalogue. It also plans a missing alternative and keeps the proof that it works
-- [The skill](https://github.com/amiriteorg/openclone/blob/main/skills/openclone/SKILL.md): the same for an AI agent. `npx skills add amiriteorg/openclone`
+- [The skill](https://github.com/amiriteorg/openclone/blob/main/skills/openclone/SKILL.md): the same for an AI agent. `npx skills add amiriteorg/openclone --skill openclone`
 
 ## Pages
 

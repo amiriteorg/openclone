@@ -24,7 +24,7 @@ has what its ten jobs made. When you copy a newer proof, copy its pictures with 
 
 It needs Python 3.11 and works without a copy of this repository. It then reads the catalogue from
 [openclone.sh/catalogue.json](https://openclone.sh/catalogue.json). As a skill, an AI agent can use it too:
-`npx skills add amiriteorg/openclone`, or copy [skills/openclone](../skills/openclone) into the folder where your agent
+`npx skills add amiriteorg/openclone --skill openclone`, or copy [skills/openclone](../skills/openclone) into the folder where your agent
 keeps its skills.
 
 | Command | What it does |
