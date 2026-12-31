@@ -317,5 +317,60 @@ def drawing(file="frame.pdf"):
     print(f"from the side: {(sides[1] - sides[0]) * each:.2f} mm thick, planned {plan.FRAME[1]}")
 
 
+def machine(file):
+    """Follow the instructions the way the machine would: every line of them as (which tool, how it moves, from, to, the points on the way)."""
+    at, mode, tool, moves, holes = np.array([math.nan, math.nan, 50.0]), None, None, [], []
+    for text in (OUT / file).read_text().splitlines():
+        said = {key: float(n) for key, n in re.findall(r"([A-Z])(-?[\d.]+)", re.sub(r"\(.*?\)", "", text))}
+        tool = int(said["T"]) if "T" in said else tool
+        code = said.get("G")
+        if code in (0, 1, 2, 3, 81):
+            to = np.array([said.get(axis, now) for axis, now in zip("XYZ", at)])
+            if code == 81:      # a hole: down with the drill, and back up
+                holes.append((tool, to))
+                continue
+            way = [at + (to - at) * t for t in np.linspace(0, 1, 200)]
+            if code in (2, 3):  # a part of a circle: clockwise or the other way
+                mid = at[:2] + [said["I"], said["J"]]
+                size, one, two = math.hypot(*(at[:2] - mid)), math.atan2(*(at[:2] - mid)[::-1]), math.atan2(*(to[:2] - mid)[::-1])
+                turn = -((one - two) % math.tau) if code == 2 else (two - one) % math.tau
+                way = [np.array([*(mid + size * np.array([math.cos(a), math.sin(a)])), to[2]]) for a in one + turn * np.linspace(0, 1, 800)]
+                assert abs(size - math.hypot(*(to[:2] - mid))) < 0.002, text
+            moves.append((tool, "fast" if code == 0 else "cut", at, to, np.array(way)))
+            at = to
+    return moves, holes
+
+
+def to_outline(points, crank=plan.CRANK):
+    """How far each point is from the outline of the frame. Below nothing: inside it."""
+    x, y = np.abs(points[:, 0]), points[:, 1]
+    top, half = plan.SHAFT + plan.REACH, plan.FRAME[0] / 2
+    round_part = np.hypot(x, y - top) - half
+    dx, dy = x - half, -y
+    flat = np.where((dx > 0) & (dy > 0), np.hypot(dx, dy), np.maximum(dx, dy))
+    return np.where(y > top, round_part, flat)
+
+
+def mill(file="right.nc"):
+    """Would the machine cut out the frame of the plan? The plate lies on its back: what was up is y now, and the top of the plate is 0."""
+    moves, holes = machine(file)
+    drills, thick, (aside, high) = {2: 6, 3: 5, 4: 2.5}, plan.FRAME[1], plan.ports()
+    want = [(0, plan.SHAFT, 6), (0, plan.SHAFT + plan.REACH, 5), (-aside, high, 2.5), (aside, high, 2.5)]
+    print(len(holes), "holes,", len(moves), "moves")
+    for (tool, to), (x, y, wide) in zip(holes, want):
+        tip = drills[tool] / 2 / math.tan(math.radians(119 / 2))    # the drill in FreeCAD's box has a tip of 119 degrees
+        print(f"hole of {drills[tool]} (planned {wide}) at {to[0]:.3f}, {to[1]:.3f}: {math.hypot(to[0] - x, to[1] - y):.4f} mm off, full width to {-to[2] - tip:.3f} deep")
+    fast = [(a, b) for _, how, a, b, _ in moves if how == "fast"]
+    up = [a[2] < 0 and np.allclose(a[:2], b[:2]) and b[2] > a[2] for a, b in fast]     # straight out of the slot it has just cut
+    print(f"fast moves: {sum(up)} straight up out of its own slot, the lowest of the other {len(up) - sum(up)} is {min(min(a[2], b[2]) for (a, b), out in zip(fast, up) if not out):.1f} mm above the plate")
+    cuts = [m for m in moves if m[1] == "cut"]
+    print("cutting with tool", {m[0] for m in cuts})
+    for level in sorted({round(float(m[3][2]), 3) for m in cuts}, reverse=True):
+        way = np.concatenate([m[4] for m in cuts if abs(m[2][2] - level) < 1e-6 and abs(m[3][2] - level) < 1e-6])
+        off = to_outline(way)
+        print(f"  {-level:4} deep: the cutter's middle is {off.min():.4f} to {off.max():.4f} mm from the outline, the ends of the loop {np.linalg.norm(way[0] - way[-1]):.4f} mm apart")
+    print(f"through the plate of {thick}: {-min(m[3][2] for m in cuts) - thick:.2f} mm, planned {plan.THROUGH}")
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]](*sys.argv[2:])

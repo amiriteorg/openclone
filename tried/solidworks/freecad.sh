@@ -20,10 +20,11 @@ still() { # wait until the screen stands still and FreeCAD waits for the next ha
     a=$b; one=$two
   done
 }
-field() { # type over a number. One that begins with "=" is a formula, and a window opens for it, sometimes with its button below the screen
+field() { # type over a number. One that begins with "=" is a formula, and a window opens for it
   click "$1" "$2"; key ctrl+a; say "$3"; [[ $3 == =* ]] || { key Tab; return; }
-  till "Expression Editor"; wmctrl -r "Expression Editor" -e 0,400,300,-1,-1; sleep 0.5; still; click 697 487; gone "Expression Editor"
+  till "Expression Editor"; agree
 }
+agree() { wmctrl -r "Expression Editor" -e 0,400,300,350,220; sleep 0.5; still; click 697 499; gone "Expression Editor" 10; }   # always the same size, or its button is somewhere else each time
 
 begin() { # a FreeCAD that has never been used, with an empty file and the six numbers of the engine
   local old; for old in $(pgrep -x freecad); do kill "$old"; done; sleep 2
@@ -238,4 +239,39 @@ drawing() {
   write_in 890 730 Aluminium; write_in 789 775 "Steam engine: frame"; write_in 1120 775 openclone; write_in 1114 822 "-"; write_in 781 868 1; write_in 1341 866 A
   rm -f $OUT/frame.pdf; click 293 27; still; click 300 49; still; click 580 220; till "Export Page"; key ctrl+a; say $OUT/frame.pdf; key Return; gone "Export Page"; made $OUT/frame.pdf; still
   shot drawing; save $OUT/drawing.FCStd
+}
+
+# --- The instructions for a milling machine ---
+speed() { # speed 476 "6 mm drill" 100 100 3000: the tool in that row of the list gets this name, moves so many millimetres a minute sideways and down, and turns so often
+  click 1240 "$1"; still; click 1209 855; till "Tool Controller Editor"; click 752 209; key ctrl+a; say "$2"; line 832 318 "$3 mm/min"; line 832 349 "$4 mm/min"; line 584 602 "$5"; click 893 806; gone "Tool Controller Editor"
+}
+wide() { click 125 "$1"; still; key Right; still; key Down; still; twice 170 "$2"; still; key ctrl+a; say "$3 mm"; key Return; still; }   # wide 482 889 6: how wide the tool in that row is. The panel under the list has to be large
+operation() { # operation 508 1: that line of the menu, with that tool, counted from 0. By itself it takes the tool of the step before
+  click 600 860; still; click 278 27; still; click 304 "$1"; sleep 3; windows | grep -q "Tool Controller Selection" && { click 797 486; gone "Tool Controller Selection"; }; sleep 1; still
+  click "$3" 374; still; click 1400 426; still; key Home; local i; for i in $(seq "$2"); do key Down; done; key Return; still; shot "tool-$2"
+}
+depth() { # depth 571 "OpFinalDepth - (0.5 mm)": the formula of the depth at that place
+  click 1527 "$1"; till "Expression Editor"; key ctrl+a; say "$2"; still; agree; still
+}
+drill() { # drill 2 505: find the holes for that drill, and take the ones in these rows out again, because it also finds every larger hole
+  operation 508 "$1" 1223; click 1384 374; still; click 1504 641; still; click 1491 664; still       # deeper by the length of its tip
+  click 1130 374; still; click 1234 700; still; sleep 1; still; shot "holes-$1"; local y; for y in "${@:2}"; do click 1174 "$y"; still; done; shot "drill-$1"
+  click 1310 374; still; depth 571 "OpFinalDepth - (0.5 mm)"; click 1238 295; still
+}
+outline() { operation 365 0 1205; click 1168 374; still; depth 571 "(2 mm)"; depth 611 "OpFinalDepth - (0.5 mm)"; shot outline; click 1238 295; still; }   # once around with the cutter, 2 deeper each time
+mill() {
+  fresh right; alone; bench CAM; pick Frame; click 27 96; till "New Job"; click 924 744; still; click 900 825; still; click 922 786; gone "New Job"; sleep 1; still    # millimetres a minute
+  click 870 700; still; click 1481 801; still; sleep 1; still                                            # lay it on its back
+  local y; for y in 505 536; do line 1260 $y 10; line 1430 $y 10; done; line 1260 567 0; line 1430 567 0; click 1500 466; still; key 0; still; key v f; still   # a plate that is 10 larger on each side
+  click 1361 365; still; click 1349 855; till "Toolbit Selector"; click 600 280; still; for y in 1 2 3; do click 598 741; still; done; click 1128 741; gone "Toolbit Selector"; still
+  speed 476 "6 mm drill" 100 100 3000; speed 506 "5 mm drill" 100 100 3000; speed 536 "2.5 mm drill" 100 100 5000; speed 566 "6 mm cutter" 300 100 6000; shot tools; click 1293 295; still
+  pick Job; key Right; still; click 97 428; still; key Right; still; drag 130 875 130 650; still
+  wide 446 908 6; wide 482 889 6; wide 536 889 2.5; drag 130 651 130 885; still; click 97 428; key Left; still                                      # every drill in the box is 5 wide
+  drill 1; drill 2 505; drill 3 535 565; outline; shot job
+  rm -f $OUT/*.nc; pick Job; click 278 27; still; click 304 122; till "Post Processor"; click 700 348; say linuxcnc; sleep 1; shot machines; click 795 566; till "CAM Export Gcode"; click 694 567; gone "CAM Export Gcode"; made $OUT/right.nc
+  save $OUT/mill.FCStd; simulate
+}
+simulate() { # watch it being cut, and take a picture of it again and again
+  click 600 860; pick Job; click 278 27; still; click 304 195; sleep 4; still; click 1560 405; sleep 5; click 379 916; sleep 0.5; click 286 916
+  local i; for i in $(seq -w 80); do shot "cut-$i"; sleep 0.2; done
 }
