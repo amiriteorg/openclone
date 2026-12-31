@@ -48,7 +48,7 @@ def page():
     plan, kept = tomllib.loads(PLAN.read_text(encoding="utf-8")), json.loads(PROOF.read_text(encoding="utf-8"))
     records = [kept["jobs"][str(at)] for at in range(1, len(plan["jobs"]) + 1)]
     same = {(record["commit"], record["version"]) for record in records}
-    if len(SHOWS) != len(records) or len(same) != 1 or not all(record["works"] and record["asked"] == tool.asked(job) for job, record in zip(plan["jobs"], records)):
+    if len(SHOWS) != len(records) or len(same) != 1 or not all(record["works"] and record["asked"] == tool.asked(job, plan.get("example", "")) for job, record in zip(plan["jobs"], records)):
         raise ValueError(f"{PROOF.name}: ten proofs of one version and of these ten jobs are needed, and a description of each picture")
     cards = [f'<li><a href="/clone/{at}.webp"><img src="/clone/{at}.webp" alt="{escape(shows)}" width="1440" height="900"{"" if at < 4 else " loading=" + chr(34) + "lazy" + chr(34)}></a>'
              f"<h3>{escape(job['does'])}</h3><p><b>Works</b> {round(record['seconds'])} s</p></li>"

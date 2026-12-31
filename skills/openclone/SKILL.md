@@ -9,13 +9,14 @@ license: AGPL-3.0
 First find out whether an open alternative exists. Most of the time it does, and building another one wastes everybody's work. Only build when
 nothing does the job.
 
-The tool is `scripts/openclone.py`, next to this file. It needs Python 3.11 and nothing else, and git for a build. Run it with its full path. It fetches
-the catalogue from openclone.sh once a day and sends nothing. `openclone.py --help` lists every command.
+The tool is `scripts/openclone.py`, next to this file. It needs Python 3.11 and nothing else, and git for a build. The commands below run in other
+folders than this one, so give the script its full path each time: `openclone.py` stands for `python3 <this folder>/scripts/openclone.py`. It fetches the
+catalogue from openclone.sh once a day and sends nothing. `openclone.py --help` lists every command.
 
 ## 1. Look for one that exists
 
 ```sh
-python3 scripts/openclone.py find nearpod
+openclone.py find nearpod
 ```
 
 - **It names one to use or try:** tell the person what it is, what it lacks, its licence and where it runs. Say whether it is new or hardly looked after.
@@ -34,9 +35,9 @@ Only when the person wants it built:
 
 ```sh
 mkdir nearpod-plan && cd nearpod-plan               # a new, empty folder
-python3 scripts/openclone.py new nearpod            # writes clone.toml here
-python3 scripts/openclone.py fill                   # says how to fill it in. Follow that yourself
-python3 scripts/openclone.py check                  # says what it still lacks
+openclone.py new nearpod            # writes clone.toml here
+openclone.py fill                   # says how to fill it in. Follow that yourself
+openclone.py check                  # says what it still lacks
 ```
 
 `new` fills in what the catalogue knows: the project to start from, or the jobs that failed in openclone's own tests. You fill in the rest, from the
@@ -50,8 +51,8 @@ pictures, wording or look.
 ## 3. Build it
 
 ```sh
-python3 scripts/openclone.py start                  # what is missing here, and the commands to run
-python3 scripts/openclone.py start --go             # the same, and run them
+openclone.py start                  # what is missing here, and the commands to run
+openclone.py start --go             # the same, and run them
 ```
 
 [Craft Anything](https://github.com/storytold/craft-anything) builds software and
@@ -68,16 +69,16 @@ made by the program itself, from a file that a real person could have.
 ```sh
 cd ../nearpod                                                       # the program's own folder
 git add <files> && git commit                                       # a proof belongs to one version
-python3 scripts/openclone.py prove                                  # does the jobs, keeps the result in proof.json
-python3 scripts/openclone.py status                                 # what is proved for this version, and what isn't
+openclone.py prove                                  # does the jobs, keeps the result in proof.json
+openclone.py status                                 # what is proved for this version, and what isn't
 ```
 
 `prove` runs the commands in clone.toml, and `check` lists them. When somebody else wrote the plan, show them to the person first.
 
 - Open the files that a job made, and look at them. A command that passes can still make an ugly or empty picture.
 - An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date.
-- Then have an AI from another company check it, in a fresh copy: `python3 scripts/openclone.py review` prints its instructions. Repeat what it finds
-  before you believe it, fix it, and keep the check with `python3 scripts/openclone.py reviewed ../report.md --by "<model>"`. The report stays outside the
+- Then have an AI from another company check it, in a fresh copy: `openclone.py review` prints its instructions. Repeat what it finds
+  before you believe it, fix it, and keep the check with `openclone.py reviewed ../report.md --by "<model>"`. The report stays outside the
   program's folder, where it would count as a change, and has to end with the line that `review` asks for.
 
 Report what `status` says, with the jobs that aren't proved. Never call the result finished, or a full replacement, before it is.

@@ -112,7 +112,7 @@ def fetched(path, address=ADDRESS):
         if path.exists():
             print(f"openclone.sh can't be reached, so this is the list of {when(path.stat().st_mtime)}.", file=sys.stderr)
             return path.read_bytes()
-        raise Stop(f"The catalogue at {address} can't be read: {error}") from None
+        raise Stop(f"The catalogue at {address} can't be read: {error}.") from None
     path.parent.mkdir(parents=True, exist_ok=True)
     put(path, found.decode("utf-8"))
     return found
@@ -459,10 +459,15 @@ def idle(command):
     """Whether a command says nothing about a program, such as `true`. A cleverer one gets through, so the second AI has to look too."""
     words = split(command)
     name = lambda word: re.split(r"[\\/]", word)[-1].lower().removesuffix(".exe")
-    if len(words) > 2 and name(words[0]) in ("sh", "bash", "zsh", "dash") and words[1] == "-c":
-        return idle(words[2])
-    if words and name(words[0]) == "env":
-        words = [word for word in words[1:] if "=" not in word]
+    while words and name(words[0]) in ("env", "sh", "bash", "zsh", "dash", "nohup", "time", "command", "exec"):
+        if name(words[0]).endswith("sh"):
+            if len(words) < 3 or words[1] != "-c":
+                return False  # a script of the project's own
+            words = split(words[2])
+        else:
+            words = words[1:]
+            while words and "=" in words[0]:
+                words = words[1:]
     return bool(words) and name(words[0]) in NOTHING
 
 
@@ -500,7 +505,7 @@ def problems(spec, helping=False, only=None):
         found.append("list at least one job")
     if only is not None and not 1 <= only <= len(jobs):
         found.append(f"there is no job {only}")
-    seen, blanks = {}, {}
+    seen, blanks, makers = {}, {}, {}
     for number, job in enumerate(jobs, 1):
         found += [f"job {number}: unknown field {field}" for field in sorted(set(job) - JOB_FIELDS)]
         lacks = [field for field in ("does", "done") if blank(job.get(field))] + ["source"] * (not any(map(str.strip, sources(job)))) + ["base"] * (bool(base) and blank(job.get("base")))
@@ -521,6 +526,9 @@ def problems(spec, helping=False, only=None):
         shows = job.get("shows", [])
         if not all(map(inside, shows)) or len(set(map(same, shows))) < len(shows) or {PLAN, PROOF, PAGE} & set(map(same, shows)):
             found.append(f"job {number}: shows must be files in this folder that the proof makes, each named once, such as proof/1.png")
+        for name in {same(name) for name in shows if isinstance(name, str)}:
+            if makers.setdefault(name, number) != number:
+                found.append(f"job {number}: {name} is made by job {makers[name]} already. The later one would replace it, so give each job files of its own")
         if job.get("proof", "").strip():
             if not shows:
                 found.append(f"job {number}: a proof has to make a file that somebody can look at. Name it in `shows`")
@@ -559,7 +567,13 @@ def read(options):
         raise Stop("\n".join([f"{path} can't be used:", *(f"  {issue}" for issue in wrong)]))
     tool = None
     if spec.get("tool"):
-        data = catalogue(options.catalogue)
+        try:
+            data = catalogue(options.catalogue)
+        except Stop as why:
+            if spec.get("base"):
+                raise  # it says whether that project wants help or is a start for something else
+            print(clean(f"{why} The plan is used without it."), file=sys.stderr)
+            return spec, path, False
         tool = data["tools"].get(spec["tool"])
         if not tool:
             raise Stop(f"{path}: {spec['tool']} isn't in the catalogue. Leave `tool` out for one that openclone doesn't list.")
@@ -583,7 +597,7 @@ def ready(options, only=None):
 def left(spec, path, only=None):
     """An engine that gets a plan with nothing in it builds something all the same."""
     if spec.get("made"):
-        raise Stop(f"{spec['name']}: this plan was built already, at {spec['made']}. Go on there. In a copy of it, openclone.py status says what is left.")
+        raise Stop(f"{spec.get('name', path)}: this plan was built already, at {spec['made']}. Go on there. In a copy of it, openclone.py status says what is left.")
     if only and spec["engine"] == "bonkbuild":
         raise Stop("Bonkbuild designs the whole thing at once, so leave out the job.")
     if spec.get("base") and all(job["base"] == "yes" for job in spec["jobs"]):
@@ -617,7 +631,7 @@ def research(spec, tool, place, me="openclone.py"):
         out += ["- `example`: one thing that a real person would make with it, with its measures and files. Every job uses it, so that they fit together.",
                 "- `later`: what people also pay for, and what this version leaves out."]
     if base:
-        out += [f"- `base` of each job: read the code of {base['name']} ({base['url']}) at `revision`. Say `yes`, `part` or `no`. Its README may promise more than the code does."]
+        out += [f"- `base` of each job: read the code of {base.get('name', 'the project in [base]')} ({base.get('url', 'its url is missing')}) at `revision`. Say `yes`, `part` or `no`. Its README may promise more than the code does."]
     else:
         out += [f"- `searched`: look for an open one first, in at least {SEARCHES} places: GitHub, with words for the work and not only the product's name, and also sorted by "
                 "last update; Codeberg; the web. Write down where, with which words, and what you found. A search that gave no answer doesn't count. If one does the whole job, stop and say so."]
@@ -702,7 +716,7 @@ def same_example(spec):
 
 def physical(spec):
     """Bonkbuild reads a goal in plain words and checks every wish it finds in it."""
-    return " ".join([" ".join(spec["goal"].split()), *(job["does"] for job in spec["jobs"])])
+    return " ".join([" ".join(text.split()) for text in (spec["goal"], spec.get("example", ""), *(f"{job['does']} {job['done']}" for job in spec["jobs"])) if text.strip()])
 
 
 def second(spec, commit="", only=None):
@@ -758,7 +772,8 @@ def commands(spec, place, folder, me="openclone.py", only=None):
     """What to type, in order. place is the plan, folder is where the project will be."""
     text = f'"$({me} brief {f"{only} " if only else ""}--in {shlex.quote(str(place))})"'
     if spec["engine"] == "bonkbuild":
-        return [f'uvx --from "{BONKBUILD}" bonkbuild build {text} --model claude-code -o {shlex.quote(str(folder))}']
+        return [f'uvx --from "{BONKBUILD}" bonkbuild build {text} --model claude-code -o {shlex.quote(str(folder))}',
+                f"cp {shlex.quote(str(place))} {shlex.quote(str(folder / PLAN))}"]
     build = f'craft-anything-cli rebuild - {text} --clean-room --project-folder "$(cd {shlex.quote(str(folder))} && pwd)" --existing edit'
     if not spec.get("base"):
         return [f"git init {shlex.quote(str(folder))}", f"cp {shlex.quote(str(place))} {shlex.quote(str(folder / PLAN))}", build]
@@ -784,6 +799,8 @@ def go(spec, place, folder, text):
         say(f"> {' '.join(words[:3])} ...")
         if call(words):
             raise Stop(f"{words[0]} stopped with an error, so what comes after it wasn't done.")
+    if spec["engine"] == "bonkbuild" and folder.is_dir():
+        put(folder / PLAN, place.read_text(encoding="utf-8"))
     say("", f"{words[0]} is ready, it says. That is a claim. Look at {folder}, commit the work, then: openclone.py prove --in {folder}")
     return 0
 
@@ -858,9 +875,9 @@ def settled(folder, spec, what):
         raise Stop(f"{what} belongs to one version, so commit these first: " + ", ".join(changed[:8]) + (f" and {len(changed) - 8} more" if len(changed) > 8 else ""))
 
 
-def asked(job):
-    """A changed job needs a new proof."""
-    return hashlib.sha256(json.dumps([job.get(field) for field in ("does", "done", "proof", "shows")]).encode()).hexdigest()[:16]
+def asked(job, example=""):
+    """A changed job needs a new proof, and so does a changed example."""
+    return hashlib.sha256(json.dumps([job.get(field) for field in ("does", "done", "proof", "shows")] + [example] * bool(example)).encode()).hexdigest()[:16]
 
 
 def split(command, posix=os.name == "posix"):
@@ -915,27 +932,33 @@ def fingerprint(folder, name):
 
 
 @contextlib.contextmanager
-def cleared(folder, names):
-    """What an earlier run made is put away first, so that it can't pass for the work of this one. What isn't made again comes back."""
-    away, old = pathlib.Path(tempfile.mkdtemp(prefix="openclone-")), {}
+def cleared(folder, names, known):
+    """What was there is put away first, so that it can't pass for the work of this run. It comes back when nothing new is made. What no proof
+    made before, so somebody's own file or changes, is never thrown away. This gives the list of what was kept, and where."""
+    away = pathlib.Path(tempfile.mkdtemp(prefix="openclone-before-", dir=git(folder, "rev-parse", "--absolute-git-dir")))  # no commit sees it there
+    old, kept = {}, []
     try:
         for at, name in enumerate(names):
             if (folder / name).is_file() or (folder / name).is_symlink():
+                ours = fingerprint(folder, name) in known.get(name, ())
                 shutil.move(folder / name, away / str(at))
-                old[name] = away / str(at)
-        yield
+                old[name] = away / str(at), ours
+        yield kept
     finally:
-        stuck = []
-        for name, kept in old.items():
-            if not (folder / name).exists() and not (folder / name).is_symlink():
-                try:
-                    (folder / name).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.move(kept, folder / name)
-                except OSError:
-                    stuck.append(f"{name} is now {kept}")
-        if stuck:
-            raise Stop("What an earlier run made couldn't be put back: " + ", ".join(stuck))
-        shutil.rmtree(away, ignore_errors=True)
+        for name, (was, ours) in old.items():
+            place = folder / name
+            if fingerprint(folder, name):
+                kept += [] if ours else [f"the {name} from before is now {was}"]
+                continue
+            try:
+                if place.is_symlink() or place.is_file():  # empty, or a link to somewhere else
+                    place.unlink()
+                place.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(was, place)
+            except OSError:
+                kept.append(f"{name} couldn't be put back, and is now {was}")
+        if not kept:
+            shutil.rmtree(away, ignore_errors=True)
 
 
 def takes(folder, names, before):
@@ -947,15 +970,17 @@ def takes(folder, names, before):
             f"{name} is part of the program, so a proof may not make it. Name another file in `shows`" for name in names if same(name) in program and name not in before]
 
 
-RECORD = {"works": bool, "command": str, "asked": str, "version": str, "commit": str, "on": str, "seconds": (int, float), "system": str, "shows": dict, "said": str}
-CHECKED = {"by": str, "job": (int, type(None)), "on": str, "commit": str, "version": str, "plan": str, "report": str}
+SOME, SHORT, LONG, COMMIT = r"(?s).*\S.*", "[0-9a-f]{16}", "[0-9a-f]{64}", "[0-9a-f]{7,40}"  # what a text in proof.json looks like
+RECORD = {"works": bool, "command": SOME, "asked": SHORT, "version": SHORT, "commit": COMMIT, "on": SOME, "seconds": (int, float), "system": str, "shows": dict, "said": str}
+CHECKED = {"by": SOME, "job": (int, type(None)), "on": SOME, "commit": COMMIT, "version": SHORT, "plan": SHORT, "report": LONG}
 
 
 def whole(found):
     """Whether proof.json holds everything that is read from it."""
-    fits = lambda part, kinds: isinstance(part, dict) and all(field in part and isinstance(part[field], kind) for field, kind in kinds.items())
+    like = lambda value, kind: isinstance(value, str) and bool(re.fullmatch(kind, value)) if isinstance(kind, str) else isinstance(value, kind)
+    fits = lambda part, kinds: isinstance(part, dict) and all(field in part and like(part[field], kind) for field, kind in kinds.items())
     return (fits(found, {"format": int, "jobs": dict, "release": dict, "reviews": list}) and found["format"] == FORMAT
-            and all(fits(record, RECORD) and all(map(inside, record["shows"])) and all(isinstance(number, str) and number for number in record["shows"].values())
+            and all(fits(record, RECORD) and all(inside(name) and like(number, LONG) for name, number in record["shows"].items())
                     for record in [*found["jobs"].values(), *found["release"].values()])
             and all(fits(check, CHECKED) for check in found["reviews"]))
 
@@ -979,7 +1004,7 @@ def keep(folder, found):
 
 def proofs_of(spec, only=None):
     """Every command that `prove` runs: [(part, key, command, files, fingerprint of the job)]. No other field of a plan is ever run."""
-    todo = [("jobs", str(at), job["proof"], job.get("shows", []), asked(job)) for at, job in enumerate(spec["jobs"], 1)
+    todo = [("jobs", str(at), job["proof"], job.get("shows", []), asked(job, spec.get("example"))) for at, job in enumerate(spec["jobs"], 1)
             if job.get("proof", "").strip() and only in (None, at)]
     release = spec.get("release", {})
     return todo + [("release", key, release[key], [], ordered(release[key])) for key in COMMANDS if only is None and release.get(key, "").strip()]
@@ -991,7 +1016,8 @@ def ordered(command):
 
 def planned(spec, only=None):
     """What a second AI was asked to check. When that changes, its answer is about something else."""
-    return hashlib.sha256(json.dumps([spec["goal"], spec.get("example", ""), [[asked(job), sources(job)] for at, job in enumerate(spec["jobs"], 1) if only in (None, at)]]).encode()).hexdigest()[:16]
+    base = {field: spec["base"].get(field) for field in ("name", "url", "licence", "revision")} if spec.get("base") else None
+    return hashlib.sha256(json.dumps([spec["name"], spec["goal"], spec.get("example", ""), base, [[asked(job), sources(job)] for at, job in enumerate(spec["jobs"], 1) if only in (None, at)]]).encode()).hexdigest()[:16]
 
 
 def prove(options):
@@ -1005,13 +1031,16 @@ def prove(options):
     todo = proofs_of(spec, options.job)
     if not todo:
         raise Stop(f"No `proof` in {path.name} yet: a command that does the job, and fails when it doesn't work.")
-    kept, failed = proved(folder), 0
-    wrong = takes(folder, [name for _, _, _, names, _ in todo for name in names], {name for record in kept["jobs"].values() for name in record["shows"]})
+    kept, failed, before = proved(folder), 0, {}
+    for record in kept["jobs"].values():
+        for name, number in record["shows"].items():
+            before.setdefault(name, set()).add(number)
+    wrong = takes(folder, [name for _, _, _, names, _ in todo for name in names], before)
     if wrong:
         raise Stop("\n".join(wrong))
     for part, key, command, names, about in todo:
         say(f"{'job ' if part == 'jobs' else ''}{key}: {command}")
-        with cleared(folder, names):
+        with cleared(folder, names, before) as set_aside:
             seconds, passed, text = run(command, folder, options.minutes)
             made = {name: number for name in names if (number := fingerprint(folder, name))}
         wrong = [f"it made no {name}, or an empty one" for name in names if name not in made]
@@ -1023,6 +1052,7 @@ def prove(options):
                            "shows": made, "said": "\n".join([text, *wrong]).strip()}
         keep(folder, kept)
         say(f"  {'works' if works else 'FAILED'}, {seconds} s" + (f", made {', '.join(made)}" if made else ""), *(f"  {why}" for why in wrong))
+        say(*(f"  {what}" for what in set_aside))
         if not passed:
             say(*(f"  | {part}" for part in text.splitlines()[-12:]))
     say("", f"{len(todo) - failed} of {len(todo)} work, at {commit}. Look at what they made yourself. Then: openclone.py status")
@@ -1035,7 +1065,7 @@ def reviewed(options):
     if not options.report.is_file():
         raise Stop(f"There is no file {options.report}")
     text = options.report.read_text(encoding="utf-8", errors="replace")
-    said = re.findall(r"Checked at ([0-9a-f]{7,40}), plan ([0-9a-f]{16})", text)
+    said = re.findall(r"Checked at ([0-9a-f]{7,40}), plan ([0-9a-f]{16})", next((line for line in reversed(text.splitlines()) if line.strip()), ""))
     if not said:
         raise Stop("The report has to end with the line that openclone.py review asks for. It says which version and which plan it is about.")
     if said[-1][1] != planned(spec, options.job):
@@ -1107,7 +1137,7 @@ def today(options):
         raise Stop(f"{folder} holds no commit yet, so nothing is built. Next: openclone.py start")
     kept, now, changed = proved(folder), version(folder, spec), loose(folder, spec)
     now = "" if changed else now  # what no commit holds has no proof
-    states = [state(kept["jobs"].get(str(at)), asked(job), now, folder, job.get("shows", [])) for at, job in enumerate(spec["jobs"], 1)]
+    states = [state(kept["jobs"].get(str(at)), asked(job, spec.get("example")), now, folder, job.get("shows", [])) for at, job in enumerate(spec["jobs"], 1)]
     met = points(spec, folder, kept, now, states, helping)
     checked = [found["by"] for found in kept["reviews"] if found["version"] == now and not found["job"] and found["plan"] == planned(spec)]
     title = (f"{spec['base']['name']}, for {spec['name']}" if helping else f"An open alternative to {spec['name']}")

@@ -226,6 +226,7 @@ class Plans(Folder):
             ("job 3: shows must be", job(shows=["/etc/passwd"]), False),
             ("job 3: shows must be", job(shows=["a.png", "a.png"]), False),
             ("job 3: shows must be", job(shows=["proof.json"]), False),
+            ("job 2: a.png is made by job 1 already", plan(2) | {"jobs": [entry | {"shows": ["a.png" if at else "A.png"]} for at, entry in enumerate(plan(2)["jobs"])]}, False),
             ("job 3: shows must be", job(shows=["//example.org/a.png"]), False),
             ("job 3: a proof has to make a file", job(proof="make film"), False),
             ("job 3: this proof does nothing", job(proof="true", shows=["a.png"]), False),
@@ -476,6 +477,10 @@ class Text(Folder):
         self.assertIn("read the code of B (https://example.org/b) at `revision`", said)
         self.assertIn("Only what it doesn't do yet", said)
         self.assertNotIn("`searched`", said)
+        for text, words in (('name = "X"\n[base]\nname = "B"\n', "its url is missing"), ('made = "https://example.org/made"\n', "built already")):  # half a plan
+            (self.folder / "clone.toml").write_text(text, encoding="utf-8")
+            code, said, wrong = self.ask("fill")
+            self.assertIn(words, said + wrong)
         self.told(plan(made="https://example.org/made"), "check")
         self.assertIn("built already", self.ask("fill")[2])
 
@@ -519,8 +524,18 @@ class Text(Folder):
 
     def test_physical_things_go_to_bonkbuild_in_plain_words(self):
         spec = plan(2, engine="bonkbuild")
-        self.assertEqual(self.told(spec, "brief"), "A thing. Add thing 1. Add thing 2.\n")
-        self.assertIn(" bonkbuild build ", openclone.commands(spec, pathlib.Path("clone.toml"), pathlib.Path("../x"))[0])
+        done = "The saved file holds thing {}, once and in its place."
+        self.assertEqual(self.told(spec, "brief"), f"A thing. Add thing 1. {done.format(1)} Add thing 2. {done.format(2)}\n")
+        self.assertIn("A thing. For a kitchen. Add", self.told(spec | {"example": "For a kitchen."}, "brief"))
+        build, copy = openclone.commands(spec, pathlib.Path("clone.toml"), pathlib.Path("../x"))
+        self.assertIn(" bonkbuild build ", build)
+        self.assertEqual(copy.replace("\\", "/").replace("'", ""), "cp clone.toml ../x/clone.toml")
+
+    def test_a_design_gets_its_plan_too(self):
+        write(self.folder, plan(1, engine="bonkbuild"))
+        with mock.patch.object(openclone, "call", lambda words: pathlib.Path(words[-1]).mkdir()), mock.patch.object(openclone.shutil, "which", lambda name: name):
+            self.assertEqual(self.ask("start", "--go", "--folder", "../built")[0], 0)
+        self.assertEqual((self.top / "built" / "clone.toml").read_text(encoding="utf-8"), (self.folder / "clone.toml").read_text(encoding="utf-8"))
 
     def test_start_says_when_the_base_has_moved_on(self):
         said = (write(self.folder, plan()), self.ask("start"))[1][1]
@@ -572,6 +587,10 @@ class Proof(Folder):
     def git(self, *words):
         return subprocess.run(["git", "-C", str(self.folder), "-c", "user.name=T", "-c", "user.email=t@example.org", "-c", "core.autocrlf=false",
                                "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={self.top / 'none'}", *words], check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit_program(self):
+        self.git("add", "proof.py", "program.txt", "clone.toml")
+        self.git("commit", "-qm", "x", "--allow-empty")
 
     def commit(self):
         self.git("add", "-A")
@@ -697,10 +716,29 @@ class Proof(Folder):
         write(self.folder, self.spec)
         (self.folder / ".gitignore").write_text("made\n", encoding="utf-8")
         self.commit()
-        wrong = self.ask("prove", "1")[2]
-        kept = pathlib.Path(re.search(r"made/out.txt is now (.+)", wrong)[1].strip())
+        said = self.ask("prove", "1")[1]
+        kept = pathlib.Path(re.search(r"made/out.txt couldn't be put back, and is now (.+)", said)[1].strip())
         self.assertEqual(kept.read_text(encoding="utf-8"), "mine")
-        openclone.shutil.rmtree(kept.parent)
+
+    def test_what_a_failing_command_left_empty_comes_back(self):
+        (self.folder / "out.txt").write_text("mine", encoding="utf-8")
+        for makes in ("open('out.txt', 'w')", "import os; os.symlink('nowhere', 'out.txt')"):
+            (self.folder / "proof.py").write_text(makes, encoding="utf-8")
+            self.commit_program()
+            self.assertEqual(self.ask("prove", "1")[0], 1)
+            self.assertEqual((self.folder / "out.txt").read_text(encoding="utf-8"), "mine")
+        self.assertEqual(list((self.folder / ".git").glob("openclone-before-*")), [])
+
+    def test_a_file_that_no_proof_made_is_kept(self):
+        said = self.ask("prove", "1")[1]
+        self.assertNotIn("from before", said)
+        self.assertNotIn("from before", self.ask("prove", "1")[1])  # the proof's own file
+        (self.folder / "out.txt").write_text("mine", encoding="utf-8")
+        code, said, _ = self.ask("prove", "1")
+        self.assertEqual(code, 0)
+        kept = pathlib.Path(re.search(r"the out.txt from before is now (.+)", said)[1].strip())
+        self.assertEqual(kept.read_text(encoding="utf-8"), "mine")
+        self.assertIn("  works           1.", self.ask("status")[1])  # and it isn't a change to the program
 
     def test_a_page_replaces_only_itself(self):
         (self.folder / "proof.html.new").write_text("mine", encoding="utf-8")
@@ -719,14 +757,17 @@ class Proof(Folder):
 
     def test_a_proof_file_that_was_tampered_with_is_not_read(self):
         self.ask("prove")
+        self.ask("reviewed", self.report(), "--by", "Other AI")
         whole = self.kept()
+        good, = whole["reviews"]
         for change in ({"shows": {"//example.org/track.png": "0"}}, {"shows": {"../x": "0"}}, {"shows": ["out.txt"]}, {"shows": {"out.txt": None}}, {"works": "yes"}, {"on": 3}):
             broken = json.loads(json.dumps(whole))
             broken["jobs"]["1"] |= change
             (self.folder / "proof.json").write_text(json.dumps(broken), encoding="utf-8")
             for command in ("status", "page"):
                 self.assertIn("isn't a proof", self.ask(command)[2])
-        for text in ('{"format": 1}', "[]", "7", "{", json.dumps(whole | {"reviews": [{}]}), json.dumps(whole | {"reviews": [7]}), json.dumps(whole | {"jobs": {"1": {}}})):
+        for text in ('{"format": 1}', "[]", "7", "{", json.dumps(whole | {"reviews": [{}]}), json.dumps(whole | {"reviews": [7]}), json.dumps(whole | {"reviews": [good | {"by": " "}]}),
+                     json.dumps(whole | {"reviews": [good | {"report": ""}]}), json.dumps(whole | {"reviews": [good | {"commit": ""}]}), json.dumps(whole | {"reviews": [good | {"on": ""}]}), json.dumps(whole | {"jobs": {"1": {}}})):
             (self.folder / "proof.json").write_text(text, encoding="utf-8")
             self.assertIn("isn't a proof", self.ask("status")[2], text)
 
@@ -745,9 +786,9 @@ class Proof(Folder):
         self.assertEqual(openclone.split(r'sh -c "echo \"a b\"" c\ d', posix=True), ["sh", "-c", 'echo "a b"', "c d"])
 
     def test_a_command_that_does_nothing_by_another_name(self):
-        for command in ("true", "/usr/bin/true", "env A=1 true", "sh -c true", "bash -c 'echo fine'", "ECHO.exe hi"):
+        for command in ("true", "/usr/bin/true", "env A=1 true", "env sh -c true", "sh -c 'env bash -c true'", "nohup env A=1 B=2 true", "exec true", "sh -c true", "bash -c 'echo fine'", "ECHO.exe hi"):
             self.assertTrue(openclone.idle(command), command)
-        for command in ("npm audit", "sh check.sh", "sh -c 'make test'", "env A=1 make", "./true-colours", ""):
+        for command in ("npm audit", "sh check.sh", "env", "node a=b.js", "env A=1 node a=b.js", "sh -c 'make test'", "env A=1 make", "./true-colours", ""):
             self.assertFalse(openclone.idle(command), command)
         self.spec["release"]["tests"] = "/usr/bin/true"
         write(self.folder, self.spec)
@@ -778,6 +819,36 @@ class Proof(Folder):
         self.spec["jobs"][0] |= {"does": "Add " + "something else " * 40, "done": "It is " + "over there " * 40}
         write(self.folder, self.spec)
         self.assertIn("other instructions", self.ask("reviewed", old, "--by", "Other AI")[2])
+
+    def test_a_check_is_about_the_whole_plan_and_ends_with_its_line(self):
+        report = self.report()
+        for changes in ({"name": "Paid Y"}, {"goal": "Another thing."}, {"example": "A long one."}, {"base": BASE | {"revision": "c" * 40}}):
+            write(self.folder, self.spec | changes)
+            self.assertIn("other instructions", self.ask("reviewed", report, "--by", "Other AI")[2], changes)
+        write(self.folder, self.spec)
+        text = report.read_text(encoding="utf-8")
+        report.write_text(text + "\nOne more thing.\n", encoding="utf-8")
+        self.assertIn("has to end with the line", self.ask("reviewed", report, "--by", "Other AI")[2])
+        report.write_text(text + "\n \n", encoding="utf-8")
+        self.assertEqual(self.ask("reviewed", report, "--by", "Other AI")[0], 0)
+
+    def test_a_plan_without_a_base_works_without_the_catalogue(self):
+        with mock.patch.object(openclone, "catalogue", side_effect=openclone.Stop("The catalogue can't be read.")):
+            self.assertEqual(self.ask("brief")[::2], (1, "The catalogue can't be read.\n"))  # this one has a base
+            own = plan(10, base=None, tool="paid-x")
+            own["jobs"][0] |= {field: self.spec["jobs"][0][field] for field in ("proof", "shows")}
+            write(self.folder, own)
+            for word in ("check", "brief", "prove", "status"):
+                self.assertIn("The plan is used without it.", self.ask(word)[2], word)
+            self.assertIn("  works           1.", self.ask("status")[1])
+
+    def test_a_changed_example_needs_new_proofs(self):
+        self.spec["example"] = "A dial of 50 mm."
+        write(self.folder, self.spec)
+        self.ask("prove")
+        self.assertIn("  works           1.", self.ask("status")[1])
+        write(self.folder, self.spec | {"example": "A dial of 200 mm."})
+        self.assertIn("  the job changed 1.", self.ask("status")[1])
 
     def test_a_report_in_the_project_is_sent_out_of_it(self):
         report = self.folder / "report.md"

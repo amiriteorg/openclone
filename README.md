@@ -43,24 +43,24 @@ The second is [Materialism](https://materialism.app), a KeyShot alternative that
 One script finds an alternative or plans a new one. It needs Python 3.11 and nothing else:
 
 ```sh
-curl -O https://raw.githubusercontent.com/amiriteorg/openclone/main/skills/openclone/scripts/openclone.py
-python3 openclone.py find photoshop         # what to use instead, and what it lacks
+curl -o ~/openclone.py https://raw.githubusercontent.com/amiriteorg/openclone/main/skills/openclone/scripts/openclone.py
+python3 ~/openclone.py find photoshop       # what to use instead, and what it lacks
 ```
 
 Nothing open runs a live lesson as Nearpod does yet, for example. So, in a new and empty folder:
 
 ```sh
-python3 openclone.py new nearpod            # writes the plan of a build, with blanks
-python3 openclone.py fill --go              # your coding agent reads the public help pages and fills them in
-python3 openclone.py check                  # says what is still missing
-python3 openclone.py start --go             # builds it with Craft Anything, in a folder beside this one
+python3 ~/openclone.py new nearpod          # writes the plan of a build, with blanks
+python3 ~/openclone.py fill --go            # your coding agent reads the public help pages and fills them in
+python3 ~/openclone.py check                # says what is still missing
+python3 ~/openclone.py start --go           # builds it with Craft Anything, in a folder beside this one
 ```
 
 And then, in the folder of the new program, once its work is committed:
 
 ```sh
-python3 openclone.py prove                  # does each job, and keeps what came out
-python3 openclone.py status                 # what is proved for this version, and what is left
+python3 ~/openclone.py prove                # does each job, and keeps what came out
+python3 ~/openclone.py status               # what is proved for this version, and what is left
 ```
 
 Both `--go` start a coding agent that runs commands on your computer and usually costs money. Without `--go` you see what would happen.
