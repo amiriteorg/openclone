@@ -148,7 +148,7 @@ class Blog(unittest.TestCase):
 
     def test_the_steps_stand_where_the_text_wants_them(self):
         project = {"name": "X", "url": "https://x.example/", "places": ["mac"], "licence": "MIT", "grade": "clean"}
-        article = {"id": "premiere", "title": "T", "said": "S", "day": webpage.datetime.date(2026, 12, 29), "changed": webpage.datetime.date(2026, 12, 31),
+        article = {"id": "premiere", "about": "A", "title": "T", "said": "S", "day": webpage.datetime.date(2026, 12, 29), "changed": webpage.datetime.date(2026, 12, 31),
                    "steps": [{"does": f"Step {n}", "full": {"x": "https://x.example/"}} for n in range(4)]}
 
         def page(**change):

@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What people do in Premiere, and the open programs for each step | openclone</title>
-<meta name="description" content="Adobe&#x27;s video editor is for films, adverts, interviews and YouTube videos. Here is that work in ten steps, with the open programs for each one.">
+<title>One night above the Earth, cut without Premiere | openclone</title>
+<meta name="description" content="An AI made this one-minute film in Kdenlive, with a voice, music, colours and captions. Here is what worked, what went wrong, and the open programs for each step.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="https://openclone.sh/blog/premiere/">
-<meta property="og:title" content="What people do in Premiere, and the open programs for each step">
-<meta property="og:description" content="Adobe&#x27;s video editor is for films, adverts, interviews and YouTube videos. Here is that work in ten steps, with the open programs for each one.">
-<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:title" content="One night above the Earth, cut without Premiere">
+<meta property="og:description" content="An AI made this one-minute film in Kdenlive, with a voice, music, colours and captions. Here is what worked, what went wrong, and the open programs for each step.">
+<meta property="og:image" content="https://openclone.sh/blog/premiere/card.png">
+<meta property="og:image:alt" content="A one-minute film. The Earth at night, seen from the Space Station: city lights, thunderstorms, the green aurora and a sunrise">
 <meta property="og:url" content="https://openclone.sh/blog/premiere/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-29">
@@ -30,11 +31,53 @@
 <main>
 <article>
 <header>
-<h1>What people do in Premiere, and the open programs for each step</h1>
-<p>Adobe&#x27;s video editor is for films, adverts, interviews and YouTube videos. Here is that work in ten steps, with the open programs for each one.</p>
-<p class="day"><time datetime="2026-12-29">29 December 2026</time></p>
+<h1>One night above the Earth, cut without Premiere</h1>
+<p>An AI made this one-minute film in Kdenlive, with a voice, music, colours and captions. Here is what worked, what went wrong, and the open programs for each step.</p>
+<p class="day"><time datetime="2026-12-29">29 December 2026</time>. Changed on <time datetime="2026-12-31">31 December 2026</time></p>
 </header>
-
+<div class="shots lead"><figure><video controls playsinline preload="none" poster="/blog/premiere/film.webp" width="1280" height="720" aria-label="A one-minute film. The Earth at night, seen from the Space Station: city lights, thunderstorms, the green aurora and a sunrise"><source src="/blog/premiere/film.mp4" type="video/mp4"><track kind="captions" src="/blog/premiere/film.vtt" srclang="en" label="English" default></video></figure></div>
+<p>Begin with <strong>Kdenlive</strong>. It made this film, and only the voice was cleaned in another program, <strong>Audacity</strong>. Take <strong>Shotcut</strong> if your camera records 10-bit colour: further down you see why. Stay with Premiere for the films you have already started there, because we found no way to bring more than their cuts along.</p>
+<p>An AI did the editing with mouse and keyboard, in the windows a person would use. Scripts had prepared the clips and the voice. We wrote down what had to come out before we started, made the film twice, and measured the second one with other software. We have no ties to the makers of Kdenlive, Shotcut, Audacity or Kokoro.</p>
+<div class="shots">
+<figure><a href="/blog/premiere/kdenlive.webp"><img src="/blog/premiere/kdenlive.webp" alt="Kdenlive&#x27;s window. Below, the clips, the voice and the music stand in rows. On the right, three colour wheels" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The film in Kdenlive 26.12.</figcaption></figure>
+</div>
+<p>One clip was far too blue and too dark, because we had spoiled it on purpose. Kdenlive&#x27;s colour wheels took away four fifths of the mistake. We knew what was wrong with it, so that was easier for us than it will be for you.</p>
+<div class="shots compare">
+<figure><a href="/blog/premiere/colour-before.webp"><img src="/blog/premiere/colour-before.webp" alt="The Earth at night, too blue and too dark" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>Before.</figcaption></figure>
+<figure><a href="/blog/premiere/colour-after.webp"><img src="/blog/premiere/colour-after.webp" alt="The same picture with grey clouds and yellow city lights" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>After the colour wheels in Kdenlive.</figcaption></figure>
+</div>
+<h2>The first voice was annoying</h2>
+<p>Our first film had another computer voice, one of Piper&#x27;s. Every word was there, the hum was 18 decibels quieter and the sound was as loud as it should be, so it passed every check of the sound. Then somebody listened to it, and found the voice really annoying.</p>
+<p>They were right. A quarter of the voice&#x27;s sound was up where an &quot;s&quot; hisses, and in one sentence it was more than half. We had never measured that.</p>
+<p>So 18 other voices read the same text. They came from two other open programs, and four were mixes. Then more programs judged them: three guessed how good each one sounds to people, and one wrote down what it heard. We mixed two voices of <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, slowed them down, and took away some treble in Audacity. Now the hissing part is 2 of 100, and the program that writes down what it hears still gets every word with the music on.</p>
+<p>On paper that&#x27;s much better. But no program can tell you if you&#x27;ll like it, and nobody had listened to the new voice when we wrote this. So judge for yourself, and let somebody listen to your own film before you publish it.</p>
+<h2>What went wrong</h2>
+<ul>
+<li><strong>It made up the end.</strong> Kdenlive writes captions by listening. We gave it the voice alone, and it had every word right. But after the last word it went on, and it wrote: &quot;The NASA merriment is an official writer, Taiwan, and you can see a new hunt.&quot; With the first voice it once was &quot;Thank you&quot;, nine times. Read the last captions before you publish.</li>
+<li><strong>Cutting by words bites.</strong> You mark a sentence in the text, press delete, and it&#x27;s gone from the film. But of eight pieces, seven lost up to 0.3 seconds of their last word. Listen to each one, and pull the clip out a little.</li>
+<li><strong>Cleaning can hurt a voice.</strong> Audacity&#x27;s noise reduction smooths over six frequency bands, as it&#x27;s set at first. That took out the noise, but the voice was further from the clean recording than before. With one band, the noise went and the voice stayed.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/premiere/invented.webp"><img src="/blog/premiere/invented.webp" alt="The Earth by day. The caption says: Taiwan, and you can see a new hunt" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>The end of the film with Kdenlive&#x27;s own captions. Nobody says this.</figcaption></figure>
+<figure><a href="/blog/premiere/words.webp"><img src="/blog/premiere/words.webp" alt="Kdenlive with the text of the recording. The sentence with a wrong number is marked in blue" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Cutting by words: the marked sentence is about to go.</figcaption></figure>
+</div>
+<h2>Ten seconds of black</h2>
+<p>Many cameras record 10-bit colour, which has four times as many steps between dark and light. So we saved the film once more in 10 bits. In Kdenlive&#x27;s window it looked right. In the saved film, the clip with the new colours was black, for almost ten seconds.</p>
+<div class="shots">
+<figure><a href="/blog/premiere/black-clip.webp"><img src="/blog/premiere/black-clip.webp" alt="Three rows of three pictures. In the middle row, the first two are black" width="1296" height="732" loading="lazy" decoding="async"></a><figcaption>On top Kdenlive&#x27;s normal film, in the middle its 10-bit film, below the 10-bit film from Shotcut.</figcaption></figure>
+</div>
+<p>It happened with the presets x264-high10, x265-main10 and ProRes 444, when a clip had the colour wheels and &quot;Enable Track Compositing&quot; was on, as it is at first. It didn&#x27;t happen with ProRes HQ. Kdenlive warned about losing colour steps, but not about this. Somebody <a href="https://bugs.kde.org/show_bug.cgi?id=510445">reported something very similar</a> in 2025. Its normal film is fine. So look at the saved film from start to end before you send it to anybody.</p>
+<p>And &quot;10 bit&quot; on the label doesn&#x27;t always mean 10 bits. We saved a soft grey ramp with 128 steps, and counted how many were left.</p>
+<div class="shots">
+<figure><a href="/blog/premiere/gradient-kdenlive.webp"><img src="/blog/premiere/gradient-kdenlive.webp" alt="Twelve broad bands of grey" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>Kdenlive, preset ProRes HQ: 32 of 128 steps left.</figcaption></figure>
+<figure><a href="/blog/premiere/gradient-shotcut.webp"><img src="/blog/premiere/gradient-shotcut.webp" alt="Many fine bands of grey" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>Shotcut in its 10-bit mode, the same preset: all 128.</figcaption></figure>
+</div>
+<p>Both pictures show a third of the ramp, with five times the contrast, or you wouldn&#x27;t see it.</p>
+<ul>
+<li><strong>In Shotcut,</strong> choose Settings, Processing Mode, Native 10-bit CPU, and then a preset from the group ten_bit. Without the mode, ProRes HQ has only 38 steps left, and the file still says 10 bits.</li>
+<li><strong>In Kdenlive,</strong> the presets ProRes 444 and x264-high10 keep at least 126 of the 128 steps. ProRes HQ and DNxHR-HQ don&#x27;t, and x265-main10 saves <a href="https://bugs.kde.org/show_bug.cgi?id=462018">only 8 bits</a>.</li>
+</ul>
+<h2>The usual work in Premiere, step by step</h2>
 <svg class="shapes" aria-hidden="true"><defs>
 <g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
 <g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
@@ -42,21 +85,19 @@
 </defs></svg>
 <h2 class="spoken">The steps</h2>
 <ol class="way">
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Sort the footage, and edit a light copy of it</h3><p><a href="https://docs.kdenlive.org/en/project_and_asset_management/project_settings.html">Kdenlive</a> and <a href="https://www.shotcut.org/features/">Shotcut</a></p><small>Both make small stand-ins of large files, and use the real ones again for the finished film.</small></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Cut, and switch between cameras</h3><p><a href="https://docs.kdenlive.org/en/cutting_and_assembling/editing.html">Kdenlive</a><br><span>Partly:</span> <a href="https://www.shotcut.org/roadmap/">Shotcut</a></p><small>In Kdenlive you play all cameras at once and click on the one you want. Shotcut can cut, and has several cameras on its plan.</small></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Cut an interview by its words</h3><p><a href="https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html">Kdenlive</a></p><small>It writes down what is said. You select the sentences you want, and it puts those clips on the timeline.</small></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Get the colours right</h3><p><a href="https://www.shotcut.org/features/">Shotcut</a><br><span>Partly:</span> <a href="https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction.html">Kdenlive</a></p><small>Good cameras record 10-bit colour. Shotcut keeps it from start to finish. In Kdenlive it is <a href="https://kdenlive.org/roadmap/">still on the plan</a>.</small></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Clean the voices, and lower the music under them</h3><p><a href="https://www.shotcut.org/features/">Shotcut</a> and <a href="https://ardour.org/features.html">Ardour</a><br><span>Partly:</span> <a href="https://kdenlive.org/news/releases/26.12.0/">Kdenlive</a> and <a href="https://support.audacityteam.org/repairing-audio/noise-reduction-removal">Audacity</a></p><small>Kdenlive lowers the music by itself since 15 December 2026. Audacity removes noise. Ardour is for mixing a whole film, with the picture running along.</small></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make captions from what is said</h3><p><a href="https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html">Kdenlive</a>, <a href="https://www.shotcut.org/features/">Shotcut</a> and <a href="https://subtitleedit.github.io/subtitleedit/features/speech-to-text.html">Subtitle Edit</a></p></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Add titles and moving graphics</h3><p><a href="https://docs.kdenlive.org/en/titles_and_graphics/titles/titles.html">Kdenlive</a>, <a href="https://www.shotcut.org/features/">Shotcut</a> and <a href="https://friction.graphics/">Friction</a></p><small>Kdenlive has templates for titles, and Shotcut comes with a small program for drawings that move. Friction does only that, and more of it.</small></li>
-<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Cut a person out, and follow them</h3><p><a href="https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html">Kdenlive</a><br><span>Partly:</span> <a href="https://github.com/NatronGitHub/Natron">Natron</a> and <a href="https://www.shotcut.org/features/">Shotcut</a></p><small>You click on the person, and Kdenlive finds them in every picture. It needs an extra download first.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Sort the footage, and edit a light copy of it</h3><p><a href="https://docs.kdenlive.org/en/project_and_asset_management/project_settings.html">Kdenlive</a> and <a href="https://www.shotcut.org/features/">Shotcut</a></p><small>Both make small stand-ins of large files, and use the real ones again for the finished film.</small><small class="tried"><b>Tried:</b> Kdenlive&#x27;s copy of one clip had 17 MB instead of 64. The finished film was made from the large one.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Cut, and switch between cameras</h3><p><a href="https://docs.kdenlive.org/en/cutting_and_assembling/editing.html">Kdenlive</a><br><span>Partly:</span> <a href="https://www.shotcut.org/roadmap/">Shotcut</a></p><small>In Kdenlive you play all cameras at once and click on the one you want. Shotcut can cut, and has several cameras on its plan.</small><small class="tried"><b>Tried:</b> All ten cuts are on the exact picture we had planned, in both programs. We had only one camera.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Cut an interview by its words</h3><p><span>Partly:</span> <a href="https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html">Kdenlive</a></p><small>It writes down what is said. You select the sentences you want, and it puts those clips on the timeline.</small><small class="tried"><b>Tried:</b> It took out all three mistakes that we had planted. It also cut off the ends of words, and we had to pull those out again by hand.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Get the colours right</h3><p><a href="https://www.shotcut.org/features/">Shotcut</a><br><span>Partly:</span> <a href="https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction.html">Kdenlive</a></p><small>Many cameras record 10-bit colour. Shotcut keeps it, once you have set it to. In Kdenlive it is <a href="https://kdenlive.org/roadmap/">still on the plan</a>, and works only in part.</small><small class="tried"><b>Tried:</b> Both took away four fifths of a colour mistake. But in most of Kdenlive&#x27;s 10-bit presets that we tried, the clip came out black.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Clean the voices, and lower the music under them</h3><p><a href="https://www.shotcut.org/features/">Shotcut</a> and <a href="https://ardour.org/features.html">Ardour</a><br><span>Partly:</span> <a href="https://kdenlive.org/news/releases/26.12.0/">Kdenlive</a> and <a href="https://support.audacityteam.org/repairing-audio/noise-reduction-removal">Audacity</a></p><small>Kdenlive lowers the music by itself since 15 December 2026. Audacity removes noise. Ardour is for mixing a whole film, with the picture running along.</small><small class="tried"><b>Tried:</b> Audacity made hum and hiss 18 decibels quieter. Kdenlive lowered the music by 8 under the voice. Two seconds after the last word it was almost back.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make captions from what is said</h3><p><a href="https://www.shotcut.org/features/">Shotcut</a> and <a href="https://subtitleedit.github.io/subtitleedit/features/speech-to-text.html">Subtitle Edit</a><br><span>Partly:</span> <a href="https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html">Kdenlive</a></p><small>We tried only Kdenlive. Whichever you take, read the end of the captions.</small><small class="tried"><b>Tried:</b> Kdenlive had every word right, but some captions came up to 0.7 seconds early or late. At the end it made up a sentence.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Add titles and moving graphics</h3><p><a href="https://docs.kdenlive.org/en/titles_and_graphics/titles/titles.html">Kdenlive</a>, <a href="https://www.shotcut.org/features/">Shotcut</a> and <a href="https://friction.graphics/">Friction</a></p><small>Kdenlive has templates for titles, and Shotcut comes with a small program for drawings that move. Friction does only that, and more of it.</small><small class="tried"><b>Tried:</b> The title in the film is from Kdenlive. It moves up and fades out before the first caption.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Cut a person out, and follow them</h3><p><a href="https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html">Kdenlive</a><br><span>Partly:</span> <a href="https://github.com/NatronGitHub/Natron">Natron</a> and <a href="https://www.shotcut.org/features/">Shotcut</a></p><small>You click on the person, and Kdenlive looks for them in every picture. It needs an extra download first. We didn&#x27;t try it.</small></li>
 <li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Let the client comment on the film</h3><p><a href="https://github.com/elonen/clapshot">Clapshot</a></p><small>People write and draw on the picture in their browser. You run it on your own server.</small></li>
-<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Open a Premiere project</h3><p><span>Partly:</span> <a href="https://docs.kdenlive.org/en/user_interface/menu/file_menu.html">Kdenlive</a></p><small>We found no open editor that reads Premiere&#x27;s own files. But Premiere can now <a href="https://community.adobe.com/announcements-732/now-released-otio-import-and-export-311699">save its cuts as OpenTimelineIO</a>, and Kdenlive opens that: tracks, clips and markers. Its manual says nothing about effects or colours.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Open a Premiere project</h3><p><span>Partly:</span> <a href="https://docs.kdenlive.org/en/user_interface/menu/file_menu.html">Kdenlive</a></p><small>We found no open editor that reads Premiere&#x27;s own files. But Premiere can now <a href="https://community.adobe.com/announcements-732/now-released-otio-import-and-export-311699">save its cuts as OpenTimelineIO</a>, and Kdenlive opens that: tracks, clips and markers. Its manual says nothing about effects or colours.</small><small class="tried"><b>Tried:</b> We wrote such a file ourselves. All cuts were in the right place, but the last of eleven clips showed the wrong part.</small></li>
 </ol>
-<p class="key">Each name leads to the page where its makers say so. An AI read those pages on 29 December 2026 and wrote this. We haven't tried these programs for it.</p>
-<h2>Where to begin</h2>
-<p><strong>Kdenlive</strong> does six of the ten steps, and part of three more, so try that first. Take version 26.12 or later: it <a href="https://kdenlive.org/news/releases/26.12.0/">closes two security holes</a> in opening projects from other people. If your camera records 10-bit colour, take <strong>Shotcut</strong>.</p>
-<p>One program doesn&#x27;t have to do it all. You can cut in Kdenlive, and take the sound to Ardour for a whole film, or to Audacity for a quick clean-up.</p>
+<p class="key">Each name leads to the page where its makers say so. An AI read those pages on 29 December 2026 and wrote this. It also did the steps marked "Tried" itself. There, what came out counts, and not what the page says.</p>
+<p>By our count, Kdenlive does four of the ten steps, and part of five more. Take version 26.12 or later: it <a href="https://kdenlive.org/news/releases/26.12.0/">closes two security holes</a> in opening projects from other people. For the sound of a whole film, go to Ardour.</p>
 <h2>What you would miss</h2>
 <ul>
 <li><strong>Your old projects.</strong> The cuts can come along, but don&#x27;t count on the rest. Finish what you&#x27;ve started in Premiere, and begin the next film in the new program.</li>
@@ -64,6 +105,8 @@
 <li><strong>After Effects next door.</strong> Friction and Natron each do a part of what it does.</li>
 </ul>
 <p>FilmCraft aims at all of this in one program. Its page says it&#x27;s <a href="https://getartcraft.com/apps/filmcraft">in development</a>, so it isn&#x27;t in the steps. Its makers also make Craft Anything, the tool we build with.</p>
+<h2>What is in the film</h2>
+<p>The pictures are from the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. The music is the aria from the Open Goldberg Variations, played by Kimiko Ishizaka. The voice is a computer&#x27;s, made with Kokoro. The captions in the player are ours, not Kdenlive&#x27;s. The clicks that make the film are <a href="https://github.com/amiriteorg/openclone/tree/main/tried/premiere">on GitHub</a>, with the plan and the measurements. We made the film smaller for this page.</p>
 <h2>The programs</h2>
 <ul>
 <li><a href="https://github.com/KDE/kdenlive">Kdenlive</a>. Runs on Mac, Windows and Linux. GPL-3.0.</li>

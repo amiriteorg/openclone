@@ -103,11 +103,15 @@ copy() { click $(mm 50 45); steady 5; key alt+d; steady 5; place "$1" "$2" "$3" 
 fit() { click 579 65; steady 10; }                                         # show the whole page
 first() { click 1138 982; steady 5; click 1138 982; steady 5; }            # two pages back, to the badge
 sizes() { # a card and a poster as extra pages of the same file. They stand to the right of the badge, 10 mm apart
-  start; open_ "$OUT/badge.svg"; fit; key ctrl+a; key ctrl+g; steady 5
-  click 14 863; steady 10; sheet 85x55mm card; sheet 297x420mm poster
+  start; open_ "$OUT/badge.svg"; key 5; steady 10; click 14 145
+  frame 14 14 86 86; key ctrl+g; steady 5; key alt+d; steady 5; place 91 -30.5 525 525; key Escape  # everything inside the ring becomes a group, and a linked copy of it, seven and a half times as large, the picture of the poster
+  frame 0 0 100 100; key ctrl+g; steady 5; box 205 0 297 420 0; key ctrl+a; steady 5; xdotool keydown shift; click $(mm 50 45); xdotool keyup shift; steady 5
+  key ctrl+m; steady 5; key Escape                                                                      # Set Clip: what stands out of the page is hidden
+  fit; click 14 863; steady 10; sheet 85x55mm card; sheet 297x420mm poster
   first; number 668 106 badge; click 14 145; fit
-  box 110 0 85 55 0; click 1196 217; steady 5; ink $DARK; first; fit; copy 114 7 41; first; fit
-  write "TIN ROBOT" $PAPER 160 17 30; first; fit; write "REPAIR" $PAPER 160 28 30; first; fit
+  box 110 0 85 55 0; click 1196 217; steady 5; ink $DARK; first; fit; copy 115 9 37; first; fit
+  write "TIN ROBOT" $PAPER 158 10.5 30; first; fit; write "REPAIR" $PAPER 158 19.5 30; first; fit
+  write "12 COG LANE" $MINT 158 36 14; first; fit; write "555 0142" $MINT 158 40.5 10; first; fit
   poster; click 1254 982; click 1254 982; steady 5; fit; shot poster
   mkdir -p "$OUT/sizes"; key ctrl+shift+e; sleep 2; steady 20; click 1343 184; steady 20; click 1517 219; steady 10
   click 1371 778; steady 10; click 1371 778; steady 10; number 1487 627 300    # three formats for each page, and the first is a picture of 300 dots an inch
@@ -116,19 +120,21 @@ sizes() { # a card and a poster as extra pages of the same file. They stand to t
   local page kind; for page in badge card poster; do for kind in png svg pdf; do made "$OUT/sizes/$page.$kind"; done; done
   save pages.svg
 }
-poster() {
-  box 205 0 297 420 0; click 1196 217; steady 5; ink $MINT; first; fit; copy 225 25 257; first; fit
-  write "LOOSE SCREW?" $DARK 225 299 257; first; fit; write "COME IN. WE NEVER SLEEP." $PAPER 225 358 257; first; fit
+poster() { # paper under the robot, and a dark floor for the words
+  box 205 0 297 420 0; click 1196 217; steady 5; ink $PAPER; click 484 106; steady 5; first; fit
+  box 205 296 297 124 0; ink $DARK; first; fit
+  write "LOOSE SCREW?" $PAPER 225 311 257; first; fit; write "COME IN. WE NEVER SLEEP." $MINT 225 363 257; first; fit; write "12 COG LANE" $PAPER 225 397 46; first; fit
 }
 
+cog() { # four bars across each other and a circle become one shape, and a hole is cut out of it. Alone on the page, so ctrl+a means just these
+  box -18.95 1.85 2.4 10 0.4; click 1196 217; steady 5; ink $MINT
+  local i; for i in 1 2 3; do key ctrl+d; key bracketright bracketright bracketright; done; steady 5   # each turned by 45 degrees more
+  oval -17.75 6.85 3.7; key ctrl+a ctrl+plus; steady 5; oval -17.75 6.85 1.7; key ctrl+a ctrl+minus; steady 5
+}
 pattern() { # the head from the badge and a cog, on a sheet of 200 by 200. Tiles of 25 begin outside the sheet, so that it's covered up to its edges
   start; open_ "$OUT/badge.svg"; fit; click 14 145; frame 24 18 76 57.4; steady 5; key ctrl+c ctrl+w; sleep 2; steady 20
-  front "New document"; big; page 200 200; fit; key ctrl+v; steady 10; key ctrl+g; steady 5
-  click 424 31; sleep 1; click 435 382; sleep 1.5; click 762 507; sleep 1.5; click 990 507; till "^Gear"                              # Extensions, Render, Gear
-  number 988 377 10; number 980 491 26; click 1007 645; sleep 3; steady 20; click 917 645; gone "^Gear"                                # ten teeth, and a hole in the middle
-  place -37.25 -11.57 17 13.14; click 14 145; click 700 250; xdotool keydown shift; drag 530 480 640 580; xdotool keyup shift; steady 5  # the head goes to its tile, and then the cog can be reached
-  click 1196 217; steady 5; ink $MINT; click 1286 185; steady 5; click 1168 217; steady 5; click 1186 185; steady 5                    # a colour, and no line around it
-  click 14 145; key ctrl+shift+g; steady 5; key ctrl+minus; steady 5; place -19.75 4.12 7 6.763                                        # the hole is a circle of its own, so it's cut out
+  front "New document"; big; page 200 200; fit; cog; key Escape
+  key ctrl+v; steady 10; key ctrl+g; steady 5; place -37.25 -11.57 17 13.14                                                            # the head goes to its tile
   box -37.5 -12.5 25 25 0; click 1168 217; steady 5; key ctrl+a ctrl+g; steady 5                                                       # an invisible square says how large a tile is
   click 59 31; sleep 1; click 86 284; sleep 1; click 536 309; till "Tiled Clones"
   number 690 664 9; number 811 664 11; steady 5; shot tiles; click 1047 770; sleep 2; steady 30; click 1089 229; gone "Tiled Clones"
@@ -137,6 +143,12 @@ pattern() { # the head from the badge and a cog, on a sheet of 200 by 200. Tiles
   click 92 158; steady 5; key Delete; steady 5                                   # the first copy lies exactly on the original
   click 400 240; steady 5; key shift+d; sleep 2; click 497 65; steady 10         # from any other copy to the original, and close to it
   xdotool keydown ctrl; click 472 420; xdotool keyup ctrl; steady 5; ink $MINT; fit; shot pattern-changed; save pattern-changed.svg
+}
+
+first() { # not one of the jobs: the three steps that the article gives a beginner, exactly as it says them. The words on top would lose their font
+  start; open_ ~/badge-to-edit.svg; click 14 501; sleep 1; click 567 825; sleep 1; key ctrl+a; sleep 0.5; say "FREE COFFEE"; steady 10
+  click 14 145; sleep 0.5; click 583 415; sleep 1; click 157 956; steady 10
+  click 19 31; sleep 1; click 57 335; sleep 2; steady 10; number 1265 291 1200; click 1255 855; key ctrl+a; say badge.png; sleep 0.5; click 1371 901; made ~/badge.png
 }
 
 # --- The print shop's file, in Scribus ---

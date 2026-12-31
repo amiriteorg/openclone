@@ -11,7 +11,7 @@
 <meta property="og:title" content="From a pencil sketch to the print shop, without Illustrator">
 <meta property="og:description" content="An AI drew a robot badge in Inkscape, made a card, a poster and a pattern of it, and a file for the print shop in Scribus. Here is what worked, what went wrong, and the open programs for each step.">
 <meta property="og:image" content="https://openclone.sh/blog/illustrator/card.png">
-<meta property="og:image:alt" content="A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Next to it a business card and a poster with the same badge. The poster says: Loose screw? Come in. We never sleep.">
+<meta property="og:image:alt" content="A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Below it a business card with the same badge. Next to it a poster, filled by the robot&#x27;s head. It says: Loose screw? Come in. We never sleep.">
 <meta property="og:url" content="https://openclone.sh/blog/illustrator/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-30">
@@ -35,22 +35,22 @@
 <p>An AI drew a robot badge in Inkscape, made a card, a poster and a pattern of it, and a file for the print shop in Scribus. Here is what worked, what went wrong, and the open programs for each step.</p>
 <p class="day"><time datetime="2026-12-30">30 December 2026</time>. Changed on <time datetime="2026-12-31">31 December 2026</time></p>
 </header>
-<div class="shots lead"><figure><img src="/blog/illustrator/badge.webp" alt="A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Next to it a business card and a poster with the same badge. The poster says: Loose screw? Come in. We never sleep." width="1619" height="1250" fetchpriority="high"></figure></div>
+<div class="shots lead"><figure><img src="/blog/illustrator/badge.webp" alt="A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Below it a business card with the same badge. Next to it a poster, filled by the robot&#x27;s head. It says: Loose screw? Come in. We never sleep." width="1619" height="1250" fetchpriority="high"></figure></div>
 <p>Begin with <strong>Inkscape</strong>. It drew this badge, the card and the poster, and the pattern further down. You need a second program, <strong>Scribus</strong>, only when your work goes to a print shop. Stay with Illustrator if other people send you its files every day, because those <a href="https://inkscape-manuals.readthedocs.io/en/latest/import-other-formats.html">may open with parts missing</a>.</p>
-<p>An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything twice, and measured the second result with other software. We have no ties to the makers of either program.</p>
+<p>An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything at least twice, and measured the last result with other software. We have no ties to the makers of either program.</p>
 <h2>A sketch becomes a badge</h2>
 <div class="shots compare">
-<figure><a href="/blog/illustrator/sketch-before.webp"><img src="/blog/illustrator/sketch-before.webp" alt="A pencil drawing of the badge on grey paper" width="1200" height="1200" loading="lazy" decoding="async"></a><figcaption>The sketch. A script of ours drew it, to look like pencil.</figcaption></figure>
+<figure><a href="/blog/illustrator/sketch-before.webp"><img src="/blog/illustrator/sketch-before.webp" alt="A pencil drawing of the badge on grey paper" width="1200" height="1200" loading="lazy" decoding="async"></a><figcaption>The sketch. A script of ours drew it to look like pencil, from the plan that the AI also drew by.</figcaption></figure>
 <figure><a href="/blog/illustrator/sketch-after.webp"><img src="/blog/illustrator/sketch-after.webp" alt="The finished badge in dark green, mint, red and cream, in the same place" width="1200" height="1200" loading="lazy" decoding="async"></a><figcaption>The badge, drawn over it in Inkscape.</figcaption></figure>
 </div>
-<p>Inkscape can turn a sketch into shapes by itself. From far away the result looks finished. Up close, one eye has 159 points, and you would have to move them all to make it rounder. The eye we drew is a circle, with four.</p>
+<p>Inkscape can turn a sketch into shapes by itself. From far away the result looks finished. Up close, one eye has 159 points. Inkscape can thin them out, but a round eye is quicker drawn again: ours is a circle, with four.</p>
 <div class="shots">
 <figure><a href="/blog/illustrator/points-trace.webp"><img src="/blog/illustrator/points-trace.webp" alt="The robot&#x27;s head, traced. Hundreds of points sit close together along every line" width="1200" height="1000" loading="lazy" decoding="async"></a><figcaption>Traced by Inkscape: 2,035 points in the head.</figcaption></figure>
 <figure><a href="/blog/illustrator/points-badge.webp"><img src="/blog/illustrator/points-badge.webp" alt="The robot&#x27;s head, drawn. A few points sit at the corners and on the circles" width="1200" height="1000" loading="lazy" decoding="async"></a><figcaption>Drawn from circles and rectangles: 117 points.</figcaption></figure>
 </div>
 <p>So trace a signature or a rough texture. Draw a logo from shapes.</p>
 <div class="shots">
-<figure><a href="/blog/illustrator/inkscape.webp"><img src="/blog/illustrator/inkscape.webp" alt="Inkscape&#x27;s window with the finished badge on its page" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Inkscape 1.4.4. Numbers in the bar on top put each shape in its place.</figcaption></figure>
+<figure><a href="/blog/illustrator/inkscape.webp"><img src="/blog/illustrator/inkscape.webp" alt="Inkscape&#x27;s window with the poster on its page. Parts of the badge and the card show beside it" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Inkscape 1.4.4. The badge, the card and the poster are three pages of one file. Numbers in the bar on top put each shape in its place.</figcaption></figure>
 </div>
 <h2>What went wrong</h2>
 <ul>
@@ -69,12 +69,22 @@
 </div>
 <p>The copies stay linked to the first one. Inkscape does that for anything you draw: a window in a house, a leaf on a tree, a logo on ten cards.</p>
 <h2>Three inks, three plates</h2>
-<p>A shirt, a sticker or a good card is often printed with a few inks mixed for the job, and each ink needs a plate of its own. That is what the file from Scribus holds.</p>
+<p>A shirt, a sticker or a good card is often printed with a few inks mixed for the job, and each ink needs a plate of its own. That is what the file from Scribus holds. A colour there gets its own plate when you tick Is Spot Color, under Edit, Colors and Fills.</p>
 <div class="shots">
 <figure><a href="/blog/illustrator/plates.webp"><img src="/blog/illustrator/plates.webp" alt="The dark green, the mint and the red parts of the badge apart, and then all three together" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption>The three plates, and what they print together. Cream is the paper.</figcaption></figure>
 </div>
-<p>No other plate has any ink on the badge. The three meet edge to edge. Some print shops want them to overlap a little, so ask yours. We didn&#x27;t have the badge printed.</p>
-<p>You can have <a href="/blog/illustrator/badge.svg" download>the badge</a> for Inkscape and <a href="/blog/illustrator/print.pdf">the print file</a>. The words need the free font Bebas Neue. Every click is <a href="https://github.com/amiriteorg/openclone/tree/main/tried/illustrator">on GitHub</a>, with the plan and the measurements.</p>
+<p>No other plate has any ink on the badge. The three meet edge to edge. Some print shops want them to overlap a little. Ask yours, and ask which real inks they would mix for the three. We didn&#x27;t have the badge printed.</p>
+<h2>A first job for tonight</h2>
+<p>Get <a href="https://inkscape.org/release/">Inkscape</a> and the free font <a href="https://fonts.google.com/specimen/Bebas+Neue">Bebas Neue</a>, and open <a href="/blog/illustrator/badge-to-edit.svg" download>our badge with words you can change</a>.</p>
+<ul>
+<li><strong>Your own words.</strong> Take the Text tool, the A on the left, and click on the words at the bottom. Press Ctrl and A, or Command and A on a Mac, and type others.</li>
+<li><strong>Your own colour.</strong> Take the arrow at the top again, click on the robot&#x27;s head, and choose a colour from the row at the bottom.</li>
+<li><strong>A picture to send.</strong> Choose File, Export. Type 1200 as the width and badge.png as the name, and press Export. Without a width it comes out small, and without .png it&#x27;s hard to open.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/illustrator/first.webp"><img src="/blog/illustrator/first.webp" alt="The badge with a yellow head, and the words Free Coffee at the bottom" width="1400" height="740" loading="lazy" decoding="async"></a><figcaption>Ours, after these three steps. Begin with the lower words: the upper ones lose their font when you replace them all.</figcaption></figure>
+</div>
+<p>Take the others too: <a href="/blog/illustrator/badge.svg" download>the badge as it is</a>, <a href="/blog/illustrator/poster.pdf">the poster</a>, and <a href="/blog/illustrator/print.pdf">the print file</a>, a square of 100 millimetres with 3 more on each side to cut off. For that last one you need <a href="https://www.scribus.net/downloads/">Scribus</a> as well. Every click is <a href="https://github.com/amiriteorg/openclone/tree/main/tried/illustrator">on GitHub</a>, with the plan and the measurements.</p>
 <h2>The usual work in Illustrator, step by step</h2>
 <svg class="shapes" aria-hidden="true"><defs>
 <g id="s-covered"><circle cx="8" cy="8" r="5"/></g>

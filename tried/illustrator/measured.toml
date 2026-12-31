@@ -1,9 +1,10 @@
 # What came out of the jobs in tried/illustrator.toml. blog/illustrator.md has the pictures.
-# These numbers are from the second run, on a desktop where nothing had been done before:
+# These numbers are from the third run, on a desktop where nothing had been done before:
 #   python3 scripts/try/desk.py root@machine illustrator inkscape repeat
-# check.py measured the files, with librsvg, Poppler, Ghostscript and OpenCV. The first run gave the same numbers.
-day = 2026-12-30
-minutes = 26  # for all six jobs
+# check.py measured the files, with librsvg, Poppler, Ghostscript and OpenCV. The runs before it gave the same numbers, except for
+# the pattern. Its tile was 25.25 mm wide instead of 25, because the cog stuck out of it. So the pattern alone was made a fourth time.
+day = 2026-12-31
+minutes = 29  # for all six jobs
 
 [trace]
 came_out = true
@@ -33,7 +34,7 @@ came_out = true
 linked_copies = 99
 points_that_differ_one_tile_on = 0.0
 red_before_and_after_percent = [12.98, 0.90]
-mint_before_and_after_percent = [3.33, 15.42]
+mint_before_and_after_percent = [9.39, 21.48]
 
 [sizes]
 came_out = true

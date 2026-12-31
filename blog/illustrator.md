@@ -4,7 +4,7 @@ day = 2026-12-30
 changed = 2026-12-31
 said = "An AI drew a robot badge in Inkscape, made a card, a poster and a pattern of it, and a file for the print shop in Scribus. Here is what worked, what went wrong, and the open programs for each step."
 picture = "/blog/illustrator/badge.webp"
-about = "A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Next to it a business card and a poster with the same badge. The poster says: Loose screw? Come in. We never sleep."
+about = "A round badge with a red tin robot and the words Tin Robot Repair, Open All Night. Below it a business card with the same badge. Next to it a poster, filled by the robot's head. It says: Loose screw? Come in. We never sleep."
 
 [[steps]]
 does = "Draw a logo or an icon from simple shapes"
@@ -69,21 +69,21 @@ note = "Both open files from Illustrator 9 and later. Inkscape's manual warns th
 
 Begin with **Inkscape**. It drew this badge, the card and the poster, and the pattern further down. You need a second program, **Scribus**, only when your work goes to a print shop. Stay with Illustrator if other people send you its files every day, because those [may open with parts missing](https://inkscape-manuals.readthedocs.io/en/latest/import-other-formats.html).
 
-An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything twice, and measured the second result with other software. We have no ties to the makers of either program.
+An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything at least twice, and measured the last result with other software. We have no ties to the makers of either program.
 
 ## A sketch becomes a badge
 
-![A pencil drawing of the badge on grey paper](/blog/illustrator/sketch-before.webp "The sketch. A script of ours drew it, to look like pencil.")
+![A pencil drawing of the badge on grey paper](/blog/illustrator/sketch-before.webp "The sketch. A script of ours drew it to look like pencil, from the plan that the AI also drew by.")
 ![The finished badge in dark green, mint, red and cream, in the same place](/blog/illustrator/sketch-after.webp "The badge, drawn over it in Inkscape.")
 
-Inkscape can turn a sketch into shapes by itself. From far away the result looks finished. Up close, one eye has 159 points, and you would have to move them all to make it rounder. The eye we drew is a circle, with four.
+Inkscape can turn a sketch into shapes by itself. From far away the result looks finished. Up close, one eye has 159 points. Inkscape can thin them out, but a round eye is quicker drawn again: ours is a circle, with four.
 
 ![The robot's head, traced. Hundreds of points sit close together along every line](/blog/illustrator/points-trace.webp "Traced by Inkscape: 2,035 points in the head.")
 ![The robot's head, drawn. A few points sit at the corners and on the circles](/blog/illustrator/points-badge.webp "Drawn from circles and rectangles: 117 points.")
 
 So trace a signature or a rough texture. Draw a logo from shapes.
 
-![Inkscape's window with the finished badge on its page](/blog/illustrator/inkscape.webp "Inkscape 1.4.4. Numbers in the bar on top put each shape in its place.")
+![Inkscape's window with the poster on its page. Parts of the badge and the card show beside it](/blog/illustrator/inkscape.webp "Inkscape 1.4.4. The badge, the card and the poster are three pages of one file. Numbers in the bar on top put each shape in its place.")
 
 ## What went wrong
 
@@ -103,13 +103,23 @@ The copies stay linked to the first one. Inkscape does that for anything you dra
 
 ## Three inks, three plates
 
-A shirt, a sticker or a good card is often printed with a few inks mixed for the job, and each ink needs a plate of its own. That is what the file from Scribus holds.
+A shirt, a sticker or a good card is often printed with a few inks mixed for the job, and each ink needs a plate of its own. That is what the file from Scribus holds. A colour there gets its own plate when you tick Is Spot Color, under Edit, Colors and Fills.
 
 ![The dark green, the mint and the red parts of the badge apart, and then all three together](/blog/illustrator/plates.webp "The three plates, and what they print together. Cream is the paper.")
 
-No other plate has any ink on the badge. The three meet edge to edge. Some print shops want them to overlap a little, so ask yours. We didn't have the badge printed.
+No other plate has any ink on the badge. The three meet edge to edge. Some print shops want them to overlap a little. Ask yours, and ask which real inks they would mix for the three. We didn't have the badge printed.
 
-You can have [the badge](/blog/illustrator/badge.svg) for Inkscape and [the print file](/blog/illustrator/print.pdf). The words need the free font Bebas Neue. Every click is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/illustrator), with the plan and the measurements.
+## A first job for tonight
+
+Get [Inkscape](https://inkscape.org/release/) and the free font [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue), and open [our badge with words you can change](/blog/illustrator/badge-to-edit.svg).
+
+- **Your own words.** Take the Text tool, the A on the left, and click on the words at the bottom. Press Ctrl and A, or Command and A on a Mac, and type others.
+- **Your own colour.** Take the arrow at the top again, click on the robot's head, and choose a colour from the row at the bottom.
+- **A picture to send.** Choose File, Export. Type 1200 as the width and badge.png as the name, and press Export. Without a width it comes out small, and without .png it's hard to open.
+
+![The badge with a yellow head, and the words Free Coffee at the bottom](/blog/illustrator/first.webp "Ours, after these three steps. Begin with the lower words: the upper ones lose their font when you replace them all.")
+
+Take the others too: [the badge as it is](/blog/illustrator/badge.svg), [the poster](/blog/illustrator/poster.pdf), and [the print file](/blog/illustrator/print.pdf), a square of 100 millimetres with 3 more on each side to cut off. For that last one you need [Scribus](https://www.scribus.net/downloads/) as well. Every click is [on GitHub](https://github.com/amiriteorg/openclone/tree/main/tried/illustrator), with the plan and the measurements.
 
 ## The usual work in Illustrator, step by step
 

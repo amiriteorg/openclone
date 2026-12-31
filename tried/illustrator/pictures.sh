@@ -26,10 +26,13 @@ picture points-trace pictures/points-trace.png -resize 1200x
 picture points-badge pictures/points-badge.png -resize 1200x
 picture pattern-before pictures/pattern-before.png -resize 1400x -gravity center -crop 1400x880+0+0 +repage
 picture pattern-after pictures/pattern-after.png -resize 1400x -gravity center -crop 1400x880+0+0 +repage
-picture inkscape shots/badge-done.jpg
+picture inkscape shots/poster.jpg
 picture words-as-text shots/words-fell-off.jpg -crop 916x840+670+115 +repage
 picture words-as-shapes shots/scribus.jpg -crop 916x840+670+115 +repage
 magick \( "$FROM/pictures/plate-dark.png" "$FROM/pictures/plate-mint.png" +append \) \( "$FROM/pictures/plate-red.png" "$FROM/pictures/plate-all.png" +append \) -append -resize 1400x -strip "$WORK/one.png"
 web "$WORK/one.png" plates
-cp "$FROM/badge.svg" "$FROM/print.pdf" .  # for people who want to look inside
+picture first pictures/first.png -resize 660x -background '#e6dcc3' -gravity center -extent 1400x740
+cp "$FROM/print.pdf" "$FROM/sizes/poster.pdf" .  # for people who want to look inside
+cp "$FROM/badge-shapes.svg" badge.svg        # looks the same everywhere, because its letters are shapes
+cp "$FROM/badge.svg" badge-to-edit.svg       # with words that can be typed again. Browsers show it without them
 ls -l

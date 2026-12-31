@@ -271,8 +271,8 @@ def pictures():
         cv2.imwrite(str(folder / f"{name}.png"), np.clip(image, 0, 255).astype(np.uint8)[..., ::-1])
 
     save("trace", picture("trace.svg"))
-    save("pattern-before", picture("pattern.svg")[::3, ::3])
-    save("pattern-after", picture("pattern-changed.svg")[::3, ::3])
+    for name, file in (("before", "pattern.svg"), ("after", "pattern-changed.svg")):
+        save(f"pattern-{name}", cv2.resize(picture(file), None, fx=1 / 3, fy=1 / 3, interpolation=cv2.INTER_AREA))  # the mean of nine points. Leaving out eight of them made the edges jagged
     left, top, right, bottom, big = 26, 19, 74, 59, 2  # the head
     for name in ("trace", "badge"):
         seen = picture(f"{name}.svg")

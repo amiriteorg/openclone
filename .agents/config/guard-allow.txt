@@ -2,3 +2,7 @@
 # Keep this list small and specific; a broad pattern disables the control.
 # Example:
 # tests/fixtures/fake-credentials.py
+
+# The film of the Premiere article, 7.9 MB. It is larger than the guard's limit of 2,000,000 bytes, and one minute of film can't be much
+# smaller. Our host serves files of up to 25 MB. The owner said yes to this one file on 30 December 2026.
+site/public/blog/premiere/film.mp4

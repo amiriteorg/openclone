@@ -33,7 +33,8 @@ class Here:
 
 class Badge(unittest.TestCase):
     def setUp(self):
-        self.root = xml.parse(ROOT / "site/public/blog/illustrator/badge.svg").getroot()
+        self.root = xml.parse(ROOT / "site/public/blog/illustrator/badge-to-edit.svg").getroot()
+        self.shown = xml.parse(ROOT / "site/public/blog/illustrator/badge.svg").getroot()
 
     def test_every_circle_and_rectangle_is_where_the_plan_has_it(self):
         self.assertEqual((self.root.get("viewBox"), self.root.get("width")), ("0 0 100 100", "100mm"))
@@ -52,8 +53,15 @@ class Badge(unittest.TestCase):
         copies = [part.get("{http://www.w3.org/1999/xlink}href") for part in self.root.iter(SVG + "use")]
         self.assertEqual((len(copies), len(set(copies))), (plan.RAYS / 2 - 1, 1))  # two rays, opposite each other, are one shape
 
+    def test_the_badge_that_people_see_needs_no_font(self):
+        # A browser draws no words on a circle, and few people have the font. The file with text showed an empty ring.
+        self.assertEqual([part.tag for part in self.shown.iter() if part.tag in (SVG + "text", SVG + "textPath")], [])
+        letters = [part for part in self.shown.iter(SVG + "path") if part.get("aria-label")]
+        self.assertEqual([" ".join(part.get("aria-label").split()) for part in letters], ["TIN ROBOT REPAIR", "OPEN ALL NIGHT"])
+        self.assertTrue(all(check.nodes(part.get("d")) > 100 for part in letters))
+
     def test_the_files_to_take_do_not_say_where_they_were_made(self):
-        for name in ("badge.svg", "print.pdf"):
+        for name in ("badge.svg", "badge-to-edit.svg", "print.pdf", "poster.pdf"):
             self.assertNotRegex((ROOT / "site/public/blog/illustrator" / name).read_bytes(), rb"/home/|/Users/|file:")
 
 
