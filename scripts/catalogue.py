@@ -13,7 +13,9 @@ import tomllib
 
 import agents
 import blog
+import cloned
 import gaps
+import machine
 import webpage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -135,6 +137,7 @@ def describe(projects, overrides, facts):
             "last_commit": fact["last_commit"], "commits_year": fact["commits_year"],
             "why": (override or {}).get("why"), "source": (override or {}).get("source"),
             "fetched": fact["fetched"], "places": places.split(),
+            "paid": sorted({item["path"].rpartition("/")[0] or item["path"] for item in fact["paid_licences"]}),
         }
     return out
 
@@ -416,7 +419,9 @@ def site(projects, categories, rows):
     helpers, queue = agents.load(), sort_queue(rows)
     return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(projects, rows, tag, PLACES),
             webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
-            webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag)}
+            webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag),
+            webpage.PUBLIC / "clone" / "index.html": cloned.page(),
+            machine.FILE: machine.page(projects, categories, rows)}
 
 
 def pages(projects, categories, rows):

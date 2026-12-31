@@ -6,6 +6,7 @@
     python3 scripts/brief.py ai-mesh-cleanup 3 check     the brief for the second AI, which checks what the first one built
 
 builds/<tool id>.toml says what the alternative has to do. docs/engines.md explains it.
+Use skills/openclone/scripts/openclone.py instead: it does this and more. This one stays until its removal is decided.
 """
 
 import pathlib
@@ -42,7 +43,7 @@ def problems(key, spec, tool, only=None):
     """Everything to fix before an engine may start."""
     if tool is None:
         return [f"{key}: not in the catalogue"]
-    found = [f"{key}: unknown field {field}" for field in set(spec) - {"engine", "goal", "jobs"}]
+    found = [f"{key}: unknown field {field}" for field in set(spec) - {"tool", "name", "engine", "goal", "example", "later", "why", "made", "searched", "base", "jobs", "release"}]
     if tool["action"] == "use":
         found.append(f"{key}: an open alternative exists, so there is nothing to build")
     if spec.get("engine") not in ENGINES:
@@ -60,11 +61,21 @@ def problems(key, spec, tool, only=None):
     elif spec.get("engine") == "craft-anything" and len(jobs) != JOBS:
         found.append(f"{key}: list the paid tool's {JOBS} main jobs, not {len(jobs)}")
     for number, job in enumerate(jobs, 1):
-        if not job.get("does") or not job.get("source", "").startswith("https://"):
+        if not job.get("does") or not pages(job) or not all(page.startswith("https://") for page in pages(job)):
             found.append(f"{key}: job {number} needs does and an https source")
-        if tool["base"] and job.get("base") not in IN_BASE:
+        if starts(spec, tool) and job.get("base") not in IN_BASE:
             found.append(f"{key}: job {number} needs base: {', '.join(IN_BASE)}")
     return found
+
+
+def pages(job):
+    found = job.get("source") or []
+    return [found] if isinstance(found, str) else found
+
+
+def starts(spec, tool):
+    """Does the build start from a project? A plan that says where we searched starts from nothing."""
+    return bool(tool["base"]) and "searched" not in spec
 
 
 def named(projects):
@@ -73,7 +84,7 @@ def named(projects):
 
 def software(spec, tool, projects, only=None):
     helping = tool["action"] == "help"
-    base = projects[tool["base"][0]] if tool["base"] else None
+    base = projects[tool["base"][0]] if starts(spec, tool) else None
     others = [projects[p] for p, _ in tool["matches"]
               if p not in tool["base"] and projects[p]["grade"] == "clean"]
     title = f"Improve {base['name']}, for:" if helping else "Build an open alternative to"
@@ -83,7 +94,7 @@ def software(spec, tool, projects, only=None):
                 f"This folder is {base['name']} ({base['url']}), under {base['licence']}. Change it in "
                 "place. Read its guide for contributors first. Keep its licence, copyright notices, tests and "
                 "style.", ""]
-    if len(tool["base"]) > 1:
+    if base and len(tool["base"]) > 1:
         rest = named(projects[p] for p in tool["base"][1:])
         out += [f"Take what {base['name']} lacks from {rest} first, before you write it yourself. Keep "
                 "the licence and copyright notices of anything you copy.", ""]
@@ -93,7 +104,7 @@ def software(spec, tool, projects, only=None):
     out += ["## What it has to do", ""]
     for number, job in enumerate(spec["jobs"], 1):
         known = f" {base['name']} {IN_BASE[job['base']]}." if base else ""
-        out.append(f"{number}. {job['does']}{known} Described at {job['source']}")
+        out.append(f"{number}. {job['does']}{known} Described at {' and '.join(pages(job))}")
     out += ["", "## Rules", "",
             "- Work from public pages and help texts only. Never read or copy the paid product's code.",
             "- Don't use its name, logo, pictures, wording or look. Design your own.",
@@ -112,7 +123,7 @@ def software(spec, tool, projects, only=None):
 
 def check(spec, tool, projects, only=None):
     """For an AI of another company than the one that built it. It says nothing about what we think of the result."""
-    base = projects[tool["base"][0]] if tool["base"] else None
+    base = projects[tool["base"][0]] if starts(spec, tool) else None
     out = [f"# Check a build: {tool['name']}", "",
            "Another AI built what is in this folder. You didn't, and that is why you are asked. Its own report says little, so "
            "don't rely on it.", "",
@@ -120,7 +131,7 @@ def check(spec, tool, projects, only=None):
     if base:
         out += [f"It started from {base['name']} ({base['url']}, {base['licence']}).", ""]
     out += ["## What it has to do", ""]
-    out += [f"{number}. {job['does']} Described at {job['source']}" for number, job in enumerate(spec["jobs"], 1)]
+    out += [f"{number}. {job['does']} Described at {' and '.join(pages(job))}" for number, job in enumerate(spec["jobs"], 1)]
     if only:
         out += ["", f"Only job {only} was built. Check that one, and that nothing else broke."]
     return "\n".join(out + [
@@ -152,7 +163,7 @@ def start(key, spec, tool, projects, only=None):
     if spec["engine"] == "bonkbuild":
         return [f'uvx --from "{BONKBUILD}" bonkbuild build {brief} --model claude-code -o ../{key}']
     command = f"craft-anything-cli rebuild - {brief} --clean-room"
-    if not tool["base"]:
+    if not starts(spec, tool):
         return [command]
     url = shlex.quote(projects[tool["base"][0]]["url"])
     return [f"git clone {url} ../{key}",

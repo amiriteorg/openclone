@@ -1,0 +1,164 @@
+{
+ "format": 1,
+ "jobs": {
+  "1": {
+   "works": true,
+   "command": "node tests/window.ts proof/open open:",
+   "asked": "0249aa09bd0cbea8",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:35",
+   "seconds": 30.3,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/open/1-open.png": "349a9c26f26822e880bc821c3517023939d3ab139e6866c4237e211fe534b4c7"
+   },
+   "said": "ok      open: a STEP file with its parts, and a newer version of it that keeps the materials (21 s)\nAll done. Pictures are in proof/open"
+  },
+  "2": {
+   "works": true,
+   "command": "node tests/window.ts proof/drag drag:",
+   "asked": "93f14beafa8ed363",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:35",
+   "seconds": 15.8,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/drag/2-trying.png": "1a189481ebb33253447b74a905e9ff42e37a0faa8df62a0fcf77f45b79d5d8ab"
+   },
+   "said": "ok      drag: a material goes onto a part, and its changes show on every part that shares it (8 s)\nAll done. Pictures are in proof/drag"
+  },
+  "3": {
+   "works": true,
+   "command": "node tests/window.ts proof/sharpen sharpen:",
+   "asked": "322a56420c4cdf53",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:35",
+   "seconds": 16.8,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/sharpen/3-turned.png": "3bd0afe652a284e17f87f16bed684c28f8437f0a90f49f3e7e0cfce7d9ca399d"
+   },
+   "said": "a picture 0.5 s after the movement began, 100 samples after 2.6 s\n    away from the finished picture: 1.56 of 255 at first, 0.35 at 100 samples\nok      sharpen: the picture moves with the mouse and gets clean when it is left alone (10 s)\nAll done. Pictures are in proof/sharpen"
+  },
+  "4": {
+   "works": true,
+   "command": "node tests/window.ts proof/light light:",
+   "asked": "a223161bd2b4da10",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:36",
+   "seconds": 27.3,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/light/4-lamp.png": "f06b2b7eda4e4ca75c0b5d5cb2fd8af103588af48e1ff23647338e99c3467e0a"
+   },
+   "said": "ok      light: a lamp lands where the click should shine (21 s)\nAll done. Pictures are in proof/light"
+  },
+  "5": {
+   "works": true,
+   "command": "node tests/window.ts proof/camera camera:",
+   "asked": "61b1ba36b5535e6f",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:36",
+   "seconds": 24.8,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/camera/5-sharp.png": "5aa1a82ec6705cbf2b7a8cbaeaab5a402ed93a6515bfd7f3d8cea92f915e0d46",
+    "proof/camera/5-blurred.png": "4cd1b1b663dc5c4a5ffe9a138d2f5030746dbfbc4fa6416c185045b6993b85c4"
+   },
+   "said": "ok      camera: a lens, a sharp spot, and a kept view (18 s)\nAll done. Pictures are in proof/camera"
+  },
+  "6": {
+   "works": true,
+   "command": "node tests/window.ts proof/save save:",
+   "asked": "45ed7cf518ec7214",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:37",
+   "seconds": 73.1,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/save/Table radio - Oak and aluminium.png": "a053ffef4732d1c34e79c1a294af0b75fc1a0af3943c5663b665f98bf32c0447"
+   },
+   "said": "A5 at 300 points an inch in 47 s, 3.8 MB\nok      save: a clean picture at print size, with and without a background (66 s)\nAll done. Pictures are in proof/save"
+  },
+  "7": {
+   "works": true,
+   "command": "node tests/window.ts proof/label label:",
+   "asked": "f64dc32de0e184ba",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:38",
+   "seconds": 20.2,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/label/7-label.png": "dd8c804ac54d4f59a11d2c6b991b49b2b497ada5cf385ad33bfb71bc4e6e62e0",
+    "proof/label/7-label-moved.png": "d3be90845b44c6795f8e8796262d592a5f1d421476f51b7dbce9b8e4cc076ea7"
+   },
+   "said": "ok      label: a logo on a part, with a material of its own (14 s)\nAll done. Pictures are in proof/label"
+  },
+  "8": {
+   "works": true,
+   "command": "node tests/window.ts proof/library library:",
+   "asked": "d82fb23c92472d89",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:38",
+   "seconds": 28.1,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/library/8-library-picture.png": "d79b46c729909559e752bb86d9c531ba2b7714a9cc1cefabab1acab30528b710"
+   },
+   "said": "ok      library: a changed material is kept, also after the page is loaded again (21 s)\nAll done. Pictures are in proof/library"
+  },
+  "9": {
+   "works": true,
+   "command": "node tests/window.ts proof/sheet sheet:",
+   "asked": "76cd5a9f97f03268",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:39",
+   "seconds": 31.2,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/sheet/9-all.png": "ac65531b94b30b094ca55cb7df6fbc3c1bfd443a5680573f79bb88b41cc2c1ef",
+    "proof/sheet/Table radio - pictures.zip": "b5f0ca002ba524fbfaf84b6983af52116bfc191dfe51f21417d9d15ce13d4c92"
+   },
+   "said": "12 pictures in 22 s\nok      sheet: all looks in all shots at once (24 s)\nAll done. Pictures are in proof/sheet"
+  },
+  "10": {
+   "works": true,
+   "command": "node tests/window.ts proof/film film:",
+   "asked": "c982db83ae29599f",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:40",
+   "seconds": 63.1,
+   "system": "Darwin arm64",
+   "shows": {
+    "proof/film/10-apart.png": "a3e8e854e9bb6d13bf128f981a70c0daa176f33b10a47221d69d3407da19c317",
+    "proof/film/Table radio.mp4": "56005ce60de0b6aa22ff044530024c1c1706bdfe173d2934c7303f857509d1d3"
+   },
+   "said": "48 pictures in 53 s, 0.8 MB\nok      film: a product that comes apart while the camera goes around it (56 s)\nAll done. Pictures are in proof/film"
+  }
+ },
+ "release": {
+  "scan": {
+   "works": true,
+   "command": "npm audit",
+   "asked": "66a25dbfb2e01775",
+   "version": "6a3b9122f3407668",
+   "commit": "01ac29827de2",
+   "on": "2026-12-31 04:40",
+   "seconds": 0.6,
+   "system": "Darwin arm64",
+   "shows": {},
+   "said": "found 0 vulnerabilities"
+  }
+ },
+ "reviews": []
+}
