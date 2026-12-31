@@ -130,7 +130,11 @@ def catalogue(place=None):
     beside = pathlib.Path(__file__).resolve().parents
     own = beside[3] / "site" / "public" / "catalogue.json" if len(beside) > 3 else None
     if place:
-        found = pathlib.Path(place).read_bytes()
+        try:
+            found = pathlib.Path(place).read_bytes()
+            json.loads(found)
+        except (OSError, ValueError) as error:
+            raise Stop(f"{place} can't be read: {error}") from None
     elif own and own.exists():
         found = own.read_bytes()
     else:
@@ -462,21 +466,51 @@ def shape(spec):
     return found + wrong("release: ", release, dict.fromkeys((*COMMANDS, "record"), str) | {"guides": list, "testers": list}) + texts("release: ", release, ["guides", "testers"])
 
 
-def idle(command):
-    """Whether a command says nothing about a program, such as `true`. A cleverer one gets through, so the second AI has to look too."""
+SHELLS = ("sh", "bash", "zsh", "dash")
+# Text in quotes, a character after a backslash, a comment, and output that goes elsewhere (2). Between those are the signs that join two steps (1).
+JOINS = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?<![^\s;&|()])#[^\n]*|(&?>>?[&|]?|<&?)|(\|[|&]?|&&|[;&\n])""", re.S)
+IDLE = "does nothing"
+LOOSE = "can pass although a part of it failed. In bash -c, join steps only with &&, and start with `set -o pipefail;` when there is a pipe. Or put it in a script"
+BARE = "is started without a shell, where && and > are words like any other. Put it in bash -c '...' or in a script"
+
+
+def hollow(command):
+    """Why a command would pass even if the program didn't work, or "". A cleverer one gets through, so the second AI has to look too."""
+    if any(found[1] or found[2] and found[2] != "\n" for found in JOINS.finditer(command)):
+        return BARE
     words = split(command)
     name = lambda word: re.split(r"[\\/]", word)[-1].lower().removesuffix(".exe")
-    while words and name(words[0]) in ("env", "sh", "bash", "zsh", "dash", "nohup", "time", "command", "exec"):
-        shell, text, words = name(words[0]).endswith("sh"), False, words[1:]
-        while words and (words[0].startswith("-") or not shell and "=" in words[0]):
-            text = text or shell and bool(re.match("-[a-z]*c", words[0]))  # sh -c, and sh -ec
-            words = words[2 if words[0] in ("-u", "-C", "-o") else 1:]
-        if text:
-            line = words[0] if words else ""
-            return bool(re.search(r"\|\|\s*(true|:)\W*$", line)) or all(idle(part) for part in re.split(r"[;&|\n]+", line) if part.strip())
-        if shell:
-            return False  # a script of the project's own
-    return bool(words) and name(words[0]) in NOTHING
+    while words and name(words[0]) in ("env", "nohup", "time", "command", "exec", "cmd", "powershell", "pwsh", *SHELLS):
+        who, words = name(words[0]), words[1:]
+        if who in ("cmd", "powershell", "pwsh"):
+            at = next((at for at, word in enumerate(words) if word.lower() in ("/c", "-c", "-command")), None)
+            return "" if at is None else in_line(" ".join(words[at + 1:]))
+        line = safe = False
+        while words and (words[0][:1] in ("-", "+") or who not in SHELLS and "=" in words[0]):
+            letters = words[0][1:] if who in SHELLS and words[0][1:].isalpha() else ""
+            line, safe = line or "c" in letters and words[0][0] == "-", safe or words[0][0] == "-" and words[1:2] == ["pipefail"]
+            words = words[2 if "o" in letters or who not in SHELLS and words[0] in ("-u", "-C", "-o") else 1:]
+        if line:
+            return in_line(words[0] if words else "", safe)
+        if who in SHELLS:
+            return "" if words else IDLE  # a script of the project's own
+    return IDLE if words and name(words[0]) in NOTHING else ""
+
+
+def in_line(line, safe=False):
+    """The same for what a shell gets to read. safe is whether a pipe fails with each of its parts."""
+    line = JOINS.sub(lambda found: "" if found[0].startswith("#") else found[0], line).strip("; \t\n")
+    begins = re.match(r"(?:set(?:\s+-[a-z]+|\s+pipefail)+\s*(?:;|&&|\n)\s*)*", line)[0]
+    line, safe, parts, signs, at = line[len(begins):], safe or "pipefail" in begins, [], set(), 0
+    for found in JOINS.finditer(line):
+        if found[2]:
+            parts.append(line[at:found.start()])
+            signs.add(found[2])
+            at = found.end()
+    parts = [hollow(JOINS.sub(lambda found: "" if found[1] else found[0], part)) if part.strip() else IDLE for part in (*parts, line[at:])]
+    if set(parts) == {IDLE}:
+        return IDLE
+    return LOOSE if signs - {"&&"} - ({"|", "|&"} if safe else set()) else next((why for why in parts if why and why != IDLE), "")
 
 
 def same(name):
@@ -540,13 +574,13 @@ def problems(spec, helping=False, only=None):
         if job.get("proof", "").strip():
             if not shows:
                 found.append(f"job {number}: a proof has to make a file that somebody can look at. Name it in `shows`")
-            if idle(job["proof"]):
-                found.append(f"job {number}: this proof does nothing: {job['proof']}")
+            if hollow(job["proof"]):
+                found.append(f"job {number}: this proof {hollow(job['proof'])}: {job['proof']}")
     found += [f"{'all jobs' if len(numbers) == len(jobs) > 1 else 'job ' + joined(list(map(str, numbers)))}: {lacks} missing" for lacks, numbers in blanks.items()]
     release = spec.get("release", {})
     known = RELEASE | HELP_RELEASE | {"record"} if spec.get("engine") == "bonkbuild" else HELP_RELEASE if helping else RELEASE
     found += [f"release: unknown field {field}" for field in sorted(set(release) - known)]
-    found += [f"release: {field} does nothing: {release[field]}" for field in COMMANDS if release.get(field) and idle(release[field])]
+    found += [f"release: {field} {why}: {release[field]}" for field in COMMANDS if release.get(field) and (why := hollow(release[field]))]
     named = [*release.get("guides", []), *([release["record"]] if release.get("record") else [])]
     if not all(map(inside, named)) or len(set(map(same, named))) < len(named):
         found.append("release: guides and record must be files in this folder, each named once")
@@ -558,7 +592,7 @@ def problems(spec, helping=False, only=None):
 def inside(name):
     """A file in the project's own folder, by its only name: `./a` and `a//b` are second names, and one file with two names would be lost."""
     path = pathlib.PurePosixPath(name) if isinstance(name, str) and name.strip() else None
-    return bool(path) and str(path) == name and name != "." and not path.is_absolute() and ".." not in path.parts and "\\" not in name and ":" not in name
+    return bool(path) and str(path) == name and name != "." and same(path.parts[0]) != ".git" and not path.is_absolute() and ".." not in path.parts and "\\" not in name and ":" not in name
 
 
 def read(options):
@@ -578,7 +612,7 @@ def read(options):
         try:
             data = catalogue(options.catalogue)
         except Stop as why:
-            if spec.get("base"):
+            if spec.get("base") or options.catalogue:
                 raise  # it says whether that project wants help or is a start for something else
             print(clean(f"{why} The plan is used without it."), file=sys.stderr)
             return spec, path, False
@@ -709,7 +743,7 @@ def software(spec, helping=False, only=None):
             "- Everything is open source, the server included. No paid parts and no tracking.",
             "- Finish one job before you start the next, with tests that fail without it.",
             f"- For each job, make a command that does it with a file that a real person could have, and fails when it doesn't work. Write the command in "
-            f"{PLAN} as the job's `proof`, and the files that it makes in `shows`. Leave the other fields as they are.",
+            f"{PLAN} as the job's `proof`, and the files that it makes in `shows`. It is started without a shell. Leave the other fields as they are.",
             "- Say plainly which jobs are unfinished or untested.",
             *([f"- {base['name']} is looked after. Do only " + (f"job {only} above, " if only else "the first job above that it doesn't do yet, ")
                + "then stop, and keep the change small enough to offer to its owners."] if helping else
@@ -939,6 +973,11 @@ def inside_of(folder, name):
     return (folder / name).parent.resolve() == folder.resolve().joinpath(*pathlib.PurePosixPath(name).parent.parts)
 
 
+def prints(folder, names):
+    """The files that are there, each with the number that only its content has."""
+    return {name: number for name in names if inside_of(folder, name) and (number := fingerprint(folder, name))}
+
+
 def fingerprint(folder, name):
     """A number that only this content has. "" when the file isn't there, is empty, or lies outside the project behind a link."""
     path = folder / name
@@ -956,7 +995,7 @@ def cleared(folder, names, known):
     old, kept = {}, []
     try:
         for at, name in enumerate(names):
-            if (folder / name).is_file() or (folder / name).is_symlink():
+            if inside_of(folder, name) and ((folder / name).is_file() or (folder / name).is_symlink()):  # behind a link is somebody else's file
                 ours = fingerprint(folder, name) in known.get(name, ())
                 shutil.move(folder / name, away / str(at))
                 old[name] = away / str(at), ours
@@ -997,7 +1036,8 @@ def whole(found):
     like = lambda value, kind: isinstance(value, str) and bool(re.fullmatch(kind, value)) if isinstance(kind, str) else isinstance(value, kind)
     fits = lambda part, kinds: isinstance(part, dict) and all(field in part and like(part[field], kind) for field, kind in kinds.items())
     return (fits(found, {"format": int, "jobs": dict, "release": dict, "reviews": list}) and found["format"] == FORMAT
-            and all(fits(record, RECORD) and all(inside(name) and like(number, LONG) for name, number in record["shows"].items())
+            and all(fits(record, RECORD) and isinstance(record.get("began", {}), dict)
+                    and all(inside(name) and like(number, LONG) for name, number in [*record["shows"].items(), *record.get("began", {}).items()])
                     for record in [*found["jobs"].values(), *found["release"].values()])
             and all(fits(check, CHECKED) for check in found["reviews"]))
 
@@ -1038,7 +1078,8 @@ def planned(spec, only=None):
 
 
 def prove(options):
-    """Do the jobs one by one. Only for a program that you would run anyway: the commands are the project's own."""
+    """Do the jobs one by one. Only for a program that you would run anyway: the commands are the project's own.
+    A job may use what the jobs before it made. What later ones made is put away meanwhile, or an old file could stand in for one that isn't made yet."""
     spec, path, _ = ready(options, options.job)
     folder = path.parent
     if not git(folder, "rev-parse", "HEAD", quiet=True):
@@ -1055,18 +1096,24 @@ def prove(options):
     wrong = takes(folder, [name for _, _, _, names, _ in todo for name in names], before)
     if wrong:
         raise Stop("\n".join(wrong))
+    files = [job.get("shows", []) for job in spec["jobs"]]
     for part, key, command, names, about in todo:
         say(f"{'job ' if part == 'jobs' else ''}{key}: {command}")
-        with cleared(folder, names, before) as set_aside:
-            seconds, passed, text = run(command, folder, options.minutes)
-            made = {name: number for name in names if (number := fingerprint(folder, name))}
-        wrong = [f"it made no {name}, or an empty one" for name in names if name not in made]
+        at = int(key) if part == "jobs" else len(files) + 1
+        seconds, passed, text, made, began, set_aside = 0, False, "", {}, {}, []
+        astray = takes(folder, names, before)  # again, because a job before this one may have put a link there
+        if not astray:
+            with cleared(folder, [*names, *sum(files[at:], [])], before) as set_aside:
+                began = prints(folder, sum(files, []))  # what earlier jobs made: the rest is away
+                seconds, passed, text = run(command, folder, options.minutes)
+                made = prints(folder, names)
+        wrong = astray or [f"it made no {name}, or an empty one" for name in names if name not in made]
         wrong += [f"it changed {name}, which is part of the program" for name in loose(folder, spec)]
         works = passed and not wrong
         failed += not works
         kept[part][key] = {"works": works, "command": command, "asked": about, "version": now, "commit": commit,
                            "on": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "seconds": seconds, "system": f"{platform.system()} {platform.machine()}",
-                           "shows": made, "said": "\n".join([text, *wrong]).strip()}
+                           "began": began, "shows": made, "said": "\n".join([text, *wrong]).strip()}
         keep(folder, kept)
         say(f"  {'works' if works else 'FAILED'}, {seconds} s" + (f", made {', '.join(made)}" if made else ""), *(f"  {why}" for why in wrong))
         say(*(f"  {what}" for what in set_aside))
@@ -1122,7 +1169,10 @@ def state(record, about, now, folder, names=()):
     if sorted(record["shows"]) != sorted(names):
         return "incomplete"
     seen = [fingerprint(folder, name) for name in record["shows"]]
-    return "works" if seen == list(record["shows"].values()) else "files changed" if all(seen) else "files are gone"
+    if seen != list(record["shows"].values()):
+        return "files changed" if all(seen) else "files are gone"
+    began = record.get("began", {})  # an older openclone.py didn't write it
+    return "works" if prints(folder, began) == began else "input changed"
 
 
 def guides(folder, names):

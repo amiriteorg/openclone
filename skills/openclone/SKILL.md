@@ -62,7 +62,8 @@ before you use `--go`, and take a container or a spare machine when you can. Wit
 The program gets a folder of its own beside the plan, named after the tool, with a copy of clone.toml in it. Work in that folder from here on.
 
 One job at a time. Give each job a `proof` in clone.toml: a command that does the job and fails when it doesn't work, and in `shows` the files it makes. The file has to be
-made by the program itself, from a file that a real person could have.
+made by the program itself, from a file that a real person could have. The command is started without a shell, so put several steps in a script that stops at
+the first mistake. A job may use what the jobs before it made.
 
 ## 4. Prove it
 
@@ -76,7 +77,8 @@ openclone.py status                                 # what is proved for this ve
 `prove` runs the commands in clone.toml, and `check` lists them. When somebody else wrote the plan, show them to the person first.
 
 - Open the files that a job made, and look at them. A command that passes can still make an ugly or empty picture.
-- An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date.
+- An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date. "input changed"
+  means that an earlier job has made another file since, so prove that job again.
 - Then have an AI from another company check it, in a fresh copy: `openclone.py review` prints its instructions. Repeat what it finds
   before you believe it, fix it, and keep the check with `openclone.py reviewed ../report.md --by "<model>"`. The report stays outside the
   program's folder, where it would count as a change, and has to end with the line that `review` asks for.

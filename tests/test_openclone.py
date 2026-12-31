@@ -723,7 +723,7 @@ class Proof(Folder):
         (self.folder / "made" / "out.txt").write_text("mine", encoding="utf-8")
         (self.folder / "block.py").write_text("import os; os.rmdir('made'); open('made', 'w').write('x')", encoding="utf-8")
         write(self.folder, self.spec)
-        (self.folder / ".gitignore").write_text("made\n", encoding="utf-8")
+        (self.folder / ".gitignore").write_text("made\nreal\n", encoding="utf-8")
         self.commit()
         said = self.ask("prove", "1")[1]
         kept = pathlib.Path(re.search(r"made/out.txt couldn't be put back, and is now (.+)", said)[1].strip())
@@ -819,7 +819,8 @@ class Proof(Folder):
         self.ask("reviewed", self.report(), "--by", "Other AI")
         whole = self.kept()
         good, = whole["reviews"]
-        for change in ({"shows": {"//example.org/track.png": "0"}}, {"shows": {"../x": "0"}}, {"shows": ["out.txt"]}, {"shows": {"out.txt": None}}, {"works": "yes"}, {"on": 3}):
+        for change in ({"shows": {"//example.org/track.png": "0"}}, {"shows": {"../x": "0"}}, {"shows": ["out.txt"]}, {"shows": {"out.txt": None}}, {"works": "yes"}, {"on": 3},
+                       {"began": ["one.txt"]}, {"began": {"../x": "a" * 64}}, {"began": {"one.txt": "0"}}):
             broken = json.loads(json.dumps(whole))
             broken["jobs"]["1"] |= change
             (self.folder / "proof.json").write_text(json.dumps(broken), encoding="utf-8")
@@ -846,13 +847,104 @@ class Proof(Folder):
 
     def test_a_command_that_does_nothing_by_another_name(self):
         for command in ("true", "/usr/bin/true", "env A=1 true", "env sh -c true", "sh -c 'env bash -c true'", "nohup env A=1 B=2 true", "exec true", "env -i true", "env -u A true", "sh -ec true", "sh -c 'true;'",
-                        "sh -c 'true && :'", "bash -o pipefail -c true", "sh -c ''", "sh -c 'node check.js || true'", "sh -c true", "bash -c 'echo fine'", "ECHO.exe hi"):
-            self.assertTrue(openclone.idle(command), command)
-        for command in ("npm audit", "sh check.sh", "env", "node a=b.js", "env A=1 node a=b.js", "sh -c 'true; node check.js'", "env -i node check.js", "sh -e check.sh", "sh -c 'make test'", "env A=1 make", "./true-colours", ""):
-            self.assertFalse(openclone.idle(command), command)
+                        "sh -c 'true && :'", "bash -o pipefail -c true", "bash -euo pipefail -c true", "bash -u -c true", "bash -c -e true", "sh -c ''", "sh -c '# later'", "sh -c 'true; true'", "sh -c true", "sh",
+                        "bash -c 'echo fine'", "bash -c 'set -e; true'", "ECHO.exe hi", 'cmd /c "exit 0"', "powershell -NoProfile -Command exit"):
+            self.assertEqual(openclone.hollow(command), "does nothing", command)
+        for command in ("npm audit", "sh check.sh", "bash -e check.sh", "env", "node a=b.js", "env A=1 node a=b.js", "env -i node check.js", "sh -c 'make test'", "env A=1 make", "./true-colours", "",
+                        "bash -c 'cd app && node check.js && echo fine'", "bash -c 'set -o pipefail; node check.js 2>&1 | tee log.txt'", "bash -o pipefail -c 'node check.js | tee log.txt'",
+                        "bash -c 'set -euo pipefail\nnode check.js |& tee log.txt'", "bash -c 'node check.js --title \"a; b | c\" &> log.txt'", "sh -c 'node check.js --colour a#b'", "sh -c 'node check.js; '",
+                        "sh -c 'node check.js  # and no more; not now'", "node check.js 'a && b' \"c | d\"", 'cmd /c "npm test"'):
+            self.assertEqual(openclone.hollow(command), "", command)
         self.spec["release"]["tests"] = "/usr/bin/true"
         write(self.folder, self.spec)
         self.assertIn("tests does nothing", self.ask("prove")[2])
+
+    def test_a_command_that_passes_although_a_part_of_it_failed(self):
+        for line in ("node check.js || true", "node check.js || true # go on", "node check.js || echo no", "node check.js | tee log.txt", "node check.js |& tee log.txt", "node check.js; ls out", "node check.js & wait",
+                     "node check.js &", "node check.js\nls out", "set -e; node a.js && node b.js; ls out", "true; node check.js", "bash -c \"node check.js | tee log.txt\"", "node a#b.js | tee log.txt", "set +o pipefail; node check.js | tee log.txt"):
+            for command in (f"bash -c '{line}'", f"env A=1 bash -ec '{line}'"):
+                self.assertIn("can pass", openclone.hollow(command), command)
+        for command in ('cmd /d /c "npm test & dir"', "bash +o pipefail -c 'node check.js | tee log.txt'"):
+            self.assertIn("can pass", openclone.hollow(command), command)
+        self.spec["jobs"][0]["proof"] = "bash -c 'node make.js | tee log.txt'"
+        write(self.folder, self.spec)
+        self.assertIn("job 1: this proof can pass", self.ask("prove")[2])
+
+    def test_what_only_a_shell_understands_is_refused_without_one(self):
+        for command in ("node make.js && node look.js", "node make.js > out.txt", "node make.js 2>&1", "node make.js | tee log.txt", "node make.js; node look.js", "node make.js <in.txt"):
+            self.assertIn("without a shell", openclone.hollow(command), command)
+
+    def two_jobs(self, first, then, shows="two.txt"):
+        """Job 1 runs one.py and makes one.txt, and job 2 runs two.py."""
+        (self.folder / "one.py").write_text(first, encoding="utf-8")
+        (self.folder / "two.py").write_text(then, encoding="utf-8")
+        self.spec = plan(2, tool="helped")
+        for job, name, made in zip(self.spec["jobs"], ("one", "two"), ("one.txt", shows)):
+            job |= {"proof": self.python(f"{name}.py"), "shows": [made]}
+        write(self.folder, self.spec)
+        (self.folder / ".gitignore").write_text("made\nreal\n", encoding="utf-8")
+        self.commit()
+
+    def test_a_link_that_an_earlier_job_made_leads_nowhere(self):
+        away = self.top / "away"
+        away.mkdir()
+        (away / "two.txt").write_text("theirs", encoding="utf-8")
+        link = f"import os; os.symlink({str(away)!r}, 'made', target_is_directory=True)"
+        self.two_jobs(f"import os\nif not os.path.islink('made'): {link[11:]}\nopen('one.txt', 'w').write(open('made/two.txt').read())",
+                      "open('two-ran', 'w'); open('made/two.txt', 'w').write('ours')", "made/two.txt")
+        try:
+            (self.top / "try").symlink_to(away, target_is_directory=True)
+        except OSError:
+            self.skipTest("this Windows allows no links")
+        code, said, _ = self.ask("prove")
+        self.assertEqual((code, (away / "two.txt").read_text(encoding="utf-8")), (1, "theirs"))
+        self.assertIn("made/two.txt lies behind a link", said)
+        self.assertEqual([record["works"] for record in self.kept()["jobs"].values()], [True, False])
+        self.assertFalse((self.folder / "two-ran").exists())
+        self.assertEqual(self.ask("prove", "1")[0], 0)  # the file of job 2 is where it was while job 1 runs, because it isn't in this folder
+
+    def test_a_proof_is_about_the_files_that_it_began_with(self):
+        self.two_jobs("open('one.txt', 'w').write(open('program.txt').read())", "text = open('one.txt').read(); assert text == 'good'; open('two.txt', 'w').write(text)")
+        self.assertEqual(self.ask("prove")[0], 0)
+        self.assertEqual(self.ask("status")[1].count("  works   "), 2)
+        self.ask("prove", "1")
+        self.assertEqual(self.ask("status")[1].count("  works   "), 2)  # made again, and the same
+        self.spec["jobs"][0]["proof"] = self.python("-c", "\"open('one.txt', 'w').write('another form')\"")
+        write(self.folder, self.spec)
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertRegex(self.ask("status")[1], r"  works +1\..*\n  input changed +2\.")
+        self.assertEqual(self.ask("prove", "2")[0], 1)
+
+    def test_a_job_that_needs_a_later_one_fails(self):
+        self.two_jobs("import os; assert not os.path.exists('two.txt'); open('one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
+        for _ in range(2):  # the second time there is a two.txt from before
+            self.assertEqual(self.ask("prove")[0], 0)
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        self.assertEqual(self.ask("status")[1].count("  works   "), 2)  # and two.txt is back in its place
+
+    @unittest.skipIf(os.name == "nt", "Windows lets only some people make a link")
+    def test_a_file_behind_a_link_that_the_job_made_does_not_count(self):
+        self.two_jobs("import os; os.mkdir('real'); os.symlink('real', 'made'); open('made/one.txt', 'w').write('x')", "open('two.txt', 'w').write('x')")
+        self.spec["jobs"][0]["shows"] = ["made/one.txt"]
+        write(self.folder, self.spec)
+        self.assertEqual(self.ask("prove", "1")[0], 1)
+
+    def test_the_folder_of_git_is_not_for_proofs(self):
+        for name in (".git/config", ".GIT/config"):
+            self.spec["jobs"][0]["shows"] = [name]
+            write(self.folder, self.spec)
+            self.assertIn("shows must be files in this folder", self.ask("prove", "1")[2], name)
+
+    def test_a_catalogue_that_was_named_has_to_be_there(self):
+        write(self.folder, plan(10, base=None, tool="paid-x"))
+        broken = self.top / "broken.json"
+        broken.write_text("{", encoding="utf-8")
+        for file in (self.top / "nowhere.json", broken):
+            for words in (["check"], ["find", "paid"]):
+                code, _, wrong = ask("--catalogue", file, *words, folder=self.folder)
+                self.assertEqual(code, 1)
+                self.assertIn(f"{file} can't be read", wrong)
+                self.assertNotIn("used without it", wrong)
 
     def test_our_own_instructions_are_not_a_report(self):
         report = self.top / "report.md"
@@ -914,15 +1006,15 @@ class Proof(Folder):
 
     def test_a_plan_without_a_base_works_without_the_catalogue(self):
         with mock.patch.object(openclone, "catalogue", side_effect=openclone.Stop("The catalogue can't be read.")):
-            self.assertEqual(self.ask("brief")[::2], (1, "The catalogue can't be read.\n"))  # this one has a base
+            self.assertEqual(ask("brief", folder=self.folder)[::2], (1, "The catalogue can't be read.\n"))  # this one has a base
             own = plan(10, base=None, tool="paid-x")
             write(self.folder, own)
-            self.assertIn("Fill in the plan: Paid X", self.ask("fill")[1])
+            self.assertIn("Fill in the plan: Paid X", ask("fill", folder=self.folder)[1])
             own["jobs"][0] |= {field: self.spec["jobs"][0][field] for field in ("proof", "shows")}
             write(self.folder, own)
             for word in ("check", "brief", "prove", "status"):
-                self.assertIn("The plan is used without it.", self.ask(word)[2], word)
-            self.assertIn("  works           1.", self.ask("status")[1])
+                self.assertIn("The plan is used without it.", ask(word, folder=self.folder)[2], word)
+            self.assertIn("  works           1.", ask("status", folder=self.folder)[1])
 
     def test_a_changed_example_needs_new_proofs(self):
         self.spec["example"] = "A dial of 50 mm."
