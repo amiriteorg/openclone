@@ -4,6 +4,8 @@
 .get h2 { font-size: 1rem; letter-spacing: -.01em; }
 .get pre + h2 { margin-block-start: .8rem; }
 pre { margin: 0; padding: .85rem 1.1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; background: var(--raised); color: var(--quiet); font: 500 .9rem/1.65 var(--mono); }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+p code { white-space: nowrap; font: 500 .9em var(--mono); color: var(--ink); }
 pre b, .get code { color: var(--ink); font-weight: 500; }
 
 figure { margin: 0; }

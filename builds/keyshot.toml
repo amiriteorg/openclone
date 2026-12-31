@@ -6,6 +6,7 @@
 # many computers are paid extras there.
 tool = "keyshot"
 name = "KeyShot"
+made = "https://github.com/amiriteorg/materialism"  # what was built from this plan
 engine = "craft-anything"
 goal = """
 Materialism: a studio in the browser where a product designer opens a CAD or 3D file, puts real materials on its parts,

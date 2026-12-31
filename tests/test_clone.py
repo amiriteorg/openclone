@@ -194,7 +194,7 @@ class Plans(Folder):
     def test_a_complete_plan_has_no_problems(self):
         self.assertEqual(openclone.problems(plan()), [])
         self.assertEqual(openclone.problems(plan(base=None)), [])
-        self.assertEqual(openclone.problems(plan(2, engine="bonkbuild")), [])
+        self.assertEqual(openclone.problems(plan(2, engine="bonkbuild", release={"record": "signed.md"})), [])
         self.assertEqual(openclone.problems(plan(1), helping=True), [])
 
     def test_what_stops_an_engine(self):
@@ -220,7 +220,16 @@ class Plans(Folder):
             ("job 3: unknown field prof", job(prof="x"), False),
             ("job 3: shows must be", job(shows=["../../.ssh/id_rsa"]), False),
             ("job 3: shows must be", job(shows=["/etc/passwd"]), False),
-            ("job 3: shows must be", job(shows="a.png"), False),
+            ("job 3: shows must be", job(shows=["a.png", "a.png"]), False),
+            ("job 3: shows must be", job(shows=["proof.json"]), False),
+            ("job 3: shows must be", job(shows=["//example.org/a.png"]), False),
+            ("job 3: a proof has to make a file", job(proof="make film"), False),
+            ("job 3: this proof does nothing", job(proof="true", shows=["a.png"]), False),
+            ("release: scan does nothing", plan(release={"scan": "echo fine"}), False),
+            ("release: guides and record", plan(release={"guides": ["README.md", "README.md"]}), False),
+            ("release: guides and record", plan(release={"guides": ["../README.md"]}), False),
+            ("release: unknown field record", plan(release={"record": "signed.md"}), False),
+            ("made must be", plan(made="ftp://example.org"), False),
             ("unknown field extra", plan(extra=1), False),
             ("release: unknown field ship", plan(release={"ship": "x"}), False),
             ("at least 3 places", plan(base=None, searched=["GitHub", " "]), False),
@@ -234,6 +243,55 @@ class Plans(Folder):
                 self.assertIn(said, "\n".join(openclone.problems(broken, helping)))
         self.assertEqual(openclone.problems(plan(3), True, 4), ["there is no job 4"])
         self.assertEqual(openclone.problems(plan(3), True, 0), ["there is no job 0"])
+
+    def test_a_field_of_the_wrong_kind_is_never_used_as_what_it_is_not(self):
+        for said, changes in [('release: guides must be a list', '[release]\nguides = "python3 -c \'print(123)\'"'), ("release: scan must be text", "[release]\nscan = 1"),
+                              ("job 1: shows must be a list", '[[jobs]]\nshows = "a.png"'), ("job 1: shows must hold only text", "[[jobs]]\nshows = [1]"),
+                              ("jobs must be a list", 'jobs = "x"'), ("under [[jobs]]", "jobs = [1]"), ("base must be a part", 'base = "x"'), ("base: url must be text", "[base]\nurl = 1"),
+                              ("searched must hold only text", "searched = [1]")]:
+            with self.subTest(said):
+                (self.folder / "clone.toml").write_text(changes, encoding="utf-8")
+                for command in ("check", "prove", "status", "start"):
+                    code, out, wrong = self.ask(command)
+                    self.assertEqual((code, out), (1, ""))
+                    self.assertIn(said, wrong)
+
+    def test_check_shows_every_command_that_prove_would_run(self):
+        spec = plan(1, tool="helped", release={"tests": "make test", "guides": ["guide.md"]})
+        spec["jobs"][0] |= {"proof": "make film", "shows": ["film.mp4"]}
+        write(self.folder, spec)
+        self.assertIn("somebody else's:\n  make film\n  make test\n", self.ask("check")[1])
+
+    def test_a_link_with_the_name_of_our_file_is_replaced_and_not_followed(self):
+        away = self.top / "away.txt"
+        away.write_text("mine", encoding="utf-8")
+        try:
+            (self.folder / "clone.toml").symlink_to(self.top / "not-there.toml")
+            (self.folder / "proof.html").symlink_to(away)
+        except OSError:
+            self.skipTest("Windows makes no links for everybody")
+        self.assertEqual(self.ask("new", "paid", "x")[0], 0)
+        openclone.put(self.folder / "proof.html", "ours")
+        self.assertFalse((self.top / "not-there.toml").exists())
+        self.assertEqual((away.read_text(encoding="utf-8"), (self.folder / "proof.html").read_text(encoding="utf-8")), ("mine", "ours"))
+
+    def test_nobody_writes_or_builds_a_second_time_what_is_planned_or_built(self):
+        data = json.loads(json.dumps(SMALL))
+        data["tools"]["paid-x"]["plan"] = "https://example.org/paid-x.toml"
+        self.list.write_text(json.dumps(data), encoding="utf-8")
+        code, _, wrong = self.ask("new", "paid", "x")
+        self.assertEqual(code, 1)
+        self.assertIn("curl -o clone.toml https://example.org/paid-x.toml", wrong)
+        self.assertFalse((self.folder / "clone.toml").exists())
+        self.assertIn("There is a plan for building it: https://example.org/paid-x.toml", self.ask("find", "paid", "x")[1])
+        self.assertEqual(self.ask("new", "paid", "x", "--why", "Theirs has no jobs for printers.")[0], 0)
+        write(self.folder, plan(made="https://example.org/built"))
+        for command in ("start", "brief"):
+            self.assertIn("built already, at https://example.org/built", self.ask(command)[2])
+
+    def test_our_plan_for_a_tool_is_in_the_catalogue(self):
+        plans = {path.stem for path in (ROOT / "builds").glob("*.toml")}
+        self.assertEqual({key for key, found in LIST["tools"].items() if "plan" in found}, plans)
 
     def test_a_new_plan_has_what_the_catalogue_knows(self):
         code, said, wrong = self.ask("new", "paid", "x")
@@ -326,6 +384,46 @@ class Text(Folder):
         self.assertNotIn("the first job above", said)
         self.assertIn("there is no job 4", self.ask("brief", "4")[2])
         self.assertIn("there is no job 0", self.ask("brief", "0")[2])
+        self.assertIn("\n2. Add thing 2. Done when", said)
+        self.assertNotIn("\n3. Add thing 3.", said)
+        self.assertIn("Later, and not now: 1. Add thing 1. 3. Add thing 3.", said)
+
+    def test_hardware_is_designed_as_a_whole(self):
+        write(self.folder, plan(2, engine="bonkbuild"))
+        for command in ("brief", "start"):
+            code, out, wrong = self.ask(command, "1")
+            self.assertEqual((code, out), (1, ""))
+            self.assertIn("leave out the job", wrong)
+
+    def test_go_runs_the_same_steps_without_a_shell(self):
+        write(self.folder, plan())
+        ran = []
+        def call(words):
+            ran.append(words)
+            if words[1] == "clone":
+                pathlib.Path(words[-1]).mkdir()
+            return 0
+        with mock.patch.object(openclone, "call", call), mock.patch.object(openclone.shutil, "which", lambda name: name):
+            code, said, wrong = self.ask("start", "4", "--go", "--folder", "../built $(x)")
+        self.assertEqual((code, wrong), (0, ""), said)
+        self.assertEqual(ran[0], ["git", "clone", "--", BASE["url"], str(pathlib.Path("../built $(x)"))])
+        self.assertEqual(ran[1][-3:], ["-c", "open-alternative", BASE["revision"]])
+        self.assertEqual(ran[2][:3] + ran[2][4:], ["craft-anything-cli", "rebuild", "-", "--clean-room", "--project-folder", str(self.top / "built $(x)"), "--existing", "edit"])
+        self.assertIn("\n4. Add thing 4. Done when", ran[2][3])
+        self.assertTrue((self.top / "built $(x)" / "clone.toml").exists())
+        self.assertIn("That is a claim", said)
+
+    def test_go_starts_nothing_when_something_is_in_the_way(self):
+        write(self.folder, plan())
+        with mock.patch.object(openclone, "call") as call:
+            with mock.patch.object(openclone.shutil, "which", lambda name: None if name == "craft-anything-cli" else name):
+                self.assertIn("craft-anything-cli is missing", self.ask("start", "--go", "--folder", "../built")[2])
+            with mock.patch.object(openclone.shutil, "which", lambda name: name):
+                self.assertIn("isn't empty", self.ask("start", "--go", "--folder", ".")[2])
+                call.assert_not_called()
+                call.return_value = 1
+                self.assertIn("git stopped with an error", self.ask("start", "--go", "--folder", "../built")[2])
+                self.assertEqual(call.call_count, 1)
 
     def test_nothing_is_built_when_every_job_is_done(self):
         spec = plan()
@@ -382,6 +480,7 @@ class Text(Folder):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for point in openclone.DONE:
             self.assertIn(point, readme)
+        self.assertIn(openclone.HARD_DONE[1].partition(", ")[2], readme)
 
 
 MAKES = 'import pathlib, sys; pathlib.Path("out.txt").write_text(open("program.txt").read()); sys.exit("good" not in open("program.txt").read())'
@@ -445,15 +544,13 @@ class Proof(Folder):
         slow = 'import time; print("on its way", flush=True); time.sleep(60)'
         (self.folder / "slow.py").write_text(slow, encoding="utf-8")
         (self.folder / "meddle.py").write_text('open("program.txt", "a").write("!"); open("out.txt", "w").write("x")', encoding="utf-8")
-        for why, proof, shows in (("not found|No such file|cannot find", "no-such-command", []), ("other.txt isn't there", self.python("proof.py"), ["other.txt"]),
-                                  ("changed program.txt", self.python("meddle.py"), ["out.txt"]), ("proof.py is older than this run", self.python("proof.py"), ["proof.py", "out.txt"]),
-                                  ("Stopped after 0.01 minutes", self.python("slow.py"), [])):
+        for why, proof, shows in (("not found|No such file|cannot find", "no-such-command", ["out.txt"]), ("it made no other.txt", self.python("proof.py"), ["other.txt"]),
+                                  ("changed program.txt", self.python("meddle.py"), ["out.txt"]), ("it made no proof.py", self.python("proof.py"), ["proof.py", "out.txt"]),
+                                  ("Stopped after 0.01 minutes", self.python("slow.py"), ["out.txt"])):
             with self.subTest(why):
                 self.git("checkout", "-q", "--", "program.txt")
                 self.spec["jobs"][0] |= {"proof": proof, "shows": shows}
                 write(self.folder, self.spec)
-                old = time.time() - 100
-                os.utime(self.folder / "proof.py", (old, old))
                 (self.folder / "out.txt").unlink(missing_ok=True)
                 self.commit()
                 with mock.patch.object(openclone, "run", lambda command, folder, minutes, run=openclone.run: run(command, folder, .01 if "slow" in command else 1)):
@@ -463,6 +560,80 @@ class Proof(Folder):
                 (self.folder / "out.txt").unlink(missing_ok=True)  # what this plan doesn't name counts as a change
                 self.git("checkout", "-q", "--", "program.txt")
                 self.assertIn("  failed          1.", self.ask("status")[1])
+
+    def test_a_file_from_before_cannot_pass_for_a_new_one(self):
+        self.assertEqual(self.ask("prove", "1")[0], 0)
+        (self.folder / "proof.py").write_text("print('did nothing')", encoding="utf-8")
+        self.commit()
+        (self.folder / "out.txt").write_text("fresh, but by hand", encoding="utf-8")
+        self.assertEqual(self.ask("prove", "1")[0], 1)
+        self.assertEqual((self.folder / "out.txt").read_text(encoding="utf-8"), "fresh, but by hand")  # nobody loses a file
+
+    def test_status_looks_at_the_files_again(self):
+        self.ask("prove")
+        self.assertIn("  works           1.", self.ask("status")[1])
+        (self.folder / "out.txt").write_text("changed later", encoding="utf-8")
+        self.assertIn("  files changed   1.", self.ask("status")[1])
+        (self.folder / "out.txt").unlink()
+        self.assertIn("  files are gone  1.", self.ask("status")[1])
+
+    def test_a_program_file_among_the_shown_ones_hides_nothing(self):
+        self.spec["jobs"][0]["shows"] = ["out.txt", "readme.md"]
+        write(self.folder, self.spec)
+        (self.folder / "readme.md").write_text("one", encoding="utf-8")
+        self.commit()
+        self.assertEqual(self.ask("prove", "1")[0], 1)
+        self.assertEqual((self.folder / "readme.md").read_text(encoding="utf-8"), "one")
+
+    def test_a_link_out_of_the_folder_is_no_proof(self):
+        (self.top / "outside.txt").write_text("x", encoding="utf-8")
+        (self.folder / "proof.py").write_text("import os; os.symlink('../outside.txt', 'out.txt')", encoding="utf-8")
+        self.commit()
+        self.assertEqual(self.ask("prove", "1")[0], 1)
+        self.assertEqual((self.top / "outside.txt").read_text(encoding="utf-8"), "x")
+
+    def test_a_proof_file_that_was_tampered_with_is_not_read(self):
+        self.ask("prove")
+        whole = self.kept()
+        for change in ({"shows": {"//example.org/track.png": "0"}}, {"shows": {"../x": "0"}}, {"shows": ["out.txt"]}):
+            broken = json.loads(json.dumps(whole))
+            broken["jobs"]["1"] |= change
+            (self.folder / "proof.json").write_text(json.dumps(broken), encoding="utf-8")
+            for command in ("status", "page"):
+                self.assertIn("isn't a proof", self.ask(command)[2])
+        (self.folder / "proof.json").write_text('{"format": 1}', encoding="utf-8")
+        self.assertIn("isn't a proof", self.ask("status")[2])
+
+    def test_the_words_of_a_command(self):
+        self.assertEqual(openclone.split('"C:\\Program Files\\x.exe" tests\\film.py --to "my film.mp4"', posix=False), ["C:\\Program Files\\x.exe", "tests\\film.py", "--to", "my film.mp4"])
+        self.assertEqual(openclone.split("node 'my test.ts' open", posix=True), ["node", "my test.ts", "open"])
+        self.assertEqual(openclone.split('node "open'), [])
+
+    def test_our_own_instructions_are_not_a_report(self):
+        report = self.top / "report.md"
+        report.write_text(self.ask("review")[1], encoding="utf-8")
+        self.assertIn("isn't a report", self.ask("reviewed", report, "--by", "Other AI")[2])
+
+    def test_a_check_is_about_the_jobs_as_they_were(self):
+        report = self.top / "report.md"
+        report.write_text("word " * 60 + f"\nChecked at {self.git('rev-parse', '--short=12', 'HEAD')}\n", encoding="utf-8")
+        self.ask("reviewed", report, "--by", "Other AI")
+        self.assertIn("Other AI checked", self.ask("status")[1])
+        self.spec["jobs"][0]["done"] = "Something harder."
+        write(self.folder, self.spec)
+        self.ask("prove")
+        self.assertIn("nobody has checked this version", self.ask("status")[1])
+
+    def test_a_design_is_not_a_device(self):
+        spec = plan(1, engine="bonkbuild", release={"guides": ["guide.md"], "install": "make install"})
+        kept = {"release": {}}
+        (self.folder / "guide.md").write_text("word " * 120, encoding="utf-8")
+        met = lambda: [yes for _, yes, _ in openclone.points(spec, self.folder, kept, "x", ["works"], False)]
+        self.assertEqual(met(), [True, False, True])
+        spec["release"]["record"] = "quality-record.md"
+        self.assertEqual(met(), [True, False, True])
+        (self.folder / "quality-record.md").write_text("measured " * 120, encoding="utf-8")
+        self.assertEqual(met(), [True, True, True])
 
     def test_a_failure_is_kept_and_shown(self):
         (self.folder / "program.txt").write_text("bad", encoding="utf-8")
@@ -554,7 +725,7 @@ class Page(unittest.TestCase):
         self.assertIn(self.kept["jobs"]["1"]["commit"][:7], page)
 
     def test_a_job_that_failed_or_was_done_in_another_version_stops_the_page(self):
-        for change in ({"works": False}, {"commit": "0" * 12}, {"version": "0" * 16}):
+        for change in ({"works": False}, {"commit": "0" * 12}, {"version": "0" * 16}, {"asked": "0" * 16}):
             kept = json.loads(json.dumps(self.kept))
             kept["jobs"]["7"] |= change
             with self.assertRaisesRegex(ValueError, "keyshot.json"):
@@ -564,6 +735,8 @@ class Page(unittest.TestCase):
         met = lambda plan, kept: [answer for _, answer, _ in cloned.missing(plan, kept)]
         self.assertEqual(met(self.plan, self.kept), [False, False, False, True, False])
         self.assertEqual(met(self.plan, self.kept | {"release": {}}), [False] * 5)
+        for change in ({"version": "0" * 16}, {"asked": "0" * 16}, {"works": False}):  # a check of another version, or with another command
+            self.assertEqual(met(self.plan, self.kept | {"release": {"scan": self.kept["release"]["scan"] | change}}), [False] * 5)
         named = self.plan | {"release": self.plan["release"] | {"testers": list("abcde"), "guides": list("abc"), "install": "make"}}
         self.assertEqual(met(named, self.kept), [False, False, True, True, True])
 

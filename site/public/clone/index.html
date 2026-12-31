@@ -88,19 +88,15 @@ so work does itself
   without its paid parts.</code></pre>
 </li>
 <li>
-<div><h3>It writes a plan you can check</h3><p>Ten jobs that people pay for, each from the maker's public help pages, and each with something anybody can check. It starts from the best open project there is, at one exact version. The paid program itself is never opened or copied.</p></div>
-<pre tabindex="0"><code>[[jobs]]
-does = "Import company card transactions
-  from a spreadsheet and match them
-  to receipts."
-done = "A bank's own CSV of 50
-  transactions comes in once, also when
-  it is imported twice. …"
+<div><h3>It helps you write a plan</h3><p>It fills in the best open project to start from, at one exact version. You or your AI agent add ten jobs that people pay for, from the maker's public help pages, and for each one something that anybody can check. The script says what is still missing. The paid program itself is never opened or copied.</p></div>
+<pre tabindex="0" class="wrap"><code>[[jobs]]
+does = "Import company card transactions from a spreadsheet and match them to receipts."
+done = "A bank's own CSV of 50 transactions comes in once, also when it is imported twice. Those with a receipt of the same day and amount are matched."
 base = "no"
-source = "https://help.expensify.com/…"</code></pre>
+source = "https://help.expensify.com/articles/new-expensify/connect-credit-cards/connect-company-cards/Import-Company-Card-Transactions-From-a-Spreadsheet"</code></pre>
 </li>
 <li>
-<div><h3>It hands the plan to a builder</h3><p>It doesn't write programs itself. <a href="https://github.com/storytold/craft-anything">Craft Anything</a> builds software with a coding agent, and <a href="https://bonklabs.org">Bonkbuild</a> designs hardware. The script shows the commands, and you start them. A coding agent usually costs money, and it runs commands on your computer.</p></div>
+<div><h3>It hands the plan to a builder</h3><p>It doesn't write programs itself. <a href="https://github.com/storytold/craft-anything">Craft Anything</a> builds software with a coding agent, and <a href="https://bonklabs.org">Bonkbuild</a> designs hardware. The script shows the commands, and runs them when you say <code>--go</code>. A coding agent usually costs money, and it runs commands on your computer.</p></div>
 <pre tabindex="0"><code><b>openclone.py start</b>
 This computer:
   ready   git
@@ -110,7 +106,7 @@ This computer:
   it. See what is new, …</code></pre>
 </li>
 <li>
-<div><h3>It asks for proof</h3><p>Each job gets a command that does it with a real file. What comes out is kept with the version, and it is out of date as soon as the program changes. Then an AI from another company checks the build, because an AI overlooks its own mistakes.</p></div>
+<div><h3>It asks for proof</h3><p>Each job gets a command that does it with a real file. It has to make a file that you can look at. The result is kept with the version, and it is out of date as soon as the program, the job or the file changes. Then an AI from another company checks the build, because an AI overlooks its own mistakes.</p></div>
 <pre tabindex="0"><code><b>openclone.py prove 6</b>
 job 6: node tests/window.ts …
   works, 76.4 s, made …/Table radio -
@@ -125,7 +121,7 @@ Not finished.</code></pre>
 <section class="method">
 <h2>What it can't do</h2>
 <div>
-<p>It can't tell whether a program is pleasant to use. Look at what the jobs made, and use it yourself. It is new, and so far only we have used it.</p>
+<p>It can't tell whether a program is pleasant to use, or whether somebody was honest when they wrote a proof. Look at what the jobs made, and use the program yourself. The script is new, and so far only we have used it.</p>
 <p>What it says about licences and activity is measured. What a project can do is mostly read from its page. <a href="https://github.com/amiriteorg/openclone/blob/main/docs/engines.md">Read how to start a build</a>, or <a href="/gaps/">see what is most worth building</a>.</p>
 </div>
 </section>

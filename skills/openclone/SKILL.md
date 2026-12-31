@@ -54,13 +54,15 @@ pictures, wording or look.
 
 ```sh
 python3 scripts/openclone.py start                  # what is missing here, and the commands to run
+python3 scripts/openclone.py start --go             # the same, and run them
 ```
 
-It prints the commands and runs none of them. [Craft Anything](https://github.com/storytold/craft-anything) builds software and
-[Bonkbuild](https://github.com/amiriteorg/bonkbuild) hardware. Both start a coding agent that runs commands as the person, so ask before you start one, and
-use a container or a spare machine when you can. Without an engine, you can follow the text from `openclone.py brief` yourself.
+[Craft Anything](https://github.com/storytold/craft-anything) builds software and
+[Bonkbuild](https://github.com/amiriteorg/bonkbuild) hardware. Both start a coding agent that runs commands as the person and usually costs money, so ask
+before you use `--go`, and take a container or a spare machine when you can. Without an engine, you can follow the text from `openclone.py brief` yourself.
 
-One job at a time. Give each job a `proof` in clone.toml: a command that does the job and fails when it doesn't work, and in `shows` the files it makes.
+One job at a time. Give each job a `proof` in clone.toml: a command that does the job and fails when it doesn't work, and in `shows` the files it makes. The file has to be
+made by the program itself, from a file that a real person could have.
 
 ## 4. Prove it
 
@@ -70,7 +72,7 @@ python3 scripts/openclone.py prove                                  # does the j
 python3 scripts/openclone.py status                                 # what is proved for this version, and what isn't
 ```
 
-`prove` runs commands from the project, so use it only for a program that you would run anyway.
+`prove` runs the commands in clone.toml, and `check` lists them. When somebody else wrote the plan, show them to the person first.
 
 - Open the files that a job made, and look at them. A command that passes can still make an ugly or empty picture.
 - An engine or an agent that says "ready" proves nothing. `status` decides, and any change to the program makes the old proofs out of date.

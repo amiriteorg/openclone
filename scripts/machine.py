@@ -11,6 +11,8 @@ import webpage
 
 FILE = webpage.PUBLIC / "catalogue.json"
 TRIED = webpage.ROOT / "tried"
+PLANS = webpage.ROOT / "builds"
+RAW = "https://raw.githubusercontent.com/amiriteorg/openclone/main/builds/"
 MAKERS = webpage.ROOT / "data" / "pages.toml"
 FORMAT = 1  # goes up when a program that reads the file would break
 ABOUT = ("openclone's catalogue: paid tools and the open projects that can replace them. Free for any use (CC0), except `about`, "
@@ -41,6 +43,8 @@ def tool(row, makers):
             "use": row["today"], "open": dict(row["matches"]), "runs": row["places"], "note": row["note"], "source": row["source"],
             "pain": row["pain"], "effort": row["effort"], "score": row["score"], "maker": makers[row["id"]],
             "page": f"{webpage.ADDRESS.rstrip('/')}{webpage.path(row['category'])}#{row['id']}"}
+    if (PLANS / f"{row['id']}.toml").exists():
+        said["plan"] = f"{RAW}{row['id']}.toml"
     if row["id"] in webpage.TRIED:
         said |= {"tried": f"{webpage.ADDRESS}{row['id']}/", "jobs": jobs(row["id"])}
     return {key: value for key, value in said.items() if value not in (None, [], {})}

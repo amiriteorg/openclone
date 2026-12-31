@@ -33,11 +33,11 @@ keeps its skills.
 | `next design` | What is missing and most worth building |
 | `new electric-quilt` | Writes `clone.toml`, the plan. It knows the project to start from, its newest version, and the jobs that failed in [our own tests](trying.md). It refuses when a good open one exists |
 | `check` | Says what the plan still lacks: ten different jobs, each with a public source and something to check |
-| `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. It runs none of them |
+| `start` | Says what this computer lacks and whether the project you start from has changed, and prints the commands. `start --go` also runs them |
 | `brief` | The text for the engine. `brief 3` is only the third job |
-| `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made |
+| `prove` | Does each job with the command in the plan, and keeps the result in `proof.json`: which version, what it said, and a fingerprint of the files it made. Files from an earlier run are put away first, so they can't count |
 | `review` | The text for the second AI. `reviewed report.md --by "GPT-6.3"` keeps its check |
-| `status` | What is proved for the version you have now. Any change to the program makes the older proofs out of date |
+| `status` | What is proved for the version you have now. Any change to the program or the job makes the older proof out of date, and so does a changed or missing file |
 | `page` | The same as a page with the pictures that the jobs made, `proof.html` |
 
 ## Starting a build
@@ -57,6 +57,7 @@ read, so its history and licence stay.
 | --- | --- |
 | `tool`, `name` | The tool's id in the catalogue, and its name. Leave `tool` out when we don't list it |
 | `engine` | `craft-anything` or `bonkbuild` |
+| `made` | Where the program is that was built from this plan, so that nobody builds it again |
 | `goal` | One or two sentences: what it is, for whom, and where it runs |
 | `searched` | Where you looked for an open one, with which words, and what you found. At least three places. Not needed when you start from a project |
 | `[base]` | The project to start from: `name`, `url`, `licence`, and `revision`, the full commit of the version you read |
@@ -66,12 +67,16 @@ read, so its history and licence stay.
 | `source` | The public page that describes it |
 | `base` | Whether the project you start from does it: `yes`, `part` or `no`. Read its code to find out |
 | `proof`, `shows` | A command that does the job and fails when it doesn't work, and the files it makes. The builder writes them, and the second AI checks that they prove something |
-| `[release]` | What the five points of the [README](../README.md#when-a-release-counts) need: `install`, `import` and `scan` are commands, `guides` are files, and `testers` are five people |
+| `[release]` | What the five points of the [README](../README.md#when-a-release-counts) need: `install`, `import` and `scan` are commands, `guides` are files, and `testers` are five people. For hardware only `guides` and `record` count: the quality record, signed by somebody who built one |
 
 ## Rules
 
 - **Clean room, always.** Work from public pages and help texts. Craft Anything also has a deep mode,
   which reads a program's code. It is never used on a paid product.
+- **Read a stranger's plan before you prove it.** `prove` runs the commands in it, without a shell and with your rights. `check` lists them all, and
+  nothing else in a plan is ever run.
+- **A proof is only as honest as its author.** Anybody can write a command that makes a pretty file, or edit `proof.json`. So look at what came out, and let
+  the second AI try to break it.
 - **"Ready" is not finished.** An engine that says "Ready" makes a claim. A build is finished
   when it meets the five points in the [README](../README.md#when-a-release-counts), and a person says so.
 - **A second AI checks every build.** It comes from another company than the one that built it, because an AI overlooks its
