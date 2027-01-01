@@ -5,16 +5,16 @@ import asyncio
 import csv
 import importlib.util
 import json
-import pathlib
 import sqlite3
 import sys
 import tempfile
 import tomllib
 import unittest
+from pathlib import Path
 from types import SimpleNamespace as Thing
 from unittest import mock
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "tried" / "airtable"
 PUBLIC = ROOT / "site/public/blog/airtable"
 TRIED = tomllib.loads((ROOT / "tried/airtable.toml").read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ class Folder(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.folder = pathlib.Path(folder.name)
+        self.folder = Path(folder.name)
 
 
 class Plan(unittest.TestCase):
@@ -68,10 +68,9 @@ class Plan(unittest.TestCase):
         book = {row["Ticket"]: row for row in plan.rows()}
         self.assertEqual((len(book), len(plan.COLUMNS), len(plan.TRAPS), len({trap[:2] for trap in plan.TRAPS})), (40, 16, 20, 20))
         self.assertEqual({column for _, column, _ in plan.TRAPS} - set(plan.COLUMNS), set())
-        for ticket, column, text in (("0018", "Robot", "Null"), ("0020", "Robot", "True"), ("0018", "Serial", "12E5"), ("0018", "Firmware", "1.10"), ("0017", "Screw", "10-24"),
-                                     ("0018", "Came in", "03/12/2026"), ("0026", "Owner", "Smith, Jones & Co."), ("0021", "Note", "Dry it first.\nThen sand it.")):
-            self.assertEqual(book[ticket][column], text)
-        self.assertTrue(book["0008"]["Note"].startswith("=)"))
+        self.assertEqual([book[ticket][column] for ticket, column, _ in plan.TRAPS], [
+            "0007", "01632960017", "+441632960018", "900719925474099312", "12E5", "1.10", "10-24", "3/8", "Null", "True", "Nan", "03/12/2026", "1,250.00", "Łucja Nowak",
+            "Smith, Jones & Co.", 'Says "ow" when it sits', "Dry it first.\nThen sand it.", "=) since the new spring", "Look behind the sofa 🔑", ""])
 
     def test_every_robot_stands_in_the_shop_once(self):
         self.assertEqual(sorted(row[1] for row in plan.NOW), sorted(plan.ROBOTS))
@@ -80,6 +79,9 @@ class Plan(unittest.TestCase):
     def test_every_owner_gets_the_phone_and_the_address_that_are_theirs(self):
         self.assertEqual(set(plan.MAIL), set(plan.OWNERS))
         self.assertTrue(all(row["Email"] == plan.MAIL[plan.ROBOTS[row["Robot"]][2]] and row["Email"].endswith("@example.org") for row in plan.post()))
+
+    def test_the_shelf_is_what_was_bought_without_what_was_used(self):
+        self.assertEqual(plan.answers()["left"], {"Spring": 6, "Ear": 3, "Eye": 5, "Arm": 3, "Leg": 1, "Key": 3, "Rivets": 23, "Paint": 4, "Aerial": 2, "Gauge": 0})
 
     def test_every_job_that_a_desk_does_has_its_steps(self):
         for name, program in TRIED["programs"].items():
@@ -130,6 +132,10 @@ class Bringing(unittest.TestCase):
     def test_an_empty_price_that_becomes_0_is_lost(self):
         self.assertEqual(self.after(Price=lambda text: text or "0"), (sum(not row["Price"] for row in plan.rows()), 1))
 
+    def test_another_number_or_a_longer_text_is_lost(self):
+        self.assertEqual(self.after(Price=lambda text: text.replace("1,250.00", "1.00")), (1, 1))
+        self.assertEqual(self.after(Phone=lambda text: text + "9"), (40, 2))
+
     def test_a_missing_row_is_no_result(self):
         self.assertEqual(check.book(list(plan.rows())[1:]), {"rows": 39, "lost": None, "traps": None})
 
@@ -161,6 +167,16 @@ class Shop(Folder):
         claims = self.tables(owners=smith)
         self.assertEqual(set(claims) - yes(claims), {"12 owners, each with its robots", "what each of them owes"})
 
+    def test_each_claim_falls_when_its_cell_is_wrong(self):
+        for name, place, wrong, claim in (
+                ("robots", 0, {"book": "0006"}, "24 robots, each with its repairs"), ("robots", 1, {"Owner": "Tom Reed"}, "each robot has its owner"),
+                ("robots", 2, {"Picture": "bolt.jpg"}, "each robot has its picture"), ("owners", 0, {"Owed": 1}, "what each of them owes"),
+                ("parts", 9, {"Left": 1}, "what is left on the shelf"), ("book", 4, {"Bill": "1"}, "the price of each finished repair"),
+                ("book", 40, {"Fault": "Bolt again."}, "one form, as the customer wrote it"), ("book", 40, {"Photo": "nan.jpg"}, "one form, as the customer wrote it")):
+            with self.subTest(claim, wrong=wrong):
+                claims = self.tables(**{name: lambda rows: [row | (wrong if number == place else {}) for number, row in enumerate(rows)]})
+                self.assertEqual(set(claims) - yes(claims), {claim})
+
     def test_a_cell_that_changed_beside_the_dragged_ones_is_noticed(self):
         claims = self.tables(book=lambda rows: [row | ({"Status": "Ready"} if row["Ticket"] == "0035" else {}) for row in rows])
         self.assertEqual(set(claims) - yes(claims), {"40 repairs, with 16 columns and two changes"})
@@ -179,7 +195,7 @@ class Grist(Folder):
             "Parts": [{"Part": part} for part in plan.PARTS],
             "Book_summary_Owner_Paid": [{"Owner": at["Owners"][owner], "Paid": "no", "Price": money} for owner, money in truth["owed_by"].items()],
             "Book_summary_Parts": [{"Parts": at["Parts"][part], "A": left} for part, left in truth["left"].items()]}
-        file = self.folder / "Robots.grist"
+        file = self.folder / f"{len(list(self.folder.iterdir()))}.grist"
         base = sqlite3.connect(file)
         for name, rows in tables.items():
             rows = other.get(name, lambda rows: rows)(rows)
@@ -193,9 +209,15 @@ class Grist(Folder):
         claims = self.base()
         self.assertEqual(yes(claims), set(claims))
 
-    def test_a_wrong_link_is_noticed(self):
-        claims = self.base(Book=lambda rows: [rows[0] | {"Robot": rows[1]["Robot"]}, *rows[1:]])
-        self.assertEqual(set(claims) - yes(claims), {"40 repairs, each with its robot and owner"})
+    def test_each_claim_falls_when_its_cell_is_wrong(self):
+        for name, wrong, claim in (
+                ("Book", {"Robot": 1}, "40 repairs, each with its robot and owner"), ("Book", {"Parts": "[2]"}, "each repair has its parts"),
+                ("Robots", {"Firmware": "1.10"}, "24 robots, each with its owner"), ("Owners", {"Phone": "1632960017"}, "12 owners, each with a phone"),
+                ("Book_summary_Owner_Paid", {"Price": 1}, "what each of them owes"), ("Book_summary_Parts", {"A": 1}, "what is left on the shelf"),
+                ("Book", {"Bill": 1}, "the price of each finished repair")):
+            with self.subTest(claim):
+                claims = self.base(**{name: lambda rows: [rows[0] | wrong, *rows[1:]]})
+                self.assertEqual(set(claims) - yes(claims), {claim})
 
 
 class Letters(Folder):
@@ -209,6 +231,10 @@ class Letters(Folder):
     def test_both_owners_got_one(self):
         self.assertEqual(self.send(("per@example.org", "Moss is ready"), ("bo@example.org", "Nib is ready")), {"every owner got a letter", "and nobody else did"})
         self.assertEqual(sorted(file.name for file in (self.folder / "box").iterdir()), ["1.eml", "2.eml"])
+
+    def test_a_letter_to_two_people_keeps_both_addresses(self):
+        asyncio.run(letters.Keep(self.folder).handle_DATA(None, None, Thing(rcpt_tos=["per@example.org", "bo@example.org"], content=b"Subject: Hello\r\n\r\n")))
+        self.assertEqual((self.folder / "1.eml").read_bytes(), b"X-Sent-To: per@example.org, bo@example.org\r\nSubject: Hello\r\n\r\n")
 
     def test_a_forgotten_one_is_noticed(self):
         self.assertEqual(self.send(("per@example.org", "Moss is ready")), {"and nobody else did"})
@@ -234,6 +260,17 @@ class Robots(unittest.TestCase):
                 self.assertTrue({call[0] for call in robot.method_calls} & {"turn", "move", "scale", "hide", "paint", "rust", "hole"})
         self.assertRaises(SystemExit, robots.fault, "Nobody", mock.MagicMock())
 
+    def test_what_the_article_says_about_a_robot_is_what_is_drawn(self):
+        for name, asked, done in (
+                ("Duke", mock.call.leg("L"), lambda robot: mock.call.hide(robot.leg.return_value)), ("Null", mock.call.some("head-pupil"), lambda robot: mock.call.hide(robot.some.return_value)),
+                ("Biscuit", mock.call.head(), lambda robot: mock.call.down(robot.head.return_value)), ("Otto", mock.call.all(), lambda robot: mock.call.down(robot.all.return_value)),
+                ("Bolt", mock.call.arm("L"), lambda robot: mock.call.down(robot.arm.return_value))):
+            with self.subTest(name):
+                robot = mock.MagicMock()
+                robots.fault(name, robot)
+                self.assertIn(asked, robot.method_calls)
+                self.assertIn(done(robot), robot.method_calls)
+
     def test_a_colour_on_the_screen_becomes_light(self):
         for made, known in zip(robots.light("ff8000"), (1, 0.2159, 0, 1), strict=True):
             self.assertAlmostEqual(made, known, delta=0.001)
@@ -243,14 +280,14 @@ class Pictures(Folder):
     """pictures.py, which shows what came out."""
     def test_the_chart_has_an_orange_square_for_each_cell_that_is_lost(self):
         file = self.folder / "book.csv"
-        write(file, [row | {"Ticket": row["Ticket"].lstrip("0")} for row in plan.rows()])
+        write(file, [row | {"Ticket": row["Ticket"].replace("000", "")} for row in plan.rows()])      # only the tickets 1 to 9
         with mock.patch.object(pictures, "save"), mock.patch("builtins.print"), mock.patch.object(pictures.ImageDraw, "Draw") as draw:
             pictures.lost([("A program", "just opened", file)])
         pen = draw.return_value
         colours = [call.args[2] for call in pen.rounded_rectangle.call_args_list]
-        self.assertEqual((len(colours), colours.count(pictures.TELLS)), (640, 40))
-        self.assertEqual(colours[::16], [pictures.TELLS] * 40)      # the ticket is the first cell of each repair
-        self.assertEqual([call.args[1] for call in pen.text.call_args_list], ["A program", "40 lost", "just opened"])
+        self.assertEqual((len(colours), colours.count(pictures.TELLS)), (640, 9))
+        self.assertEqual(colours[::16], [pictures.TELLS] * 9 + ["#2b2b30"] * 31)      # the ticket is the first cell of each repair
+        self.assertEqual([call.args[1] for call in pen.text.call_args_list], ["A program", "9 lost", "just opened"])
 
     def test_only_a_robot_without_a_letter_gets_a_cross(self):
         keep = letters.Keep(self.folder)
