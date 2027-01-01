@@ -303,14 +303,23 @@ def turned(data, page, clean):
     return float(np.degrees(np.arctan2(move[1, 0], move[0, 0]))), int(good.sum())
 
 
-def wrong(want, got):
-    """How many words are wrong, missing or too many: the fewest changes that make one list into the other."""
-    row = list(range(len(got) + 1))
-    for i, word in enumerate(want, 1):
-        last, row[0] = row[0], i
-        for j, other in enumerate(got, 1):
-            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (word != other))
-    return row[-1]
+def lost(want, got):
+    """The words that can't be found at their place: what is left of want when both lists are laid next to each other as well as they go."""
+    best = [[0] * (len(got) + 1) for _ in range(len(want) + 1)]
+    for i in range(len(want) - 1, -1, -1):
+        for j in range(len(got) - 1, -1, -1):
+            best[i][j] = 1 + best[i + 1][j + 1] if want[i] == got[j] else max(best[i + 1][j], best[i][j + 1])
+    i = j = 0
+    missing = []
+    while i < len(want):
+        if j < len(got) and want[i] == got[j]:
+            i, j = i + 1, j + 1
+        elif j < len(got) and best[i][j + 1] >= best[i + 1][j]:
+            j += 1
+        else:
+            missing.append(want[i])
+            i += 1
+    return missing
 
 
 def scans(folder, data, pages=(0, 1)):
@@ -321,7 +330,7 @@ def scans(folder, data, pages=(0, 1)):
             file = pathlib.Path(there, "a.pdf")
             file.write_bytes(data)
             got = plan.words(subprocess.run(["pdftotext", "-f", str(page + 1), "-l", str(page + 1), "-raw", str(file), "-"], capture_output=True, text=True, check=True).stdout)
-        missing = [word for word in text if word not in got]
+        missing = lost(text, got)
         print(f"{name}: turned {angle:.2f} degrees ({points} points). {len(text)} words, {len(missing)} not found: {' '.join(missing)}. It read {len(got)}: {' '.join(got)}")
 
 

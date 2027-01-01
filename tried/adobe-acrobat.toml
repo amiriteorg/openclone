@@ -107,3 +107,17 @@ sha256 = "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251"
 url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Regular.ttf"
 page = "https://fonts.google.com/specimen/Lato"
 what = "The text of the order and the form. OFL"
+
+[material.english]
+file = "eng.traineddata"
+sha256 = "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata"
+page = "https://github.com/tesseract-ocr/tessdata_fast"
+what = "What KillerPDF downloads when it reads English for the first time. Our desktop has no network, so this exact file comes along. Apache 2.0"
+
+[material.english-best]
+file = "eng-best.traineddata"
+sha256 = "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata"
+page = "https://github.com/tesseract-ocr/tessdata_best"
+what = "What KillerPDF downloads instead when somebody ticks Use High Quality Models. Apache 2.0"
