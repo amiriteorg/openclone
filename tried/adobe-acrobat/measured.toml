@@ -26,7 +26,7 @@ wrong_at_first = "Straighten only works before the words are read, because it wo
 came_out = true
 sheets = 4
 fields = 8
-wrong_at_first = "The title of the file was gone afterwards. That's why the black boxes left 18 places and not 19."
+wrong_at_first = "The title of the file was gone afterwards."
 
 [mistake]
 came_out = true
@@ -66,10 +66,10 @@ without_the_password = "Incorrect password"
 sheets_with_it = 4
 how = "AES-256"
 
-# What many people do instead: black boxes, drawn on top with KillerPDF's tool for shapes
+# What many people do instead: black boxes, drawn on top with KillerPDF's tool for shapes, in the same file, before.pdf. In the first three runs
+# they were drawn in the file of the story. There 18 places were left, because putting the sheets together had lost the title
 [boxes]
-places_left = 18
-gone = ["title"]
+places_left = 19
 
 # The step "black" with the same file, before.pdf, in all four programs. "bars": only blacked out. "cleaned": with everything that the
 # program offers after that. looks: the letter, the recipe card, the order, the form

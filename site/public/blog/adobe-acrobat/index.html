@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Written by scripts/blog.py. Edit site/article.html or blog/adobe-acrobat.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One secret word in 19 places, taken out of a PDF without Acrobat Pro | openclone</title>
+<meta name="description" content="We hid one word in 19 places of a PDF file. Black boxes, drawn on top, left it in all of them. Here is how four open programs did, what went wrong, and the open programs for the rest of the work in Acrobat Pro.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/blog/adobe-acrobat/">
+<meta property="og:title" content="One secret word in 19 places, taken out of a PDF without Acrobat Pro">
+<meta property="og:description" content="We hid one word in 19 places of a PDF file. Black boxes, drawn on top, left it in all of them. Here is how four open programs did, what went wrong, and the open programs for the rest of the work in Acrobat Pro.">
+<meta property="og:image" content="https://openclone.sh/blog/adobe-acrobat/card.png">
+<meta property="og:image:alt" content="A sheet with black boxes over one word, and a label for a can of oil. The boxes lift off, and the word marmalade is still under them. Then the same sheet again: now the boxes lift off, and there is nothing under them.">
+<meta property="og:url" content="https://openclone.sh/blog/adobe-acrobat/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/blog.js" type="module"></script>
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/">AI agents</a><a href="/gaps/">What's missing</a><a href="/clone/">Build</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+</header>
+<main>
+<article>
+<header>
+<h1>One secret word in 19 places, taken out of a PDF without Acrobat Pro</h1>
+<p>We hid one word in 19 places of a PDF file. Black boxes, drawn on top, left it in all of them. Here is how four open programs did, what went wrong, and the open programs for the rest of the work in Acrobat Pro.</p>
+<p class="day"><time datetime="2027-01-01">1 January 2027</time></p>
+</header>
+<div class="shots lead"><figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="/blog/adobe-acrobat/boxes-still.webp"><img src="/blog/adobe-acrobat/boxes.webp" alt="A sheet with black boxes over one word, and a label for a can of oil. The boxes lift off, and the word marmalade is still under them. Then the same sheet again: now the boxes lift off, and there is nothing under them." width="1280" height="807" fetchpriority="high"></picture></figure></div>
+<p>Begin with <strong>KillerPDF</strong> if you have Windows or Linux. It did every step of this story, and its search finds a word even where nobody sees it. It has no Mac version. On a Mac, begin with <strong>Stirling PDF</strong> and take <strong>NAPS2</strong> for your scans. Stirling PDF got every trace of the word out too, but it took five tools instead of one. Neither of them finds a word inside a picture, so if somebody could be hurt by what is under the black, let a second person look.</p>
+<p>An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything three times, and measured the last result with other software. We didn&#x27;t try Acrobat itself. PdfCraft comes from the makers of Craft Anything, which we build our own programs with. We have no ties to the others.</p>
+<h2>Nineteen places</h2>
+<p>Our file belongs to a repair shop for tin robots. It has four sheets: a letter, a recipe card, an order for the printer and a form. Together they give away what is really in Joint Oil No. 3. It&#x27;s marmalade. We drew all four ourselves. The first two only look like scans of old paper.</p>
+<p>The word stands on the pages seven times. Once it&#x27;s cut in two at the end of a line, once it&#x27;s in handwriting, and once in the picture of an old label. And it hides in twelve more places:</p>
+<ul>
+<li><strong>Under the scans.</strong> When a program reads a scan, it lays the words under the picture, so that you can search them.</li>
+<li><strong>Around the pages.</strong> In the file&#x27;s title, a bookmark, a comment, an attached shopping list and the address of a link.</li>
+<li><strong>On the pages, out of sight.</strong> In a layer that is switched off, behind a label, outside the edge of the paper, in a hidden field of the form, and in the description of a picture for blind readers.</li>
+<li><strong>In the past.</strong> In an earlier version of a page, which the file still carries.</li>
+</ul>
+<p>Few files have all of these. But each of them is something that programs really do.</p>
+<h2>The trick with the black boxes</h2>
+<p>First we did what many people do. We drew black boxes over the word, with the tool for shapes, and saved the file. It looks finished.</p>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/first.webp"><img src="/blog/adobe-acrobat/first.webp" alt="KillerPDF with our file. The search field says marmalade, and a place under a black box is lit up" width="1030" height="640" loading="lazy" decoding="async"></a><figcaption>The boxes are on top, and the search finds the word under them.</figcaption></figure>
+</div>
+<p>Then we searched for marmalade, and the program lit up the words under the boxes. It was still in all 19 places.</p>
+<h2>Out for good</h2>
+<p>KillerPDF has another tool for this, called Redact. You give it a word, and it marks every place that it finds.</p>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/found.webp"><img src="/blog/adobe-acrobat/found.webp" alt="KillerPDF with the order for the printer. Grey bars lie over the word in the text, over a comment, across the letters of the label, and on an empty piece of the page" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>KillerPDF 2.0.2. It also found the word in a layer that is switched off, and behind the label.</figcaption></figure>
+</div>
+<p>It found ten, also the word that was cut in two, and five that nobody sees. It couldn&#x27;t find the handwriting and the picture of the old label, so we drew bars over those two by hand. Then it took away what was under the bars, and offered to clean the rest of the file. We said Not now, to see what would happen. It told us that it wasn&#x27;t done.</p>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/warning.webp"><img src="/blog/adobe-acrobat/warning.webp" alt="A message on top of the recipe card. It says that some redacted words still appear in this document, such as in bookmarks, and names the word marmalade" width="600" height="510" loading="lazy" decoding="async"></a><figcaption>Three were left: a bookmark, the shopping list and the address of the link.</figcaption></figure>
+</div>
+<p>So we did it again, and let it clean. After that the word was in none of the 19 places, and nowhere else in the file. Of the 312 other words, 311 were still there.</p>
+<h2>The same file in four programs</h2>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/places.webp"><img src="/blog/adobe-acrobat/places.webp" alt="A chart with a row of 19 squares for each step in each program. Black boxes drawn on top: 19 are left. KillerPDF: 3, then 0. Stirling PDF: 6, then 3, then 0. PdfCraft: 7, then 0. Open PDF Studio: 7, then 3, then 0" width="1680" height="2330" loading="lazy" decoding="async"></a><figcaption>Each square is a place. Orange means that the word is still there.</figcaption></figure>
+</div>
+<ul>
+<li><strong>Stirling PDF</strong> did well, and never said that something was left. Its Sanitize tool left a bookmark, a comment and a hidden field. Three more tools got them: Remove Annotations, Edit Table of Contents and Flatten.</li>
+<li><strong>PdfCraft 0.23.2</strong> took out the word, and both scans and the old label with it. Its makers <a href="https://github.com/storytold/pdfcraft/pull/2287">repaired that</a> in December. In a test version from New Year&#x27;s Eve the scans stay. But when it had cleaned the file, their words couldn&#x27;t be searched any more, and a line that was hidden behind the label came into view.</li>
+<li><strong>Open PDF Studio</strong> finds the word, but you draw every bar yourself. Before it cleans, it says what it will leave behind. Its flattened copy had nothing left. It also had no words left, because every page was a picture.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/white.webp"><img src="/blog/adobe-acrobat/white.webp" alt="PdfCraft with an empty white page that has two black bars on it. Two messages say that the word is still in a bookmark and a comment" width="1100" height="794" loading="lazy" decoding="async"></a><figcaption>The recipe card in PdfCraft 0.23.2. The bars are right, and the rest of the scan is gone.</figcaption></figure>
+<figure><a href="/blog/adobe-acrobat/label.webp"><img src="/blog/adobe-acrobat/label.webp" alt="The label for the can, on white instead of cream. Over its left robot stands: Old text, now with, and a black bar" width="1280" height="594" loading="lazy" decoding="async"></a><figcaption>PdfCraft&#x27;s test version took away the cream ground of the label. The old line behind it shows now, with its bar.</figcaption></figure>
+</div>
+<h2>Two crooked scans</h2>
+<div class="shots compare">
+<figure><a href="/blog/adobe-acrobat/scan-before.webp"><img src="/blog/adobe-acrobat/scan-before.webp" alt="The upper half of the letter. It is crooked" width="1536" height="1084" loading="lazy" decoding="async"></a><figcaption>Crooked, as if it came from a scanner.</figcaption></figure>
+<figure><a href="/blog/adobe-acrobat/scan-after.webp"><img src="/blog/adobe-acrobat/scan-after.webp" alt="The same letter, straight" width="1536" height="1084" loading="lazy" decoding="async"></a><figcaption>Made straight by KillerPDF.</figcaption></figure>
+</div>
+<p>The recipe card lay upside down, so we turned it by hand. Then KillerPDF made both sheets straight, to a twentieth of a degree. Look closely, and long lines have tiny steps in them.</p>
+<p>Then it read the words. We had allowed four mistakes in 152 words, and it made seven. Five of those were in the amounts on the recipe card: 1 g became lg, and 323 ml became 323 m1. So you can search a scan like this, but never copy a number from it without looking. Tick Use High Quality Models before you start. Without it there were nine mistakes.</p>
+<h2>The finished file</h2>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/final.webp"><img src="/blog/adobe-acrobat/final.webp" alt="Four sheets next to each other: the letter, the card, the order and the form, with black bars. The form is filled in and signed by Robot 12" width="1600" height="570" loading="lazy" decoding="async"></a><figcaption>All four sheets, as they left the shop.</figcaption></figure>
+</div>
+<p>KillerPDF also corrected a typing mistake in the order, filled in the form and signed it with a certificate that we had made ourselves. Another program says that the signature is valid. When we changed one letter of the file, it noticed.</p>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/compare.webp"><img src="/blog/adobe-acrobat/compare.webp" alt="KillerPDF with two versions of the order next to each other. In both, a number, a few words and a red line are marked" width="1400" height="640" loading="lazy" decoding="async"></a><figcaption>The old order and the new one. KillerPDF marks what changed.</figcaption></figure>
+</div>
+<p>Then we gave it a second version of the order with four changes. It marked the number, the day and the missing red line, and nothing that was the same. The fourth was the address behind the link at the bottom. Nothing told us about that one.</p>
+<h2>What went wrong</h2>
+<ul>
+<li><strong>It cleaned nothing, and hardly said so.</strong> With every box ticked, as the window opens, KillerPDF refused our file. The only sign was a line of small letters at the bottom. Without the tick at Hidden layers it worked.</li>
+<li><strong>A bar hits everything.</strong> One bar was meant for the line behind the label. It also took three letters out of the label on top: look at JOINT in the order above. That happened in all four programs.</li>
+<li><strong>A bar tells how long the word is.</strong> KillerPDF makes each bar just as long as its word, so somebody who suspects marmalade can measure whether it fits. On the letter, a hair of the first m even stuck out. Draw a longer bar by hand if that matters.</li>
+<li><strong>The file got heavy.</strong> It grew from 2.4 to 15.3 megabytes when the word was cut out of the scans.</li>
+<li><strong>Our first file was unfair.</strong> We had packed its pictures in a way that no scanner does, and PdfCraft couldn&#x27;t handle that. We repaired the file, and all four programs did it again.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/adobe-acrobat/refused.webp"><img src="/blog/adobe-acrobat/refused.webp" alt="The bottom left corner of KillerPDF, with one line of small grey letters" width="900" height="270" loading="lazy" decoding="async"></a><figcaption>All it said, at the bottom of the window: Could not remove hidden information.</figcaption></figure>
+</div>
+<h2>A first job for tonight</h2>
+<p>Take <a href="/blog/adobe-acrobat/boxes.pdf">the file with the black boxes</a>, and open it in the program you always use for PDFs. Search for marmalade. Now you know what to look for in your own files.</p>
+<p>Then get <a href="https://killerpdf.net/">KillerPDF</a> and <a href="/blog/adobe-acrobat/secret.pdf">the secret file</a>, and do it right:</p>
+<ul>
+<li><strong>Let it search.</strong> Click on Redact, and then on Find text. Type marmalade, press Search, and then Draw redaction boxes.</li>
+<li><strong>Look for yourself.</strong> Drag over the handwriting on page 2, and over the word on the old label on page 3.</li>
+<li><strong>Take it out.</strong> Press the green Redact. In the window that opens, take away the tick at Hidden layers, press Continue, and give the new file a name. The old one stays as it is.</li>
+</ul>
+<p>Every click is <a href="https://github.com/amiriteorg/openclone/tree/main/tried/adobe-acrobat">on GitHub</a>, with the plan, the 19 places and the measurements.</p>
+<h2>The usual work in Acrobat Pro, step by step</h2>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+</defs></svg>
+<h2 class="spoken">The steps</h2>
+<ol class="way">
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Make a crooked scan straight, and its words searchable</h3><p><a href="https://killerpdf.net/help">KillerPDF</a>, <a href="https://www.naps2.com/doc/ocr">NAPS2</a> and <a href="https://ocrmypdf.readthedocs.io/en/latest/introduction.html">OCRmyPDF</a><br><span>Partly:</span> <a href="https://docs.stirlingpdf.com/Tools/Guides/OCR/">Stirling PDF</a></p><small>NAPS2 also runs on a Mac. OCRmyPDF is for people who like to type commands. Stirling PDF&#x27;s app usually needs a server for this.</small><small class="tried"><b>Tried:</b> KillerPDF made both of our sheets straight, and read 145 of 152 words right. Most of the mistakes were amounts.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Put pages together, turn them and sort them</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a>, <a href="https://docs.stirlingpdf.com/Tools/Guides/Page-Operations/">Stirling PDF</a> and <a href="https://github.com/pdfarranger/pdfarranger#readme">PDF Arranger</a></p><small>PDF Arranger does only this.</small><small class="tried"><b>Tried:</b> Four sheets from two files, in the right order. The form could still be filled in.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Correct a word in a finished PDF</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a> and <a href="https://github.com/gabandres/inkvolt#readme">Inkvolt</a><br><span>Partly:</span> <a href="https://docs.stirlingpdf.com/Tools/Guides/Content-Editing/">Stirling PDF</a></p><small class="tried"><b>Tried:</b> In KillerPDF, &quot;Jiont&quot; became &quot;Joint&quot; in the same letters. Nothing else on the sheet changed.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Black out a word for good</h3><p><a href="https://killerpdf.net/help">KillerPDF</a>, <a href="https://docs.stirlingpdf.com/Tools/Guides/Redact/">Stirling PDF</a> and <a href="https://github.com/gabandres/inkvolt#readme">Inkvolt</a><br><span>Partly:</span> <a href="https://github.com/OpenAEC-Foundation/open-pdf-studio/blob/main/docs/features.md">Open PDF Studio</a> and <a href="https://github.com/storytold/pdfcraft#readme">PdfCraft</a></p><small>In Open PDF Studio you mark each place by hand. PdfCraft 0.23.2 takes the whole scan away. A newer test version doesn&#x27;t.</small><small class="tried"><b>Tried:</b> All four that we tried took the word off the page. You have to find it in pictures and handwriting yourself.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Take out what nobody sees</h3><p><a href="https://killerpdf.net/help">KillerPDF</a> and <a href="https://github.com/gabandres/inkvolt#readme">Inkvolt</a><br><span>Partly:</span> <a href="https://docs.stirlingpdf.com/Tools/Security/">Stirling PDF</a>, <a href="https://github.com/storytold/pdfcraft#readme">PdfCraft</a> and <a href="https://github.com/OpenAEC-Foundation/open-pdf-studio/blob/main/docs/features.md">Open PDF Studio</a></p><small>Bookmarks, comments, attached files, layers, links. In Stirling PDF it takes four tools.</small><small class="tried"><b>Tried:</b> KillerPDF, Stirling PDF and PdfCraft got to 0 of 19. Open PDF Studio got to 3, and to 0 only by turning the pages into pictures.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Fill in a form</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a>, <a href="https://docs.kde.org/stable_kf6/en/okular/okular/forms.html">Okular</a> and <a href="https://docs.stirlingpdf.com/Tools/Guides/Fill-Form/">Stirling PDF</a></p><small class="tried"><b>Tried:</b> Four fields and three ticks. Another program read all seven right.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Sign with a certificate</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a>, <a href="https://docs.kde.org/stable_kf6/en/okular/okular/signatures.html">Okular</a> and <a href="https://docs.stirlingpdf.com/Tools/Security/Certificate-Signing/">Stirling PDF</a></p><small>A certificate is a file that proves who you are. A picture of your name proves nothing.</small><small class="tried"><b>Tried:</b> Another program said that the signature is valid. We changed one letter of the file, and it said that the signature no longer fits.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Send a file to others, and collect their signatures</h3><p><a href="https://www.docuseal.com/">DocuSeal</a> and <a href="https://github.com/documenso/documenso#readme">Documenso</a></p><small>You run them on a server of your own, or use the one of their makers. We haven&#x27;t tried them.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>See what changed between two versions</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a>, <a href="https://docs.stirlingpdf.com/Tools/Guides/Compare/">Stirling PDF</a> and <a href="https://github.com/OpenAEC-Foundation/open-pdf-studio/blob/main/docs/features.md">Open PDF Studio</a></p><small class="tried"><b>Tried:</b> KillerPDF marked all three changes that one can see. It said nothing about the fourth, the address behind a link.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Lock a file with a password</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a>, <a href="https://docs.stirlingpdf.com/Tools/Security/">Stirling PDF</a> and <a href="https://github.com/OpenAEC-Foundation/open-pdf-studio/blob/main/docs/features.md">Open PDF Studio</a></p><small class="tried"><b>Tried:</b> Without the password, another program couldn&#x27;t open it. With it, all four sheets were there.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Turn a PDF into Word or Excel</h3><p><a href="https://github.com/SteveTheKiller/KillerPDF#readme">KillerPDF</a> and <a href="https://github.com/gabandres/inkvolt#readme">Inkvolt</a><br><span>Partly:</span> <a href="https://docs.stirlingpdf.com/Desktop/Where-Tools-Run/">Stirling PDF</a> and <a href="https://github.com/OpenAEC-Foundation/open-pdf-studio/blob/main/docs/features.md">Open PDF Studio</a></p><small>We haven&#x27;t tried this one. Stirling PDF&#x27;s app asks you to sign in for it, and Open PDF Studio&#x27;s makers don&#x27;t mention PowerPoint.</small></li>
+</ol>
+<p class="key">Each name leads to the page where its makers say so. An AI read those pages on 1 January 2027 and wrote this. It also did the steps marked "Tried" itself. There, what came out counts, and not what the page says.</p>
+<p><strong>Inkvolt</strong> is for Windows and Mac, and <a href="https://github.com/gabandres/inkvolt#readme">its makers say</a> that it does nearly all of this. Our test machines run Linux, so we haven&#x27;t tried it.</p>
+<h2>What is still missing</h2>
+<ul>
+<li><strong>Eyes.</strong> None of the four found the word in the handwriting or in the picture of the label. You have to look at every page.</li>
+<li><strong>A look at the links.</strong> When you compare two versions, click on every link yourself.</li>
+<li><strong>One program for every machine.</strong> KillerPDF has an Android version, but none for a Mac or an iPhone.</li>
+</ul>
+<h2>The programs</h2>
+<ul>
+<li><a href="https://github.com/SteveTheKiller/KillerPDF">KillerPDF</a> (new). Runs on Windows, Linux and Android. GPL-3.0.</li>
+<li><a href="https://github.com/cyanfish/naps2">NAPS2</a>. Runs on Mac, Windows and Linux. GPL-2.0.</li>
+<li><a href="https://github.com/ocrmypdf/OCRmyPDF">OCRmyPDF</a>. Runs on Mac, Windows and Linux. MPL-2.0.</li>
+<li><a href="https://github.com/Stirling-Tools/Stirling-PDF">Stirling PDF</a> (paid parts). Runs on Mac, Windows, Linux and the browser. MIT.</li>
+<li><a href="https://github.com/pdfarranger/pdfarranger">PDF Arranger</a>. Runs on Mac, Windows and Linux. GPL-3.0.</li>
+<li><a href="https://github.com/gabandres/inkvolt">Inkvolt</a> (new). Runs on Mac and Windows. AGPL-3.0.</li>
+<li><a href="https://github.com/OpenAEC-Foundation/open-pdf-studio">Open PDF Studio</a> (new). Runs on Mac, Windows, Linux, Android and the browser. LGPL-3.0.</li>
+<li><a href="https://github.com/storytold/pdfcraft">PdfCraft</a> (new). Runs on Mac, Windows, Linux and the browser. Apache-2.0.</li>
+<li><a href="https://github.com/KDE/okular">Okular</a>. Runs on Windows, Linux and Android. GPL-2.0-or-later.</li>
+<li><a href="https://github.com/docusealco/docuseal">DocuSeal</a>. Runs on iOS, Android and the browser. AGPL-3.0.</li>
+<li><a href="https://github.com/documenso/documenso">Documenso</a> (paid parts). Runs in the browser. AGPL-3.0.</li>
+</ul>
+<p>The makers of PdfCraft also make Craft Anything, the tool we build with.</p>
+
+</article>
+</main>
+<footer>
+<p><a href="/blog/">All articles</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

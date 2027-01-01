@@ -74,8 +74,8 @@ same_most() { clean $IN/before.pdf most $OUT/same-most.pdf 477; }        # witho
 # The file of this story. The form has to stay a form, because somebody has to fill it in
 black() { clean $OUT/mistake.pdf black $OUT/black.pdf 455 477; }
 
-wrong() { # what many people do: draw black boxes over what one sees, with the tool for shapes
-  begin $OUT/mistake.pdf; sheet 1; click 885 56; steady 5; click 1166 98; steady 5
+wrong() { # what many people do: draw black boxes over what one sees, with the tool for shapes. The same file as the other programs get
+  begin $IN/before.pdf; sheet 1; click 885 56; steady 5; click 1166 98; steady 5
   drag 930 530 1019 551; drag 796 617 884 638; steady 5
   sheet 2; drag 639 392 746 414; drag 776 652 938 700; steady 5
   sheet 3; drag 703 575 763 593; drag 1050 594 1093 611; drag 635 612 659 629; drag 897 764 1050 808; steady 5
