@@ -48,6 +48,10 @@ python3 scripts/try/desk.py root@machine photoshop gimp see screen.jpg
 python3 scripts/try/desk.py root@machine photoshop gimp close
 ```
 
+Many programs are servers, and come as a container image. Give its address as `docker://ghcr.io/teableio/teable-community` and its checksum as
+`sha256`, without a tag, and name `skopeo` and `podman` in `packages`. The steps start it with `podman`, and a browser from Debian shows it.
+`tried/airtable/teable.sh` does that.
+
 `open` takes the steps in `tried/photoshop/gimp.sh` along to `/opt`. While you write them, `put` a newer copy there
 without starting again. A test file of our own has no address, so pack it as `.xz` and put it next to the steps. It comes
 along too. `--desk 2` is a second desktop with the same program, so two people can work at once.

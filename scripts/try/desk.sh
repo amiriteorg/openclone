@@ -28,6 +28,9 @@ fetch() {
       git init -q "/opt/programs/$name"; git -C "/opt/programs/$name" fetch -q --depth 1 "$url" "$sha"
       git -C "/opt/programs/$name" checkout -q "$sha"; continue
     fi
+    if [[ $url = docker://* ]]; then # a server in a container image, which skopeo checks itself. "packages" has to name skopeo and podman
+      skopeo copy -q --retry-times 8 "$url@sha256:$sha" "oci-archive:/opt/programs/$name"; continue
+    fi
     curl -fsSL -A test-material/1.0 --retry 8 --retry-all-errors --connect-timeout 15 -o "/opt/programs/$name" "$url"
     echo "$sha  /opt/programs/$name" | sha256sum -c --quiet
   done < $J/downloads.tsv
@@ -38,6 +41,7 @@ fetch() {
 desk() {
   [ "$(ls /sys/class/net)" = lo ] || stop "this VM has a network card"
   modprobe uinput || stop "no pen"
+  sysctl -qw net.ipv4.ip_unprivileged_port_start=80 # servers want port 80, and here they run as the person at the desk
   local own; own=/run/user/$(id -u person)
   mkdir -p /run/desk "$own"; chown person "$own" /run/desk; chmod 700 "$own"
   python3 -I $J/pen.py & sleep 1

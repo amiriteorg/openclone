@@ -37,7 +37,7 @@ with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=
     from tried.maya import check  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
-PROJECTS = {"adobe-acrobat", "after-effects", "illustrator", "premiere", "solidworks"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
+PROJECTS = {"adobe-acrobat", "after-effects", "airtable", "illustrator", "premiere", "solidworks"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
 PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
         "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1", "maker": "Somebody else"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],
@@ -93,8 +93,9 @@ class Plans(unittest.TestCase):
             for item in files + list(plan["material"].values()):
                 pin, long = ("commit", 40) if "commit" in item else ("sha256", 64)
                 self.assertRegex(item[pin], f"^[0-9a-f]{{{long}}}$")
-                self.assertTrue(item["url"].startswith("https://"), item["url"])
+                self.assertRegex(item["url"], desk.ADDRESS)
             for item in plan["material"].values():
+                self.assertTrue(item["url"].startswith("https://"), item["url"])
                 self.assertTrue(free(item), item)
 
     def test_only_nasa_itself_can_say_that_a_film_has_no_copyright(self):
@@ -112,6 +113,15 @@ class Plans(unittest.TestCase):
         for bad in ({"name": "../a"}, {"name": "a\tb"}, {"url": "http://example.org/a"}, {"url": "https://example.org/a\nb"}):
             with self.assertRaises(SystemExit, msg=bad):
                 desk.job_files({"tool": "photoshop", "programs": {"a": {"files": [good | bad]}}}, "a")
+
+    def test_a_container_image_is_named_by_its_checksum_and_never_by_a_tag(self):
+        good = {"name": "a.oci", "sha256": "0" * 64, "url": "docker://ghcr.io/somebody/a"}
+        plan = {"tool": "photoshop", "programs": {"a": {"files": [good]}}}
+        self.assertEqual(desk.job_files(plan, "a")["downloads.tsv"], b"a.oci\t" + b"0" * 64 + b"\tdocker://ghcr.io/somebody/a\n")
+        for bad in ("docker://ghcr.io/somebody/a:latest", "docker://a", "docker://ghcr.io/somebody/a@sha256:" + "1" * 64, "docker://-x/a", "docker-daemon:a",
+                    "docker://ghcr.io/somebody/$(a)"):
+            plan["programs"]["a"]["files"] = [good | {"url": bad}]
+            self.assertRaises(SystemExit, desk.job_files, plan, "a")
 
     def test_a_file_that_is_sent_whole_fits_through_the_line(self):
         largest = int(re.search(r"^LARGEST = ([\d_]+)", (ROOT / "scripts/try/ears.py").read_text(), re.M)[1])
