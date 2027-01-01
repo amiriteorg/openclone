@@ -21,6 +21,7 @@ import numpy as np
 import pikepdf
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from pikepdf import Array, Dictionary, Name, String
+from reportlab import rl_config
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -33,6 +34,7 @@ WIDE, HIGH = 595.0, 842.0  # A4, in points
 DOTS = 200 / 72            # a scanner set to 200 dots per inch
 SHEET = (round(WIDE * DOTS), round(HIGH * DOTS))
 LUCK = np.random.default_rng(3)
+rl_config.useA85 = 0       # a picture goes into the file as a JPEG and nothing more, as scanners do it. ReportLab would pack it a second time
 MATERIAL = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(".")
 
 
@@ -346,10 +348,10 @@ def scan_page(out, picture, boxes=()):
     for word, left, top, right, low in boxes:
         text = out.beginText()
         text.setTextRenderMode(3)
-        size = (low - top) * 0.9
+        size = (low - top) / 0.925  # Helvetica reaches 0.718 over the line and 0.207 under it, so that the words are exactly as high as what one sees
         text.setFont("Helvetica", size)
         text.setHorizScale(100 * (right - left) / max(1, pdfmetrics.stringWidth(word, "Helvetica", size)))
-        text.setTextOrigin(left, HIGH - low + (low - top) * 0.2)
+        text.setTextOrigin(left, HIGH - low + size * 0.207)
         text.textOut(word + " ")
         out.drawText(text)
 

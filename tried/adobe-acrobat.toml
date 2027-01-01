@@ -61,6 +61,12 @@ version = "0.23.2"
 files = [{ name = "pdfcraft-0.23.2-linux-x86_64.AppImage", sha256 = "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459", url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.AppImage" }]
 packages = ["python3-pikepdf", "python3-reportlab"]
 
+[programs.pdfcraft-test]  # a test version. It came in later: 0.23.2 removed the whole scan, and its makers say that they repaired that on 16 December 2026
+name = "PdfCraft, test version of 31 December 2026"
+version = "0.23.2-nightly.20261231"
+files = [{ name = "pdfcraft-nightly-linux-x86_64.AppImage", sha256 = "01fab6edf2bae3ff7b4692a8df2dfe491a99686b9df0b7709838445e34149563", url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130/pdfcraft-0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130-linux-x86_64.AppImage" }]
+packages = ["python3-pikepdf", "python3-reportlab"]
+
 [programs.stirling-pdf]
 name = "Stirling PDF"
 version = "3.6.3"

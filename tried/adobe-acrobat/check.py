@@ -2,8 +2,13 @@
 
     check.py places IN FILE.pdf      where the secret word still is, and what else got lost
     check.py scans IN FILE.pdf       how straight the two scans are, and how many of their words can be searched
-    check.py pages IN FILE.pdf       the typing mistake, the form, the signature and the password
+    check.py looks IN FILE.pdf       how much of each sheet still looks as before, without counting the seven places that were blacked out
+    check.py words OLD NEW.pdf       which words changed between two files
+    check.py form IN FILE.pdf        what other software reads in the form
+    check.py signed IN FILE.pdf      what Poppler says about the signature, also after one letter of the file is changed
+    check.py locked PASSWORD FILE    whether the file opens without the password, and with it
 
+"looks" came in after the first run: a program had removed two whole scans, and their words, which nobody sees, were all still there.
 IN is the folder that papers.py wrote. It needs Poppler, pikepdf, PyMuPDF, NumPy and OpenCV. None of them is one of the programs that
 we try, and each text is read twice, by Poppler and by MuPDF.
 """
@@ -334,7 +339,67 @@ def scans(folder, data, pages=(0, 1)):
         print(f"{name}: turned {angle:.2f} degrees ({points} points). {len(text)} words, {len(missing)} not found: {' '.join(missing)}. It read {len(got)}: {' '.join(got)}")
 
 
+def drawn(data, dots=100):
+    """Each sheet as somebody sees it, as grey pictures."""
+    with tempfile.TemporaryDirectory() as there:
+        file = pathlib.Path(there, "a.pdf")
+        file.write_bytes(data)
+        subprocess.run(["pdftoppm", "-cropbox", "-gray", "-r", str(dots), str(file), str(file.with_suffix(""))], check=True, capture_output=True)
+        return [cv2.imread(str(sheet), cv2.IMREAD_GRAYSCALE) for sheet in sorted(pathlib.Path(there).glob("a-*.pgm"))]
+
+
+def looks(folder, data, dots=100):
+    """For each sheet, of 100 points on it, how many are still about as dark as before. The seven places don't count, and a little around them."""
+    before = (folder / "before.pdf").read_bytes()
+    places_of = list(seen_places(json.loads((folder / "truth.json").read_text())).values())
+    result = []
+    for number, (one, two) in enumerate(zip(drawn(before, dots), drawn(data, dots), strict=True)):
+        two = two if two.shape == one.shape else cv2.resize(two, one.shape[::-1])
+        count = np.ones(one.shape, bool)
+        for page, boxes in places_of:
+            for x0, y0, x1, y1 in boxes if page == number else []:
+                count[int((y0 - 9) * dots / 72):int((y1 + 9) * dots / 72), int((x0 - 9) * dots / 72):int((x1 + 9) * dots / 72)] = False
+        apart = np.abs(cv2.GaussianBlur(one, (0, 0), 1).astype("float32") - cv2.GaussianBlur(two, (0, 0), 1))
+        result.append(round(100 * float((apart[count] < 12).mean()), 1))
+    return result
+
+
+def changed(old, new):
+    """Which words went and which came, sheet by sheet."""
+    with pymupdf.open(stream=old, filetype="pdf") as one, pymupdf.open(stream=new, filetype="pdf") as two:
+        for number, (a, b) in enumerate(zip(one, two, strict=True), 1):
+            a, b = a.get_text().split(), b.get_text().split()
+            print(f"sheet {number}: {len(a)} words. Gone: {' '.join(lost(a, b)) or 'nothing'}. New: {' '.join(lost(b, a)) or 'nothing'}")
+
+
+def form(data):
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        for page in pdf:
+            for field in page.widgets():
+                print(f"sheet {page.number + 1}: {field.field_name} = {field.field_value!r}")
+
+
+def poppler(program, data, *more):
+    with tempfile.TemporaryDirectory() as there:
+        file = pathlib.Path(there, "a.pdf")
+        file.write_bytes(data)
+        got = subprocess.run([program, *more, str(file)], capture_output=True, text=True)
+        return got.stdout + got.stderr
+
+
+def signed(data):
+    """As it is, and with one letter of a filled-in field changed: Robot 12 becomes Robot 13."""
+    print(poppler("pdfsig", data))
+    spot = data.rfind(b"(Robot 12)")
+    if spot < 0:
+        sys.exit("The name in the form can't be found as plain text, so nothing was changed.")
+    print("And now Robot 13 in the form:")
+    print(poppler("pdfsig", data[:spot] + b"(Robot 13)" + data[spot + 10:]))
+
+
 def main():
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
     what, folder, file = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
     data = file.read_bytes()
     if what == "places":
@@ -344,8 +409,20 @@ def main():
         print(f"{sum(map(bool, left.values()))} of {len(left)} are left. Somewhere else: {', '.join(other) or 'nowhere'}")
         print("darkness", black(folder, data))
         print("kept", rest(folder, data))
+        print("looks as before, of 100:", looks(folder, data))
     elif what == "scans":
         scans(folder, data)
+    elif what == "looks":
+        print("looks as before, of 100:", looks(folder, data))
+    elif what == "words":
+        changed(folder.read_bytes(), data)
+    elif what == "form":
+        form(data)
+    elif what == "signed":
+        signed(data)
+    elif what == "locked":
+        print("without:", poppler("pdfinfo", data).strip())
+        print("with:", poppler("pdfinfo", data, "-upw", sys.argv[2]).strip())
     else:
         sys.exit(__doc__)
 
