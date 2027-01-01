@@ -49,8 +49,9 @@ python3 scripts/try/desk.py root@machine photoshop gimp close
 ```
 
 Many programs are servers, and come as a container image. Give its address as `docker://ghcr.io/teableio/teable-community` and its checksum as
-`sha256`, without a tag, and name `skopeo` and `podman` in `packages`. The steps start it with `podman`, and a browser from Debian shows it.
-`tried/airtable/teable.sh` does that.
+`sha256`, without a tag, and name `skopeo`, `podman`, `uidmap` and `chromium` in `packages`. `tried/airtable/teable.sh` shows how it goes on:
+`box` starts the server, `answers` waits until it is ready, `browser` opens Debian's Chromium, and `pick` chooses a file in the window that
+Chromium opens for it. Some servers don't start without a network card, so the desktop has one that leads nowhere.
 
 `open` takes the steps in `tried/photoshop/gimp.sh` along to `/opt`. While you write them, `put` a newer copy there
 without starting again. A test file of our own has no address, so pack it as `.xz` and put it next to the steps. It comes

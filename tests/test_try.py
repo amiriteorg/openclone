@@ -211,6 +211,33 @@ class Hands(unittest.TestCase):
                                   env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}"})
             self.assertEqual((done.returncode, done.stdout, done.stderr), (1, "0x12\nNo new window in two minutes.\n", ""))
 
+    def hand(self, steps, before=""):
+        """These helpers with stand-ins for the keyboard, the mouse and podman."""
+        said = "say() { echo \"say $1\"; }; click() { echo \"click $1 $2\"; }; sleep() { :; }"
+        done = subprocess.run(["bash", "-c", f". {ROOT}/scripts/try/hand.sh; {said}; {before}\n{steps}"], capture_output=True, text=True, timeout=60)
+        return done.returncode, done.stdout.split("\n")[:-1]
+
+    def test_a_server_gets_its_options_in_front_of_the_image_and_its_command_behind_it(self):
+        podman = 'podman() { case $1 in load) echo "Loaded image: sha256:abc" ;; *) echo "$*" >&2 ;; esac; }; exec 2>&1'
+        run = "run -d --name {} --network=host --cgroups=disabled {}"
+        for steps, asked in (("box db postgres -e A=b", run.format("db", "-e A=b abc")), ("box cache redis -- redis-server --requirepass x", run.format("cache", "abc redis-server --requirepass x"))):
+            self.assertEqual(self.hand(steps, podman), (0, [asked]))
+        self.assertEqual(self.hand("box db postgres; echo went on", "podman() { return 1; }"), (1, ["Can't load /opt/programs/postgres.oci."]))
+
+    def test_a_server_that_never_answers_ends_the_job(self):
+        late = 'n=0; curl() { n=$((n + 1)); [ $n = 3 ]; }'
+        self.assertEqual(self.hand("answers 60 http://localhost; echo after $n", late), (0, ["after 3"]))
+        self.assertEqual(self.hand("answers 1 http://localhost; echo went on", "curl() { command sleep 0.1; false; }"), (1, ["http://localhost didn't answer in 1 seconds."]))
+
+    def test_a_file_is_only_chosen_when_it_is_there_and_the_window_closes(self):
+        windows = "echo 2 > {0}/windows; opened() {{ seq $(cat {0}/windows); }}; click() {{ echo 1 > {0}/windows; }}"
+        with tempfile.TemporaryDirectory() as folder:
+            file = pathlib.Path(folder) / "book.csv"
+            self.assertEqual(self.hand(f"pick {file}; echo went on", windows.format(folder)), (1, [f"There is no {file}."]))
+            file.touch()
+            self.assertEqual(self.hand(f"pick {file}; echo went on", windows.format(folder)), (0, ["say /", f"say {str(file)[1:]}", "went on"]))
+            self.assertEqual(self.hand(f"pick {file}; echo went on", "opened() { seq 2; }")[0], 1)
+
 
 class Error(ctypes.Structure):
     """XErrorEvent, as libX11 describes it."""
