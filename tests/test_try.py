@@ -37,7 +37,7 @@ with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=
     from tried.maya import check  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
-PROJECTS = {"adobe-acrobat", "after-effects", "illustrator", "premiere", "solidworks"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
+PROJECTS = {"adobe-acrobat", "after-effects", "airtable", "illustrator", "premiere", "solidworks"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
 PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
         "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1", "maker": "Somebody else"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],
@@ -93,8 +93,9 @@ class Plans(unittest.TestCase):
             for item in files + list(plan["material"].values()):
                 pin, long = ("commit", 40) if "commit" in item else ("sha256", 64)
                 self.assertRegex(item[pin], f"^[0-9a-f]{{{long}}}$")
-                self.assertTrue(item["url"].startswith("https://"), item["url"])
+                self.assertRegex(item["url"], desk.ADDRESS)
             for item in plan["material"].values():
+                self.assertTrue(item["url"].startswith("https://"), item["url"])
                 self.assertTrue(free(item), item)
 
     def test_only_nasa_itself_can_say_that_a_film_has_no_copyright(self):
@@ -112,6 +113,15 @@ class Plans(unittest.TestCase):
         for bad in ({"name": "../a"}, {"name": "a\tb"}, {"url": "http://example.org/a"}, {"url": "https://example.org/a\nb"}):
             with self.assertRaises(SystemExit, msg=bad):
                 desk.job_files({"tool": "photoshop", "programs": {"a": {"files": [good | bad]}}}, "a")
+
+    def test_a_container_image_is_named_by_its_checksum_and_never_by_a_tag(self):
+        good = {"name": "a.oci", "sha256": "0" * 64, "url": "docker://ghcr.io/somebody/a"}
+        plan = {"tool": "photoshop", "programs": {"a": {"files": [good]}}}
+        self.assertEqual(desk.job_files(plan, "a")["downloads.tsv"], b"a.oci\t" + b"0" * 64 + b"\tdocker://ghcr.io/somebody/a\n")
+        for bad in ("docker://ghcr.io/somebody/a:latest", "docker://a", "docker://ghcr.io/somebody/a@sha256:" + "1" * 64, "docker://-x/a", "docker-daemon:a",
+                    "docker://ghcr.io/somebody/$(a)"):
+            plan["programs"]["a"]["files"] = [good | {"url": bad}]
+            self.assertRaises(SystemExit, desk.job_files, plan, "a")
 
     def test_a_file_that_is_sent_whole_fits_through_the_line(self):
         largest = int(re.search(r"^LARGEST = ([\d_]+)", (ROOT / "scripts/try/ears.py").read_text(), re.M)[1])
@@ -200,6 +210,33 @@ class Hands(unittest.TestCase):
             done = subprocess.run(["bash", "-c", steps], cwd=folder, capture_output=True, text=True, timeout=60,
                                   env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}"})
             self.assertEqual((done.returncode, done.stdout, done.stderr), (1, "0x12\nNo new window in two minutes.\n", ""))
+
+    def hand(self, steps, before=""):
+        """These helpers with stand-ins for the keyboard, the mouse and podman."""
+        said = "say() { echo \"say $1\"; }; click() { echo \"click $1 $2\"; }; sleep() { :; }"
+        done = subprocess.run(["bash", "-c", f". {ROOT}/scripts/try/hand.sh; {said}; {before}\n{steps}"], capture_output=True, text=True, timeout=60)
+        return done.returncode, done.stdout.split("\n")[:-1]
+
+    def test_a_server_gets_its_options_in_front_of_the_image_and_its_command_behind_it(self):
+        podman = 'podman() { case $1 in load) echo "Loaded image: sha256:abc" ;; *) echo "$*" >&2 ;; esac; }; exec 2>&1'
+        run = "run -d --name {} --network=host --cgroups=disabled {}"
+        for steps, asked in (("box db postgres -e A=b", run.format("db", "-e A=b abc")), ("box cache redis -- redis-server --requirepass x", run.format("cache", "abc redis-server --requirepass x"))):
+            self.assertEqual(self.hand(steps, podman), (0, [asked]))
+        self.assertEqual(self.hand("box db postgres; echo went on", "podman() { return 1; }"), (1, ["Can't load /opt/programs/postgres.oci."]))
+
+    def test_a_server_that_never_answers_ends_the_job(self):
+        late = 'n=0; curl() { n=$((n + 1)); [ $n = 3 ]; }'
+        self.assertEqual(self.hand("answers 60 http://localhost; echo after $n", late), (0, ["after 3"]))
+        self.assertEqual(self.hand("answers 1 http://localhost; echo went on", "curl() { command sleep 0.1; false; }"), (1, ["http://localhost didn't answer in 1 seconds."]))
+
+    def test_a_file_is_only_chosen_when_it_is_there_and_the_window_closes(self):
+        windows = "echo 2 > {0}/windows; opened() {{ seq $(cat {0}/windows); }}; click() {{ echo 1 > {0}/windows; }}"
+        with tempfile.TemporaryDirectory() as folder:
+            file = pathlib.Path(folder) / "book.csv"
+            self.assertEqual(self.hand(f"pick {file}; echo went on", windows.format(folder)), (1, [f"There is no {file}."]))
+            file.touch()
+            self.assertEqual(self.hand(f"pick {file}; echo went on", windows.format(folder)), (0, ["say /", f"say {str(file)[1:]}", "went on"]))
+            self.assertEqual(self.hand(f"pick {file}; echo went on", "opened() { seq 2; }")[0], 1)
 
 
 class Error(ctypes.Structure):

@@ -53,3 +53,27 @@ app() { # app /path/to/program file …: start it, wait for its first window, an
 opened() { xprop -root _NET_CLIENT_LIST | grep -o '0x[0-9a-f]*'; }             # the numbers of all windows. wmctrl crashes on ArmorPaint's
 drawn() { python3 -I /opt/drawn.py "$@"; }                                    # drawn 4: wait until the program has drawn four more pictures
 shot() { mkdir -p ~/work/out/shots; import -window root -quality 92 ~/work/out/shots/"$1".jpg; } # shot cut-out: a picture of the screen, to show
+box() { # box name image [options for podman …] [-- command …]: start the server in /opt/programs/image.oci. All share this machine's network, which reaches nobody
+  local name=$1 file=/opt/programs/$2.oci image more=(); shift 2
+  image=$(podman load -q -i "$file" 2> /dev/null | sed 's/.*sha256://'); [ -n "$image" ] || { echo "Can't load $file."; exit 1; }
+  while [ $# -gt 0 ] && [ "$1" != -- ]; do more+=("$1"); shift; done
+  [ $# = 0 ] || shift
+  podman run -d --name "$name" --network=host --cgroups=disabled "${more[@]}" "$image" "$@" > /dev/null || exit 1
+}
+answers() { # answers 300 http://localhost:3000/health: wait until a server answers, for at most so many seconds. End the job if it doesn't
+  local end=$((SECONDS + $1)); while [ $SECONDS -lt $end ]; do curl -fsS -m 5 -o /dev/null "$2" 2> /dev/null && return; sleep 1; done
+  echo "$2 didn't answer in $1 seconds."; exit 1
+}
+browser() { # browser http://localhost:3000 [name]: Debian's Chromium, as large as the screen. Each name is another person, who isn't signed in anywhere
+  local own=$HOME/browser-${2:-me}; mkdir -p "$own/Default"
+  [ -e "$own/Default/Preferences" ] || echo '{"credentials_enable_service": false, "profile": {"password_manager_enabled": false}}' > "$own/Default/Preferences"
+  app chromium --user-data-dir="$own" --no-first-run --no-default-browser-check --password-store=basic --disable-gpu --disable-features=Translate \
+    --window-position=0,0 --window-size=1600,1000 --app="$1"
+}
+path() { say "${1:0:1}"; sleep 0.7; say "${1:1}"; }                             # path /home/person/…: a window for files opens its field at the first letter, and can miss the second one
+pick() { # pick /home/person/work/in/book.csv: choose a file in the window that Chromium has open for it. Its button "Open" has the same place every time
+  local before i; [ -f "$1" ] || { echo "There is no $1."; exit 1; }
+  before=$(opened | wc -l); path "$1"; sleep 1; click 1312 894
+  for i in 1 2 3 4 5 6 7 8; do [ "$(opened | wc -l)" -ge "$before" ] || return 0; sleep .5; done
+  echo "The window for files is still open."; exit 1
+}

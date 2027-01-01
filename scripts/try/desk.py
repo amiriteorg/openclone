@@ -45,6 +45,8 @@ import vet  # noqa: E402
 # macOS allows 104 letters for the path of such a line, and a worktree's own path can be too long for that.
 LINK = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/openclone-%C", "-o", "ControlPersist=300",
         "-o", "ServerAliveInterval=30"]
+# A file, or a container image without a tag, because a tag can mean another image tomorrow. Its checksum says which one.
+ADDRESS = re.compile(r"https://\S+|docker://[a-z0-9][a-z0-9.-]*\.[a-z]+(/[a-z0-9][a-z0-9._-]*)+")
 UNPACKING = threading.Lock()
 APART = 1  # second
 MOST, MANY = 20_000_000_000, 10_000  # bytes and files from one desk. A program in there could send back an archive that never ends
@@ -75,7 +77,7 @@ def job_files(plan, name):
     # A file is pinned by its checksum, a repository by its commit.
     downloads = [(file["name"], file.get("sha256") or file["commit"], file["url"]) for file in program["files"]]
     for row in downloads:
-        if any(set(value) & set("\t\n") for value in row) or not row[2].startswith("https://") or "/" in row[0]:
+        if any(set(value) & set("\t\n") for value in row) or not ADDRESS.fullmatch(row[2]) or "/" in row[0]:
             raise SystemExit(f"Can't download {row}")
     files = {name: (HERE / name).read_bytes() for name in ("desk.sh", "ears.py", "pen.py", "drawn.py", "hand.sh")}
     for own in ("*.py", "*.xz", f"{name}*.sh"):  # a test file of our own has no address, so it is packed and comes along

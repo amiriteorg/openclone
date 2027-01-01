@@ -1,0 +1,25 @@
+﻿Robot,Owner,Email,Status
+Bolt,Ada Kettle,ada@example.org,On the bench
+Null,Zoë Ångström,zoe@example.org,On the bench
+Nan,Ada Kettle,ada@example.org,Ready
+True,Tom Reed,tom@example.org,Ready
+Rusty,Grace Poole,grace@example.org,Waiting
+Pepper,Łucja Nowak,lucja@example.org,Ready
+Mabel,Ivy Marsh,ivy@example.org,On the bench
+Otto,Per Lind,per@example.org,Waiting
+Biscuit,Seán O'Brien,sean@example.org,On the bench
+Duke,"Smith, Jones & Co.",smith@example.org,Waiting
+Fig,Noor Haddad,noor@example.org,Ready
+Gus,Bo Winter,bo@example.org,Waiting
+Hazel,Ivy Marsh,ivy@example.org,Ready
+Ivo,Łucja Nowak,lucja@example.org,On the bench
+Juno,Noor Haddad,noor@example.org,Ready
+Kit,Tom Reed,tom@example.org,Waiting
+Lottie,Grace Poole,grace@example.org,On the bench
+Moss,Per Lind,per@example.org,Waiting
+Nib,Bo Winter,bo@example.org,Waiting
+Olive,Seán O'Brien,sean@example.org,Ready
+Pip,Zoë Ångström,zoe@example.org,Ready
+Queenie,Museum of Moving Things,museum@example.org,Waiting
+Tock,Museum of Moving Things,museum@example.org,Waiting
+Echo,"Smith, Jones & Co.",smith@example.org,Waiting

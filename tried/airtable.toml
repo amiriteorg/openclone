@@ -1,0 +1,103 @@
+# One piece of work from Airtable, done in open programs: a repair shop for tin robots moves out of its one big spreadsheet. It isn't a test of ten
+# jobs (docs/trying.md), but it follows the same rules. blog/airtable.md tells the story.
+# "done" was written on 1 January 2027, before any of the programs was started. The book of the shop, its twenty traps and every answer are in
+# airtable/plan.py. What came out is in airtable/measured.toml.
+tool = "airtable"
+title = "The repair shop for 24 tin robots"
+ties = "We have no ties to the makers of Teable, Grist, Baserow or APITable."
+
+[[steps]]
+id = "bring"
+does = "Bring the spreadsheet in"
+done = "40 repairs arrive, with 16 columns each. Twenty of their values are traps, such as a ticket called 0007 and a robot called Null. A value is lost when nobody can tell any more what the book said. We count the lost ones twice: when somebody presses the button that the window offers, and when somebody uses every choice that the window gives for a column."
+
+[[steps]]
+id = "link"
+does = "Make four tables of one, and link them"
+done = "24 robots, 12 owners and 10 parts, each of them once, and 40 repairs. Each repair leads to its robot and its parts, and each robot to its owner. No link is missing or wrong."
+
+[[steps]]
+id = "sum"
+does = "Let it do the sums"
+done = "The program knows what the shop wants to know every Monday, as in plan.py: 483 euros are owed, by seven owners, and each of their sums is right. No gauge and one leg are left. The price of each finished repair is the one in the book."
+
+[[steps]]
+id = "gallery"
+does = "Show every robot with its picture"
+done = "24 cards, each with the picture of the right robot."
+
+[[steps]]
+id = "board"
+does = "Drag a repair across the board"
+done = "Three columns with 10, 6 and 8 cards, and a fourth with what is done. Null is dragged from the bench to Ready. Its row says Ready afterwards, and nothing else has changed."
+
+[[steps]]
+id = "calendar"
+does = "See who is collected when"
+done = "January has 24 robots on the days that the book says. Tock is dragged from the 26th to the 27th, and its row says so."
+
+[[steps]]
+id = "form"
+does = "Let a customer fill in a form"
+done = "Somebody who isn't signed in opens the form in another browser, writes what is wrong with a robot and adds a picture. Repair 41 arrives with everything that was written, and the picture is the same file."
+
+[[steps]]
+id = "message"
+does = "Write to the owner when the robot is ready"
+done = "A repair becomes Ready, and one email leaves: to the owner of that robot, with its name in it. No email leaves for any other change. A small program on the same machine catches it, because the machine has no network."
+
+[[steps]]
+id = "out"
+does = "Take everything out again"
+done = "All repairs come out as a CSV file, and every cell that we didn't change says what the book said."
+
+# All four do the step "bring", with the same file. Teable does the rest up to the form, because its makers say that the open part can. Grist links
+# and adds up, because it is the one that runs without a server. The message goes to the two whose open part has it: Baserow and APITable.
+#
+# Three of them are servers. Their makers pack them as container images, and we start those as their own guides say. The Teable here is the image
+# teable-community, which https://github.com/teableio/teable/blob/develop/.github/workflows/docker-push.yml builds from the open code. The usual
+# image has closed parts too. Each server gets what its own list asks for (PostgreSQL and Redis), and Debian's Chromium to look at it.
+[programs.teable]
+name = "Teable"
+version = "the open part, 31 December 2026"
+files = [
+  { name = "teable.oci", sha256 = "760fdfebfd21a7258c977ecdad6b92ac78bc048d0796b899f80797887e65e0b3", url = "docker://ghcr.io/teableio/teable-community" },
+  { name = "postgres.oci", sha256 = "ba0738bc770ac83287f24e0b4a49d6877f25b43e0bef770ec68ca88226eb6f9f", url = "docker://docker.io/library/postgres" },
+  { name = "redis.oci", sha256 = "9341b6548cc35b64a6de0085555264336e2f570e17ecff20190bf62222f2bd64", url = "docker://docker.io/library/redis" },
+]
+packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji"]
+desks = [["begin", "bring", "link", "sum", "gallery", "board", "calendar", "form", "out"], ["begin", "offered", "chosen", "plain"]]
+
+[programs.grist]
+name = "Grist Desktop"
+version = "0.3.19"
+files = [{ name = "grist-desktop-0.3.19-linux-x86_64.AppImage", sha256 = "14910cc56a6a70e6c77da7769a74d63b40c68cf7b442c83c01dd9b7ff12c0ca6", url = "https://github.com/gristlabs/grist-desktop/releases/download/v0.3.19/grist-desktop-0.3.19-linux-x86_64.AppImage" }]
+packages = ["libnss3", "libgtk-3-0t64", "fonts-noto-color-emoji"]
+desks = [["begin", "bring", "year", "link", "sum", "out"], ["begin", "tonight"]]
+
+[programs.baserow]
+name = "Baserow"
+version = "3.0.3"
+files = [{ name = "baserow.oci", sha256 = "7c8d47fcdbbc4b793dbee8dbff4d5b230488fb9dff9adb3b0fb22374cdd14e69", url = "docker://docker.io/baserow/baserow" }]
+packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji", "python3-aiosmtpd"]
+desks = [["begin", "tour", "bring", "post", "begun", "simple", "first", "loop", "each"]]
+
+# The newest image, 1.14.0-beta.1 of 26 December 2026 (sha256:15a5c0697c3c93af90356c0eca860b95f9a8bd7fd21cfda133b74bf56c5ba765), never starts. A quotation
+# mark stands in the wrong place in its own script, packaging/all-in-one/all-in-one/script/init-appdata.sh, since 21 August 2024:
+# https://github.com/apitable/apitable/commit/ef851603e4. https://github.com/apitable/apitable/pull/1794 fixed it in 2025, and then it came back.
+# So this is the last image from before that day.
+[programs.apitable]
+name = "APITable"
+version = "1.10.0-beta.3"
+files = [{ name = "apitable.oci", sha256 = "7ca6897642857ee5def96f9c14a4294c4517ed4b160bd8da16f6dcc54afee8af", url = "docker://docker.io/apitable/all-in-one" }]
+packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji", "python3-aiosmtpd"]
+desks = [["begin", "offered", "marked", "post", "repair", "rule", "first"]]
+
+[programs.blender]  # it isn't tried here. It draws the 24 robots, with airtable/robots.py
+name = "Blender"
+version = "5.3.1"
+files = [{ name = "blender-5.3.1-linux-x64.tar.xz", sha256 = "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe", url = "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz" }]
+packages = ["xz-utils", "libsm6", "libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgomp1"]
+desks = [["draw"]]
+
+[material]  # nobody else's pictures. The robot is ours, from openclone.sh/maya

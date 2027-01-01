@@ -1,0 +1,87 @@
+# What came out of the steps in tried/airtable.toml. blog/airtable.md has the pictures.
+# These numbers are from the last run, where every step began on a desktop on which nothing had been done before:
+#   python3 scripts/try/desk.py root@machine airtable teable repeat        and the same for grist, baserow and apitable
+# check.py measured what the programs wrote. It reads CSV files, Grist's own file (an SQLite database) and the letters, and compares them with
+# the book in plan.py.
+#
+# The first round was done by hand, and the steps were written down from it. The last run of the written steps gave the same numbers.
+# "lost" counts the cells of the book, 640 in all, that say something else afterwards. "traps" counts how many of the twenty in plan.py are among them.
+day = 2027-01-01
+
+[minutes]  # for all steps of a program, one after the other, with the start of its server
+teable = 28.3                          # with the 40 seconds for "plain", which ran a little later, after the two desktops of the first run
+grist = 5.3
+baserow = 14.9
+apitable = 6.4
+
+[bring]
+came_out = false                       # two of the four lose cells when nothing is changed in their window
+cells = 640
+traps = 20
+
+[bring.offered]                        # only the button is pressed
+grist = { lost = 0, traps = 0 }
+baserow = { lost = 0, traps = 0 }      # read in its own database, because its export changes four cells: see "out"
+apitable = { lost = 8, traps = 2, how = "It reads the letters as Chinese ones. 'Zoë Ångström' is 'Zo毛 脜ngstr枚m' afterwards." }
+teable = { lost = 111, traps = 7, columns = { Ticket = 40, Serial = 14, Firmware = 16, Phone = 40, Note = 1 }, how = "'0001' is '1.00' afterwards." }
+
+[bring.chosen]                         # every choice that the window has is used
+apitable = { lost = 0, traps = 0, how = "There is no choice. The same file with the three bytes in front that Excel writes for UTF-8." }
+teable = { lost = 40, traps = 1, empty = 19, another_month = 21, how = "It reads 05/10/2026 as 10 May. Its warning names the 19 empty ones, and not the 21 others." }
+
+[bring.plain]                          # only "Auto-select field types" is switched off, under Import options. Then everything comes in as text
+teable = { lost = 1, traps = 1, how = "The line break in a note becomes a space, because the column holds a single line." }
+
+[bring.in_two_steps]                   # the right type for each column, and the day first as text. Afterwards it becomes a day, and there Teable asks for the order
+teable = { lost = 0, traps = 0 }
+
+[link]
+came_out = true                        # in Grist. In Teable only after two links were put in by hand
+repairs = 40
+robots = 24
+owners = 12
+parts = 10
+wrong_at_first = "Teable made links of the names in a column. Of the twelve owners, it left out the one with a comma in the name, and with it the robots Duke and Echo. It didn't say so. In the first round we also made links before the other table had any rows, and that emptied the column. Undo brought it back."
+
+[sum]
+came_out = true
+owed = 483.0
+owners_who_owe = 7
+teable_said_at_first = 443.0           # without the 40 euros of Smith, Jones & Co.
+wrong_at_first = "In Grist, a formula with the hours of a repair that isn't done gives #TypeError. ($Hours or 0) cures it."
+
+[gallery]
+came_out = true                        # in Teable
+cards = 24
+
+[board]
+came_out = true                        # in Teable
+columns = [10, 6, 8, 16]               # before Null was dragged
+changed_cells = 1
+
+[calendar]
+came_out = true                        # in Teable
+dragged = ["2027-01-26", "2027-01-27"]
+changed_cells = 1
+
+[form]
+came_out = true                        # in Teable
+same_picture = true                    # the file that Teable keeps has the same checksum as the one that was sent
+wrong_at_first = "A new form shows every column of the table, also the links to the other tables."
+
+[message]
+came_out = true                        # in Baserow with Iterate on items, and in APITable after its server was repaired
+letters_for_other_changes = 0          # a robot goes on the bench, and a name is corrected
+two_at_once = { baserow = 1, baserow_with_iterate = 2, apitable = 2 }  # two letters are right
+wrong_at_first = "Baserow's event holds only the number of the row and its status, so a step has to read the row first. An empty number in that step means the first row of the table. In APITable the list of triggers was empty, because its start script loads them from the wrong folder."
+
+[out]
+came_out = true                        # in Grist and Teable
+lost = { grist = 0, teable = 0, baserow = 4 }
+how = "Baserow puts an apostrophe in front of a cell that begins with + or =, so that a spreadsheet doesn't take it for a formula."
+
+# Found on the way, in Grist: it took the tickets 0001 to 0040 for the years 1 to 40 and keeps them as days. They look right, also in the exported
+# file, so no cell counts as lost. But a new ticket 42 turns red, until the type of the column is Text.
+[ticket_is_a_year]
+type = "Date"
+format = "YYYY"
