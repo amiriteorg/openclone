@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Written by scripts/blog.py. Edit site/article.html or blog/airtable.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A repair shop for 24 tin robots, run without Airtable | openclone</title>
+<meta name="description" content="We moved a repair shop&#x27;s spreadsheet into four open programs. One of them changed 111 of its 640 cells, and another forgot to write to a customer. Here is where to begin, what went wrong, and the open programs for the rest of the work in Airtable.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/blog/airtable/">
+<meta property="og:title" content="A repair shop for 24 tin robots, run without Airtable">
+<meta property="og:description" content="We moved a repair shop&#x27;s spreadsheet into four open programs. One of them changed 111 of its 640 cells, and another forgot to write to a customer. Here is where to begin, what went wrong, and the open programs for the rest of the work in Airtable.">
+<meta property="og:image" content="https://openclone.sh/blog/airtable/card.png">
+<meta property="og:image:alt" content="Teable with four columns: Waiting, On the bench, Ready and Collected. Each card shows a tin robot. A white robot without eyes is dragged from the bench to Ready.">
+<meta property="og:url" content="https://openclone.sh/blog/airtable/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/blog.js" type="module"></script>
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/">AI agents</a><a href="/gaps/">What's missing</a><a href="/clone/">Build</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+</header>
+<main>
+<article>
+<header>
+<h1>A repair shop for 24 tin robots, run without Airtable</h1>
+<p>We moved a repair shop&#x27;s spreadsheet into four open programs. One of them changed 111 of its 640 cells, and another forgot to write to a customer. Here is where to begin, what went wrong, and the open programs for the rest of the work in Airtable.</p>
+<p class="day"><time datetime="2027-01-01">1 January 2027</time></p>
+</header>
+<div class="shots lead"><figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="/blog/airtable/board-still.webp"><img src="/blog/airtable/board.webp" alt="Teable with four columns: Waiting, On the bench, Ready and Collected. Each card shows a tin robot. A white robot without eyes is dragged from the bench to Ready." width="900" height="695" fetchpriority="high"></picture></figure></div>
+<p>Begin with <strong>Grist Desktop</strong> if one person and one computer are enough. It runs on Windows, Mac and Linux without a server or an account, and it kept every cell of our spreadsheet. It has no board with cards to drag. <strong>Teable</strong> has one, and a wall of pictures and a calendar too. For emails that leave by themselves, take <strong>Baserow</strong>. These two run on a server that somebody has to set up and look after. None of them does all that Airtable does.</p>
+<p>An AI did all of this with mouse and keyboard, in the windows a person would use. We wrote down what had to come out before we started, did everything at least twice, and measured the last result with other software. We didn&#x27;t try Airtable itself. We have no ties to the makers of these programs.</p>
+<h2>One book for everything</h2>
+<p>The shop is made up, and so is everybody in it. It repairs tin robots, and keeps all its work in one spreadsheet: 40 repairs, with 16 columns each. We drew the robots in Blender.</p>
+<p>We hid twenty traps in the book. They are things that people really write, and that programs like to take for something else:</p>
+<ul>
+<li><strong>Names.</strong> One robot is called Null, and another one True.</li>
+<li><strong>Numbers.</strong> Ticket 0007 begins with zeros, and so do most phone numbers. The serial number 12E5 isn&#x27;t 1,200,000.</li>
+<li><strong>Versions and sizes.</strong> Version 1.10 isn&#x27;t version 1.1. A screw of 10-24 isn&#x27;t the 24th of October.</li>
+<li><strong>Days.</strong> 03/12/2026 is in December, unless you are American.</li>
+<li><strong>Signs.</strong> An owner is called Smith, Jones &amp; Co., with a comma. A note begins with =), which is a smile and no formula.</li>
+</ul>
+<h2>111 cells say something else</h2>
+<p>We opened the book in each program, pressed the button that its window offers, and took everything out again. Then we compared all 640 cells.</p>
+<div class="shots">
+<figure><a href="/blog/airtable/lost.webp"><img src="/blog/airtable/lost.webp" alt="Six fields of 640 small squares. Grist and Baserow: 0 lost. APITable: 8 lost. Teable: 111 lost, then 1 with one switch off, then 0 with the right type for each column" width="1676" height="1556" loading="lazy" decoding="async"></a><figcaption>Each small square is a cell, and each upright row is a repair. Orange means that the cell says something else now.</figcaption></figure>
+</div>
+<ul>
+<li><strong>Grist</strong> guessed what each column is, and <strong>Baserow</strong> left everything as text. Both kept every cell.</li>
+<li><strong>Teable</strong> guessed too. Ticket 0001 became 1.00, and the phone numbers lost their zeros.</li>
+<li><strong>APITable</strong> took the letters for Chinese ones. Zoë Ångström became Zo毛 脜ngstr枚m. With the invisible mark that Excel puts in front of a UTF-8 file, it read everything right.</li>
+</ul>
+<p>One switch in Teable&#x27;s window helps a lot. Open Import options, and switch off Auto-select field types. Then everything comes in as text, and we lost a single cell: a note with two lines became one line. With Long text as the type of that column, both lines stay.</p>
+<p>Be careful with days. When we told Teable that a column holds days, it read them the American way, and there is no choice for that. It said that 19 days were left empty, which was true. It didn&#x27;t say that the other 21 had moved to another month.</p>
+<div class="shots">
+<figure><a href="/blog/airtable/warning.webp"><img src="/blog/airtable/warning.webp" alt="Teable says: Import finished with data warnings. 19 invalid date cells were left empty. Below it stands a list of the rows" width="800" height="680" loading="lazy" decoding="async"></a><figcaption>The other 21 days look fine, and every one of them is wrong.</figcaption></figure>
+</div>
+<p>So bring days in as text too, and change that column into days afterwards. There Teable asks for the order. Whatever program you move to, keep the old spreadsheet until you have compared some rows.</p>
+<h2>Write it once</h2>
+<p>In the book, Ada Kettle&#x27;s phone number is written five times, once for each repair. This is why people leave spreadsheets: every robot, owner and part gets written once, and the repairs point to it. We made four tables of one, with 40 repairs, 24 robots, 12 owners and 10 kinds of parts.</p>
+<p>Then the program can answer what the shop asks every Monday. Who owes us money?</p>
+<div class="shots">
+<figure><a href="/blog/airtable/owed.webp"><img src="/blog/airtable/owed.webp" alt="A table in Grist with one line for each owner and whether it is paid. Smith, Jones and Co., not paid: 40 euros" width="575" height="434" loading="lazy" decoding="async"></a><figcaption>Grist. In line 12, Smith, Jones &amp; Co. owe 40 euros.</figcaption></figure>
+<figure><a href="/blog/airtable/smith.webp"><img src="/blog/airtable/smith.webp" alt="A table in Teable with the twelve owners. Smith, Jones and Co. have no robots, and owe 0.00" width="835" height="430" loading="lazy" decoding="async"></a><figcaption>Teable. In line 5, they have no robots and owe nothing.</figcaption></figure>
+</div>
+<p>The right answer is 483 euros, from seven owners, and Grist had it. Teable said 443. When it made links of the names, it left out one owner of twelve, the one with a comma in the name, and it didn&#x27;t say so. We put the two robots back by hand, and then the sum was right.</p>
+<h2>Robots on cards</h2>
+<div class="shots">
+<figure><a href="/blog/airtable/gallery.webp"><img src="/blog/airtable/gallery.webp" alt="Teable&#x27;s gallery: fifteen cards, each with a tin robot, its name and its owner. One lies on its back, one has lost a leg, and the head of another lies in front of it" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Teable. Otto can&#x27;t get up, and Biscuit&#x27;s head came off at breakfast.</figcaption></figure>
+</div>
+<p>This is what Teable is good at. Its gallery had the right picture for each of the 24 robots. The film on top of this page is its board. Null sees nothing, so it got a new pair of eyes, and we dragged it from the bench to Ready. In the table, its row said Ready as well, and nothing else had changed.</p>
+<div class="shots">
+<figure><a href="/blog/airtable/calendar.webp"><img src="/blog/airtable/calendar.webp" alt="January 2027 as a calendar, with the names of the robots on the days when they are collected" width="1310" height="710" loading="lazy" decoding="async"></a><figcaption>Teable&#x27;s calendar. We dragged Tock from the 26th to the 27th, and its row followed.</figcaption></figure>
+</div>
+<h2>A customer writes</h2>
+<div class="shots">
+<figure><a href="/blog/airtable/form.webp"><img src="/blog/airtable/form.webp" alt="A form with the title Send us your robot. Ada Kettle writes: Bolt again. The arm is off. I said sorry to it. Below is a picture of Bolt" width="800" height="960" loading="lazy" decoding="async"></a><figcaption>The form, as somebody without an account sees it.</figcaption></figure>
+</div>
+<p>We made a form in Teable, and opened it in another browser without an account. What Ada wrote arrived as repair number 41, and her picture was the same file, down to the last byte.</p>
+<p>Look at a form before you share it. A new one shows every column of the table, also the ones that are only for you.</p>
+<h2>Null is ready</h2>
+<p>Now the shop wants to send a letter by itself, whenever a robot is ready. The open part of Teable can&#x27;t do that, so we took Baserow.</p>
+<div class="shots">
+<figure><a href="/blog/airtable/workflow.webp"><img src="/blog/airtable/workflow.webp" alt="A workflow in Baserow: Status is updated in post, then follow 1 of 2 branches, then read a row in post, then send an email" width="1360" height="850" loading="lazy" decoding="async"></a><figcaption>Baserow. When a status changes to Ready, it reads the row and writes to the address in it.</figcaption></figure>
+</div>
+<p>We put Duke on the bench, and corrected a name. No letter left, and none should. Null became ready, and its owner got one. Then we made two robots ready at the same moment, by pasting into two rows. Moss&#x27;s owner got a letter. Nib&#x27;s owner didn&#x27;t, and nothing told us.</p>
+<div class="shots">
+<figure><a href="/blog/airtable/letters.webp"><img src="/blog/airtable/letters.webp" alt="Three rows with two robots each. Baserow, the short way: Moss got a letter and Nib didn&#x27;t. Baserow with one more step, Iterate on items: both got one. APITable: both got one" width="1680" height="960" loading="lazy" decoding="async"></a><figcaption>All letters went into a box on the same machine, and the addresses belong to nobody.</figcaption></figure>
+</div>
+<p>The cure is a step called Iterate on items. It goes through all rows that changed, and with it both letters left. So try two at once before you trust it.</p>
+<p>APITable wrote to both without that. But its list of things that can start a workflow was empty, which is <a href="https://github.com/apitable/apitable/issues/1609">a known fault</a>, and we had to repair its server with a command.</p>
+<h2>What went wrong</h2>
+<ul>
+<li><strong>Tickets that are years.</strong> Grist took 0001 to 0040 for the years 1 to 40. You only notice when you write 42 as a new ticket, and it turns red. Change the type of the column to Text, and all is well.</li>
+<li><strong>A column that stays.</strong> Teable couldn&#x27;t delete any column of a new table. It said error 500 each time. We gave the spare ones another name and used them.</li>
+<li><strong>A sum that stops.</strong> A repair that isn&#x27;t done has no hours yet. In Grist its price was #TypeError, until we wrote ($Hours or 0) in the formula.</li>
+<li><strong>Two tours.</strong> Baserow puts a tour of nine steps in front of a new user&#x27;s work, and another one in front of the first workflow. We found no way to skip them.</li>
+<li><strong>One program that doesn&#x27;t start.</strong> In the newest APITable a quotation mark is in the wrong place. <a href="https://github.com/apitable/apitable/pull/1794">The repair</a> was made once, and then it got lost. We used the last version from before that.</li>
+</ul>
+<div class="shots">
+<figure><a href="/blog/airtable/year.webp"><img src="/blog/airtable/year.webp" alt="Grist with the book. In the last row, the new ticket 42 is red. On the right, the type of the column says Date, and its format YYYY" width="1338" height="542" loading="lazy" decoding="async"></a><figcaption>Grist believes that ticket 0040 is the year 40.</figcaption></figure>
+</div>
+<h2>A first job for tonight</h2>
+<p>Take <a href="/blog/airtable/book.csv">the book of the shop</a> and <a href="https://github.com/gristlabs/grist-desktop#readme">Grist Desktop</a>, and find out who owes the shop money. You need no formula for it.</p>
+<ul>
+<li><strong>Open it.</strong> Click on Import file, choose book.csv, and give the new document a name.</li>
+<li><strong>Ask it.</strong> Click on Add new and then on Add page. Click on the Σ next to book, tick Owner and Paid, and press Add page.</li>
+<li><strong>Read it.</strong> Look at the lines that say no under Paid. Ada Kettle owes 110.50 euros.</li>
+</ul>
+<p>Then do the same with a spreadsheet of your own, and look for the zeros at the front.</p>
+<p>Every click is <a href="https://github.com/amiriteorg/openclone/tree/main/tried/airtable">on GitHub</a>, with the plan, the twenty traps and the measurements.</p>
+<h2>The usual work in Airtable, step by step</h2>
+<svg class="shapes" aria-hidden="true"><defs>
+<g id="s-covered"><circle cx="8" cy="8" r="5"/></g>
+<g id="s-almost"><path d="M8 3a5 5 0 0 0 0 10Z"/><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+<g id="s-missing"><circle cx="8" cy="8" r="4.4" class="ring"/></g>
+</defs></svg>
+<h2 class="spoken">The steps</h2>
+<ol class="way">
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Bring in a spreadsheet</h3><p><a href="https://support.getgrist.com/imports/">Grist</a> and <a href="https://baserow.io/user-docs/create-a-table-via-import">Baserow</a><br><span>Partly:</span> <a href="https://help.teable.ai/en/basic/table/import">Teable</a></p><small>In Teable, open Import options first, and switch off Auto-select field types.</small><small class="tried"><b>Tried:</b> Grist and Baserow kept all 640 cells. Teable changed 111 of them, and only one with that switch off.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Move a whole base over from Airtable</h3><p><a href="https://baserow.io/user-docs/import-airtable-to-baserow">Baserow</a> and <a href="https://help.teable.ai/en/basic/table/import">Teable</a></p><small>Baserow takes the tables, links and files from a link that you share. Formulas, automations, comments and your own screens stay behind. Teable only offers it after somebody has registered your server with Airtable. We haven&#x27;t tried either, because our test machines have no network.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Link tables, so that nothing is written twice</h3><p><a href="https://support.getgrist.com/col-refs/">Grist</a>, <a href="https://help.teable.ai/en/basic/field/link">Teable</a> and <a href="https://baserow.io/user-docs/link-to-table-field">Baserow</a></p><small class="tried"><b>Tried:</b> Every link was right in Grist. Teable left out the two robots of a company with a comma in its name.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Let it do the sums</h3><p><a href="https://support.getgrist.com/summary-tables/">Grist</a>, <a href="https://help.teable.ai/en/basic/field/rollup">Teable</a> and <a href="https://baserow.io/user-docs/rollup-field">Baserow</a></p><small class="tried"><b>Tried:</b> Seven owners owe 483 euros, and no gauge is left on the shelf. Grist had every sum right, and so had Teable after we had put the company&#x27;s robots back.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Show a picture on every card</h3><p><a href="https://help.teable.ai/en/basic/view/gallery">Teable</a> and <a href="https://baserow.io/user-docs/guide-to-gallery-view">Baserow</a><br><span>Partly:</span> <a href="https://support.getgrist.com/widget-card/">Grist</a> and <a href="https://help.apitable.com/docs/guide/manual-gallery-view">APITable</a></p><small>Grist has cards in a list, and no wall of pictures.</small><small class="tried"><b>Tried:</b> 24 robots in Teable, each with its own picture.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Drag cards across a board</h3><p><a href="https://help.teable.ai/en/basic/view/kanban">Teable</a><br><span>Partly:</span> <a href="https://help.apitable.com/docs/guide/manual-kanban-view">APITable</a></p><small>Baserow has a board too, but <a href="https://baserow.io/user-docs/guide-to-kanban-view">not in its open part</a>.</small><small class="tried"><b>Tried:</b> We dragged one robot in Teable. Its row followed, and nothing else changed.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>See it in a calendar</h3><p><a href="https://help.teable.ai/en/basic/view/calendar">Teable</a> and <a href="https://support.getgrist.com/widget-calendar/">Grist</a><br><span>Partly:</span> <a href="https://help.apitable.com/docs/guide/manual-calendar-view">APITable</a></p><small>Baserow&#x27;s calendar isn&#x27;t in <a href="https://baserow.io/user-docs/guide-to-calendar-view">its open part</a> either.</small><small class="tried"><b>Tried:</b> Teable showed every robot on its day. We dragged one to the next day, and its row followed.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Let others fill in a form</h3><p><a href="https://help.teable.ai/en/basic/view/form">Teable</a>, <a href="https://baserow.io/user-docs/guide-to-creating-forms-in-baserow">Baserow</a> and <a href="https://support.getgrist.com/widget-form/">Grist</a><br><span>Partly:</span> <a href="https://help.apitable.com/docs/guide/magic-form">APITable</a></p><small class="tried"><b>Tried:</b> A customer without an account sent a form in Teable. Every word and the picture arrived unchanged.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Send an email when something changes</h3><p><a href="https://baserow.io/user-docs/workflow-automation">Baserow</a><br><span>Partly:</span> <a href="https://help.apitable.com/docs/guide/manual-automation-robot">APITable</a> and <a href="https://support.getgrist.com/webhooks/">Grist</a></p><small>Grist can tell another program about it, and that one has to send the email. Teable&#x27;s open part can&#x27;t do this step.</small><small class="tried"><b>Tried:</b> Baserow forgot one of two robots that were ready at the same moment, until we added a step. APITable wrote to both, after we had repaired it.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Build screens of your own for the team</h3><p><a href="https://baserow.io/user-docs/application-builder-overview">Baserow</a> and <a href="https://support.getgrist.com/custom-layouts/">Grist</a></p><small>We haven&#x27;t tried this one.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Talk about a row with the others</h3><p><a href="https://help.teable.ai/en/basic/record/comment">Teable</a> and <a href="https://github.com/gristlabs/grist-core#readme">Grist</a></p><small>We haven&#x27;t tried this one either. In Baserow, comments <a href="https://baserow.io/user-docs/row-commenting">cost extra</a>.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>See a plan as a timeline</h3><p><span>Partly:</span> <a href="https://help.apitable.com/docs/guide/manual-gantt-view">APITable</a></p><small>APITable has one, but its newest version doesn&#x27;t start. Baserow&#x27;s isn&#x27;t in <a href="https://baserow.io/user-docs/guide-to-timeline-view">its open part</a>.</small></li>
+<li><svg class="mark almost" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-almost"/></svg><h3>Have an AI build it for you</h3><p><span>Partly:</span> <a href="https://github.com/gristlabs/grist-core#readme">Grist</a></p><small>The open part of Grist has an AI that writes formulas, if you connect one. The assistants of Baserow and Teable, which build whole tables, aren&#x27;t in their open parts.</small></li>
+<li><svg class="mark covered" viewBox="0 0 16 16" aria-hidden="true"><use href="#s-covered"/></svg><h3>Take everything out again</h3><p><a href="https://support.getgrist.com/exports/">Grist</a>, <a href="https://help.teable.ai/en/basic/table/export">Teable</a> and <a href="https://baserow.io/user-docs/export-a-view">Baserow</a></p><small class="tried"><b>Tried:</b> Nothing was lost in Grist and Teable. Baserow put an apostrophe in front of four cells that begin with + or =.</small></li>
+</ol>
+<p class="key">Each name leads to the page where its makers say so. An AI read those pages on 1 January 2027 and wrote this. It also did the steps marked "Tried" itself. There, what came out counts, and not what the page says.</p>
+<p><strong>Teable</strong> comes in two forms. The one that its makers recommend has closed parts too, and <a href="https://github.com/teableio/teable#readme">they say</a> that it has automations. We used the one that is built from the open code alone. <strong>NocoDB</strong> calls itself a <a href="https://github.com/nocodb/nocodb">free alternative to Airtable</a>. Its <a href="https://github.com/nocodb/nocodb/blob/develop/LICENSE.md">licence</a> only lets you use it for yourself or inside your company, so we don&#x27;t count it as open.</p>
+<h2>What is still missing</h2>
+<ul>
+<li><strong>One open program for all of it.</strong> Teable&#x27;s open part has the board and the calendar, and no emails. Baserow&#x27;s has the emails, and neither board nor calendar. APITable has all three, and its newest version doesn&#x27;t start.</li>
+<li><strong>A move that tells the truth.</strong> A program that reads your spreadsheet knows what it changed. One line would be enough: 111 cells say something else now.</li>
+<li><strong>A timeline.</strong> Only APITable has one in its open part.</li>
+<li><strong>An AI that builds it for you.</strong> <a href="https://www.airtable.com/">Airtable&#x27;s own page</a> begins with that.</li>
+</ul>
+<h2>The programs</h2>
+<ul>
+<li><a href="https://github.com/gristlabs/grist-core">Grist</a>. Runs on Mac, Windows, Linux and the browser. Apache-2.0.</li>
+<li><a href="https://github.com/baserow/baserow">Baserow</a> (paid parts). Runs in the browser. MIT.</li>
+<li><a href="https://github.com/teableio/teable">Teable</a>. Runs in the browser. AGPL-3.0.</li>
+<li><a href="https://github.com/apitable/apitable">APITable</a> (quiet). Runs in the browser. AGPL-3.0.</li>
+</ul>
+
+</article>
+</main>
+<footer>
+<p><a href="/blog/">All articles</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>

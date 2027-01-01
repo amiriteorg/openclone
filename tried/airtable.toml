@@ -66,7 +66,7 @@ files = [
   { name = "redis.oci", sha256 = "9341b6548cc35b64a6de0085555264336e2f570e17ecff20190bf62222f2bd64", url = "docker://docker.io/library/redis" },
 ]
 packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji"]
-desks = [["begin", "bring", "link", "sum", "gallery", "board", "calendar", "form", "out"], ["begin", "offered", "chosen"]]
+desks = [["begin", "bring", "link", "sum", "gallery", "board", "calendar", "form", "out"], ["begin", "offered", "chosen", "plain"]]
 
 [programs.grist]
 name = "Grist Desktop"

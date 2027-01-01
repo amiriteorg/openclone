@@ -91,6 +91,9 @@ chosen() { # every choice that the window has for this book, and one of them is 
   type_of 326 "single select"; type_of 438 multiple; type_of 606 number; type_of 718 long; take; click 448 559; sleep 1; shot warning
   click 1145 617; sleep 2; key Escape; sleep 1; click 59 281; sleep 5; shot chosen; down chosen teable
 }
+plain() { # one switch, under Import options: Auto-select field types. Without it, everything comes in as text
+  file book.csv; click 448 772; sleep 1.5; click 452 700; sleep 2; shot guessing-off; take; shot plain; down plain teable
+}
 bring() { # the way that loses nothing: the day comes in as text, and becomes a day afterwards, where Teable asks for the order
   file book.csv; for y in 316 428 484 596; do type_of $y "single line"; done; wheel 620 600 down 20; sleep 1; type_of 606 number; type_of 718 long; take first
   change 1405 date; click 1399 517; sleep 1; click 1349 728; sleep 1; save
