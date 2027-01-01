@@ -1,6 +1,6 @@
 """The book of a repair shop for tin robots, as one spreadsheet, and every answer that it holds.
 
-    python3 plan.py folder    writes book.csv, as the shop kept it, and parts.csv, the shelf
+    python3 plan.py folder    writes book.csv, as the shop kept it, parts.csv, the shelf, and post.csv, for the step that writes an email
 
 Nobody in it is real. The phone numbers belong to nobody: https://en.wikipedia.org/wiki/Fictitious_telephone_number
 """
@@ -15,6 +15,7 @@ OWNERS = {  # and their phones
     "Ada Kettle": "01632960017", "Zoë Ångström": "+441632960018", "Łucja Nowak": "01632960023", "Seán O'Brien": "01632960031",
     "Smith, Jones & Co.": "01632960040", "Ivy Marsh": "01632960052", "Tom Reed": "01632960066", "Museum of Moving Things": "01632960071",
     "Noor Haddad": "01632960078", "Per Lind": "01632960085", "Grace Poole": "01632960090", "Bo Winter": "01632960099"}
+MAIL = dict(zip(OWNERS, [f"{name}@example.org" for name in "ada zoe lucja sean smith ivy tom museum noor per grace bo".split()]))  # nobody gets this post
 PARTS = {  # price, how many were bought
     "Spring": (4, 20), "Ear": (9.5, 6), "Eye": (12, 8), "Arm": (38, 5), "Leg": (42, 4), "Key": (15, 5), "Rivets": (2.5, 30), "Paint": (18, 9),
     "Aerial": (7, 4), "Gauge": (24, 3)}
@@ -132,8 +133,18 @@ def answers():
     }
 
 
+def post():
+    """The 24 robots in the shop with the address of each owner, for the step that writes an email."""
+    for row in list(rows())[len(PAST):]:
+        yield {"Robot": row["Robot"], "Owner": row["Owner"], "Email": MAIL[row["Owner"]], "Status": row["Status"]}
+
+
 def write(folder):
     folder = pathlib.Path(folder)
+    with (folder / "post.csv").open("w", newline="", encoding="utf-8-sig") as file:  # with the mark that Excel puts in front of a CSV file
+        out = csv.DictWriter(file, ["Robot", "Owner", "Email", "Status"])
+        out.writeheader()
+        out.writerows(post())
     with (folder / "book.csv").open("w", newline="", encoding="utf-8") as file:
         out = csv.DictWriter(file, COLUMNS)
         out.writeheader()

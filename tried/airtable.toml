@@ -82,10 +82,14 @@ files = [{ name = "baserow.oci", sha256 = "7c8d47fcdbbc4b793dbee8dbff4d5b230488f
 packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji", "python3-aiosmtpd"]
 desks = [["bring"]]
 
+# The newest image, 1.14.0-beta.1 of 26 December 2026 (sha256:15a5c0697c3c93af90356c0eca860b95f9a8bd7fd21cfda133b74bf56c5ba765), never starts. A quotation
+# mark stands in the wrong place in its own script, packaging/all-in-one/all-in-one/script/init-appdata.sh, since 21 August 2024:
+# https://github.com/apitable/apitable/commit/ef851603e4. https://github.com/apitable/apitable/pull/1794 fixed it in 2025, and then it came back.
+# So this is the last image from before that day.
 [programs.apitable]
 name = "APITable"
-version = "1.14.0-beta.1"
-files = [{ name = "apitable.oci", sha256 = "15a5c0697c3c93af90356c0eca860b95f9a8bd7fd21cfda133b74bf56c5ba765", url = "docker://docker.io/apitable/all-in-one" }]
+version = "1.10.0-beta.3"
+files = [{ name = "apitable.oci", sha256 = "7ca6897642857ee5def96f9c14a4294c4517ed4b160bd8da16f6dcc54afee8af", url = "docker://docker.io/apitable/all-in-one" }]
 packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji", "python3-aiosmtpd"]
 desks = [["bring"]]
 

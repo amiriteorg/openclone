@@ -73,6 +73,17 @@ class Robot:
         for part in parts:
             part.matrix_world = by @ part.matrix_world
 
+    def box(self, parts):
+        """The smallest and the largest corner of the parts that can be seen."""
+        bpy.context.view_layer.update()
+        points = [part.matrix_world @ Vector(corner) for part in parts if not part.hide_render for corner in part.bound_box]
+        return [min(point[axis] for point in points) for axis in range(3)], [max(point[axis] for point in points) for axis in range(3)]
+
+    def down(self, parts):
+        """Let them fall until they lie on the floor."""
+        bpy.context.view_layer.update()
+        self.move(parts, 0, 0, -min((part.matrix_world @ point.co).z for part in parts for point in part.data.vertices))
+
     def paint(self, parts, colour, rough=0.35, metal=0.0, glow=0.0):
         new = bpy.data.materials.new("own")
         new.use_nodes = True
@@ -120,7 +131,8 @@ def fault(name, robot):
     r = robot
     if name == "Bolt":
         r.turn(r.arm("L"), 90, "Y", (0.47, 0, 0.98))
-        r.move(r.arm("L"), 0.38, -0.2, -0.91)
+        r.move(r.arm("L"), 0.38, -0.2, 0)
+        r.down(r.arm("L"))
     elif name == "Null":
         r.hide(r.some("head-pupil"))
         r.paint(r.some("head-eye-.125", "head-eye.125"), "0b0b0b", rough=0.15)
@@ -129,9 +141,8 @@ def fault(name, robot):
     elif name == "True":
         r.turn(r.some("head-aerial", "head-ball"), 62, "Y", (0, 0, 1.95))
     elif name == "Rusty":
-        r.rust(r.some("body", "head"))
-        for part in r.some("head-eye", "head-pupil", "head-mouth", "body-gauge-face", "body-lamp"):
-            part.material_slots[0].material = bpy.data.materials[{"head-e": "glow", "head-p": "black", "head-m": "black", "body-g": "white", "body-l": "red"}[part.name[:6]]]
+        clean = ("head-eye-.125", "head-eye.125", "head-pupil", "head-mouth", "head-ball", "body-gauge-face", "body-gauge-hand", "body-gauge-hub", "body-lamp", "body-knob")
+        r.rust([part for part in r.some("body", "head") if not part.name.startswith(clean)])
     elif name == "Pepper":
         r.hide(r.some("head-pupil.125"))
         r.paint(r.some("head-eye.125"), "0b0b0b", rough=0.9)
@@ -149,11 +160,12 @@ def fault(name, robot):
     elif name == "Otto":
         r.turn(r.all(), -90, "X", FLOOR)
         r.turn(r.all(), 74, "Z", FLOOR)
-        r.move(r.all(), 1.02, -0.25, 0.4)
+        r.down(r.all())
     elif name == "Biscuit":
         r.turn(r.head(), -24, "Y", NECK)
         r.turn(r.head(), -16, "Z", NECK)
-        r.move(r.head(), 0.78, -0.3, -1.35)
+        r.move(r.head(), 0.86, -0.3, 0)
+        r.down(r.head())
     elif name == "Duke":
         r.hide(r.leg("L"))
         r.turn(r.all(), 5, "Y", FLOOR)
@@ -204,8 +216,9 @@ def fault(name, robot):
     return 2.3
 
 
-def room(wall, high):
-    """A wall that runs into the floor, three soft lights, and a camera a little to the left, as in the first picture of this robot."""
+def room(wall, high, low, top):
+    """A wall that runs into the floor, three soft lights, and a camera a little to the left, as in the first picture of this robot.
+    The robot fills the same space in the middle, wherever it lies. "low" and "top" are the corners of its box."""
     bpy.ops.mesh.primitive_plane_add(size=1)
     floor = bpy.context.object
     floor.data.clear_geometry()
@@ -227,13 +240,14 @@ def room(wall, high):
     world = bpy.data.worlds.new("world")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (1, 1, 1, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.6
     bpy.context.scene.world = world
     camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     camera.data.lens, camera.data.sensor_width = 70, 36
     away, middle = high * 1.16 * 4 / 3 * 70 / 36, high / 2 - 0.02
-    camera.location = (math.sin(math.radians(24)) * away, -math.cos(math.radians(24)) * away, middle + 0.35)
-    camera.rotation_euler = (Vector((0.05, 0, middle)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+    aim = Vector(((low[0] + top[0]) / 2, (low[1] + top[1]) / 2, middle))
+    camera.location = aim + Vector((math.sin(math.radians(24)) * away, -math.cos(math.radians(24)) * away, 0.35))
+    camera.rotation_euler = (aim - camera.location).to_track_quat("-Z", "Y").to_euler()
     bpy.context.collection.objects.link(camera)
     bpy.context.scene.camera = camera
 
@@ -243,12 +257,13 @@ def draw(file, folder, names):
         robot = Robot(file)
         paint, wall = PAINT[name]
         bpy.data.materials["mint"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = light(paint)
-        room(wall, fault(name, robot))
+        high = fault(name, robot)
+        room(wall, high, *robot.box(robot.all()))
         scene = bpy.context.scene
         scene.render.engine, scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.seed = "CYCLES", 96, True, 1
         scene.render.resolution_x, scene.render.resolution_y = 960, 720
         scene.view_settings.view_transform = "AgX"
-        scene.view_settings.look = "AgX - Medium High Contrast"
+        scene.view_settings.look, scene.view_settings.exposure = "AgX - Medium High Contrast", 0.55
         scene.render.image_settings.file_format, scene.render.image_settings.quality = "JPEG", 88
         scene.render.filepath = str(pathlib.Path(folder) / f"{name.lower()}.jpg")
         bpy.ops.render.render(write_still=True)

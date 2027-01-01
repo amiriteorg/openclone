@@ -42,6 +42,8 @@ desk() {
   [ "$(ls /sys/class/net)" = lo ] || stop "this VM has a network card"
   modprobe uinput || stop "no pen"
   sysctl -qw net.ipv4.ip_unprivileged_port_start=80 # servers want port 80, and here they run as the person at the desk
+  # Some servers don't start without a network card, because they want its number. This one leads nowhere.
+  { modprobe dummy && ip link add nowhere type dummy && ip addr add 192.0.2.1/32 dev nowhere && ip link set nowhere up; } || stop "no card that leads nowhere"
   local own; own=/run/user/$(id -u person)
   mkdir -p /run/desk "$own"; chown person "$own" /run/desk; chmod 700 "$own"
   python3 -I $J/pen.py & sleep 1
