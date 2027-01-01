@@ -1,6 +1,6 @@
 # Runs once in the VM before the programs are used.
 mkdir -p ~/work/in ~/work/out
-python3 /opt/papers.py ~/work/in /opt/material
+python3 /opt/papers.py ~/work/in /opt/programs
 mv ~/squashfs-root ~/program
 if command -v openssl > /dev/null; then # a certificate that nobody knows, as anybody can make one
   openssl req -x509 -newkey rsa:3072 -nodes -days 3650 -subj "/CN=Robot 12/O=Tin Robot Repair" -keyout ~/key.pem -out ~/cert.pem 2> /dev/null

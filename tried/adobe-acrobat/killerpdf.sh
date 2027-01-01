@@ -9,7 +9,7 @@ begin() { # a KillerPDF that has never been used, with one file
 }
 language() { # language eng: what it downloads when it reads English for the first time. "eng-best" is the one for the box Use High Quality Models
   # There is no network here, so the same file is put where the download would put it.
-  mkdir -p ~/.local/share/KillerPDF/tessdata; cp "/opt/material/$1.traineddata" ~/.local/share/KillerPDF/tessdata/eng.traineddata
+  mkdir -p ~/.local/share/KillerPDF/tessdata; cp "/opt/programs/$1.traineddata" ~/.local/share/KillerPDF/tessdata/eng.traineddata
 }
 till() { # wait for a window. Without it the steps make no sense, so stop
   local i; for i in $(seq "${2:-30}"); do windows | grep -q "$1" && { sleep 0.5; steady 20; return; }; sleep 1; done
@@ -76,7 +76,7 @@ black() { clean $OUT/mistake.pdf black $OUT/black.pdf 455 477; }
 
 wrong() { # what many people do: draw black boxes over what one sees, with the tool for shapes
   begin $OUT/mistake.pdf; sheet 1; click 885 56; steady 5; click 1166 98; steady 5
-  drag 930 530 1034 551; drag 796 617 901 638; steady 5
+  drag 930 530 1019 551; drag 796 617 884 638; steady 5
   sheet 2; drag 639 392 746 414; drag 776 652 938 700; steady 5
   sheet 3; drag 703 575 763 593; drag 1050 594 1093 611; drag 635 612 659 629; drag 897 764 1050 808; steady 5
   click 718 56; steady 5; shot wrong; as $OUT/wrong.pdf
@@ -100,10 +100,16 @@ sign() {
 compare() {
   begin $IN/order.pdf; key alt+shift+v; steady 15; click 861 544; till "Select PDF to compare"; click 680 676; key ctrl+a; say $IN/order-2.pdf; key Return; gone "Select PDF to compare"; steady 30; shot compare
   wheel 527 600 down 5; steady 10; shot compare-below
+  key ctrl+shift+d; steady 10; key c; till "Structural comparison report"; shot compare-report   # a list of what changed, without looking at it
 }
 
 # --- The file that still has the secret in it gets a password ---
 lock() {
   begin $OUT/mistake.pdf; key ctrl+shift+p; till "Protect Document"; click 620 428; say with-two-they-dance; click 620 479; say with-two-they-dance
   click 900 637; key ctrl+a; say $OUT/locked.pdf; shot lock; click 1142 702; made $OUT/locked.pdf
+}
+
+# --- The first job for the reader, with the two files that the page gives away ---
+first() {
+  begin $OUT/wrong.pdf; key ctrl+f; steady 10; say marmalade; key Return; steady 15; shot first-boxes   # the words under the boxes
 }

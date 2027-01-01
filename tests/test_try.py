@@ -37,7 +37,7 @@ with unittest.mock.patch.dict(sys.modules, cv2=unittest.mock.MagicMock(), numpy=
     from tried.maya import check  # noqa: E402
 
 PLANS = [tomllib.loads(file.read_text()) for file in sorted((ROOT / "tried").glob("*.toml"))]
-PROJECTS = {"after-effects", "illustrator", "premiere", "solidworks"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
+PROJECTS = {"adobe-acrobat", "after-effects", "illustrator", "premiere", "solidworks"}  # one piece of work from start to finish, for an article. It has steps, and no page of ten jobs
 PLAN = {"tool": "x", "title": "Two jobs", "maker": "M&M", "ties": "We know the makers of <B>.",
         "jobs": [{"id": "one", "does": "Do <one>", "done": "It is done.", "source": "https://example.org/1", "maker": "Somebody else"},
                  {"id": "two", "does": "Do two", "done": "It is done.", "source": "https://example.org/2"}],

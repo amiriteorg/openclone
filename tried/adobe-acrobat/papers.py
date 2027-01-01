@@ -1,4 +1,4 @@
-"""Draws the secret file: papers.py FOLDER MATERIAL
+"""Draws the secret file: papers.py FOLDER GIVEN
 
     scans.pdf    sheets 1 and 2 as a scanner saw them: crooked, one upside down, pictures only
     order.pdf    sheets 3 and 4, made on a computer, with everything that hides in them
@@ -35,11 +35,11 @@ DOTS = 200 / 72            # a scanner set to 200 dots per inch
 SHEET = (round(WIDE * DOTS), round(HIGH * DOTS))
 LUCK = np.random.default_rng(3)
 rl_config.useA85 = 0       # a picture goes into the file as a JPEG and nothing more, as scanners do it. ReportLab would pack it a second time
-MATERIAL = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(".")
+GIVEN = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(".")  # the letters and the robot
 
 
 def font(name, size):
-    return ImageFont.truetype(str(MATERIAL / name), size)
+    return ImageFont.truetype(str(GIVEN / name), size)
 
 
 def clouds(size, rough, strength):
@@ -123,7 +123,7 @@ def ring(page, x, y, radius):
 
 def photo(page, x, y, wide, turn):
     """Our tin robot, as a print with a white edge, held by a strip of tape."""
-    shot = Image.open(MATERIAL / "build-result-blender.webp").convert("RGB").crop((500, 0, 1000, 660))
+    shot = Image.open(GIVEN / "build-result-blender.webp").convert("RGB").crop((500, 0, 1000, 660))
     shot = shot.resize((wide, round(wide * 660 / 500)), Image.Resampling.LANCZOS)
     grey = np.asarray(shot.convert("L"), "float32")[..., None]
     shot = Image.fromarray(np.clip(np.asarray(shot, "float32") * 0.72 + grey * 0.28 + 14, 0, 255).astype("uint8"))
@@ -427,8 +427,8 @@ def add_version(data, at):
 def main():
     folder = pathlib.Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
-    pdfmetrics.registerFont(TTFont("Bebas", str(MATERIAL / "BebasNeue-Regular.ttf")))
-    pdfmetrics.registerFont(TTFont("Lato", str(MATERIAL / "Lato-Regular.ttf")))
+    pdfmetrics.registerFont(TTFont("Bebas", str(GIVEN / "BebasNeue-Regular.ttf")))
+    pdfmetrics.registerFont(TTFont("Lato", str(GIVEN / "Lato-Regular.ttf")))
     (first, first_words), (second, second_words, hand) = letter(), card()
     first.save(folder / "letter.png"), second.save(folder / "card.png")
     out = canvas.Canvas(str(folder / "scans.pdf"), pagesize=(WIDE, HIGH), invariant=1)
