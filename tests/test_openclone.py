@@ -92,7 +92,7 @@ class Folder(unittest.TestCase):
 class Find(unittest.TestCase):
     def test_the_words_that_people_type(self):
         for typed, meant in (("figma", "figma"), ("Electric Quilt", "electric-quilt"), ("free alternative to photoshop", "photoshop"), ("3ds max", "maya"),
-                             ("chat gpt", "chatgpt-team"), ("Affinity Photo", "photoshop"), ("trello", "trello")):
+                             ("chat gpt", "chatgpt-team"), ("Affinity Photo", "affinity"), ("Pixelmator Pro", "photoshop"), ("trello", "trello")):
             with self.subTest(typed):
                 self.assertEqual(openclone.search(LIST, typed)[0][1]["id"], meant)
 

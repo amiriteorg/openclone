@@ -66,7 +66,7 @@ class Find(unittest.TestCase):
     def test_the_words_around_a_name_are_left_out_when_they_find_nothing(self):
         self.first({"free alternative to photoshop": "Adobe Photoshop", "photoshop al": "Adobe Photoshop", "free excel": "Microsoft 365",
                     "photoshop online": "Adobe Photoshop", "best app for my notes": "Evernote", "private ai": "ChatGPT Business",
-                    "davinci resolve alternative": "Adobe Premiere Pro", "free exel": "Microsoft 365", "spotify alternative": "Spotify and Apple Music",
+                    "davinci resolve alternative": "DaVinci Resolve Studio", "free exel": "Microsoft 365", "spotify alternative": "Spotify and Apple Music",
                     "facebook for mac": "Facebook", "windows 11": "Microsoft Windows"})
         self.assertEqual(self.ask("open source crm")[0], self.ask("crm")[0])
         self.assertEqual(self.ask("alternative", "tripadvisor alternative", "tripadvisor for mac"), [[], [], []])
@@ -84,8 +84,8 @@ class Find(unittest.TestCase):
             self.assertEqual(fits, [], typed)
 
     def test_an_unlisted_tool_leads_to_one_that_does_the_same_work(self):
-        fit = self.ask("davinci r")[0][0]
-        self.assertEqual((fit["name"], fit["like"]), ("Adobe Premiere Pro", "DaVinci Resolve"))
+        fit = self.ask("sony v")[0][0]
+        self.assertEqual((fit["name"], fit["like"]), ("Adobe Premiere Pro", "Sony Vegas"))
 
     def test_an_open_project_finds_the_tools_it_can_replace(self):
         self.assertIn("Adobe Photoshop", [fit["name"] for fit in self.ask("krita")[0]])
