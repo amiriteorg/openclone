@@ -78,3 +78,75 @@ carry() { # carry board 708 575 988 300: drag from one place to another in 26 st
   done
   sleep .5; frame; xdotool mouseup 1; for i in 1 2 3 4; do sleep .15; frame; done; sleep 2; frame
 }
+
+# --- The steps ---
+begin() { # an account, a space for the shop and a project in it
+  server; browser http://localhost:3000; sleep 8; steady 40
+  click 1298 510; say shop@example.org; click 1298 580; say Robots-24-tin; click 1298 630; sleep 8
+  click 1222 315; click 1031 292; click 1011 36; sleep 2; click 943 400; sleep 3; say "Tin robots"; click 992 548; sleep 6; click 943 717; sleep 6
+}
+offered() { file book.csv; take first; shot offered; down offered teable; } # nothing changed in the window, only the button
+chosen() { # every choice that the window has for this book, and one of them is wrong: there is no choice for the order of day and month
+  file book.csv; for y in 316 428 484 596; do type_of $y "single line"; done; type_of 652 date; shot choices; wheel 620 600 down 20; sleep 1
+  type_of 326 "single select"; type_of 438 multiple; type_of 606 number; type_of 718 long; take; click 448 559; sleep 1; shot warning
+  click 1145 617; sleep 2; key Escape; sleep 1; click 59 281; sleep 5; shot chosen; down chosen teable
+}
+bring() { # the way that loses nothing: the day comes in as text, and becomes a day afterwards, where Teable asks for the order
+  file book.csv; for y in 316 428 484 596; do type_of $y "single line"; done; wheel 620 600 down 20; sleep 1; type_of 606 number; type_of 718 long; take first
+  change 1405 date; click 1399 517; sleep 1; click 1349 728; sleep 1; save
+  drag 660 989 1100 989; sleep 1; change 769 "single select"; click 1399 455; sleep 1; say Waiting
+  local y=495 name; for name in "On the bench" Ready Collected; do click 1399 $y; sleep .7; say "$name"; y=$((y + 40)); done; sleep 1; save
+  down brought teable; shot brought
+}
+link() {
+  file parts.csv; take; click 59 249; sleep 4; drag 660 989 1100 989; sleep 1; leads 1069 parts several; click 60 281; sleep 4; shot parts-linked
+  table robots Robot Serial Firmware
+  # Each robot that stands in the shop has one line in the book that isn't collected yet, so copy those 24
+  click 59 249; sleep 4; drag 660 989 1100 989; click 769 132; sleep 1; click 722 337; sleep 3; click 728 180; sleep 2; click 745 301; sleep 1
+  click 848 180; sleep 1; say Collected; sleep 1; key Return; sleep 2; key Escape; sleep 1; drag 1100 989 600 989; sleep 1
+  click 595 132; xdotool keydown shift; click 1180 132; xdotool keyup shift; sleep 1; key ctrl+c; sleep 2
+  click 64 313; sleep 4; click 440 165; sleep 1; key ctrl+v; sleep 6; click 1001 548; sleep 8
+  table owners Owner Phone Email; people
+  click 64 313; sleep 4; leads 955 owners; shot robots-linked; click 59 249; sleep 4; leads 655 robots; sleep 2
+  click 562 92; sleep 2; click 947 180; sleep 1; key Escape; sleep 2; shot book-linked
+}
+sum() {
+  drag 660 989 1550 989; sleep 2; rolls 1449 Material Parts Costs; drag 1250 989 1590 989; sleep 1; counts 1449 Bill "{Hours} * 40 + {Material}"
+  drag 1250 989 1590 989; sleep 1; counts 1449 Owed 'IF({Paid} = "no", {Price}, 0)'
+  click 64 313; sleep 4; rolls 1319 Owed book Owed; click 67 345; sleep 4; rolls 1019 Owed robots Owed; shot smith-lost; down lost owners
+  click 890 293; sleep 1; key Return; sleep 3; click 817 451; sleep 1; click 817 483; sleep 1; key Escape; sleep 3; shot owners-owed # the company with a comma in its name lost its two robots
+  click 60 281; sleep 4; rolls 1019 Used book Ticket countall; counts 1169 Left "{Bought} - {Used}"; sleep 1; shot parts-left
+}
+gallery() {
+  local y=164 name; click 64 313; sleep 4; more 1469 Picture attachment; click 1554 962; sleep 5
+  for name in bolt null nan true rusty pepper mabel otto biscuit duke fig gus hazel ivo juno kit lottie moss nib olive pip queenie tock echo; do picture $y $name; y=$((y + 32)); done
+  shot pictures-in; click 1553 952; sleep 1; click 573 44; sleep 2; click 634 111; sleep 5; shot gallery-first; click 486 92; sleep 2
+  click 628 462; sleep 1; click 448 289; sleep 1; click 671 602; sleep 1; key Escape; sleep 3
+  at 290 560; sleep 1; shot gallery-1; wheel 940 560 down 12; sleep 3; at 290 560; sleep 1; shot gallery-2
+}
+board() {
+  click 58 249; sleep 5; click 542 44; sleep 1; click 604 141; sleep 5; wheel 760 520 down 2; sleep 1; click 654 449; sleep 1; click 583 635; sleep 1; click 1004 679; sleep 4
+  click 492 44; sleep 4; drag 620 989 1500 989; sleep 2; more 1449 Picture lookup; click 1399 368; sleep 1; say Robot; sleep 1; key Return; sleep 2
+  click 1399 448; sleep 1; say Picture; sleep 1; key Return; sleep 2; click 1554 962; sleep 6
+  click 566 44; sleep 4; click 631 92; sleep 2; click 775 462; sleep 1; click 595 217; sleep 1; click 818 602; sleep 1; click 708 549; sleep 2; click 620 590; sleep 1
+  key Escape; sleep 3; at 1480 600; sleep 1; shot board; carry board 708 600 988 320; shot board-after
+}
+calendar() {
+  click 627 44; sleep 1; click 692 171; sleep 5; click 484 92; sleep 2; click 557 167; sleep 1; say Collect; sleep .7; key Return; sleep 1.5
+  click 557 311; sleep 1; say Robot; sleep .7; key Return; sleep 1.5; click 557 383; sleep 1.5; click 510 456; sleep 2; key Escape; sleep 1
+  at 1540 930; sleep .5; shot calendar; carry tock 560 758 742 790; at 1540 930; sleep 1; shot calendar-after
+}
+form() {
+  click 492 44; sleep 4; drag 620 989 1560 989; sleep 2; more 1449 Photo attachment; click 1554 962; sleep 5; click 721 44; sleep 1.5; click 774 201; sleep 5; shot form-first
+  local y link; click 497 142; sleep 3; for y in 820 540 380 340; do click 417 $y; sleep 1.5; done # first no field, and then these four
+  click 1072 378; sleep 1; key ctrl+a; say "Send us your robot"; key Return; sleep 1; click 1072 465; say "Tell us what is wrong, and add a picture. We will call you."; sleep 1
+  click 650 900; sleep 2; click 1548 92; sleep 2; click 619 531; sleep 3; shot form-shared; click 903 466; sleep 1; link=$(xclip -o -selection clipboard)
+  browser "$link" customer; sleep 8; steady 20 # somebody who isn't signed in
+  click 800 397; say "Ada Kettle"; click 800 501; say 01632960017; click 800 605; say "Bolt again. The arm is off. I said sorry to it."
+  click 690 769; sleep 2; pick ~/work/in/robots/bolt.jpg; sleep 4; shot form-filled; click 800 987; sleep 4; shot form-sent
+}
+out() { # all four tables, and the picture as Teable keeps it
+  front "book: Untitled"; sleep 1; click 999 374; sleep 1; click 492 44; sleep 4; wheel 900 700 down 30; sleep 2; shot form-arrived; down end book
+  click 60 281; sleep 4; down end parts; click 64 313; sleep 4; click 508 44; sleep 3; down end robots; click 67 345; sleep 4; down end owners
+  podman exec teable sh -c 'find / -type f -size +1k -newer /tmp -not -path "/proc/*" -not -path "/sys/*" 2>/dev/null | xargs -r sha256sum' | grep "$(sha256sum < ~/work/in/robots/bolt.jpg | cut -d' ' -f1)" | tee ~/work/out/end/same-picture.txt
+}

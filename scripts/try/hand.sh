@@ -70,9 +70,10 @@ browser() { # browser http://localhost:3000 [name]: Debian's Chromium, as large 
   app chromium --user-data-dir="$own" --no-first-run --no-default-browser-check --password-store=basic --disable-gpu --disable-features=Translate \
     --window-position=0,0 --window-size=1600,1000 --app="$1"
 }
+path() { say "${1:0:1}"; sleep 0.7; say "${1:1}"; }                             # path /home/person/…: a window for files opens its field at the first letter, and can miss the second one
 pick() { # pick /home/person/work/in/book.csv: choose a file in the window that Chromium has open for it. Its button "Open" has the same place every time
   local before i; [ -f "$1" ] || { echo "There is no $1."; exit 1; }
-  before=$(opened | wc -l); say "$1"; sleep 1; click 1312 894
+  before=$(opened | wc -l); path "$1"; sleep 1; click 1312 894
   for i in 1 2 3 4 5 6 7 8; do [ "$(opened | wc -l)" -ge "$before" ] || return 0; sleep .5; done
   echo "The window for files is still open."; exit 1
 }

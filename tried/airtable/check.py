@@ -1,14 +1,20 @@
 """Reads what came out of each program and compares it with the book in plan.py, cell by cell.
 
     python3 check.py book exported.csv    what was lost on the way in and out
-    python3 check.py shop folder          the four tables that one program wrote at the end: links, sums, both drags and the form
+    python3 check.py shop folder          the four tables that Teable wrote at the end: links, sums, both drags and the form
+    python3 check.py grist Robots.grist   the same links and sums in Grist's own file, which is an SQLite database
+    python3 check.py post folder Null …   the letters that left: one for each of these robots, to its owner, and no other
 """
 
 import csv
 import datetime
+import email
+import email.policy
 import importlib.util
+import json
 import pathlib
 import re
+import sqlite3
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -71,7 +77,6 @@ def book(rows):
     return {"rows": len(rows), "lost": lost, "traps": [(ticket, name, why) for ticket, name, why in plan.TRAPS if (ticket, name) in gone]}
 
 
-
 # What changed after the file came in: two drags, and one form that a customer filled in.
 DRAGGED = {("0018", "Status"): "Ready", ("0039", "Collect"): "2027-01-27"}
 SENT = {"Owner": "Ada Kettle", "Phone": "01632960017", "Fault": "Bolt again. The arm is off. I said sorry to it."}
@@ -115,10 +120,46 @@ def shop(folder):
     }
 
 
+def grist(path):
+    """The links and sums in Grist's file. A link is the number of a row in the other table, and a list of links is a list of such numbers."""
+    base = sqlite3.connect(f"{pathlib.Path(path).resolve().as_uri()}?mode=ro", uri=True)
+    base.row_factory = sqlite3.Row
+    came, robots, owners, parts, owes, used = ({row["id"]: row for row in base.execute(f"select * from {name} order by id")}
+                                               for name in ("Book", "Robots", "Owners", "Parts", "Book_summary_Owner_Paid", "Book_summary_Parts"))
+    base.close()
+    asked, truth = list(plan.rows()), plan.answers()
+    return {
+        "40 repairs, each with its robot and owner": (
+            [(row["Ticket"], robots[row["Robot"]]["Robot"], owners[row["Owner"]]["Owner"]) for row in came.values()]
+            == [(row["Ticket"], row["Robot"], row["Owner"]) for row in asked], len(came)),
+        "each repair has its parts": (
+            [[parts[part]["Part"] for part in json.loads(row["Parts"] or "[]")] for row in came.values()] == [plan.split(row["Parts"]) for row in asked], ""),
+        "24 robots, each with its owner": (
+            {row["Robot"]: (row["Serial"], row["Firmware"], owners[row["Owner"]]["Owner"]) for row in robots.values()} == plan.ROBOTS and len(robots) == 24, len(robots)),
+        "12 owners, each with a phone": ({row["Owner"]: row["Phone"] for row in owners.values()} == plan.OWNERS and len(owners) == 12, len(owners)),
+        "what each of them owes": (
+            {owners[row["Owner"]]["Owner"]: row["Price"] for row in owes.values() if row["Paid"] == "no" and row["Price"]} == truth["owed_by"], truth["owed"]),
+        "what is left on the shelf": ({parts[row["Parts"]]["Part"]: row["A"] for row in used.values() if row["Parts"]} == truth["left"], ""),
+        "the price of each finished repair": (
+            all(row["Bill"] == number(line["Price"]) for row, line in zip(came.values(), asked) if line["Price"]), ""),
+    }
+
+
+def post(folder, robots):
+    """One letter for each robot, to the address of its owner and with its name, and no other letter."""
+    letters = [email.message_from_bytes(path.read_bytes(), policy=email.policy.default) for path in sorted(pathlib.Path(folder).glob("*.eml"))]
+    left = sorted((letter["X-Sent-To"], letter["Subject"]) for letter in letters)
+    asked = sorted((plan.MAIL[plan.ROBOTS[robot][2]], f"{robot} is ready") for robot in robots)
+    return {
+        "every owner got a letter": (not [one for one in asked if one not in left], [one for one in asked if one not in left]),
+        "and nobody else did": (not [one for one in left if left.count(one) > 1 or one not in asked], left),
+    }
+
+
 if __name__ == "__main__":
-    what, path = sys.argv[1:]
-    if what == "shop":
-        claims = shop(path)
+    what, path, *more = sys.argv[1:]
+    if what != "book":
+        claims = shop(path) if what == "shop" else grist(path) if what == "grist" else post(path, more)
         for claim, (fine, said) in claims.items():
             print("yes" if fine else "NO ", claim, "" if fine else said)
         sys.exit(not all(fine for fine, _ in claims.values()))

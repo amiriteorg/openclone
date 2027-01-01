@@ -66,21 +66,21 @@ files = [
   { name = "redis.oci", sha256 = "9341b6548cc35b64a6de0085555264336e2f570e17ecff20190bf62222f2bd64", url = "docker://docker.io/library/redis" },
 ]
 packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji"]
-desks = [["bring"]]
+desks = [["begin", "bring", "link", "sum", "gallery", "board", "calendar", "form", "out"], ["begin", "offered", "chosen"]]
 
 [programs.grist]
 name = "Grist Desktop"
 version = "0.3.19"
 files = [{ name = "grist-desktop-0.3.19-linux-x86_64.AppImage", sha256 = "14910cc56a6a70e6c77da7769a74d63b40c68cf7b442c83c01dd9b7ff12c0ca6", url = "https://github.com/gristlabs/grist-desktop/releases/download/v0.3.19/grist-desktop-0.3.19-linux-x86_64.AppImage" }]
 packages = ["libnss3", "libgtk-3-0t64", "fonts-noto-color-emoji"]
-desks = [["bring"]]
+desks = [["begin", "bring", "year", "link", "sum", "out"], ["begin", "tonight"]]
 
 [programs.baserow]
 name = "Baserow"
 version = "3.0.3"
 files = [{ name = "baserow.oci", sha256 = "7c8d47fcdbbc4b793dbee8dbff4d5b230488fb9dff9adb3b0fb22374cdd14e69", url = "docker://docker.io/baserow/baserow" }]
 packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji", "python3-aiosmtpd"]
-desks = [["bring"]]
+desks = [["begin", "tour", "bring", "post", "begun", "simple", "first", "loop", "each"]]
 
 # The newest image, 1.14.0-beta.1 of 26 December 2026 (sha256:15a5c0697c3c93af90356c0eca860b95f9a8bd7fd21cfda133b74bf56c5ba765), never starts. A quotation
 # mark stands in the wrong place in its own script, packaging/all-in-one/all-in-one/script/init-appdata.sh, since 21 August 2024:
@@ -91,7 +91,7 @@ name = "APITable"
 version = "1.10.0-beta.3"
 files = [{ name = "apitable.oci", sha256 = "7ca6897642857ee5def96f9c14a4294c4517ed4b160bd8da16f6dcc54afee8af", url = "docker://docker.io/apitable/all-in-one" }]
 packages = ["skopeo", "podman", "uidmap", "chromium", "fonts-noto-color-emoji", "python3-aiosmtpd"]
-desks = [["bring"]]
+desks = [["begin", "offered", "marked", "post", "repair", "rule", "first"]]
 
 [programs.blender]  # it isn't tried here. It draws the 24 robots, with airtable/robots.py
 name = "Blender"
