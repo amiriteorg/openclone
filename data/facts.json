@@ -74,7 +74,7 @@
    "tag": "v3.14.0"
   },
   "repo": "3dneweraai/3d-new-era-ai",
-  "stars": 452,
+  "stars": 456,
   "tree_truncated": false,
   "url": "https://github.com/3dneweraai/3d-new-era-ai"
  },
@@ -100,7 +100,7 @@
   "people": 14,
   "release": null,
   "repo": "8thwall/8thwall",
-  "stars": 543,
+  "stars": 544,
   "tree_truncated": false,
   "url": "https://github.com/8thwall/8thwall"
  },
@@ -129,7 +129,7 @@
    "tag": "v1.8.0"
   },
   "repo": "aframevr/aframe",
-  "stars": 17765,
+  "stars": 17767,
   "tree_truncated": false,
   "url": "https://github.com/aframevr/aframe"
  },
@@ -187,7 +187,7 @@
    "tag": "v1.12.0"
   },
   "repo": "amir1376/ab-download-manager",
-  "stars": 20170,
+  "stars": 20180,
   "tree_truncated": false,
   "url": "https://github.com/amir1376/ab-download-manager"
  },
@@ -213,7 +213,7 @@
   "people": 29,
   "release": null,
   "repo": "ahujasid/ableton-mcp",
-  "stars": 3668,
+  "stars": 3671,
   "tree_truncated": false,
   "url": "https://github.com/ahujasid/ableton-mcp"
  },
@@ -242,7 +242,7 @@
    "tag": "v6.1.1"
   },
   "repo": "Comett1225/AbsentMotion",
-  "stars": 340,
+  "stars": 347,
   "tree_truncated": false,
   "url": "https://github.com/Comett1225/AbsentMotion"
  },
@@ -344,7 +344,7 @@
    "tag": "v0.1.8"
   },
   "repo": "ACE-Music/ACE-Step-1.5",
-  "stars": 17105,
+  "stars": 17128,
   "tree_truncated": false,
   "url": "https://github.com/ACE-Music/ACE-Step-1.5"
  },
@@ -408,7 +408,7 @@
    "tag": "0.95.0"
   },
   "repo": "activepieces/activepieces",
-  "stars": 26414,
+  "stars": 26420,
   "tree_truncated": false,
   "url": "https://github.com/activepieces/activepieces"
  },
@@ -463,7 +463,7 @@
    "tag": "v0.14.6"
   },
   "repo": "ActivityWatch/activitywatch",
-  "stars": 20313,
+  "stars": 20319,
   "tree_truncated": false,
   "url": "https://github.com/ActivityWatch/activitywatch"
  },
@@ -492,7 +492,7 @@
    "tag": "v26.12.0"
   },
   "repo": "actualbudget/actual",
-  "stars": 31156,
+  "stars": 31162,
   "tree_truncated": false,
   "url": "https://github.com/actualbudget/actual"
  },
@@ -637,7 +637,7 @@
    "tag": "0.6.22"
   },
   "repo": "addyosmani/agent-skills",
-  "stars": 127717,
+  "stars": 127771,
   "tree_truncated": false,
   "url": "https://github.com/addyosmani/agent-skills"
  },
@@ -666,21 +666,21 @@
    "tag": "v1.0.3"
   },
   "repo": "AdguardTeam/AdGuardHome",
-  "stars": 39699,
+  "stars": 39708,
   "tree_truncated": false,
   "url": "https://github.com/AdguardTeam/AdGuardHome"
  },
  "admidio": {
   "archived": false,
   "branch": null,
-  "commits_year": 2077,
+  "commits_year": 2104,
   "created": "2015-01-05",
   "description": "Admidio is a free open source user management system for websites of organizations and groups. The system has a flexible role model so that it’s possible to reflect the structure and permissions of your organization.",
   "fetched": "2027-01-01",
   "homepage": "https://www.admidio.org",
   "host_licence": "GPL-2.0",
   "language": "PHP",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -750,7 +750,7 @@
    "tag": "v0.14.0"
   },
   "repo": "seanmorley15/AdventureLog",
-  "stars": 4008,
+  "stars": 4012,
   "tree_truncated": false,
   "url": "https://github.com/seanmorley15/AdventureLog"
  },
@@ -779,7 +779,7 @@
    "tag": "v3.4.3"
   },
   "repo": "beemdevelopment/Aegis",
-  "stars": 13985,
+  "stars": 13992,
   "tree_truncated": false,
   "url": "https://github.com/beemdevelopment/Aegis"
  },
@@ -808,7 +808,7 @@
    "tag": "v3.5.1"
   },
   "repo": "TypesettingTools/Aegisub",
-  "stars": 2125,
+  "stars": 2126,
   "tree_truncated": false,
   "url": "https://github.com/TypesettingTools/Aegisub"
  },
@@ -837,7 +837,7 @@
    "tag": "v0.23.0-Beta"
   },
   "repo": "nikitabobko/AeroSpace",
-  "stars": 24244,
+  "stars": 24246,
   "tree_truncated": false,
   "url": "https://github.com/nikitabobko/AeroSpace"
  },
@@ -871,7 +871,7 @@
    "tag": "v0.27.5"
   },
   "repo": "toeverything/AFFiNE",
-  "stars": 83513,
+  "stars": 83522,
   "tree_truncated": false,
   "url": "https://github.com/toeverything/AFFiNE"
  },
@@ -933,14 +933,14 @@
  "afterframe": {
   "archived": false,
   "branch": null,
-  "commits_year": 1136,
+  "commits_year": 1153,
   "created": "2026-05-01",
   "description": "Local-first photo library for Mac and Windows. Browse, cull and search thousands of photos and RAWs, find people and places on-device, and edit with LUTs, text, stickers, camera frames and collages. Agent-ready over MCP.",
   "fetched": "2027-01-01",
   "homepage": "https://yiwang3.github.io/AfterFrame/",
   "host_licence": "MIT",
   "language": "JavaScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -951,25 +951,25 @@
   "paid_licences": [],
   "people": 4,
   "release": {
-   "date": "2026-12-31",
-   "tag": "v0.6.2"
+   "date": "2027-01-01",
+   "tag": "v0.6.3"
   },
   "repo": "YIWANG3/AfterFrame",
-  "stars": 344,
+  "stars": 345,
   "tree_truncated": false,
   "url": "https://github.com/YIWANG3/AfterFrame"
  },
  "agent-device": {
   "archived": false,
   "branch": null,
-  "commits_year": 4197,
+  "commits_year": 4237,
   "created": "2026-01-30",
   "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.",
   "fetched": "2027-01-01",
   "homepage": "https://agent-device.dev",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -980,25 +980,25 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-28",
-   "tag": "v0.22.21"
+   "date": "2027-01-01",
+   "tag": "v0.22.23"
   },
   "repo": "callstack/agent-device",
-  "stars": 5960,
+  "stars": 5963,
   "tree_truncated": false,
   "url": "https://github.com/callstack/agent-device"
  },
  "agent-s": {
   "archived": false,
   "branch": null,
-  "commits_year": 525,
+  "commits_year": 526,
   "created": "2024-10-09",
   "description": "Agent S: the state-of-the-art open source computer use agents",
   "fetched": "2027-01-01",
   "homepage": "https://www.simular.ai",
   "host_licence": "Apache-2.0",
   "language": "Swift",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -1013,7 +1013,7 @@
    "tag": "v0.3.21"
   },
   "repo": "simular-ai/Agent-S",
-  "stars": 13393,
+  "stars": 13395,
   "tree_truncated": false,
   "url": "https://github.com/simular-ai/Agent-S"
  },
@@ -1039,7 +1039,7 @@
   "people": 41,
   "release": null,
   "repo": "agentskills/agentskills",
-  "stars": 28601,
+  "stars": 28609,
   "tree_truncated": false,
   "url": "https://github.com/agentskills/agentskills"
  },
@@ -1068,7 +1068,7 @@
    "tag": "v3.0"
   },
   "repo": "agent0ai/agent-zero",
-  "stars": 20257,
+  "stars": 20259,
   "tree_truncated": false,
   "url": "https://github.com/agent0ai/agent-zero"
  },
@@ -1094,7 +1094,7 @@
   "people": 21,
   "release": null,
   "repo": "agentsmd/agents.md",
-  "stars": 26312,
+  "stars": 26325,
   "tree_truncated": false,
   "url": "https://github.com/agentsmd/agents.md"
  },
@@ -1152,7 +1152,7 @@
    "tag": "v4.6.14"
   },
   "repo": "Tencent/AI-Infra-Guard",
-  "stars": 8141,
+  "stars": 8144,
   "tree_truncated": false,
   "url": "https://github.com/Tencent/AI-Infra-Guard"
  },
@@ -1181,7 +1181,7 @@
    "tag": "v1.7.2"
   },
   "repo": "Orchestra-Research/AI-Research-SKILLs",
-  "stars": 15567,
+  "stars": 15571,
   "tree_truncated": false,
   "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs"
  },
@@ -1207,7 +1207,7 @@
   "people": 3,
   "release": null,
   "repo": "Anil-matcha/AI-Youtube-Shorts-Generator",
-  "stars": 6920,
+  "stars": 6922,
   "tree_truncated": false,
   "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator"
  },
@@ -1265,7 +1265,7 @@
    "tag": "v0.86.0"
   },
   "repo": "Aider-AI/aider",
-  "stars": 50665,
+  "stars": 50674,
   "tree_truncated": false,
   "url": "https://github.com/Aider-AI/aider"
  },
@@ -1335,14 +1335,14 @@
  "airflow": {
   "archived": false,
   "branch": null,
-  "commits_year": 9514,
+  "commits_year": 9526,
   "created": "2015-04-13",
   "description": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows",
   "fetched": "2027-01-01",
   "homepage": "https://airflow.apache.org/",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -1422,14 +1422,14 @@
  "airtrail": {
   "archived": false,
   "branch": null,
-  "commits_year": 447,
+  "commits_year": 457,
   "created": "2024-08-04",
   "description": "A modern, open-source personal flight tracking system",
   "fetched": "2027-01-01",
   "homepage": "http://airtrail.johan.ohly.dk/",
   "host_licence": "GPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-26",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -1444,7 +1444,7 @@
    "tag": "v3.16.0"
   },
   "repo": "johanohly/AirTrail",
-  "stars": 1815,
+  "stars": 1814,
   "tree_truncated": false,
   "url": "https://github.com/johanohly/AirTrail"
  },
@@ -1554,7 +1554,7 @@
    "tag": "3.3.3"
   },
   "repo": "akaunting/akaunting",
-  "stars": 10421,
+  "stars": 10422,
   "tree_truncated": false,
   "url": "https://github.com/akaunting/akaunting"
  },
@@ -1612,7 +1612,7 @@
    "tag": "v2026.5.3"
   },
   "repo": "abrignoni/ALEAPP",
-  "stars": 1112,
+  "stars": 1113,
   "tree_truncated": false,
   "url": "https://github.com/abrignoni/ALEAPP"
  },
@@ -1641,7 +1641,7 @@
    "tag": "v8.14.4"
   },
   "repo": "Smaug6739/Alexandrie",
-  "stars": 4051,
+  "stars": 4050,
   "tree_truncated": false,
   "url": "https://github.com/Smaug6739/Alexandrie"
  },
@@ -1725,21 +1725,21 @@
    "tag": "v2.0.1"
   },
   "repo": "trailofbits/algo",
-  "stars": 30587,
+  "stars": 30586,
   "tree_truncated": false,
   "url": "https://github.com/trailofbits/algo"
  },
  "aliasvault": {
   "archived": false,
   "branch": null,
-  "commits_year": 3275,
+  "commits_year": 3278,
   "created": "2024-05-31",
   "description": "Privacy-first password manager with built-in email aliasing. Fully encrypted and self-hostable.",
   "fetched": "2027-01-01",
   "homepage": "https://www.aliasvault.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -1748,13 +1748,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 17,
+  "people": 18,
   "release": {
    "date": "2026-12-24",
    "tag": "0.33.1"
   },
   "repo": "aliasvault/aliasvault",
-  "stars": 3748,
+  "stars": 3749,
   "tree_truncated": false,
   "url": "https://github.com/aliasvault/aliasvault"
  },
@@ -1893,7 +1893,7 @@
    "tag": "v2.3"
   },
   "repo": "altstoreio/AltStore",
-  "stars": 15464,
+  "stars": 15473,
   "tree_truncated": false,
   "url": "https://github.com/altstoreio/AltStore"
  },
@@ -1922,21 +1922,21 @@
    "tag": "v20.14.1"
   },
   "repo": "alvr-org/ALVR",
-  "stars": 8224,
+  "stars": 8227,
   "tree_truncated": false,
   "url": "https://github.com/alvr-org/ALVR"
  },
  "amethyst": {
   "archived": false,
   "branch": null,
-  "commits_year": 34,
+  "commits_year": 36,
   "created": "2013-05-17",
   "description": "Automatic tiling window manager for macOS à la xmonad.",
   "fetched": "2027-01-01",
   "homepage": "https://ianyh.com/amethyst/",
   "host_licence": "MIT",
   "language": "Swift",
-  "last_commit": "2026-12-25",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -1945,13 +1945,13 @@
    }
   ],
   "paid_licences": [],
-  "people": 96,
+  "people": 98,
   "release": {
    "date": "2026-11-21",
    "tag": "v0.25.1"
   },
   "repo": "ianyh/Amethyst",
-  "stars": 16375,
+  "stars": 16374,
   "tree_truncated": false,
   "url": "https://github.com/ianyh/Amethyst"
  },
@@ -1985,7 +1985,7 @@
    "tag": "5.1.1.10"
   },
   "repo": "amnezia-vpn/amnezia-client",
-  "stars": 16711,
+  "stars": 16720,
   "tree_truncated": false,
   "url": "https://github.com/amnezia-vpn/amnezia-client"
  },
@@ -2040,7 +2040,7 @@
    "tag": "V3.0.4"
   },
   "repo": "fr3ts0n/AndrOBD",
-  "stars": 2257,
+  "stars": 2259,
   "tree_truncated": false,
   "url": "https://github.com/fr3ts0n/AndrOBD"
  },
@@ -2069,7 +2069,7 @@
    "tag": "v0.3.0"
   },
   "repo": "CursorTouch/Android-MCP",
-  "stars": 966,
+  "stars": 967,
   "tree_truncated": false,
   "url": "https://github.com/CursorTouch/Android-MCP"
  },
@@ -2098,7 +2098,7 @@
    "tag": "v1.0.29"
   },
   "repo": "android/skills",
-  "stars": 11248,
+  "stars": 11251,
   "tree_truncated": false,
   "url": "https://github.com/android/skills"
  },
@@ -2127,14 +2127,14 @@
    "tag": "4.0.2"
   },
   "repo": "nightscout/AndroidAPS",
-  "stars": 1297,
+  "stars": 1296,
   "tree_truncated": false,
   "url": "https://github.com/nightscout/AndroidAPS"
  },
  "anicraft": {
   "archived": false,
   "branch": null,
-  "commits_year": 2089,
+  "commits_year": 2092,
   "created": "2026-10-14",
   "description": "AniCraft: An open-source 2D animation editor written from scratch in pure Rust.",
   "fetched": "2027-01-01",
@@ -2161,7 +2161,7 @@
    "tag": "v0.4.0"
   },
   "repo": "storytold/anicraft",
-  "stars": 774,
+  "stars": 776,
   "tree_truncated": false,
   "url": "https://github.com/storytold/anicraft"
  },
@@ -2219,7 +2219,7 @@
    "tag": "26.11"
   },
   "repo": "ankitects/anki",
-  "stars": 33838,
+  "stars": 33842,
   "tree_truncated": false,
   "url": "https://github.com/ankitects/anki"
  },
@@ -2248,21 +2248,21 @@
    "tag": "v0.28.1"
   },
   "repo": "ankimcp/anki-mcp-server",
-  "stars": 633,
+  "stars": 634,
   "tree_truncated": false,
   "url": "https://github.com/ankimcp/anki-mcp-server"
  },
  "ansvisor": {
   "archived": false,
   "branch": null,
-  "commits_year": 7785,
+  "commits_year": 7801,
   "created": "2026-05-05",
   "description": "Open-source, growth-focused Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) platform. Track how ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity, Copilot and Grok mention and cite your brand, then turn the gaps into actions and revenue. MIT, self-hostable, every formula open in code.",
   "fetched": "2027-01-01",
   "homepage": "https://ansvisor.com",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -2335,7 +2335,7 @@
    "tag": "v2026.12.2"
   },
   "repo": "Screenly/Anthias",
-  "stars": 3793,
+  "stars": 3794,
   "tree_truncated": false,
   "url": "https://github.com/Screenly/Anthias"
  },
@@ -2364,7 +2364,7 @@
    "tag": "v1.29.1"
   },
   "repo": "TecharoHQ/anubis",
-  "stars": 25419,
+  "stars": 25432,
   "tree_truncated": false,
   "url": "https://github.com/TecharoHQ/anubis"
  },
@@ -2422,21 +2422,21 @@
    "tag": "v0.21.2"
   },
   "repo": "nohajc/anylinuxfs",
-  "stars": 1761,
+  "stars": 1763,
   "tree_truncated": false,
   "url": "https://github.com/nohajc/anylinuxfs"
  },
  "anything-llm": {
   "archived": false,
   "branch": null,
-  "commits_year": 1326,
+  "commits_year": 1339,
   "created": "2023-06-04",
   "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
   "fetched": "2027-01-01",
   "homepage": "https://anythingllm.com",
   "host_licence": "MIT",
   "language": "JavaScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -2451,7 +2451,7 @@
    "tag": "v1.21.0"
   },
   "repo": "Mintplex-Labs/anything-llm",
-  "stars": 69846,
+  "stars": 69857,
   "tree_truncated": false,
   "url": "https://github.com/Mintplex-Labs/anything-llm"
  },
@@ -2487,14 +2487,14 @@
  "ao3": {
   "archived": false,
   "branch": null,
-  "commits_year": 471,
+  "commits_year": 472,
   "created": "2011-02-07",
   "description": "The Organization for Transformative Works (OTW) - Archive Of Our Own (AO3) Project",
   "fetched": "2027-01-01",
   "homepage": "https://www.transformativeworks.org/archive_of_our_own",
   "host_licence": "GPL-2.0",
   "language": "Ruby",
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -2593,7 +2593,7 @@
    "tag": "apache-iceberg-1.12.0"
   },
   "repo": "apache/iceberg",
-  "stars": 9537,
+  "stars": 9539,
   "tree_truncated": false,
   "url": "https://github.com/apache/iceberg"
  },
@@ -2629,14 +2629,14 @@
  "apache-spark": {
   "archived": false,
   "branch": null,
-  "commits_year": 5495,
+  "commits_year": 5498,
   "created": "2014-02-25",
   "description": "Apache Spark - A unified analytics engine for large-scale data processing",
   "fetched": "2027-01-01",
   "homepage": "https://spark.apache.org/",
   "host_licence": "Apache-2.0",
   "language": "Scala",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -2653,7 +2653,7 @@
   "people": 100,
   "release": null,
   "repo": "apache/spark",
-  "stars": 44880,
+  "stars": 44883,
   "tree_truncated": false,
   "url": "https://github.com/apache/spark"
  },
@@ -2711,7 +2711,7 @@
    "tag": "3.21.0"
   },
   "repo": "apache/apisix",
-  "stars": 17500,
+  "stars": 17501,
   "tree_truncated": false,
   "url": "https://github.com/apache/apisix"
  },
@@ -2740,7 +2740,7 @@
    "tag": "v1.14.0-beta.1"
   },
   "repo": "apitable/apitable",
-  "stars": 15698,
+  "stars": 15699,
   "tree_truncated": false,
   "url": "https://github.com/apitable/apitable"
  },
@@ -2798,7 +2798,7 @@
    "tag": "0.16.0"
   },
   "repo": "AppFlowy-IO/AppFlowy",
-  "stars": 81138,
+  "stars": 81149,
   "tree_truncated": false,
   "url": "https://github.com/AppFlowy-IO/AppFlowy"
  },
@@ -2834,14 +2834,14 @@
  "appsmith": {
   "archived": false,
   "branch": null,
-  "commits_year": 645,
+  "commits_year": 650,
   "created": "2020-06-30",
   "description": "Platform to build admin panels, internal tools, and dashboards. Integrates with 25+ databases and any API.",
   "fetched": "2027-01-01",
   "homepage": "https://www.appsmith.com",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -2856,21 +2856,21 @@
    "tag": "v2.8.4"
   },
   "repo": "appsmithorg/appsmith",
-  "stars": 41436,
+  "stars": 41438,
   "tree_truncated": false,
   "url": "https://github.com/appsmithorg/appsmith"
  },
  "appwrite": {
   "archived": false,
   "branch": null,
-  "commits_year": 35521,
+  "commits_year": 35555,
   "created": "2019-04-08",
   "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
   "fetched": "2027-01-01",
   "homepage": "https://appwrite.io",
   "host_licence": "BSD-3-Clause",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -2885,7 +2885,7 @@
    "tag": "2.8.2"
   },
   "repo": "appwrite/appwrite",
-  "stars": 59623,
+  "stars": 59639,
   "tree_truncated": false,
   "url": "https://github.com/appwrite/appwrite"
  },
@@ -2943,7 +2943,7 @@
    "tag": "3.4.8"
   },
   "repo": "AR-js-org/AR.js",
-  "stars": 6005,
+  "stars": 6006,
   "tree_truncated": false,
   "url": "https://github.com/AR-js-org/AR.js"
  },
@@ -3003,7 +3003,7 @@
   "people": 100,
   "release": null,
   "repo": "Ardour/ardour",
-  "stars": 5576,
+  "stars": 5575,
   "tree_truncated": false,
   "url": "https://github.com/Ardour/ardour"
  },
@@ -3032,21 +3032,21 @@
    "tag": "v0.1.2"
   },
   "repo": "rubenCodeforges/ardudeck",
-  "stars": 208,
+  "stars": 209,
   "tree_truncated": false,
   "url": "https://github.com/rubenCodeforges/ardudeck"
  },
  "ardupilot": {
   "archived": false,
   "branch": null,
-  "commits_year": 5436,
+  "commits_year": 5438,
   "created": "2013-01-09",
   "description": "ArduPlane, ArduCopter, ArduRover, ArduSub source",
   "fetched": "2027-01-01",
   "homepage": "http://ardupilot.org/",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -3090,7 +3090,7 @@
    "tag": "26.11"
   },
   "repo": "armory3d/armory",
-  "stars": 5671,
+  "stars": 5677,
   "tree_truncated": false,
   "url": "https://github.com/armory3d/armory"
  },
@@ -3126,14 +3126,14 @@
  "artefact": {
   "archived": false,
   "branch": null,
-  "commits_year": 744,
+  "commits_year": 746,
   "created": "2026-02-10",
-  "description": "Free open-source PDF editor and reader for Android. Edit PDF, Word, Excel and PowerPoint (docx, xlsx, pptx) offline. Sign, annotate, scan and take notes in a fluid liquid-glass UI. No ads, no account, no internet. Formerly ClearPDF.",
+  "description": "Free offline PDF editor and office app for Android and desktop: edit PDF, Word and Excel, view PowerPoint, sign, scan and take notes. Liquid-glass UI, built in Rust. No ads, no account, no internet. Formerly ClearPDF.",
   "fetched": "2027-01-01",
   "homepage": "https://github.com/ArtefactApp/Artefact/releases/latest",
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-28",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -3153,7 +3153,7 @@
    "tag": "v3.0.0-beta.13"
   },
   "repo": "ArtefactApp/Artefact",
-  "stars": 1217,
+  "stars": 1223,
   "tree_truncated": false,
   "url": "https://github.com/ArtefactApp/Artefact"
  },
@@ -3186,14 +3186,14 @@
  "artifact-keeper": {
   "archived": false,
   "branch": null,
-  "commits_year": 3530,
+  "commits_year": 3545,
   "created": "2026-01-15",
   "description": "Open-source universal artifact registry. Drop-in Artifactory/Nexus alternative with 40+ package formats, security scanning, WASM plugins, and edge replication.",
   "fetched": "2027-01-01",
   "homepage": "https://artifactkeeper.com",
   "host_licence": "MIT",
   "language": "Rust",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -3204,8 +3204,8 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-31",
-   "tag": "v1.13.8"
+   "date": "2027-01-01",
+   "tag": "v1.13.10"
   },
   "repo": "artifact-keeper/artifact-keeper",
   "stars": 1491,
@@ -3266,7 +3266,7 @@
    "tag": "v0.8.5"
   },
   "repo": "blazickjp/arxiv-mcp-server",
-  "stars": 3369,
+  "stars": 3370,
   "tree_truncated": false,
   "url": "https://github.com/blazickjp/arxiv-mcp-server"
  },
@@ -3299,14 +3299,14 @@
  "asbplayer": {
   "archived": false,
   "branch": null,
-  "commits_year": 747,
+  "commits_year": 748,
   "created": "2020-11-21",
   "description": "Browser-based media player and Chrome extension for subtitle sentence mining",
   "fetched": "2027-01-01",
   "homepage": "https://docs.asbplayer.dev",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -3321,7 +3321,7 @@
    "tag": "v1.25.0"
   },
   "repo": "asbplayer/asbplayer",
-  "stars": 1580,
+  "stars": 1581,
   "tree_truncated": false,
   "url": "https://github.com/asbplayer/asbplayer"
  },
@@ -3381,7 +3381,7 @@
    "tag": "v3.3"
   },
   "repo": "asreview/asreview",
-  "stars": 1117,
+  "stars": 1118,
   "tree_truncated": false,
   "url": "https://github.com/asreview/asreview"
  },
@@ -3528,7 +3528,7 @@
    "tag": "v0.1.2"
   },
   "repo": "Xoshbin/asyar",
-  "stars": 1267,
+  "stars": 1270,
   "tree_truncated": false,
   "url": "https://github.com/Xoshbin/asyar"
  },
@@ -3621,7 +3621,7 @@
    "tag": "0.26.2"
   },
   "repo": "atlas-vtt/atlas-vtt",
-  "stars": 822,
+  "stars": 823,
   "tree_truncated": false,
   "url": "https://github.com/atlas-vtt/atlas-vtt"
  },
@@ -3650,7 +3650,7 @@
    "tag": "v0.25.2"
   },
   "repo": "sooperset/mcp-atlassian",
-  "stars": 6261,
+  "stars": 6260,
   "tree_truncated": false,
   "url": "https://github.com/sooperset/mcp-atlassian"
  },
@@ -3713,7 +3713,7 @@
    "tag": "v2.2.0"
   },
   "repo": "marmelab/atomic-crm",
-  "stars": 1536,
+  "stars": 1538,
   "tree_truncated": false,
   "url": "https://github.com/marmelab/atomic-crm"
  },
@@ -3742,7 +3742,7 @@
    "tag": "v0.12.5"
   },
   "repo": "atopile/atopile",
-  "stars": 4332,
+  "stars": 4335,
   "tree_truncated": false,
   "url": "https://github.com/atopile/atopile"
  },
@@ -3829,7 +3829,7 @@
    "tag": "Audacity-4.0.2"
   },
   "repo": "audacity/audacity",
-  "stars": 19526,
+  "stars": 19532,
   "tree_truncated": false,
   "url": "https://github.com/audacity/audacity"
  },
@@ -3858,7 +3858,7 @@
    "tag": "v0.1.23"
   },
   "repo": "xDarkzx/Audacity-MCP",
-  "stars": 182,
+  "stars": 183,
   "tree_truncated": false,
   "url": "https://github.com/xDarkzx/Audacity-MCP"
  },
@@ -3916,7 +3916,7 @@
    "tag": "v1.22.1"
   },
   "repo": "AudileTeam/Audile",
-  "stars": 1506,
+  "stars": 1507,
   "tree_truncated": false,
   "url": "https://github.com/AudileTeam/Audile"
  },
@@ -3945,7 +3945,7 @@
    "tag": "v3.0.1"
   },
   "repo": "audiobookshelf/audiobookshelf",
-  "stars": 15536,
+  "stars": 15540,
   "tree_truncated": false,
   "url": "https://github.com/audiobookshelf/audiobookshelf"
  },
@@ -3974,7 +3974,7 @@
    "tag": "v1.8.1"
   },
   "repo": "aureuserp/aureuserp",
-  "stars": 12597,
+  "stars": 12600,
   "tree_truncated": false,
   "url": "https://github.com/aureuserp/aureuserp"
  },
@@ -3987,7 +3987,7 @@
   "homepage": null,
   "host_licence": "gpl-3.0+",
   "language": null,
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -3999,21 +3999,21 @@
   "people": 100,
   "release": null,
   "repo": "gitlab.com/AuroraOSS/AuroraStore",
-  "stars": 2330,
+  "stars": 2331,
   "tree_truncated": false,
   "url": "https://gitlab.com/AuroraOSS/AuroraStore"
  },
  "authentik": {
   "archived": false,
   "branch": null,
-  "commits_year": 5791,
+  "commits_year": 5796,
   "created": "2019-12-30",
   "description": "The authentication glue you need.",
   "fetched": "2027-01-01",
   "homepage": "https://goauthentik.io",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "mixed",
@@ -4034,7 +4034,7 @@
    "tag": "version/2026.11.1"
   },
   "repo": "goauthentik/authentik",
-  "stars": 26865,
+  "stars": 26868,
   "tree_truncated": false,
   "url": "https://github.com/goauthentik/authentik"
  },
@@ -4070,14 +4070,14 @@
  "autoclip": {
   "archived": false,
   "branch": null,
-  "commits_year": 2124,
+  "commits_year": 2129,
   "created": "2025-07-08",
   "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
   "fetched": "2027-01-01",
   "homepage": "https://autoclip.tv/",
   "host_licence": "MIT",
   "language": "Python",
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -4092,7 +4092,7 @@
    "tag": "v1.8.5"
   },
   "repo": "zhouxiaoka/autoclip",
-  "stars": 25804,
+  "stars": 25833,
   "tree_truncated": false,
   "url": "https://github.com/zhouxiaoka/autoclip"
  },
@@ -4150,7 +4150,7 @@
    "tag": "autogpt-platform-beta-v0.12.31"
   },
   "repo": "Significant-Gravitas/AutoGPT",
-  "stars": 188858,
+  "stars": 188866,
   "tree_truncated": false,
   "url": "https://github.com/Significant-Gravitas/AutoGPT"
  },
@@ -4179,7 +4179,7 @@
    "tag": "v2.0.36"
   },
   "repo": "AutoHotkey/AutoHotkey",
-  "stars": 13739,
+  "stars": 13741,
   "tree_truncated": false,
   "url": "https://github.com/AutoHotkey/AutoHotkey"
  },
@@ -4224,7 +4224,7 @@
    "tag": "v0.15.0"
   },
   "repo": "automatisch/automatisch",
-  "stars": 14070,
+  "stars": 14069,
   "tree_truncated": false,
   "url": "https://github.com/automatisch/automatisch"
  },
@@ -4311,7 +4311,7 @@
    "tag": "1.2.0"
   },
   "repo": "huxingyi/autoremesher",
-  "stars": 3844,
+  "stars": 3846,
   "tree_truncated": false,
   "url": "https://github.com/huxingyi/autoremesher"
  },
@@ -4373,14 +4373,14 @@
  "avarex": {
   "archived": false,
   "branch": null,
-  "commits_year": 437,
+  "commits_year": 438,
   "created": "2023-11-27",
   "description": "Avare X",
   "fetched": "2027-01-01",
   "homepage": null,
   "host_licence": "NOASSERTION",
   "language": "Dart",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "unknown",
@@ -4457,7 +4457,7 @@
    "tag": "2.1.0"
   },
   "repo": "OpenChemistry/avogadroapp",
-  "stars": 280,
+  "stars": 279,
   "tree_truncated": false,
   "url": "https://github.com/OpenChemistry/avogadroapp"
  },
@@ -4512,7 +4512,7 @@
   "people": 100,
   "release": null,
   "repo": "github/awesome-copilot",
-  "stars": 42594,
+  "stars": 42609,
   "tree_truncated": false,
   "url": "https://github.com/github/awesome-copilot"
  },
@@ -4538,7 +4538,7 @@
   "people": 100,
   "release": null,
   "repo": "punkpeye/awesome-mcp-servers",
-  "stars": 99791,
+  "stars": 99802,
   "tree_truncated": false,
   "url": "https://github.com/punkpeye/awesome-mcp-servers"
  },
@@ -4567,7 +4567,7 @@
    "tag": "2026.12.20261230082449"
   },
   "repo": "awslabs/mcp",
-  "stars": 10086,
+  "stars": 10085,
   "tree_truncated": false,
   "url": "https://github.com/awslabs/mcp"
  },
@@ -4717,7 +4717,7 @@
    "tag": "pro-v6.3.4"
   },
   "repo": "ayaka-notes/ayakaleaf-pro",
-  "stars": 2037,
+  "stars": 2038,
   "tree_truncated": false,
   "url": "https://github.com/ayaka-notes/ayakaleaf-pro"
  },
@@ -4753,7 +4753,7 @@
  "azerothcore": {
   "archived": false,
   "branch": null,
-  "commits_year": 4404,
+  "commits_year": 4407,
   "created": "2016-06-26",
   "description": "Complete Open Source and Modular solution for MMO",
   "fetched": "2027-01-01",
@@ -4775,7 +4775,7 @@
    "tag": "Latest"
   },
   "repo": "azerothcore/azerothcore-wotlk",
-  "stars": 9279,
+  "stars": 9280,
   "tree_truncated": false,
   "url": "https://github.com/azerothcore/azerothcore-wotlk"
  },
@@ -4830,21 +4830,21 @@
    "tag": "Fabric.Mcp.Server-1.10.0"
   },
   "repo": "microsoft/mcp",
-  "stars": 3968,
+  "stars": 3969,
   "tree_truncated": false,
   "url": "https://github.com/microsoft/mcp"
  },
  "b1-church": {
   "archived": false,
   "branch": null,
-  "commits_year": 1246,
+  "commits_year": 1247,
   "created": "2021-01-31",
   "description": "Church Management Software",
   "fetched": "2027-01-01",
   "homepage": "https://b1.church",
   "host_licence": "MIT",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5006,21 +5006,21 @@
    "tag": "v1.15.1"
   },
   "repo": "garethgeorge/backrest",
-  "stars": 8348,
+  "stars": 8353,
   "tree_truncated": false,
   "url": "https://github.com/garethgeorge/backrest"
  },
  "backstage": {
   "archived": false,
   "branch": null,
-  "commits_year": 10143,
+  "commits_year": 10164,
   "created": "2020-01-24",
   "description": "Backstage is an open framework for building developer portals",
   "fetched": "2027-01-01",
   "homepage": "https://backstage.io/",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5035,7 +5035,7 @@
    "tag": "v1.58.0"
   },
   "repo": "backstage/backstage",
-  "stars": 35141,
+  "stars": 35145,
   "tree_truncated": false,
   "url": "https://github.com/backstage/backstage"
  },
@@ -5127,7 +5127,7 @@
    "tag": "v2.5.3"
   },
   "repo": "bagisto/bagisto",
-  "stars": 28725,
+  "stars": 28730,
   "tree_truncated": false,
   "url": "https://github.com/bagisto/bagisto"
  },
@@ -5185,7 +5185,7 @@
    "tag": "v1.4.1"
   },
   "repo": "maziggy/bambuddy",
-  "stars": 3853,
+  "stars": 3883,
   "tree_truncated": false,
   "url": "https://github.com/maziggy/bambuddy"
  },
@@ -5280,7 +5280,7 @@
    "tag": "3.0.3"
   },
   "repo": "baserow/baserow",
-  "stars": 6635,
+  "stars": 6636,
   "tree_truncated": false,
   "url": "https://github.com/baserow/baserow"
  },
@@ -5345,14 +5345,14 @@
  "batocera": {
   "archived": false,
   "branch": null,
-  "commits_year": 5016,
+  "commits_year": 5018,
   "created": "2015-12-07",
   "description": "batocera.linux",
   "fetched": "2027-01-01",
   "homepage": "https://batocera.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5406,7 +5406,7 @@
    "tag": "v14.0.0"
   },
   "repo": "dalathegreat/Battery-Emulator",
-  "stars": 3103,
+  "stars": 3107,
   "tree_truncated": false,
   "url": "https://github.com/dalathegreat/Battery-Emulator"
  },
@@ -5464,7 +5464,7 @@
    "tag": "v6.3"
   },
   "repo": "BCUninstaller/Bulk-Crap-Uninstaller",
-  "stars": 23844,
+  "stars": 23858,
   "tree_truncated": false,
   "url": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller"
  },
@@ -5557,7 +5557,7 @@
    "tag": "v6.3.7"
   },
   "repo": "beekeeper-studio/beekeeper-studio",
-  "stars": 24026,
+  "stars": 24027,
   "tree_truncated": false,
   "url": "https://github.com/beekeeper-studio/beekeeper-studio"
  },
@@ -5650,7 +5650,7 @@
    "tag": "v2.8.12"
   },
   "repo": "alam00000/bentopdf",
-  "stars": 16939,
+  "stars": 16945,
   "tree_truncated": false,
   "url": "https://github.com/alam00000/bentopdf"
  },
@@ -5718,7 +5718,7 @@
    "tag": "v1.1.0"
   },
   "repo": "HybridRobotics/berkeley-humanoid-lite",
-  "stars": 2497,
+  "stars": 2499,
   "tree_truncated": false,
   "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite"
  },
@@ -5776,21 +5776,21 @@
    "tag": "v0.22.0"
   },
   "repo": "henrygd/beszel",
-  "stars": 28625,
+  "stars": 28639,
   "tree_truncated": false,
   "url": "https://github.com/henrygd/beszel"
  },
  "betaflight": {
   "archived": false,
   "branch": null,
-  "commits_year": 940,
+  "commits_year": 941,
   "created": "2015-06-08",
   "description": "Open Source Flight Controller Firmware",
   "fetched": "2027-01-01",
   "homepage": null,
   "host_licence": "GPL-3.0",
   "language": "C",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5810,7 +5810,7 @@
    "tag": "2026.12.2"
   },
   "repo": "betaflight/betaflight",
-  "stars": 12004,
+  "stars": 12005,
   "tree_truncated": false,
   "url": "https://github.com/betaflight/betaflight"
  },
@@ -5839,21 +5839,21 @@
    "tag": "v1.7.32"
   },
   "repo": "better-auth/better-auth",
-  "stars": 31284,
+  "stars": 31290,
   "tree_truncated": false,
   "url": "https://github.com/better-auth/better-auth"
  },
  "betterleaks": {
   "archived": false,
   "branch": null,
-  "commits_year": 599,
+  "commits_year": 600,
   "created": "2026-02-03",
   "description": "Find leaked secrets everywhere.",
   "fetched": "2027-01-01",
   "homepage": "https://betterleaks.com",
   "host_licence": "MIT",
   "language": "Go",
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5868,21 +5868,21 @@
    "tag": "v2.0.3"
   },
   "repo": "betterleaks/betterleaks",
-  "stars": 3794,
+  "stars": 3800,
   "tree_truncated": false,
   "url": "https://github.com/betterleaks/betterleaks"
  },
  "betterlytics": {
   "archived": false,
   "branch": null,
-  "commits_year": 480,
+  "commits_year": 481,
   "created": "2025-04-25",
   "description": "Open-source web analytics with session replay, heatmaps, error tracking, Core Web Vitals and uptime monitoring in one tool. Cookieless, EU-hosted cloud or self-hosted.",
   "fetched": "2027-01-01",
   "homepage": "https://betterlytics.io/",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5896,7 +5896,7 @@
    }
   ],
   "paid_licences": [],
-  "people": 16,
+  "people": 17,
   "release": {
    "date": "2026-12-13",
    "tag": "v1.6.1"
@@ -5909,14 +5909,14 @@
  "beutl": {
   "archived": false,
   "branch": null,
-  "commits_year": 3694,
+  "commits_year": 3727,
   "created": "2020-10-27",
   "description": "Motion graphics & video compositing software where humans and AI agents edit the same timeline.",
   "fetched": "2027-01-01",
   "homepage": "https://beutl.beditor.net",
   "host_licence": "MIT",
   "language": "C#",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -5936,7 +5936,7 @@
    "tag": "v2.0.0-preview.25"
   },
   "repo": "b-editor/beutl",
-  "stars": 1271,
+  "stars": 1272,
   "tree_truncated": false,
   "url": "https://github.com/b-editor/beutl"
  },
@@ -5970,7 +5970,7 @@
    "tag": "v0.20.1"
   },
   "repo": "bevyengine/bevy",
-  "stars": 51056,
+  "stars": 51074,
   "tree_truncated": false,
   "url": "https://github.com/bevyengine/bevy"
  },
@@ -6025,21 +6025,21 @@
   "people": 100,
   "release": null,
   "repo": "beyond-all-reason/Beyond-All-Reason",
-  "stars": 4406,
+  "stars": 4409,
   "tree_truncated": false,
   "url": "https://github.com/beyond-all-reason/Beyond-All-Reason"
  },
  "bicraft": {
   "archived": false,
   "branch": null,
-  "commits_year": 56,
+  "commits_year": 64,
   "created": "2026-11-26",
   "description": "Open-source Power BI alternative in Rust: a desktop and browser BI app that opens, edits and writes PBIX, PBIT and PBIP files (TMDL, PBIR), with its own DAX engine, Power Query (M) refresh, interactive dashboards and an MCP server for AI agents. Windows, Linux, macOS.",
   "fetched": "2027-01-01",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -6055,8 +6055,8 @@
   "paid_licences": [],
   "people": 2,
   "release": {
-   "date": "2026-12-31",
-   "tag": "v0.16.1"
+   "date": "2027-01-01",
+   "tag": "v0.16.2"
   },
   "repo": "digorpeptra/BIcraft",
   "stars": 59,
@@ -6146,7 +6146,7 @@
    "tag": "v4.0.8"
   },
   "repo": "bigbluebutton/bigbluebutton",
-  "stars": 9312,
+  "stars": 9313,
   "tree_truncated": false,
   "url": "https://github.com/bigbluebutton/bigbluebutton"
  },
@@ -6181,21 +6181,21 @@
    "tag": "v0.25.62"
   },
   "repo": "bigcapitalhq/bigcapital",
-  "stars": 4363,
+  "stars": 4364,
   "tree_truncated": false,
   "url": "https://github.com/bigcapitalhq/bigcapital"
  },
  "bigsplashgolf": {
   "archived": false,
   "branch": null,
-  "commits_year": 785,
+  "commits_year": 789,
   "created": "2026-10-18",
   "description": "Free, open-source golf simulator for Windows, built in Unreal Engine 5. Play real courses with a Garmin R10, FlightScope Mevo+, Square Golf, Rapsodo MLM2PRO or no launch monitor at all.",
   "fetched": "2027-01-01",
   "homepage": "https://bigsplashgolf.com/",
   "host_licence": "GPL-3.0",
   "language": "C++",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -6217,14 +6217,14 @@
  "bimcraft": {
   "archived": false,
   "branch": null,
-  "commits_year": 6731,
+  "commits_year": 6733,
   "created": "2026-10-15",
   "description": "BIMCraft: building information modeling; an open-source, clean-room take on the Revit workflow in pure Rust, built to be driven by agents",
   "fetched": "2027-01-01",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -6244,7 +6244,7 @@
    "tag": "v1.0.0-pre.1"
   },
   "repo": "IPedrax/BIMCraft",
-  "stars": 1597,
+  "stars": 1600,
   "tree_truncated": false,
   "url": "https://github.com/IPedrax/BIMCraft"
  },
@@ -6365,7 +6365,7 @@
    "tag": "20261122"
   },
   "repo": "tphakala/birdnet-go",
-  "stars": 2585,
+  "stars": 2586,
   "tree_truncated": false,
   "url": "https://github.com/tphakala/birdnet-go"
  },
@@ -6401,14 +6401,14 @@
  "bisq": {
   "archived": false,
   "branch": null,
-  "commits_year": 2868,
+  "commits_year": 2884,
   "created": "2014-03-12",
   "description": "A decentralized bitcoin exchange network",
   "fetched": "2027-01-01",
   "homepage": "https://bisq.network",
   "host_licence": "AGPL-3.0",
   "language": "Java",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -6492,7 +6492,7 @@
    "tag": "web-v2026.11.6"
   },
   "repo": "bitwarden/clients",
-  "stars": 14587,
+  "stars": 14593,
   "tree_truncated": false,
   "url": "https://github.com/bitwarden/clients"
  },
@@ -6556,7 +6556,7 @@
    "tag": "v0.7.1"
   },
   "repo": "ExistentialAudio/BlackHole",
-  "stars": 20248,
+  "stars": 20251,
   "tree_truncated": false,
   "url": "https://github.com/ExistentialAudio/BlackHole"
  },
@@ -6585,21 +6585,21 @@
    "tag": "v6.0.6"
   },
   "repo": "bleachbit/bleachbit",
-  "stars": 7952,
+  "stars": 7959,
   "tree_truncated": false,
   "url": "https://github.com/bleachbit/bleachbit"
  },
  "blender": {
   "archived": false,
   "branch": null,
-  "commits_year": 11709,
+  "commits_year": 11714,
   "created": "2019-10-09",
   "description": "Official mirror of Blender",
   "fetched": "2027-01-01",
   "homepage": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -6611,7 +6611,7 @@
   "people": 100,
   "release": null,
   "repo": "blender/blender",
-  "stars": 24747,
+  "stars": 24777,
   "tree_truncated": false,
   "url": "https://github.com/blender/blender"
  },
@@ -6642,7 +6642,7 @@
   "people": 53,
   "release": null,
   "repo": "ahujasid/mcp-for-blender",
-  "stars": 42902,
+  "stars": 42998,
   "tree_truncated": false,
   "url": "https://github.com/ahujasid/mcp-for-blender"
  },
@@ -6671,7 +6671,7 @@
    "tag": "v2.2.0"
   },
   "repo": "arjun988/blender-skills",
-  "stars": 10543,
+  "stars": 10607,
   "tree_truncated": false,
   "url": "https://github.com/arjun988/blender-skills"
  },
@@ -6700,21 +6700,21 @@
    "tag": "v2.3.2"
   },
   "repo": "open-stage/blender-dmx",
-  "stars": 304,
+  "stars": 305,
   "tree_truncated": false,
   "url": "https://github.com/open-stage/blender-dmx"
  },
  "blenderkit": {
   "archived": false,
   "branch": null,
-  "commits_year": 349,
+  "commits_year": 350,
   "created": "2021-11-21",
   "description": "Official Blendkit add-on for Blender 3D. Documentation: https://github.com/BlenderKit/blendkit/wiki",
   "fetched": "2027-01-01",
   "homepage": "https://www.blendkit.com",
   "host_licence": "GPL-2.0",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -6725,8 +6725,8 @@
   "paid_licences": [],
   "people": 26,
   "release": {
-   "date": "2026-12-31",
-   "tag": "v3.23.0.261231"
+   "date": "2027-01-01",
+   "tag": "v3.23.1.270101"
   },
   "repo": "BlenderKit/Blendkit",
   "stars": 321,
@@ -6816,7 +6816,7 @@
    "tag": "v5.2.4"
   },
   "repo": "JannisX11/blockbench",
-  "stars": 6436,
+  "stars": 6439,
   "tree_truncated": false,
   "url": "https://github.com/JannisX11/blockbench"
  },
@@ -6900,7 +6900,7 @@
    "tag": "1.139.1"
   },
   "repo": "bluesky-social/social-app",
-  "stars": 18491,
+  "stars": 18490,
   "tree_truncated": false,
   "url": "https://github.com/bluesky-social/social-app"
  },
@@ -6984,7 +6984,7 @@
   "people": 3,
   "release": null,
   "repo": "iamgatz/Bone-2D",
-  "stars": 133,
+  "stars": 134,
   "tree_truncated": false,
   "url": "https://github.com/iamgatz/Bone-2D"
  },
@@ -7018,7 +7018,7 @@
    "tag": "ifcsverchok-0.9.1.261104"
   },
   "repo": "IfcOpenShell/IfcOpenShell",
-  "stars": 3172,
+  "stars": 3176,
   "tree_truncated": false,
   "url": "https://github.com/IfcOpenShell/IfcOpenShell"
  },
@@ -7076,7 +7076,7 @@
    "tag": "v26.12.1"
   },
   "repo": "BookStackApp/BookStack",
-  "stars": 19198,
+  "stars": 19197,
   "tree_truncated": false,
   "url": "https://github.com/BookStackApp/BookStack"
  },
@@ -7164,7 +7164,7 @@
    "tag": "v2.7.3"
   },
   "repo": "TheBoredTeam/boring.notch",
-  "stars": 11692,
+  "stars": 11696,
   "tree_truncated": false,
   "url": "https://github.com/TheBoredTeam/boring.notch"
  },
@@ -7222,21 +7222,21 @@
    "tag": "67.13"
   },
   "repo": "bottlesdevs/Bottles",
-  "stars": 9192,
+  "stars": 9193,
   "tree_truncated": false,
   "url": "https://github.com/bottlesdevs/Bottles"
  },
  "boxcraft": {
   "archived": false,
   "branch": null,
-  "commits_year": 557,
+  "commits_year": 559,
   "created": "2026-12-19",
   "description": "A Rust virtual machine manager with a Craft interface, guided OS setup and native virtualization.",
   "fetched": "2027-01-01",
   "homepage": null,
   "host_licence": "Apache-2.0",
   "language": "Rust",
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -7253,7 +7253,7 @@
   "people": 8,
   "release": null,
   "repo": "storytold/boxcraft",
-  "stars": 789,
+  "stars": 793,
   "tree_truncated": false,
   "url": "https://github.com/storytold/boxcraft"
  },
@@ -7318,7 +7318,7 @@
  "brave": {
   "archived": false,
   "branch": null,
-  "commits_year": 11640,
+  "commits_year": 11642,
   "created": "2017-11-10",
   "description": "Core engine for the Brave browser for mobile and desktop. For issues https://github.com/brave/brave-browser/issues",
   "fetched": "2027-01-01",
@@ -7344,14 +7344,14 @@
  "breeze": {
   "archived": false,
   "branch": null,
-  "commits_year": 9360,
+  "commits_year": 9452,
   "created": "2026-01-14",
   "description": "Open-source, self-hosted RMM and PSA for MSPs and internal IT teams. Manage Windows, macOS, and Linux devices, automate patching, and resolve tickets with optional AI.",
   "fetched": "2027-01-01",
   "homepage": "https://breezermm.com",
   "host_licence": "AGPL-3.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -7547,7 +7547,7 @@
   "people": 1,
   "release": null,
   "repo": "BrowserMCP/mcp",
-  "stars": 7575,
+  "stars": 7576,
   "tree_truncated": false,
   "url": "https://github.com/BrowserMCP/mcp"
  },
@@ -7605,7 +7605,7 @@
    "tag": "1.0.12"
   },
   "repo": "browser-use/browser-use",
-  "stars": 124775,
+  "stars": 124802,
   "tree_truncated": false,
   "url": "https://github.com/browser-use/browser-use"
  },
@@ -7639,21 +7639,21 @@
    "tag": "ext-bugreporter/v58.0.0.2"
   },
   "repo": "browseros-ai/BrowserOS",
-  "stars": 14891,
+  "stars": 14896,
   "tree_truncated": false,
   "url": "https://github.com/browseros-ai/BrowserOS"
  },
  "bruno": {
   "archived": false,
   "branch": null,
-  "commits_year": 1699,
+  "commits_year": 1700,
   "created": "2022-09-27",
   "description": "Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)",
   "fetched": "2027-01-01",
   "homepage": "https://www.usebruno.com/",
   "host_licence": "MIT",
   "language": "JavaScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -7668,7 +7668,7 @@
    "tag": "v4.4.0"
   },
   "repo": "usebruno/bruno",
-  "stars": 49113,
+  "stars": 49133,
   "tree_truncated": false,
   "url": "https://github.com/usebruno/bruno"
  },
@@ -7795,7 +7795,7 @@
    "tag": "v4.6.0"
   },
   "repo": "Budibase/budibase",
-  "stars": 28511,
+  "stars": 28513,
   "tree_truncated": false,
   "url": "https://github.com/Budibase/budibase"
  },
@@ -7824,7 +7824,7 @@
    "tag": "v1.6.20"
   },
   "repo": "bunkerity/bunkerweb",
-  "stars": 11577,
+  "stars": 11580,
   "tree_truncated": false,
   "url": "https://github.com/bunkerity/bunkerweb"
  },
@@ -7879,7 +7879,7 @@
    "tag": "v0.14.0"
   },
   "repo": "caezium/burrow",
-  "stars": 1902,
+  "stars": 1901,
   "tree_truncated": false,
   "url": "https://github.com/caezium/burrow"
  },
@@ -7908,7 +7908,7 @@
    "tag": "v1.4.5"
   },
   "repo": "chidiwilliams/buzz",
-  "stars": 23753,
+  "stars": 23762,
   "tree_truncated": false,
   "url": "https://github.com/chidiwilliams/buzz"
  },
@@ -7986,7 +7986,7 @@
    "tag": "v2.4.1"
   },
   "repo": "cachethq/cachet",
-  "stars": 15276,
+  "stars": 15277,
   "tree_truncated": false,
   "url": "https://github.com/cachethq/cachet"
  },
@@ -8022,7 +8022,7 @@
  "cadcraft": {
   "archived": false,
   "branch": null,
-  "commits_year": 8089,
+  "commits_year": 8158,
   "created": "2026-10-07",
   "description": "CADCraft: computer-aided design and drafting — an open-source, clean-room CAD application in pure Rust",
   "fetched": "2027-01-01",
@@ -8049,7 +8049,7 @@
    "tag": "v0.22.1"
   },
   "repo": "storytold/cadcraft",
-  "stars": 9456,
+  "stars": 9465,
   "tree_truncated": false,
   "url": "https://github.com/storytold/cadcraft"
  },
@@ -8078,21 +8078,21 @@
    "tag": "v6.2.0"
   },
   "repo": "calcom/cal.diy",
-  "stars": 51198,
+  "stars": 51206,
   "tree_truncated": false,
   "url": "https://github.com/calcom/cal.diy"
  },
  "calcpad-ce": {
   "archived": false,
   "branch": null,
-  "commits_year": 918,
+  "commits_year": 921,
   "created": "2026-03-25",
   "description": "Calcpad Community Edition",
   "fetched": "2027-01-01",
   "homepage": "https://calcpad-ce.org/",
   "host_licence": "MIT",
   "language": "C#",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -8136,21 +8136,21 @@
    "tag": "v2.24"
   },
   "repo": "Dhondtguido/CalculiX",
-  "stars": 304,
+  "stars": 306,
   "tree_truncated": false,
   "url": "https://github.com/Dhondtguido/CalculiX"
  },
  "calibre": {
   "archived": false,
   "branch": null,
-  "commits_year": 4804,
+  "commits_year": 4904,
   "created": "2013-05-28",
   "description": "The official source code repository for the calibre ebook manager",
   "fetched": "2027-01-01",
   "homepage": "https://calibre-ebook.com",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -8171,11 +8171,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-18",
-   "tag": "v9.21.0"
+   "date": "2027-01-01",
+   "tag": "v9.22.0"
   },
   "repo": "kovidgoyal/calibre",
-  "stars": 26927,
+  "stars": 26930,
   "tree_truncated": false,
   "url": "https://github.com/kovidgoyal/calibre"
  },
@@ -8233,7 +8233,7 @@
    "tag": "0.6.28"
   },
   "repo": "janeczku/calibre-web",
-  "stars": 18788,
+  "stars": 18787,
   "tree_truncated": false,
   "url": "https://github.com/janeczku/calibre-web"
  },
@@ -8269,14 +8269,14 @@
  "camel": {
   "archived": false,
   "branch": null,
-  "commits_year": 11982,
+  "commits_year": 12038,
   "created": "2009-05-21",
   "description": "Apache Camel is an open source integration framework with 350+ connectors. Write routes in Java, YAML, or XML. Run on Spring Boot, Quarkus, or standalone. Apache License 2.0.",
   "fetched": "2027-01-01",
   "homepage": "https://camel.apache.org",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -8377,14 +8377,14 @@
    "tag": "v0.36.4"
   },
   "repo": "mir-ashiq/canvix",
-  "stars": 1111,
+  "stars": 1112,
   "tree_truncated": false,
   "url": "https://github.com/mir-ashiq/canvix"
  },
  "cap": {
   "archived": false,
   "branch": null,
-  "commits_year": 19247,
+  "commits_year": 19372,
   "created": "2023-11-17",
   "description": "Open source Loom alternative. Beautiful, shareable screen recordings.",
   "fetched": "2027-01-01",
@@ -8406,7 +8406,7 @@
    "tag": "cap-v0.7.1"
   },
   "repo": "CapSoftware/Cap",
-  "stars": 27377,
+  "stars": 27396,
   "tree_truncated": false,
   "url": "https://github.com/CapSoftware/Cap"
  },
@@ -8524,7 +8524,7 @@
    "tag": "v5.8.0-rc1"
   },
   "repo": "d4rken-org/capod",
-  "stars": 1295,
+  "stars": 1296,
   "tree_truncated": false,
   "url": "https://github.com/d4rken-org/capod"
  },
@@ -8560,7 +8560,7 @@
  "capycanvas": {
   "archived": false,
   "branch": null,
-  "commits_year": 8739,
+  "commits_year": 8803,
   "created": "2026-09-07",
   "description": "Capy Canvas: a free, open source app for digital painting, illustration and photo editing on Linux, Android, iPad, Windows, macOS and the web.",
   "fetched": "2027-01-01",
@@ -8718,7 +8718,7 @@
  "caruspex": {
   "archived": false,
   "branch": null,
-  "commits_year": 2501,
+  "commits_year": 2552,
   "created": "2026-10-15",
   "description": "Free, open source car diagnostics for every brand: OBD-II, every control unit over UDS, BMW ENET, DoIP, KKL, EV battery health. Works with ELM327 (USB, Bluetooth, Wi-Fi), OBDLink, J2534 and SocketCAN. 18 languages. Windows, Linux, macOS, Android; iPhone in beta.",
   "fetched": "2027-01-01",
@@ -8740,7 +8740,7 @@
    "tag": "v0.41.0"
   },
   "repo": "SenseiIssei/Caruspex",
-  "stars": 470,
+  "stars": 472,
   "tree_truncated": false,
   "url": "https://github.com/SenseiIssei/Caruspex"
  },
@@ -8769,7 +8769,7 @@
    "tag": "v0.4.15"
   },
   "repo": "IceWhaleTech/CasaOS",
-  "stars": 37952,
+  "stars": 37956,
   "tree_truncated": false,
   "url": "https://github.com/IceWhaleTech/CasaOS"
  },
@@ -8892,14 +8892,14 @@
  "cataclysm-dda": {
   "archived": false,
   "branch": null,
-  "commits_year": 6087,
+  "commits_year": 6096,
   "created": "2012-09-26",
   "description": "Cataclysm - Dark Days Ahead. A turn-based survival game set in a post-apocalyptic world.",
   "fetched": "2027-01-01",
   "homepage": "http://cataclysmdda.org",
   "host_licence": "NOASSERTION",
   "language": "C++",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -8924,14 +8924,14 @@
    "tag": "0.I-1"
   },
   "repo": "CleverRaven/Cataclysm-DDA",
-  "stars": 13721,
+  "stars": 13723,
   "tree_truncated": false,
   "url": "https://github.com/CleverRaven/Cataclysm-DDA"
  },
  "cboard": {
   "archived": false,
   "branch": null,
-  "commits_year": 1106,
+  "commits_year": 1118,
   "created": "2017-02-10",
   "description": "Open-source AAC app for people with speech and language impairments. Supports symbols, text-to-speech in 40+ languages, offline use, and switch scanning. Available on web, Android, iOS, and Windows.",
   "fetched": "2027-01-01",
@@ -8960,14 +8960,14 @@
  "ccdciel": {
   "archived": false,
   "branch": null,
-  "commits_year": 434,
+  "commits_year": 437,
   "created": "2018-03-01",
   "description": "A CCD capture software intended for the amateur astronomer.",
   "fetched": "2027-01-01",
   "homepage": "https://pchev.github.io/ccdciel/",
   "host_licence": "NOASSERTION",
   "language": "Pascal",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -9047,14 +9047,14 @@
  "cellprofiler": {
   "archived": false,
   "branch": null,
-  "commits_year": 607,
+  "commits_year": 608,
   "created": "2011-04-05",
   "description": "An open-source application for biological image analysis",
   "fetched": "2027-01-01",
   "homepage": "http://cellprofiler.org",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-09",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -9076,14 +9076,14 @@
  "centrifugo": {
   "archived": false,
   "branch": null,
-  "commits_year": 270,
+  "commits_year": 273,
   "created": "2015-03-31",
   "description": "Scalable real-time messaging server in a language-agnostic way. Self-hosted alternative to Pubnub, Pusher, Ably, socket.io, Phoenix.PubSub, SignalR. Set up once and forever.",
   "fetched": "2027-01-01",
   "homepage": "https://centrifugal.dev",
   "host_licence": "Apache-2.0",
   "language": "Go",
-  "last_commit": "2026-12-29",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -9098,14 +9098,14 @@
    "tag": "v6.11.0"
   },
   "repo": "centrifugal/centrifugo",
-  "stars": 11162,
+  "stars": 11166,
   "tree_truncated": false,
   "url": "https://github.com/centrifugal/centrifugo"
  },
  "ceph": {
   "archived": false,
   "branch": null,
-  "commits_year": 12430,
+  "commits_year": 12457,
   "created": "2011-09-01",
   "description": "Ceph is a distributed object, block, and file storage platform ",
   "fetched": "2027-01-01",
@@ -9139,21 +9139,21 @@
   "people": 100,
   "release": null,
   "repo": "ceph/ceph",
-  "stars": 17378,
+  "stars": 17379,
   "tree_truncated": false,
   "url": "https://github.com/ceph/ceph"
  },
  "cesiumjs": {
   "archived": false,
   "branch": null,
-  "commits_year": 3615,
+  "commits_year": 3628,
   "created": "2012-03-02",
   "description": "An open-source JavaScript library for world-class 3D globes and maps :earth_americas:",
   "fetched": "2027-01-01",
   "homepage": "https://cesium.com/cesiumjs/",
   "host_licence": "Apache-2.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -9237,7 +9237,7 @@
    "tag": "v6.2.1"
   },
   "repo": "CGAL/cgal",
-  "stars": 6182,
+  "stars": 6183,
   "tree_truncated": false,
   "url": "https://github.com/CGAL/cgal"
  },
@@ -9266,7 +9266,7 @@
    "tag": "v0.6.1"
   },
   "repo": "chaidiscovery/chai-lab",
-  "stars": 2033,
+  "stars": 2032,
   "tree_truncated": false,
   "url": "https://github.com/chaidiscovery/chai-lab"
  },
@@ -9295,7 +9295,7 @@
    "tag": "v0.26.1"
   },
   "repo": "chaiNNer-org/chaiNNer",
-  "stars": 6270,
+  "stars": 6275,
   "tree_truncated": false,
   "url": "https://github.com/chaiNNer-org/chaiNNer"
  },
@@ -9324,7 +9324,7 @@
    "tag": "0.9.10"
   },
   "repo": "antvis/mcp-server-chart",
-  "stars": 4457,
+  "stars": 4458,
   "tree_truncated": false,
   "url": "https://github.com/antvis/mcp-server-chart"
  },
@@ -9353,21 +9353,21 @@
    "tag": "v1.21.0"
   },
   "repo": "chartdb/chartdb",
-  "stars": 23268,
+  "stars": 23269,
   "tree_truncated": false,
   "url": "https://github.com/chartdb/chartdb"
  },
  "chatbotx": {
   "archived": false,
   "branch": null,
-  "commits_year": 1516,
+  "commits_year": 1519,
   "created": "2024-12-09",
   "description": "Open-source ManyChat alternative, built for AI. Omnichannel marketing across WhatsApp, TikTok, Facebook, Instagram, Telegram, Zalo, Email, API, and Webchat 🤖",
   "fetched": "2027-01-01",
   "homepage": "https://chatbotx.io/docs",
   "host_licence": "NOASSERTION",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "mixed",
@@ -9393,7 +9393,7 @@
    "tag": "v2.5.0"
   },
   "repo": "ChatbotXIO/ChatbotX",
-  "stars": 1480,
+  "stars": 1481,
   "tree_truncated": false,
   "url": "https://github.com/ChatbotXIO/ChatbotX"
  },
@@ -9422,7 +9422,7 @@
    "tag": "v0.1.2"
   },
   "repo": "resemble-ai/chatterbox",
-  "stars": 29460,
+  "stars": 29478,
   "tree_truncated": false,
   "url": "https://github.com/resemble-ai/chatterbox"
  },
@@ -9457,7 +9457,7 @@
    "tag": "v4.21.0"
   },
   "repo": "chatwoot/chatwoot",
-  "stars": 42159,
+  "stars": 42171,
   "tree_truncated": false,
   "url": "https://github.com/chatwoot/chatwoot"
  },
@@ -9486,7 +9486,7 @@
    "tag": "v4.4.0"
   },
   "repo": "bluewave-labs/Checkmate",
-  "stars": 11208,
+  "stars": 11209,
   "tree_truncated": false,
   "url": "https://github.com/bluewave-labs/Checkmate"
  },
@@ -9544,7 +9544,7 @@
    "tag": "5.0.4"
   },
   "repo": "chevereto/chevereto",
-  "stars": 1042,
+  "stars": 1043,
   "tree_truncated": false,
   "url": "https://github.com/chevereto/chevereto"
  },
@@ -9573,7 +9573,7 @@
    "tag": "0.8.0"
   },
   "repo": "xiangechen/chili3d",
-  "stars": 5135,
+  "stars": 5136,
   "tree_truncated": false,
   "url": "https://github.com/xiangechen/chili3d"
  },
@@ -9670,14 +9670,14 @@
    "tag": "chrome-devtools-mcp-v1.17.0"
   },
   "repo": "ChromeDevTools/chrome-devtools-mcp",
-  "stars": 65068,
+  "stars": 65092,
   "tree_truncated": false,
   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
  },
  "churchcrm": {
   "archived": false,
   "branch": null,
-  "commits_year": 5916,
+  "commits_year": 5930,
   "created": "2015-02-16",
   "description": "Free, open-source church management software for people, families, groups, events, attendance, giving, volunteers, and more. No subscription. Your data is yours.",
   "fetched": "2027-01-01",
@@ -9699,7 +9699,7 @@
    "tag": "7.9.3"
   },
   "repo": "ChurchCRM/CRM",
-  "stars": 1040,
+  "stars": 1041,
   "tree_truncated": false,
   "url": "https://github.com/ChurchCRM/CRM"
  },
@@ -9751,21 +9751,21 @@
   "people": 31,
   "release": null,
   "repo": "pfalstad/circuitjs1",
-  "stars": 2534,
+  "stars": 2535,
   "tree_truncated": false,
   "url": "https://github.com/pfalstad/circuitjs1"
  },
  "ciso-assistant": {
   "archived": false,
   "branch": null,
-  "commits_year": 1947,
+  "commits_year": 1952,
   "created": "2023-09-20",
   "description": "CISO Assistant is a one-stop-shop GRC platform for Risk Management, AppSec, Compliance & Audit, TPRM, BIA, Privacy, and Reporting. It supports 200+ global frameworks with automatic control mapping, including ISO 27001, NIST CSF, SOC 2, CIS, PCI DSS, NIS2, DORA, GDPR, HIPAA, CMMC, and more.",
   "fetched": "2027-01-01",
   "homepage": "https://intuitem.com",
   "host_licence": "NOASSERTION",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -9791,7 +9791,7 @@
    "tag": "v4.5.1"
   },
   "repo": "intuitem/ciso-assistant-community",
-  "stars": 4841,
+  "stars": 4843,
   "tree_truncated": false,
   "url": "https://github.com/intuitem/ciso-assistant-community"
  },
@@ -9933,7 +9933,7 @@
    "tag": "clamav-1.5.5"
   },
   "repo": "Cisco-Talos/clamav",
-  "stars": 7955,
+  "stars": 7959,
   "tree_truncated": false,
   "url": "https://github.com/Cisco-Talos/clamav"
  },
@@ -10024,14 +10024,14 @@
  "claude-mem": {
   "archived": false,
   "branch": null,
-  "commits_year": 6030,
+  "commits_year": 6068,
   "created": "2025-08-31",
   "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
   "fetched": "2027-01-01",
   "homepage": "https://claude-mem.ai",
   "host_licence": "Apache-2.0",
   "language": "TypeScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10046,7 +10046,7 @@
    "tag": "v18.4.0"
   },
   "repo": "thedotmack/claude-mem",
-  "stars": 124792,
+  "stars": 124841,
   "tree_truncated": false,
   "url": "https://github.com/thedotmack/claude-mem"
  },
@@ -10104,21 +10104,21 @@
    "tag": "v4.0.0"
   },
   "repo": "rancilio-pid/clevercoffee",
-  "stars": 425,
+  "stars": 426,
   "tree_truncated": false,
   "url": "https://github.com/rancilio-pid/clevercoffee"
  },
  "clickhouse": {
   "archived": false,
   "branch": null,
-  "commits_year": 162027,
+  "commits_year": 162487,
   "created": "2016-06-02",
   "description": "ClickHouse® is a real-time analytics database management system",
   "fetched": "2027-01-01",
   "homepage": "https://clickhouse.com",
   "host_licence": "Apache-2.0",
   "language": "C++",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10129,11 +10129,11 @@
   "paid_licences": [],
   "people": 100,
   "release": {
-   "date": "2026-12-31",
-   "tag": "v26.8.82.12-lts"
+   "date": "2027-01-01",
+   "tag": "v26.8.83.3-lts"
   },
   "repo": "ClickHouse/ClickHouse",
-  "stars": 51858,
+  "stars": 51868,
   "tree_truncated": true,
   "url": "https://github.com/ClickHouse/ClickHouse"
  },
@@ -10246,21 +10246,21 @@
    "tag": "v4.1.30"
   },
   "repo": "cline/cline",
-  "stars": 72474,
+  "stars": 72482,
   "tree_truncated": false,
   "url": "https://github.com/cline/cline"
  },
  "clips-kitty": {
   "archived": false,
   "branch": null,
-  "commits_year": 866,
+  "commits_year": 869,
   "created": "2026-06-11",
   "description": "Clips Kitty: Free open-source AI video clipper & editor (based on Concat, HyperFrames effects). Local Opus Clip alternative (also Klap & Vizard) that turns Twitch, Kick & YouTube streams (GTA 6 too) into auto-captioned Shorts, Reels & TikToks, auto-posted 24/7. Local AI (Ollama, Whisper): 0 usage fees. Or OpenRouter: a 2-hour VOD cost me 11 cents.",
   "fetched": "2027-01-01",
   "homepage": "https://colingpt9.github.io/clips-studio/",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-30",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10269,27 +10269,27 @@
    }
   ],
   "paid_licences": [],
-  "people": 26,
+  "people": 28,
   "release": {
    "date": "2026-12-07",
    "tag": "v3.0.0"
   },
   "repo": "ColinGPT9/clips-studio",
-  "stars": 956,
+  "stars": 957,
   "tree_truncated": false,
   "url": "https://github.com/ColinGPT9/clips-studio"
  },
  "cliqrelay": {
   "archived": false,
   "branch": null,
-  "commits_year": 399,
+  "commits_year": 400,
   "created": "2026-06-04",
   "description": "CliqRelay is an open-source platform that transforms page clicks and interactions into beautiful, step-by-step visual documentation. An alternative to Scribe, Tango and others. ",
   "fetched": "2027-01-01",
   "homepage": "https://cliqrelay.com",
   "host_licence": "Apache-2.0",
   "language": "JavaScript",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10356,7 +10356,7 @@
   "people": 28,
   "release": null,
   "repo": "cloudflare/security-audit-skill",
-  "stars": 91544,
+  "stars": 91588,
   "tree_truncated": false,
   "url": "https://github.com/cloudflare/security-audit-skill"
  },
@@ -10392,14 +10392,14 @@
  "cloudstack": {
   "archived": false,
   "branch": null,
-  "commits_year": 1131,
+  "commits_year": 1135,
   "created": "2013-04-29",
   "description": "Apache CloudStack is an opensource Infrastructure as a Service (IaaS) cloud computing platform",
   "fetched": "2027-01-01",
   "homepage": "https://cloudstack.apache.org/",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10419,7 +10419,7 @@
    "tag": "4.22.2.0"
   },
   "repo": "apache/cloudstack",
-  "stars": 3175,
+  "stars": 3176,
   "tree_truncated": false,
   "url": "https://github.com/apache/cloudstack"
  },
@@ -10448,7 +10448,7 @@
    "tag": "v0.46.0"
   },
   "repo": "PierreBeucher/cloudypad",
-  "stars": 1003,
+  "stars": 1004,
   "tree_truncated": false,
   "url": "https://github.com/PierreBeucher/cloudypad"
  },
@@ -10575,7 +10575,7 @@
    "tag": "375"
   },
   "repo": "cockpit-project/cockpit",
-  "stars": 15625,
+  "stars": 15629,
   "tree_truncated": false,
   "url": "https://github.com/cockpit-project/cockpit"
  },
@@ -10611,14 +10611,14 @@
  "codebase-memory-mcp": {
   "archived": false,
   "branch": null,
-  "commits_year": 7501,
+  "commits_year": 7674,
   "created": "2026-02-24",
   "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
   "fetched": "2027-01-01",
   "homepage": "https://deusdata.github.io/codebase-memory-mcp/",
   "host_licence": "MIT",
   "language": "C",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10633,7 +10633,7 @@
    "tag": "v0.13.0"
   },
   "repo": "DeusData/codebase-memory-mcp",
-  "stars": 50527,
+  "stars": 50533,
   "tree_truncated": false,
   "url": "https://github.com/DeusData/codebase-memory-mcp"
  },
@@ -10668,7 +10668,7 @@
    "tag": "v2.39.9"
   },
   "repo": "coder/coder",
-  "stars": 17739,
+  "stars": 17743,
   "tree_truncated": false,
   "url": "https://github.com/coder/coder"
  },
@@ -10697,7 +10697,7 @@
    "tag": "rust-v0.180.0"
   },
   "repo": "openai/codex",
-  "stars": 140868,
+  "stars": 140932,
   "tree_truncated": false,
   "url": "https://github.com/openai/codex"
  },
@@ -10726,7 +10726,7 @@
    "tag": "v1.6.3"
   },
   "repo": "sokrypton/ColabFold",
-  "stars": 3040,
+  "stars": 3039,
   "tree_truncated": false,
   "url": "https://github.com/sokrypton/ColabFold"
  },
@@ -10755,7 +10755,7 @@
    "tag": "v0.4.7"
   },
   "repo": "colanode/colanode",
-  "stars": 5273,
+  "stars": 5272,
   "tree_truncated": false,
   "url": "https://github.com/colanode/colanode"
  },
@@ -10784,7 +10784,7 @@
    "tag": "v0.10.3"
   },
   "repo": "abiosoft/colima",
-  "stars": 32209,
+  "stars": 32210,
   "tree_truncated": false,
   "url": "https://github.com/abiosoft/colima"
  },
@@ -10871,7 +10871,7 @@
    "tag": "4.2.1"
   },
   "repo": "colmap/colmap",
-  "stars": 13593,
+  "stars": 13596,
   "tree_truncated": false,
   "url": "https://github.com/colmap/colmap"
  },
@@ -10897,7 +10897,7 @@
   "people": 6,
   "release": null,
   "repo": "tahnok/colmi_r02_client",
-  "stars": 678,
+  "stars": 679,
   "tree_truncated": false,
   "url": "https://github.com/tahnok/colmi_r02_client"
  },
@@ -10922,21 +10922,21 @@
   "people": null,
   "release": null,
   "repo": "codeberg.org/comaps/comaps",
-  "stars": 2350,
+  "stars": 2349,
   "tree_truncated": false,
   "url": "https://codeberg.org/comaps/comaps"
  },
  "comfyui": {
   "archived": false,
   "branch": null,
-  "commits_year": 2183,
+  "commits_year": 2184,
   "created": "2023-01-17",
   "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
   "fetched": "2027-01-01",
   "homepage": "https://www.comfy.org/",
   "host_licence": "GPL-3.0",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -10951,7 +10951,7 @@
    "tag": "v0.50.0"
   },
   "repo": "Comfy-Org/ComfyUI",
-  "stars": 154131,
+  "stars": 154197,
   "tree_truncated": false,
   "url": "https://github.com/Comfy-Org/ComfyUI"
  },
@@ -10980,7 +10980,7 @@
    "tag": "v1.3.3"
   },
   "repo": "artokun/comfyui-mcp",
-  "stars": 1066,
+  "stars": 1070,
   "tree_truncated": false,
   "url": "https://github.com/artokun/comfyui-mcp"
  },
@@ -11009,7 +11009,7 @@
    "tag": "v3.111.1"
   },
   "repo": "trycompai/comp",
-  "stars": 2253,
+  "stars": 2254,
   "tree_truncated": false,
   "url": "https://github.com/trycompai/comp"
  },
@@ -11067,7 +11067,7 @@
    "tag": "v2.3.1"
   },
   "repo": "robbietilton/Compositor",
-  "stars": 19562,
+  "stars": 19570,
   "tree_truncated": false,
   "url": "https://github.com/robbietilton/Compositor"
  },
@@ -11096,7 +11096,7 @@
    "tag": "v0.7.81"
   },
   "repo": "agent-sh/computer-use-linux",
-  "stars": 1186,
+  "stars": 1188,
   "tree_truncated": false,
   "url": "https://github.com/agent-sh/computer-use-linux"
  },
@@ -11136,7 +11136,7 @@
    "tag": "v0.2.15"
   },
   "repo": "jub0t/Concat",
-  "stars": 31157,
+  "stars": 31282,
   "tree_truncated": false,
   "url": "https://github.com/jub0t/Concat"
  },
@@ -11223,7 +11223,7 @@
    "tag": "v0.18.1"
   },
   "repo": "francisreboucas/constructcraft",
-  "stars": 364,
+  "stars": 365,
   "tree_truncated": false,
   "url": "https://github.com/francisreboucas/constructcraft"
  },
@@ -11281,7 +11281,7 @@
    "tag": "v0.84.0"
   },
   "repo": "srl-labs/containerlab",
-  "stars": 3048,
+  "stars": 3049,
   "tree_truncated": false,
   "url": "https://github.com/srl-labs/containerlab"
  },
@@ -11315,7 +11315,7 @@
    "tag": "v1.1.4"
   },
   "repo": "IBM/mcp-context-forge",
-  "stars": 5110,
+  "stars": 5115,
   "tree_truncated": false,
   "url": "https://github.com/IBM/mcp-context-forge"
  },
@@ -11344,21 +11344,21 @@
    "tag": "@upstash/context7-sdk@0.7.2"
   },
   "repo": "upstash/context7",
-  "stars": 67216,
+  "stars": 67232,
   "tree_truncated": false,
   "url": "https://github.com/upstash/context7"
  },
  "coolify": {
   "archived": false,
   "branch": null,
-  "commits_year": 5093,
+  "commits_year": 5097,
   "created": "2021-01-25",
   "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
   "fetched": "2027-01-01",
   "homepage": "https://coolify.io",
   "host_licence": "Apache-2.0",
   "language": "PHP",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -11373,7 +11373,7 @@
    "tag": "v4.7.13"
   },
   "repo": "coollabsio/coolify",
-  "stars": 68880,
+  "stars": 68894,
   "tree_truncated": false,
   "url": "https://github.com/coollabsio/coolify"
  },
@@ -11460,7 +11460,7 @@
    "tag": "v17.0.0"
   },
   "repo": "hluk/CopyQ",
-  "stars": 12916,
+  "stars": 12920,
   "tree_truncated": false,
   "url": "https://github.com/hluk/CopyQ"
  },
@@ -11520,7 +11520,7 @@
    "tag": "v4.1"
   },
   "repo": "foostan/crkbd",
-  "stars": 7787,
+  "stars": 7788,
   "tree_truncated": false,
   "url": "https://github.com/foostan/crkbd"
  },
@@ -11604,7 +11604,7 @@
    "tag": "v0.70.3"
   },
   "repo": "CorsixTH/CorsixTH",
-  "stars": 4792,
+  "stars": 4793,
   "tree_truncated": false,
   "url": "https://github.com/CorsixTH/CorsixTH"
  },
@@ -11755,14 +11755,14 @@
  "cp2k": {
   "archived": false,
   "branch": null,
-  "commits_year": 2511,
+  "commits_year": 2518,
   "created": "2018-10-02",
   "description": "Quantum chemistry and solid state physics software package",
   "fetched": "2027-01-01",
   "homepage": "https://www.cp2k.org",
   "host_licence": "GPL-2.0",
   "language": "Fortran",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -11835,7 +11835,7 @@
    "tag": "v0.9.7"
   },
   "repo": "unclecode/crawl4ai",
-  "stars": 89646,
+  "stars": 89670,
   "tree_truncated": false,
   "url": "https://github.com/unclecode/crawl4ai"
  },
@@ -11864,7 +11864,7 @@
    "tag": "v4.0.2"
   },
   "repo": "apify/crawlee",
-  "stars": 26892,
+  "stars": 26899,
   "tree_truncated": false,
   "url": "https://github.com/apify/crawlee"
  },
@@ -11893,7 +11893,7 @@
    "tag": "1.15.56"
   },
   "repo": "crewAIInc/crewAI",
-  "stars": 62441,
+  "stars": 62456,
   "tree_truncated": false,
   "url": "https://github.com/crewAIInc/crewAI"
  },
@@ -11951,7 +11951,7 @@
    "tag": "v1.8.2"
   },
   "repo": "didriksg/Crisp",
-  "stars": 2876,
+  "stars": 2882,
   "tree_truncated": false,
   "url": "https://github.com/didriksg/Crisp"
  },
@@ -11980,7 +11980,7 @@
    "tag": "v1.7.14-1-20261228"
   },
   "repo": "kunkundi/crossdesk",
-  "stars": 15174,
+  "stars": 15192,
   "tree_truncated": false,
   "url": "https://github.com/kunkundi/crossdesk"
  },
@@ -12013,14 +12013,14 @@
  "crosspoint": {
   "archived": false,
   "branch": null,
-  "commits_year": 1584,
+  "commits_year": 1585,
   "created": "2025-12-03",
   "description": "Open-source e-reader firmware",
   "fetched": "2027-01-01",
   "homepage": "https://crosspointreader.com",
   "host_licence": "NOASSERTION",
   "language": "C",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -12035,7 +12035,7 @@
    "tag": "2.1.0"
   },
   "repo": "crosspoint-reader/crosspoint-reader",
-  "stars": 9490,
+  "stars": 9496,
   "tree_truncated": false,
   "url": "https://github.com/crosspoint-reader/crosspoint-reader"
  },
@@ -12064,7 +12064,7 @@
    "tag": "v0.62.1"
   },
   "repo": "fastcrw/crw",
-  "stars": 1433,
+  "stars": 1432,
   "tree_truncated": false,
   "url": "https://github.com/fastcrw/crw"
  },
@@ -12093,7 +12093,7 @@
    "tag": "1.20.0"
   },
   "repo": "cryptomator/cryptomator",
-  "stars": 16802,
+  "stars": 16807,
   "tree_truncated": false,
   "url": "https://github.com/cryptomator/cryptomator"
  },
@@ -12122,7 +12122,7 @@
    "tag": "2026.10.2"
   },
   "repo": "cryptpad/cryptpad",
-  "stars": 8167,
+  "stars": 8168,
   "tree_truncated": false,
   "url": "https://github.com/cryptpad/cryptpad"
  },
@@ -12235,7 +12235,7 @@
    "tag": "v2.87.0"
   },
   "repo": "cvat-ai/cvat",
-  "stars": 17390,
+  "stars": 17391,
   "tree_truncated": false,
   "url": "https://github.com/cvat-ai/cvat"
  },
@@ -12264,7 +12264,7 @@
    "tag": "release-9-7-0"
   },
   "repo": "iterate-ch/cyberduck",
-  "stars": 4979,
+  "stars": 4980,
   "tree_truncated": false,
   "url": "https://github.com/iterate-ch/cyberduck"
  },
@@ -12293,7 +12293,7 @@
    "tag": "v1.3.0"
   },
   "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "stars": 38444,
+  "stars": 38454,
   "tree_truncated": false,
   "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills"
  },
@@ -12319,7 +12319,7 @@
   "people": 100,
   "release": null,
   "repo": "blender/cycles",
-  "stars": 722,
+  "stars": 725,
   "tree_truncated": false,
   "url": "https://github.com/blender/cycles"
  },
@@ -12431,7 +12431,7 @@
    "tag": "12.0.2"
   },
   "repo": "qarmin/czkawka",
-  "stars": 36951,
+  "stars": 36973,
   "tree_truncated": false,
   "url": "https://github.com/qarmin/czkawka"
  },
@@ -12515,14 +12515,14 @@
    "tag": "release-5.8.0"
   },
   "repo": "darktable-org/darktable",
-  "stars": 13902,
+  "stars": 13911,
   "tree_truncated": false,
   "url": "https://github.com/darktable-org/darktable"
  },
  "darling": {
   "archived": false,
   "branch": null,
-  "commits_year": 17054,
+  "commits_year": 17451,
   "created": "2012-12-09",
   "description": "Darwin/macOS emulation layer for Linux",
   "fetched": "2027-01-01",
@@ -12544,21 +12544,21 @@
    "tag": "v0.1.20260608"
   },
   "repo": "darlinghq/darling",
-  "stars": 14140,
+  "stars": 14141,
   "tree_truncated": false,
   "url": "https://github.com/darlinghq/darling"
  },
  "datahub": {
   "archived": false,
   "branch": null,
-  "commits_year": 4531,
+  "commits_year": 4533,
   "created": "2015-11-18",
   "description": "The Context Platform for your Data and AI Stack",
   "fetched": "2027-01-01",
   "homepage": "https://datahub.com",
   "host_licence": "Apache-2.0",
   "language": "Python",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -12602,7 +12602,7 @@
    "tag": "0.65.7"
   },
   "repo": "simonw/datasette",
-  "stars": 11871,
+  "stars": 11872,
   "tree_truncated": false,
   "url": "https://github.com/simonw/datasette"
  },
@@ -12689,7 +12689,7 @@
    "tag": "v11.19.1"
   },
   "repo": "samuelgursky/davinci-resolve-mcp",
-  "stars": 5057,
+  "stars": 5060,
   "tree_truncated": false,
   "url": "https://github.com/samuelgursky/davinci-resolve-mcp"
  },
@@ -12718,7 +12718,7 @@
    "tag": "1.26.6"
   },
   "repo": "Freika/dawarich",
-  "stars": 11319,
+  "stars": 11320,
   "tree_truncated": false,
   "url": "https://github.com/Freika/dawarich"
  },
@@ -12747,21 +12747,21 @@
    "tag": "v2.9.12"
   },
   "repo": "JerryZLiu/Dayflow",
-  "stars": 7675,
+  "stars": 7676,
   "tree_truncated": false,
   "url": "https://github.com/JerryZLiu/Dayflow"
  },
  "dbeaver": {
   "archived": false,
   "branch": null,
-  "commits_year": 2359,
+  "commits_year": 2362,
   "created": "2015-10-21",
   "description": "Free universal database tool and SQL client",
   "fetched": "2027-01-01",
   "homepage": "https://dbeaver.io",
   "host_licence": "Apache-2.0",
   "language": "Java",
-  "last_commit": "2026-12-31",
+  "last_commit": "2027-01-01",
   "licences": [
    {
     "kind": "open",
@@ -12810,7 +12810,7 @@
    "tag": "v7.4.0"
   },
   "repo": "dbgate/dbgate",
-  "stars": 7434,
+  "stars": 7435,
   "tree_truncated": false,
   "url": "https://github.com/dbgate/dbgate"
  },
@@ -12839,7 +12839,7 @@
    "tag": "v2.9.0"
   },
   "repo": "bytebase/dbhub",
-  "stars": 4230,
+  "stars": 4231,
   "tree_truncated": false,
   "url": "https://github.com/bytebase/dbhub"
  },

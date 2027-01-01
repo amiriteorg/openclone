@@ -97,6 +97,13 @@
   "named": true,
   "status": 200
  },
+ "https://albar965.github.io/littlenavmap_navigraph.html": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://albar965.github.io/littlenavmap_navigraph.html",
+  "named": false,
+  "status": 200
+ },
  "https://alexa.amazon.com/about": {
   "checked": "2026-12-29",
   "ending": [],
@@ -117,6 +124,13 @@
   "final": "https://alphafoldserver.com/",
   "named": true,
   "status": 200
+ },
+ "https://alternativeto.net/news/2026/9/end-of-an-era-remove-bg-shuts-down-standalone-service-and-moves-to-the-canva-ecosystem/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://alternativeto.net/news/2026/9/end-of-an-era-remove-bg-shuts-down-standalone-service-and-moves-to-the-canva-ecosystem/",
+  "named": false,
+  "status": 403
  },
  "https://ambientweather.com/": {
   "checked": "2026-12-29",
@@ -252,7 +266,7 @@
   "status": 200
  },
  "https://astropad.com/product/lunadisplay/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://astropad.com/product/lunadisplay/",
   "named": true,
@@ -420,6 +434,13 @@
   "named": true,
   "status": 200
  },
+ "https://blog.adobe.com/en/publish/2026/09/23/adobe-completes-acquisition-of-topaz-labs": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://blog.adobe.com/en/publish/2026/09/23/adobe-completes-acquisition-of-topaz-labs",
+  "named": false,
+  "status": 200
+ },
  "https://blueirissoftware.com/": {
   "checked": "2026-12-29",
   "ending": [],
@@ -532,6 +553,13 @@
   "named": true,
   "status": 200
  },
+ "https://capycanvas.art": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://capycanvas.art",
+  "named": false,
+  "status": 200
+ },
  "https://carta.com/": {
   "checked": "2026-12-29",
   "ending": [],
@@ -558,6 +586,13 @@
   "ending": [],
   "final": "https://cellebrite.com/en/home/",
   "named": true,
+  "status": 200
+ },
+ "https://centrifugal.dev/docs/pro/overview": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://centrifugal.dev/docs/pro/overview",
+  "named": false,
   "status": 200
  },
  "https://character.ai/": {
@@ -707,6 +742,20 @@
   "named": true,
   "status": 200
  },
+ "https://concatapp.com/guides/install": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://concatapp.com/guides/install",
+  "named": false,
+  "status": 200
+ },
+ "https://concatapp.com/guides/screen-recording-tutorial": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://concatapp.com/guides/screen-recording-tutorial",
+  "named": false,
+  "status": 200
+ },
  "https://concepts.app/en/": {
   "checked": "2027-01-01",
   "ending": [],
@@ -798,6 +847,13 @@
   "named": true,
   "status": 200
  },
+ "https://dawarich.app/docs/comparisons/vs-life360/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://dawarich.app/docs/comparisons/vs-life360/",
+  "named": false,
+  "status": 200
+ },
  "https://dayoneapp.com/": {
   "checked": "2026-12-28",
   "ending": [],
@@ -875,6 +931,13 @@
   "named": true,
   "status": 200
  },
+ "https://developer.android.com/developer-verification": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://developer.android.com/developer-verification",
+  "named": false,
+  "status": 200
+ },
  "https://developer.gimp.org/core/roadmap/": {
   "checked": "2026-12-29",
   "ending": [],
@@ -945,6 +1008,55 @@
   "ending": [],
   "final": "https://discord.com/nitro",
   "named": true,
+  "status": 200
+ },
+ "https://doc.sagemath.org/html/en/tutorial/tour_algebra.html": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://doc.sagemath.org/html/en/tutorial/tour_algebra.html",
+  "named": false,
+  "status": 200
+ },
+ "https://docs.darktable.org/usermanual/stable/en/tethering/overview/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://docs.darktable.org/usermanual/5.8/en/tethering/overview/",
+  "named": false,
+  "status": 200
+ },
+ "https://docs.fastlane.tools/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://docs.fastlane.tools/",
+  "named": false,
+  "status": 200
+ },
+ "https://docs.growthbook.io/app/visual": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://docs.growthbook.io/app/visual",
+  "named": false,
+  "status": 200
+ },
+ "https://docs.krita.org/en/reference_manual/dockers/storyboard_docker.html": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://docs.krita.org/en/reference_manual/dockers/storyboard_docker.html",
+  "named": false,
+  "status": 200
+ },
+ "https://docs.overleaf.com/on-premises/welcome/server-pro-vs.-community-edition": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://docs.overleaf.com/on-premises/welcome/server-pro-vs.-community-edition",
+  "named": false,
+  "status": 200
+ },
+ "https://docs.qfield.org/how-to/advanced-how-tos/standalone-datasets/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://docs.qfield.org/how-to/advanced-how-tos/standalone-datasets/",
+  "named": false,
   "status": 200
  },
  "https://documentation.meraki.com/Platform_Management/Product_Information/Licensing/Meraki_MR_License_Guide": {
@@ -1112,6 +1224,13 @@
   "named": true,
   "status": 200
  },
+ "https://epicgames.github.io/lore/faq/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://epicgames.github.io/lore/faq/",
+  "named": false,
+  "status": 200
+ },
  "https://esotericsoftware.com/": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1273,6 +1392,13 @@
   "named": true,
   "status": 200
  },
+ "https://flybywiresim.com/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://flybywiresim.com/",
+  "named": false,
+  "status": 200
+ },
  "https://flylitchi.com/": {
   "checked": "2027-01-01",
   "ending": [],
@@ -1343,6 +1469,13 @@
   "named": true,
   "status": 200
  },
+ "https://gadgetbridge.org/gadgets/rings/yawell/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://gadgetbridge.org/gadgets/rings/yawell/",
+  "named": false,
+  "status": 200
+ },
  "https://gamemaker.io/en": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1399,6 +1532,13 @@
   "named": true,
   "status": 200
  },
+ "https://github.com/3dneweraai/3d-new-era-ai": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/3dneweraai/3d-new-era-ai",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/4ian/GDevelop/blob/master/LICENSE.md": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1413,10 +1553,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/Alex-D-C/SiliCoDraw": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Alex-D-C/SiliCoDraw",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/AngelLM/Thor/blob/main/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/AngelLM/Thor/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Apibim-com/BeamCraft": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Apibim-com/BeamCraft",
   "named": false,
   "status": 200
  },
@@ -1476,6 +1630,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/DeviceFarmer/stf": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/DeviceFarmer/stf",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/PartDesign_Fillet.md": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1487,6 +1648,20 @@
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/Geant4/geant4/blob/master/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/GridProtectionAlliance/openHistorian": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/GridProtectionAlliance/openHistorian",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Hammerspoon/Hammerspoon2": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Hammerspoon/Hammerspoon2",
   "named": false,
   "status": 200
  },
@@ -1511,6 +1686,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/Ka1-S/LYNX-SHARE": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Ka1-S/LYNX-SHARE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/LBNL-ETA/Radiance/blob/master/License.txt": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1522,6 +1704,13 @@
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/LMS-Community/slimserver/blob/public/9.2/License.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/LearningCircuit/local-deep-research/blob/HEAD/docs/search-engines.md": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/LearningCircuit/local-deep-research/blob/HEAD/docs/search-engines.md",
   "named": false,
   "status": 200
  },
@@ -1550,6 +1739,20 @@
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/MODSetter/SurfSense/blob/main/backend/plugins/proprietary/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Mesh-Mix-S2C/Mesh-Mix-S2C": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Mesh-Mix-S2C/Mesh-Mix-S2C",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/MihailJP/fontforge-variable-font": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/MihailJP/fontforge-variable-font",
   "named": false,
   "status": 200
  },
@@ -1588,6 +1791,27 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/PaulJoshi/OpenKeys": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/PaulJoshi/OpenKeys",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/PhilipSchmid/textwarden": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/PhilipSchmid/textwarden",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/PrestaShop/PrestaShop/blob/develop/docs/licenses/LICENSE.txt": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/PrestaShop/PrestaShop/blob/develop/docs/licenses/LICENSE.txt",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/Receipt-Wrangler/receipt-wrangler/tree/main/api": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1602,10 +1826,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/SanPen/VeraGrid#features": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/SanPen/VeraGrid#features",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/Slicer/Slicer/blob/main/License.txt": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/Slicer/Slicer/blob/main/License.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Subarc-baz/OpenCut-DSA": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Subarc-baz/OpenCut-DSA",
   "named": false,
   "status": 200
  },
@@ -1623,6 +1861,27 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/Villagers654/Venture": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Villagers654/Venture",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/YuLab-SMU/clusterProfiler/blob/devel/DESCRIPTION": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/YuLab-SMU/clusterProfiler/blob/devel/DESCRIPTION",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/Zaneris/passenger": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/Zaneris/passenger",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/airgradienthq/arduino/blob/master/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1637,6 +1896,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/amdghedy/openBIMstudio": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/amdghedy/openBIMstudio",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/amidaware/tacticalrmm/blob/develop/LICENSE.md": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1644,10 +1910,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/andremichelle/openDAW/issues/566": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/andremichelle/openDAW/issues/566",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/apps4av/avarex/blob/master/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/apps4av/avarex/blob/master/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/asbplayer/asbplayer": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/asbplayer/asbplayer",
   "named": false,
   "status": 200
  },
@@ -1686,6 +1966,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/builtbybel/FluentCleaner": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/builtbybel/FluentCleaner",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/bultodepapas/OpenRCsimulator": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/bultodepapas/OpenRCsimulator",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/cables-gl/cables/blob/master/package.json": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1697,6 +1991,13 @@
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/cachethq/cachet/blob/3.x/LICENSE.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/chipload/chipload": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/chipload/chipload",
   "named": false,
   "status": 200
  },
@@ -1714,6 +2015,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/cytoscape/cytoscape-impl/blob/develop/LICENSE": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/cytoscape/cytoscape-impl/blob/develop/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/dchristl/macless-haystack/blob/main/README.md": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/dchristl/macless-haystack/blob/main/README.md",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/dcm4che/dcm4chee-arc-light#license": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1721,10 +2036,31 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/ddvk/rmfakecloud": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/ddvk/rmfakecloud",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/drupal/drupal/blob/HEAD/core/LICENSE.txt": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/drupal/drupal/blob/HEAD/core/LICENSE.txt",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/element-hq/element-web/blob/develop/LICENSE-COMMERCIAL": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/element-hq/element-web/blob/develop/LICENSE-COMMERCIAL",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/elonen/clapshot": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/elonen/clapshot",
   "named": false,
   "status": 200
  },
@@ -1770,6 +2106,27 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/flxzt/rnote": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/flxzt/rnote",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/frankea/Whisky": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/frankea/Whisky",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/freeorion/freeorion/blob/master/default/COPYING": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/freeorion/freeorion/blob/master/default/COPYING",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/fusionpbx/fusionpbx/blob/master/index.php": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1812,10 +2169,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/hatchet-dev/hatchet": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/hatchet-dev/hatchet",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/helge17/tuxguitar/blob/master/README.md": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/helge17/tuxguitar/blob/master/README.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/hyperion-project/hyperion.ng/blob/master/LICENSE": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/hyperion-project/hyperion.ng/blob/master/LICENSE",
   "named": false,
   "status": 200
  },
@@ -1826,10 +2197,52 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/iflytek/astron-rpa/tree/main/engine/servers/astronverse-scheduler/src/astronverse/scheduler/core/route": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/iflytek/astron-rpa/tree/main/engine/servers/astronverse-scheduler/src/astronverse/scheduler/core/route",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/imartincei/CalcpadCE": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/imartincei/CalcpadCE",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/ip7z/7zip/blob/main/DOC/License.txt": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/ip7z/7zip/blob/main/DOC/License.txt",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/islandmed/SculptForge/blob/HEAD/ROADMAP.md": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/islandmed/SculptForge/blob/HEAD/ROADMAP.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/jaisurya-dev-art/rigby2d": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/jaisurya-dev-art/rigby2d",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/james-e-kelly/sound-bakery": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/james-e-kelly/sound-bakery",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/jasonsutter87/rendercraft": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/jasonsutter87/rendercraft",
   "named": false,
   "status": 200
  },
@@ -1854,6 +2267,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/johannesPettersson80/trust-platform": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/johannesPettersson80/trust-platform",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/jub0t/Concat/blob/main/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1865,6 +2285,13 @@
   "checked": "2026-12-28",
   "ending": [],
   "final": "https://github.com/kaijiabo/open-sunsama/blob/main/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/koosoli/OpenShotDesigner": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/koosoli/OpenShotDesigner",
   "named": false,
   "status": 200
  },
@@ -1903,6 +2330,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/materializr-cad/materializr": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/materializr-cad/materializr",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/matsim-org/matsim-libs/blob/main/matsim/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1924,6 +2358,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/max99x/wutw-public/tree/main/wutw/addons/Wwise/native": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/max99x/wutw-public/tree/main/wutw/addons/Wwise/native",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/meilisearch/meilisearch/blob/main/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
@@ -1942,6 +2383,13 @@
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/minio/minio",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/multitheftauto/mtasa-blue/blob/HEAD/utils/buildactions/install_data.lua": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/multitheftauto/mtasa-blue/blob/HEAD/utils/buildactions/install_data.lua",
   "named": false,
   "status": 200
  },
@@ -1994,6 +2442,27 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/opencast/opencast/blob/develop/LICENSE": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/opencast/opencast/blob/develop/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/opencodepers/Stream": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/opencodepers/Stream",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/opencodepers/openember": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/opencodepers/openember",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/openmediavault/openmediavault/blob/master/COPYING": {
   "checked": "2026-12-29",
   "ending": [],
@@ -2022,6 +2491,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/openutau/OpenUtau/wiki/Install": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/openutau/OpenUtau/wiki/Install",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/opopina/fashioncraft": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/opopina/fashioncraft",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/opulo-inc/lumenpnp/blob/main/LICENSE": {
   "checked": "2026-12-29",
   "ending": [],
@@ -2047,6 +2530,13 @@
   "checked": "2026-12-28",
   "ending": [],
   "final": "https://github.com/owaisazmal/OwlLuna",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/p4inz-code/kanvaz": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/p4inz-code/kanvaz",
   "named": false,
   "status": 200
  },
@@ -2085,6 +2575,13 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/pnoker/iot-dc3": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/pnoker/iot-dc3",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/postgres/postgres/blob/master/COPYRIGHT": {
   "checked": "2026-12-29",
   "ending": [],
@@ -2106,10 +2603,31 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/rancilio-pid/clevercoffee": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/rancilio-pid/clevercoffee",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/rayforge-org/rayforge": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/rayforge-org/rayforge",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/redeclipse/docs/blob/master/License.md": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/redeclipse/docs/blob/master/License.md",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/remotesojourner/frameplayerx": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/remotesojourner/frameplayerx",
   "named": false,
   "status": 200
  },
@@ -2131,6 +2649,13 @@
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/ros2/rclcpp/blob/rolling/LICENSE",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/rstrouse/ESPSomfy-RTS": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/rstrouse/ESPSomfy-RTS",
   "named": false,
   "status": 200
  },
@@ -2176,6 +2701,20 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/sergree/matchering": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/sergree/matchering",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/setiastro/setiastrosuitepro": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/setiastro/setiastrosuitepro",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/siddharthvaddem/openscreen": {
   "checked": "2026-12-29",
   "ending": [],
@@ -2197,10 +2736,38 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/socman1984-hub/BigSplashGolf": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/socman1984-hub/BigSplashGolf",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/stalwartlabs/stalwart/blob/main/README.md#license": {
   "checked": "2026-12-29",
   "ending": [],
   "final": "https://github.com/stalwartlabs/stalwart/blob/main/README.md#license",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/storytold/effectcraft": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/storytold/effectcraft",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/storytold/filmcraft": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/storytold/filmcraft",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/storytold/texturecraft": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/storytold/texturecraft",
   "named": false,
   "status": 200
  },
@@ -2209,6 +2776,20 @@
   "ending": [],
   "final": "https://github.com/team",
   "named": true,
+  "status": 200
+ },
+ "https://github.com/temcocontrols/T3000Webview": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/temcocontrols/T3000Webview",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/throwaway31265/free-sleep": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/throwaway31265/free-sleep",
+  "named": false,
   "status": 200
  },
  "https://github.com/thunderbird/thunderbird-desktop/blob/main/mail/moz.build": {
@@ -2239,10 +2820,24 @@
   "named": false,
   "status": 200
  },
+ "https://github.com/trufflesecurity/trufflehog": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/trufflesecurity/trufflehog",
+  "named": false,
+  "status": 200
+ },
  "https://github.com/ttrftech/NanoVNA/blob/master/main.c": {
   "checked": "2026-12-30",
   "ending": [],
   "final": "https://github.com/ttrftech/NanoVNA/blob/master/main.c",
+  "named": false,
+  "status": 200
+ },
+ "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
   "named": false,
   "status": 200
  },
@@ -2365,6 +2960,13 @@
   "named": true,
   "status": 200
  },
+ "https://gram.ax/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://gram.ax/",
+  "named": false,
+  "status": 200
+ },
  "https://granicus.com/product/engagementhq/": {
   "checked": "2026-12-30",
   "ending": [],
@@ -2463,6 +3065,13 @@
   "ending": [],
   "final": "https://hello.vrchat.com/",
   "named": true,
+  "status": 200
+ },
+ "https://help.libreoffice.org/latest/en-US/text/sbasic/shared/vbasupport.html": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://help.libreoffice.org/latest/en-US/text/sbasic/shared/vbasupport.html",
+  "named": false,
   "status": 200
  },
  "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows": {
@@ -2747,6 +3356,13 @@
   "ending": [],
   "final": "https://krisp.ai/",
   "named": true,
+  "status": 200
+ },
+ "https://krita.org/en/download/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://krita.org/en/download/",
+  "named": false,
   "status": 200
  },
  "https://kx.com/products/kdb/": {
@@ -3050,6 +3666,13 @@
   "named": true,
   "status": 200
  },
+ "https://mealie.io/documentation/getting-started/features/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://mealie.io/documentation/getting-started/features/",
+  "named": false,
+  "status": 200
+ },
  "https://medical.sectra.com/": {
   "checked": "2026-12-30",
   "ending": [],
@@ -3121,6 +3744,13 @@
   "named": true,
   "status": 200
  },
+ "https://mixxx.org/download/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://mixxx.org/download/",
+  "named": false,
+  "status": 200
+ },
  "https://mlm.pearson.com/northamerica/mylabmath/": {
   "checked": "2026-12-30",
   "ending": [],
@@ -3164,7 +3794,7 @@
   "status": 200
  },
  "https://monitor.io/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://monitor.io/",
   "named": true,
@@ -3334,7 +3964,7 @@
   "status": 403
  },
  "https://notebook.google/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://notebook.google/",
   "named": true,
@@ -3368,11 +3998,32 @@
   "named": true,
   "status": 200
  },
+ "https://openpencil.dev/development/roadmap": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://openpencil.dev/development/roadmap",
+  "named": false,
+  "status": 200
+ },
  "https://openrouter.ai/": {
   "checked": "2026-12-28",
   "ending": [],
   "final": "https://openrouter.ai/",
   "named": true,
+  "status": 200
+ },
+ "https://opensoundmeter.com/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://opensoundmeter.com/",
+  "named": false,
+  "status": 200
+ },
+ "https://openwisp.org/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://openwisp.org/",
+  "named": false,
   "status": 200
  },
  "https://otter.ai/": {
@@ -4006,6 +4657,13 @@
   "named": false,
   "status": 200
  },
+ "https://sfzinstruments.github.io/drums": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://sfzinstruments.github.io/drums/",
+  "named": false,
+  "status": 200
+ },
  "https://shopyalehome.com/": {
   "checked": "2026-12-30",
   "ending": [],
@@ -4118,6 +4776,13 @@
   "named": true,
   "status": 200
  },
+ "https://source.mnt.re/reform/reform-next": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://source.mnt.re/reform/reform-next",
+  "named": false,
+  "status": 200
+ },
  "https://sourceforge.net/projects/gmat/": {
   "checked": "2026-12-30",
   "ending": [],
@@ -4211,6 +4876,13 @@
   "ending": [],
   "final": "https://start.docuware.com/",
   "named": true,
+  "status": 200
+ },
+ "https://static.makehumancommunity.org/mpfb/faq/differences_between_mpfb2_and_makehuman.html": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://static.makehumancommunity.org/mpfb/faq/differences_between_mpfb2_and_makehuman.html",
+  "named": false,
   "status": 200
  },
  "https://stitch.google.com/": {
@@ -4341,7 +5013,7 @@
   "status": 200
  },
  "https://support.apple.com/en-us/119857": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://support.apple.com/en-us/119857",
   "named": true,
@@ -4789,6 +5461,20 @@
   "named": true,
   "status": 200
  },
+ "https://wiki.freecad.org/FEM_MeshGmshFromShape": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://wiki.freecad.org/FEM_MeshGmshFromShape",
+  "named": false,
+  "status": 200
+ },
+ "https://wiki.freepascal.org/Delphi_Converter_in_Lazarus": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://wiki.freepascal.org/Delphi_Converter_in_Lazarus",
+  "named": false,
+  "status": 200
+ },
  "https://wilcom.com/": {
   "checked": "2026-12-31",
   "ending": [],
@@ -4797,7 +5483,7 @@
   "status": 200
  },
  "https://wingify.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://wingify.com/",
   "named": true,
@@ -5234,7 +5920,7 @@
   "status": 200
  },
  "https://www.android.com/intl/en_us/quick-share/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.android.com/intl/en_us/quick-share/",
   "named": true,
@@ -6108,6 +6794,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.cgchannel.com/2025/10/check-out-canvas-new-perpetually-free-affinity-software/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.cgchannel.com/2025/10/check-out-canvas-new-perpetually-free-affinity-software/",
+  "named": false,
+  "status": 200
+ },
  "https://www.chaos.com/enscape": {
   "checked": "2026-12-31",
   "ending": [],
@@ -6452,6 +7145,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.darktable.org/resources/camera-support/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.darktable.org/resources/camera-support/",
+  "named": false,
+  "status": 200
+ },
  "https://www.darktrace.com/": {
   "checked": "2027-01-01",
   "ending": [],
@@ -6722,7 +7422,7 @@
   "status": 200
  },
  "https://www.duetdisplay.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.duetdisplay.com/",
   "named": true,
@@ -6771,28 +7471,28 @@
   "status": 200
  },
  "https://www.ea.com/games/spore/spore": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ea.com/games/spore/spore",
   "named": true,
   "status": 200
  },
  "https://www.ea.com/games/the-sims": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ea.com/games/the-sims",
   "named": true,
   "status": 200
  },
  "https://www.easeus.com/datarecoverywizard/free-data-recovery-software.htm": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.easeus.com/datarecoverywizard/free-data-recovery-software.htm",
   "named": true,
   "status": 200
  },
  "https://www.easypower.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.easypower.com/",
   "named": true,
@@ -6813,84 +7513,84 @@
   "status": 200
  },
  "https://www.ecobee.com/en-us/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ecobee.com/en-us/",
   "named": true,
   "status": 200
  },
  "https://www.edamam.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.edamam.com/",
   "named": true,
   "status": 200
  },
  "https://www.edmentum.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.edmentum.com/",
   "named": true,
   "status": 200
  },
  "https://www.eightsleep.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.eightsleep.com/",
   "named": true,
   "status": 200
  },
  "https://www.einscan.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.einscan.com/",
   "named": true,
   "status": 200
  },
  "https://www.elastic.co/cloud": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.elastic.co/cloud",
   "named": true,
   "status": 200
  },
  "https://www.elblearning.com/create-learning/cenariovr": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://products.elblearning.com/create-learning/cenariovr",
   "named": true,
   "status": 200
  },
  "https://www.elgato.com/us/en/s/downloads": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.elgato.com/us/en/s/downloads",
   "named": true,
   "status": 200
  },
  "https://www.elitedangerous.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.elitedangerous.com/",
   "named": true,
   "status": 200
  },
  "https://www.elmomc.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.elmomc.com/",
   "named": true,
   "status": 200
  },
  "https://www.elsevier.com/products/reaxys": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.elsevier.com/products/reaxys",
   "named": true,
   "status": 200
  },
  "https://www.elsevier.com/products/scopus": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.elsevier.com/products/scopus",
   "named": true,
@@ -6904,63 +7604,63 @@
   "status": 403
  },
  "https://www.emotiv.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.emotiv.com/",
   "named": true,
   "status": 200
  },
  "https://www.emporiaenergy.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.emporiaenergy.com/",
   "named": true,
   "status": 200
  },
  "https://www.emtp.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://emtp.com/",
   "named": true,
   "status": 200
  },
  "https://www.ep.com/movie-magic-budgeting/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ep.com/movie-magic-budgeting/",
   "named": true,
   "status": 200
  },
  "https://www.epic.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.epic.com/",
   "named": true,
   "status": 200
  },
  "https://www.epidemicsound.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.epidemicsound.com/",
   "named": true,
   "status": 200
  },
  "https://www.eplan.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.eplan.com/us-en/",
   "named": true,
   "status": 200
  },
  "https://www.eppendorf.com/us-en/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.eppendorf.com/us-en/",
   "named": true,
   "status": 200
  },
  "https://www.ericsson.com/en/core-network": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ericsson.com/en/core-network",
   "missed": "2026-12-26",
@@ -6982,42 +7682,42 @@
   "status": 200
  },
  "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview",
   "named": true,
   "status": 200
  },
  "https://www.essvote.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.essvote.com/",
   "named": true,
   "status": 200
  },
  "https://www.ettus.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ettus.com/",
   "named": true,
   "status": 200
  },
  "https://www.evenrealities.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.evenrealities.com/",
   "named": true,
   "status": 200
  },
  "https://www.eventbrite.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.eventbrite.com/",
   "named": true,
   "status": 200
  },
  "https://www.eveonline.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.eveonline.com/",
   "named": true,
@@ -7052,35 +7752,35 @@
   "status": 200
  },
  "https://www.exterro.com/digital-forensics-software/ftk-forensic-toolkit": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.exterro.com/digital-forensics-software/ftk-forensic-toolkit",
   "named": true,
   "status": 200
  },
  "https://www.eztitles.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://eztitles.com/",
   "named": true,
   "status": 200
  },
  "https://www.ezyvet.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ezyvet.com/",
   "named": true,
   "status": 200
  },
  "https://www.f5.com/products/big-ip": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.f5.com/products/big-ip",
   "named": true,
   "status": 200
  },
  "https://www.fabfilter.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fabfilter.com/",
   "named": true,
@@ -7094,57 +7794,56 @@
   "status": 200
  },
  "https://www.factorio.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.factorio.com/",
   "named": true,
   "status": 200
  },
  "https://www.fanucamerica.com/products/robots": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fanucamerica.com/products/robot",
-  "missed": "2026-12-26",
   "named": true,
   "status": 200
  },
  "https://www.farming-simulator.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.farming-simulator.com/",
   "named": true,
   "status": 200
  },
  "https://www.figma.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.figma.com/",
   "named": true,
   "status": 200
  },
  "https://www.figure.ai/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.figure.ai/",
   "named": true,
   "status": 200
  },
  "https://www.finaldraft.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.finaldraft.com/",
   "named": true,
   "status": 200
  },
  "https://www.fishbowl.ai/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fishbowl.ai/",
   "named": true,
   "status": 200
  },
  "https://www.five9.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.five9.com/",
   "named": true,
@@ -7158,7 +7857,7 @@
   "status": 200
  },
  "https://www.fivetran.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fivetran.com/",
   "named": true,
@@ -7172,7 +7871,7 @@
   "status": 200
  },
  "https://www.flaticon.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.flaticon.com/",
   "named": false,
@@ -7186,140 +7885,140 @@
   "status": 200
  },
  "https://www.flightaware.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.flightaware.com/",
   "named": true,
   "status": 200
  },
  "https://www.flightradar24.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.flightradar24.com/",
   "named": true,
   "status": 200
  },
  "https://www.flightsimulator.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.flightsimulator.com/",
   "named": true,
   "status": 200
  },
  "https://www.flowjo.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.flowjo.com/",
   "named": true,
   "status": 200
  },
  "https://www.fluke.com/en-us/products/electrical-testing/digital-multimeters": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fluke.com/en-us/products/electrical-testing/digital-multimeters",
   "named": true,
   "status": 200
  },
  "https://www.flux.ai/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.flux.ai/p",
   "named": true,
   "status": 200
  },
  "https://www.fluxx.io/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fluxx.io/",
   "named": true,
   "status": 200
  },
  "https://www.fmod.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fmod.com/",
   "named": false,
   "status": 200
  },
  "https://www.fontlab.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fontlab.com/",
   "named": true,
   "status": 200
  },
  "https://www.footballmanager.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.footballmanager.com/",
   "named": true,
   "status": 200
  },
  "https://www.formant.ai/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.formant.ai/",
   "named": true,
   "status": 200
  },
  "https://www.forterra.com/gotenna": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.forterra.com/gotenna",
   "named": true,
   "status": 200
  },
  "https://www.fortinet.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fortinet.com/",
   "named": true,
   "status": 200
  },
  "https://www.fortnite.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fortnite.com/",
   "named": false,
   "status": 403
  },
  "https://www.foundry.com/products/nuke-family/nuke": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.foundry.com/products/nuke-family/nuke",
   "named": true,
   "status": 200
  },
  "https://www.freestyle.abbott/us-en/home.html": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.freestyle.abbott/en-us/home.html",
   "named": true,
   "status": 200
  },
  "https://www.freiefarbe.de/en/thema-farbe/hlc-colour-atlas/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://freiefarbe.de/en/thema-farbe/hlc-colour-atlas/",
   "named": false,
   "status": 200
  },
  "https://www.fresha.com/for-business": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fresha.com/for-business",
   "named": true,
   "status": 200
  },
  "https://www.freshbooks.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.freshbooks.com/",
   "named": false,
   "status": 403
  },
  "https://www.freshworks.com/freshservice/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.freshworks.com/freshservice/",
   "named": true,
@@ -7333,91 +8032,91 @@
   "status": 200
  },
  "https://www.ftrack.com/en/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ftrack.com/en/",
   "named": false,
-  "status": 520
+  "status": 202
  },
  "https://www.fullstory.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.fullstory.com/",
   "named": true,
   "status": 200
  },
  "https://www.gaiagps.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gaiagps.com/",
   "named": true,
   "status": 200
  },
  "https://www.gainsight.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gainsight.com/",
   "named": true,
   "status": 200
  },
  "https://www.gallerysystems.com/solutions/collections-management/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gallerysystems.com/solutions-museums/museum-collections-management/",
   "named": true,
   "status": 200
  },
  "https://www.gams.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gams.com/",
   "named": true,
   "status": 200
  },
  "https://www.garmin.com/en-US/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.garmin.com/en-US/",
   "named": true,
   "status": 200
  },
  "https://www.garmin.com/en-US/c/marine-cartography/third-party-marine-maps/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.garmin.com/en-US/c/marine-cartography/third-party-marine-maps/",
   "named": true,
   "status": 200
  },
  "https://www.geneious.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.geneious.com/",
   "named": true,
   "status": 200
  },
  "https://www.genesys.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.genesys.com/",
   "named": true,
   "status": 200
  },
  "https://www.geoguessr.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.geoguessr.com/",
   "named": true,
   "status": 200
  },
  "https://www.geotab.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.geotab.com/",
   "named": true,
   "status": 200
  },
  "https://www.getawair.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.getawair.com/",
   "named": true,
@@ -7431,49 +8130,49 @@
   "status": 200
  },
  "https://www.getdbt.com/product/dbt": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.getdbt.com/product/dbt",
   "named": true,
   "status": 200
  },
  "https://www.getharvest.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.getharvest.com/",
   "named": true,
   "status": 200
  },
  "https://www.getjobber.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.getjobber.com/",
   "named": true,
   "status": 200
  },
  "https://www.gettyimages.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gettyimages.com/",
   "named": false,
   "status": 403
  },
  "https://www.ghisler.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ghisler.com/",
   "named": true,
   "status": 200
  },
  "https://www.git-tower.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.git-tower.com/",
   "named": true,
   "status": 200
  },
  "https://www.gitbook.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gitbook.com/",
   "named": true,
@@ -7487,14 +8186,14 @@
   "status": 200
  },
  "https://www.gitkraken.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gitkraken.com/",
   "named": true,
   "status": 200
  },
  "https://www.glean.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.glean.com/",
   "named": true,
@@ -7508,7 +8207,7 @@
   "status": 200
  },
  "https://www.gmc.com/connectivity-technology/super-cruise": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gmc.com/explore-gmc/technology/super-cruise",
   "named": true,
@@ -7522,7 +8221,7 @@
   "status": 200
  },
  "https://www.gog.com/galaxy": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gog.com/galaxy",
   "named": true,
@@ -7536,21 +8235,21 @@
   "status": 200
  },
  "https://www.gong.io/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gong.io/",
   "named": true,
   "status": 200
  },
  "https://www.goodnotes.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.goodnotes.com/",
   "named": true,
   "status": 200
  },
  "https://www.goodreads.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.goodreads.com/",
   "named": true,
@@ -7571,7 +8270,7 @@
   "status": 200
  },
  "https://www.google.com/photos/about/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.google.com/photos/about/",
   "named": true,
@@ -7585,63 +8284,63 @@
   "status": 200
  },
  "https://www.google.com/streetview/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.google.com/streetview/",
   "named": true,
   "status": 200
  },
  "https://www.goswift.ly/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.goswift.ly/",
   "named": true,
   "status": 200
  },
  "https://www.govocal.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.govocal.com/",
   "named": true,
   "status": 200
  },
  "https://www.gpsoft.com.au/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gpsoft.com.au/",
   "named": true,
   "status": 200
  },
  "https://www.gradescope.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gradescope.com/",
   "named": true,
   "status": 200
  },
  "https://www.grammarly.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.grammarly.com/",
   "named": true,
   "status": 200
  },
  "https://www.graphpad.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.graphpad.com/",
   "named": true,
   "status": 200
  },
  "https://www.greenhouse.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.greenhouse.com/",
   "named": true,
   "status": 200
  },
  "https://www.greenlight.guru/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.greenlight.guru/",
   "named": true,
@@ -7655,7 +8354,7 @@
   "status": 200
  },
  "https://www.gtisoft.com/gt-autolion/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gtisoft.com/products/gt-autolion/",
   "named": true,
@@ -7669,28 +8368,28 @@
   "status": 200
  },
  "https://www.guitar-pro.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.guitar-pro.com/",
   "named": true,
   "status": 200
  },
  "https://www.gurobi.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.gurobi.com/",
   "named": true,
   "status": 200
  },
  "https://www.haltech.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.haltech.com/",
   "named": true,
   "status": 200
  },
  "https://www.hamiltoncompany.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hamiltoncompany.com/",
   "missed": "2026-12-26",
@@ -7698,14 +8397,15 @@
   "status": 200
  },
  "https://www.hamradiodeluxe.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hamradiodeluxe.com/",
+  "missed": "2027-01-01",
   "named": true,
   "status": 200
  },
  "https://www.hamrick.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [
    "hy Lower Vuescan Professional saved me from having to buy a new scanner when Mac Catalina no longer supported my current scanner"
   ],
@@ -7714,14 +8414,14 @@
   "status": 200
  },
  "https://www.harmonixmusic.com/games": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.harmonixmusic.com/games",
   "named": true,
   "status": 200
  },
  "https://www.harvardapparatus.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.harvardapparatus.com/",
   "named": true,
@@ -7735,28 +8435,28 @@
   "status": 200
  },
  "https://www.hashicorp.com/en/products/terraform": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hashicorp.com/en/products/terraform",
   "named": false,
   "status": 429
  },
  "https://www.hashicorp.com/en/products/vault": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hashicorp.com/en/products/vault",
   "named": false,
   "status": 429
  },
  "https://www.hd-zero.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hd-zero.com/",
   "named": true,
   "status": 200
  },
  "https://www.headspace.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.headspace.com/",
   "named": true,
@@ -7770,56 +8470,56 @@
   "status": 200
  },
  "https://www.heliconsoft.com/heliconsoft-products/helicon-focus/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.heliconsoft.com/heliconsoft-products/helicon-focus/",
   "named": true,
   "status": 200
  },
  "https://www.hellosimply.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hellosimply.com/",
   "named": true,
   "status": 200
  },
  "https://www.heroku.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.heroku.com/",
   "named": true,
   "status": 200
  },
  "https://www.hevyapp.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hevyapp.com/",
   "named": true,
   "status": 200
  },
  "https://www.heygen.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.heygen.com/",
   "named": true,
   "status": 200
  },
  "https://www.home-assistant.io/voice-pe/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.home-assistant.io/voice-pe/",
   "named": false,
   "status": 200
  },
  "https://www.honeybook.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.honeybook.com/",
   "named": true,
   "status": 200
  },
  "https://www.hootsuite.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hootsuite.com/",
   "named": true,
@@ -7840,7 +8540,7 @@
   "status": 200
  },
  "https://www.hoymiles.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hoymiles.com/",
   "named": true,
@@ -7856,21 +8556,21 @@
   "status": 200
  },
  "https://www.hpe.com/us/en/hpe-integrated-lights-out-ilo.html": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hpe.com/us/en/products/compute/integrated-lights-out-ilo.html",
   "named": true,
   "status": 200
  },
  "https://www.hpe.com/us/en/products/networking/junos-os.html": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hpe.com/us/en/products/networking/junos-os.html",
   "named": true,
   "status": 200
  },
  "https://www.hubspot.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hubspot.com/",
   "named": true,
@@ -7884,42 +8584,42 @@
   "status": 200
  },
  "https://www.hunterirrigation.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.hunterirrigation.com/",
   "named": true,
   "status": 200
  },
  "https://www.husqvarna.com/us/robotic-lawn-mowers/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.husqvarna.com/us/robotic-lawn-mowers/",
   "named": true,
   "status": 200
  },
  "https://www.huwise.com/en/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.huwise.com/en/",
   "named": true,
   "status": 200
  },
  "https://www.iar.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.iar.com/",
   "named": true,
   "status": 200
  },
  "https://www.ibm.com/products/hpc-workload-management": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ibm.com/products/spectrum-lsf",
   "named": true,
   "status": 200
  },
  "https://www.ibm.com/products/ilog-cplex-optimization-studio": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ibm.com/products/ilog-cplex-optimization-studio",
   "named": true,
@@ -7933,35 +8633,35 @@
   "status": 200
  },
  "https://www.ibm.com/products/requirements-management": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ibm.com/products/requirements-management",
   "named": true,
   "status": 200
  },
  "https://www.ibm.com/products/spss-statistics": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ibm.com/products/spss-statistics",
   "named": true,
   "status": 200
  },
  "https://www.ideaspectrum.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://ideaspectrum.com/",
   "named": true,
   "status": 200
  },
  "https://www.iesve.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.iesve.com/",
   "named": true,
   "status": 200
  },
  "https://www.illumina.com/products/by-type/informatics-products/basespace-sequence-hub.html": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.illumina.com/products/by-type/informatics-products/basespace-sequence-hub.html",
   "named": true,
@@ -7975,35 +8675,35 @@
   "status": 200
  },
  "https://www.image-line.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.image-line.com/",
   "named": true,
   "status": 200
  },
  "https://www.influxdata.com/products/influxdb-cloud/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.influxdata.com/products/influxdb-overview/",
   "named": true,
   "status": 200
  },
  "https://www.infoblox.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.infoblox.com/",
   "named": true,
   "status": 200
  },
  "https://www.informatica.com/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.informatica.com/",
   "named": true,
   "status": 200
  },
  "https://www.innersloth.com/games/among-us/": {
-  "checked": "2026-12-26",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.innersloth.com/games/among-us/",
   "named": true,
@@ -8017,91 +8717,91 @@
   "status": 200
  },
  "https://www.instapaper.com/premium": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.instapaper.com/premium",
   "named": true,
   "status": 200
  },
  "https://www.insyde.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.insyde.com/",
   "named": true,
   "status": 200
  },
  "https://www.intercom.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.intercom.com/",
   "named": true,
   "status": 200
  },
  "https://www.internetdownloadmanager.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.internetdownloadmanager.com/",
   "named": true,
   "status": 200
  },
  "https://www.intrinsic.ai/flowstate": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.intrinsic.ai/flowstate",
   "named": true,
   "status": 200
  },
  "https://www.intuitive.com/en-us/products-and-services/da-vinci": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.intuitive.com/en-us/products-and-services/da-vinci",
   "named": true,
   "status": 200
  },
  "https://www.ipg-automotive.com/en/products-solutions/software/carmaker/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ipg-automotive.com/de/solutions/product-portfolio/carmaker",
   "named": true,
   "status": 200
  },
  "https://www.iqair.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.iqair.com/",
   "named": false,
   "status": 429
  },
  "https://www.iracing.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.iracing.com/",
   "named": true,
   "status": 200
  },
  "https://www.iseesystems.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.iseesystems.com/",
   "named": true,
   "status": 200
  },
  "https://www.ixl.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ixl.com/",
   "named": true,
   "status": 200
  },
  "https://www.izotope.com/en/products/rx.html": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://izotope.com/products/rx-advanced",
   "named": true,
   "status": 200
  },
  "https://www.jackboxgames.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jackboxgames.com/",
   "named": true,
@@ -8115,84 +8815,84 @@
   "status": 200
  },
  "https://www.jamasoftware.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jamasoftware.com/",
   "named": true,
   "status": 200
  },
  "https://www.jamf.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jamf.com/",
   "named": true,
   "status": 200
  },
  "https://www.jetbrains.com/datagrip/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jetbrains.com/datagrip/",
   "named": true,
   "status": 200
  },
  "https://www.jetbrains.com/ides/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jetbrains.com/ides/",
   "named": true,
   "status": 200
  },
  "https://www.jmag-international.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jmag-international.com/",
   "named": true,
   "status": 200
  },
  "https://www.jmp.com/en/home": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.jmp.com/en/home",
   "named": true,
   "status": 200
  },
  "https://www.johnsoncontrols.com/building-automation-and-controls/building-automation-systems-bas": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.johnsoncontrols.com/building-automation-and-controls/metasys",
   "named": true,
   "status": 200
  },
  "https://www.kajabi.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kajabi.com/",
   "named": true,
   "status": 200
  },
  "https://www.karafun.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.karafun.com/",
   "named": true,
   "status": 200
  },
  "https://www.keil.arm.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.keil.arm.com/",
   "named": true,
   "status": 200
  },
  "https://www.kemper-amps.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kemper-amps.com/",
   "named": true,
   "status": 200
  },
  "https://www.kensington.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kensington.com/",
   "missed": "2026-12-27",
@@ -8200,21 +8900,21 @@
   "status": 200
  },
  "https://www.kerbalspaceprogram.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kerbalspaceprogram.com/",
   "named": true,
   "status": 200
  },
  "https://www.keyboardmaestro.com/main/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.keyboardmaestro.com/main/",
   "named": true,
   "status": 200
  },
  "https://www.keyshot.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.keyshot.com/",
   "named": true,
@@ -8249,56 +8949,57 @@
   "status": 403
  },
  "https://www.kinovarobotics.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kinovarobotics.com/",
+  "missed": "2027-01-01",
   "named": true,
   "status": 200
  },
  "https://www.knowbe4.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.knowbe4.com/",
   "named": true,
   "status": 200
  },
  "https://www.knx.org/knx-en/for-professionals/software/ets-professional/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.knx.org/",
   "named": true,
   "status": 200
  },
  "https://www.kobo.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kobo.com/",
   "named": false,
   "status": 403
  },
  "https://www.kratosdefense.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.kratosdefense.com/",
   "named": true,
   "status": 200
  },
  "https://www.labcenter.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.labcenter.com/",
   "named": true,
   "status": 200
  },
  "https://www.labster.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.labster.com/",
   "named": true,
   "status": 200
  },
  "https://www.labware.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.labware.com/",
   "named": true,
@@ -8319,35 +9020,35 @@
   "status": 200
  },
  "https://www.langchain.com/langsmith": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.langchain.com/langsmith/observability",
   "named": true,
   "status": 200
  },
  "https://www.lastpass.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.lastpass.com/",
   "named": true,
   "status": 200
  },
  "https://www.lauterbach.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.lauterbach.com/",
   "named": true,
   "status": 200
  },
  "https://www.lectra.com/en/fashion/products/gerber-accumark-fashion": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.lectra.com/en/fashion/products/gerber-accumark-fashion",
   "named": true,
   "status": 200
  },
  "https://www.ledger.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.ledger.com/",
   "named": true,
@@ -8368,7 +9069,7 @@
   "status": 200
  },
  "https://www.lenovo.com/us/en/thinkpad/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [
    "ur ThinkPad products are made and shipped to how they are used, serviced, and returned at end of life, Lenovo is committed to reducing environmental impact while"
   ],
@@ -8377,14 +9078,14 @@
   "status": 200
  },
  "https://www.lever.co/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.lever.co/",
   "named": true,
   "status": 200
  },
  "https://www.lexisnexis.com/en-us/products/lexis-plus.page": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
   "named": true,
@@ -8398,7 +9099,7 @@
   "status": 200
  },
  "https://www.life360.com/": {
-  "checked": "2026-12-27",
+  "checked": "2027-01-01",
   "ending": [],
   "final": "https://www.life360.com/",
   "named": true,
@@ -8966,6 +9667,13 @@
   "named": true,
   "status": 200
  },
+ "https://www.misp-project.org/feeds/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.misp-project.org/feeds/",
+  "named": false,
+  "status": 200
+ },
  "https://www.mobileye.com/": {
   "checked": "2026-12-27",
   "ending": [],
@@ -9246,11 +9954,32 @@
   "named": true,
   "status": 200
  },
+ "https://www.odoo.com/forum/help-1/preparation-display-279244": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.odoo.com/forum/help-1/preparation-display-279244",
+  "named": false,
+  "status": 200
+ },
+ "https://www.odoo.com/page/editions": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.odoo.com/page/editions",
+  "named": false,
+  "status": 200
+ },
  "https://www.okta.com/": {
   "checked": "2026-12-27",
   "ending": [],
   "final": "https://www.okta.com/",
   "named": true,
+  "status": 200
+ },
+ "https://www.omgubuntu.co.uk/2026/11/mnt-reform-next-begins-shipping-for-real": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.omgubuntu.co.uk/2026/11/mnt-reform-next-begins-shipping-for-real",
+  "named": false,
   "status": 200
  },
  "https://www.omnipod.com/": {
@@ -9272,6 +10001,13 @@
   "ending": [],
   "final": "https://onyxgfx.com/",
   "named": true,
+  "status": 200
+ },
+ "https://www.openproject.org/docs/user-guide/team-planner/": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.openproject.org/docs/user-guide/team-planner/",
+  "named": false,
   "status": 200
  },
  "https://www.opensanctions.org/licensing/": {
@@ -9356,6 +10092,13 @@
   "ending": [],
   "final": "https://www.oracle.com/java/java-se-subscription/",
   "named": true,
+  "status": 200
+ },
+ "https://www.oracle.com/java/technologies/java-se-support-roadmap.html": {
+  "checked": "2027-01-01",
+  "ending": [],
+  "final": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+  "named": false,
   "status": 200
  },
  "https://www.originlab.com/": {
