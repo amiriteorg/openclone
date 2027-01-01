@@ -1,0 +1,116 @@
+# What came out of the steps in tried/adobe-acrobat.toml. blog/adobe-acrobat.md has the pictures.
+# These numbers are from the last of three runs, where every step began on a desktop on which nothing had been done before:
+#   python3 scripts/try/desk.py root@machine adobe-acrobat killerpdf repeat        and the same for the other programs
+# check.py measured the files that the programs saved, with Poppler, MuPDF, pikepdf and OpenCV. Every text was read twice, by Poppler and by MuPDF.
+# "places_left" counts the 19 places of plan.py where the secret word still is. Without any program there are 19, as it should be.
+#
+# Two things changed after the first run, and every program did its step again with the new file:
+# - papers.py packed the pictures twice, which no scanner does, and its searchable words lay a little lower than the seen ones.
+# - check.py only counted words. PdfCraft had removed two whole scans, and the words that lie under them, which nobody sees, were all still
+#   there. So "looks" came in: of 100 points on a sheet, how many are about as dark as before. The seven places that were blacked out don't count.
+# The second and the third run gave the same numbers, with one exception: once, Stirling PDF opened the file in another size. Our steps drew their
+# two bars by hand in the wrong places, and two more places were left. Since then the steps set the size themselves, and it came out right twice.
+day = 2027-01-01
+minutes = 9  # for all steps in KillerPDF, on two desktops at the same time. It was 12 before, when other desktops were open, too
+
+[scan]
+came_out = false                       # straight, yes. But 7 words were wrong, and the plan allows 4
+degrees_off = [0.00, 0.05]
+words = 152
+wrong_words = ["no", "oil", "ml", "ml", "9", "1", "g"]  # "0il ne 1", "323 m1", "18 m1", "marmalade ml", "lg"
+wrong_with_the_usual_model = 9         # without the tick at Use High Quality Models
+wrong_when_left_crooked = 8
+wrong_at_first = "Straighten only works before the words are read, because it would move them. Lines that were straight have small steps in them afterwards."
+
+[together]
+came_out = true
+sheets = 4
+fields = 8
+wrong_at_first = "The title of the file was gone afterwards."
+
+[mistake]
+came_out = true
+gone = ["Jiont"]
+new = ["Joint"]
+
+[black]
+came_out = true
+places_left = 0                        # in the file of this story, and also in the same file that the other programs got
+words_left = [301, 312]                # the other words of the file. In the story, the scans were read by KillerPDF, with its own mistakes
+megabytes = [2.4, 15.3]                # before and after
+found_by_the_search = 10               # five that everybody sees, and five that nobody sees
+by_hand = 2                            # the handwriting, and the picture of the old label
+wrong_at_first = "With every box ticked, as its window opens, KillerPDF cleaned nothing. At the bottom it said: Could not remove hidden information: Flattening tagged PDF content is not supported because hidden structure elements must be repaired with their content. Without the tick at Hidden layers it worked. The bar over the line behind the new label also took three letters out of that label, in all four programs."
+
+[form]
+came_out = true
+fields = 4
+ticks = 3
+
+[sign]
+came_out = true
+says = "Signature is Valid. Total document signed."
+says_after_one_letter_changed = "Digest Mismatch."
+places_left = 0
+
+[compare]
+came_out = true
+marked = 3
+wrongly_marked = 0
+changed_percent = 0.56                 # what KillerPDF says
+says_about_the_link = false            # its other report, Structural comparison, counts text, images, paths, instructions and resources. Nothing about links
+
+[lock]
+came_out = true
+without_the_password = "Incorrect password"
+sheets_with_it = 4
+how = "AES-256"
+
+# What many people do instead: black boxes, drawn on top with KillerPDF's tool for shapes, in the same file, before.pdf. In the first three runs
+# they were drawn in the file of the story. There 18 places were left, because putting the sheets together had lost the title
+[boxes]
+places_left = 19
+
+# The step "black" with the same file, before.pdf, in all four programs. "bars": only blacked out. "cleaned": with everything that the
+# program offers after that. looks: the letter, the recipe card, the order, the form
+[[same]]
+program = "killerpdf"
+bars = ["bookmark", "attachment", "link"]
+cleaned = []                           # without the tick at Hidden layers
+words_left = 311
+looks = [100.0, 99.9, 99.3, 99.3]
+says = "Some redacted words still appear in this document, and it names the word"
+
+[[same]]
+program = "stirling-pdf"
+bars = ["title", "bookmark", "comment", "attachment", "field", "link"]
+sanitized = ["bookmark", "comment", "field"]  # Sanitize, also with the three boxes that it leaves empty by itself
+cleaned = []                           # and then Remove Annotations, Edit Table of Contents and Flatten
+words_left = 311
+looks = [100.0, 100.0, 99.3, 99.7]
+says = "nothing about what is left"
+
+[[same]]
+program = "pdfcraft"
+bars = ["bookmark", "comment", "attachment", "layer", "outside", "field", "link"]
+cleaned = []
+words_left = 158                       # the words under the scans are gone, too
+looks = [2.0, 0.7, 70.6, 100.0]        # both scans and the old label are white
+says = "that the word is still in 1 bookmark title and 1 comment"
+
+[[same]]
+program = "pdfcraft-test"
+bars = ["bookmark", "comment", "attachment", "layer", "outside", "field", "link"]
+cleaned = []
+words_left = 158                       # the scans stay, and can't be searched any more
+looks = [100.0, 99.9, 87.6, 100.0]     # the ground of the new label is gone, and the old line behind it shows
+says = "that the word is still in 1 bookmark title and 1 comment"
+
+[[same]]
+program = "open-pdf-studio"
+bars = ["title", "bookmark", "comment", "attachment", "outside", "field", "link"]
+cleaned = ["bookmark", "outside", "field"]
+words_left = 310
+looks = [100.0, 99.9, 99.1, 100.0]
+flattened = []                         # Flattened Copy for Sharing. None of the 312 words can be searched in it: each sheet is a picture
+says = "that its cleaning doesn't remove hidden layers, covered text and pictures"

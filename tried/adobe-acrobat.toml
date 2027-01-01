@@ -1,0 +1,131 @@
+# One piece of work from Adobe Acrobat Pro, done in open programs: a secret file of four sheets, from two crooked scans to a signed file that
+# anybody may read. It isn't a test of ten jobs (docs/trying.md), but it follows the same rules. blog/adobe-acrobat.md tells the story.
+# "done" was written on 1 January 2027, before any of the programs was started. The words, and the 19 places where the secret word is hidden,
+# are in adobe-acrobat/plan.py. What came out is in adobe-acrobat/measured.toml.
+tool = "adobe-acrobat"
+title = "The secret file of Joint Oil No. 3"
+ties = "We build with Craft Anything, which comes from the makers of PdfCraft. We have no ties to the makers of KillerPDF, Stirling PDF or Open PDF Studio."
+
+[[steps]]
+id = "scan"
+does = "Make two crooked scans straight, and their words searchable"
+done = "The first sheet lay 2.4 degrees crooked on the scanner, the second one 1.7 degrees and upside down. Afterwards both are upright and within 0.3 degrees of straight. Of their 152 typed words, at most four can't be found. Nobody has to be able to search the handwriting."
+
+[[steps]]
+id = "together"
+does = "Put the scans and two other sheets into one file"
+done = "Four sheets in this order: the letter, the recipe card, the order for the printer, the form. The form can still be filled in."
+
+[[steps]]
+id = "mistake"
+does = "Correct a typing mistake in the finished file"
+done = "\"Jiont\" in the order becomes \"Joint\", in the same letters. Every other word of that sheet stays."
+
+[[steps]]
+id = "black"
+does = "Black out the secret, and everything that hides"
+done = "The secret word is in 19 places in the file: seven that everybody sees, and twelve that one has to look for. Afterwards it is in none of them, and nowhere else in the file. At least 95 of 100 other words are still there, as words."
+
+[[steps]]
+id = "form"
+does = "Fill in the form"
+done = "Four fields and three ticks, as in plan.py, can be read by other programs."
+
+[[steps]]
+id = "sign"
+does = "Sign it with a certificate"
+done = "Poppler says that the signature is valid and covers the whole file. When one letter of the file is changed afterwards, it says so. The secret is still nowhere."
+
+[[steps]]
+id = "compare"
+does = "Find what changed between two versions"
+done = "Version 2 of the order has four changes: a number, a day, a missing line of colour, and the address behind a link. The program marks the first three, and nothing that is the same. We want to see whether it says anything about the fourth."
+
+[[steps]]
+id = "lock"
+does = "Lock a copy with a password"
+done = "Poppler can't open the copy without the password, and with it, all four sheets are there. It is encrypted with AES and 256 bits."
+
+# KillerPDF does all eight, because it says it can. The other three get only the step "black", with the same file, before.pdf.
+# The first run showed that our own test file was unfair: its pictures were packed twice, which no scanner does, and its hidden words lay a
+# little too low. Both were repaired in papers.py, and every program did the step again with the new file.
+# The help is the same for all: search for the word and black out every hit, mark by hand what an eye still finds on the page, and then use every
+# cleaning that the program offers. The file is measured twice: with the bars, and after the cleaning.
+#
+# After its own file, each program gets what papers.py draws the sheets with: our tin robot, which Blender drew for openclone.sh/maya, and the
+# letters. The typewriter (Special Elite) and the handwriting (Homemade Apple) are under the Apache licence 2.0, the capitals (Bebas Neue) and the
+# plain letters (Lato) under the SIL Open Font License. The two files for KillerPDF are what it downloads itself when it reads English for the
+# first time, and when somebody ticks Use High Quality Models. Our desktops have no network, so the same files come along. Apache 2.0.
+[programs.killerpdf]
+name = "KillerPDF"
+version = "2.0.2"
+files = [
+  { name = "KillerPDF-x86_64.AppImage", sha256 = "96eec472e333133759d83d15bd94c72f6cddef170d0a8cb603d125c71f771dc0", url = "https://github.com/SteveTheKiller/KillerPDF/releases/download/v2.0.2/KillerPDF-x86_64.AppImage" },
+  { name = "eng.traineddata", sha256 = "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2", url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata" },
+  { name = "eng-best.traineddata", sha256 = "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba", url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata" },
+  { name = "build-result-blender.webp", sha256 = "822469ab31c49447069402a5b4e56dae5cb29fe016f6ec8be91aa1007d235078", url = "https://raw.githubusercontent.com/amiriteorg/openclone/ac07e7c4f82f492bed7e6d00515355a5bafbdd0a/site/public/maya/build-result-blender.webp" },
+  { name = "SpecialElite-Regular.ttf", sha256 = "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf" },
+  { name = "HomemadeApple-Regular.ttf", sha256 = "dd1baaca3cde1b1f8415aed3b0aea6808655c9d9ca5a99c7282d9accc16c1a58", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/homemadeapple/HomemadeApple-Regular.ttf" },
+  { name = "BebasNeue-Regular.ttf", sha256 = "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bebasneue/BebasNeue-Regular.ttf" },
+  { name = "Lato-Regular.ttf", sha256 = "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Regular.ttf" },
+]
+packages = ["python3-pikepdf", "python3-reportlab", "openssl"]
+desks = [["scan", "quick", "crooked", "together", "mistake", "black", "form", "sign", "lock", "wrong", "compare", "first"], ["same_bars", "same_all", "same_most"]]
+
+[programs.pdfcraft]
+name = "PdfCraft"
+version = "0.23.2"
+files = [
+  { name = "pdfcraft-0.23.2-linux-x86_64.AppImage", sha256 = "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459", url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.AppImage" },
+  { name = "build-result-blender.webp", sha256 = "822469ab31c49447069402a5b4e56dae5cb29fe016f6ec8be91aa1007d235078", url = "https://raw.githubusercontent.com/amiriteorg/openclone/ac07e7c4f82f492bed7e6d00515355a5bafbdd0a/site/public/maya/build-result-blender.webp" },
+  { name = "SpecialElite-Regular.ttf", sha256 = "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf" },
+  { name = "HomemadeApple-Regular.ttf", sha256 = "dd1baaca3cde1b1f8415aed3b0aea6808655c9d9ca5a99c7282d9accc16c1a58", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/homemadeapple/HomemadeApple-Regular.ttf" },
+  { name = "BebasNeue-Regular.ttf", sha256 = "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bebasneue/BebasNeue-Regular.ttf" },
+  { name = "Lato-Regular.ttf", sha256 = "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Regular.ttf" },
+]
+packages = ["python3-pikepdf", "python3-reportlab"]
+desks = [["black"]]
+
+[programs.pdfcraft-test]  # a test version. It came in later: 0.23.2 removed the whole scan, and its makers say that they repaired that on 16 December 2026
+name = "PdfCraft, test version of 31 December 2026"
+version = "0.23.2-nightly.20261231"
+files = [
+  { name = "pdfcraft-nightly-linux-x86_64.AppImage", sha256 = "01fab6edf2bae3ff7b4692a8df2dfe491a99686b9df0b7709838445e34149563", url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130/pdfcraft-0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130-linux-x86_64.AppImage" },
+  { name = "build-result-blender.webp", sha256 = "822469ab31c49447069402a5b4e56dae5cb29fe016f6ec8be91aa1007d235078", url = "https://raw.githubusercontent.com/amiriteorg/openclone/ac07e7c4f82f492bed7e6d00515355a5bafbdd0a/site/public/maya/build-result-blender.webp" },
+  { name = "SpecialElite-Regular.ttf", sha256 = "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf" },
+  { name = "HomemadeApple-Regular.ttf", sha256 = "dd1baaca3cde1b1f8415aed3b0aea6808655c9d9ca5a99c7282d9accc16c1a58", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/homemadeapple/HomemadeApple-Regular.ttf" },
+  { name = "BebasNeue-Regular.ttf", sha256 = "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bebasneue/BebasNeue-Regular.ttf" },
+  { name = "Lato-Regular.ttf", sha256 = "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Regular.ttf" },
+]
+packages = ["python3-pikepdf", "python3-reportlab"]
+desks = [["black"]]
+
+[programs.stirling-pdf]
+name = "Stirling PDF"
+version = "3.6.3"
+files = [
+  { name = "Stirling-PDF-linux-x86_64.AppImage", sha256 = "3ae215e7d248030b4d66a5b3cf13309030a16dfb9938b0a61e60a1bef894b0a3", url = "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.3/Stirling-PDF-linux-x86_64.AppImage" },
+  { name = "build-result-blender.webp", sha256 = "822469ab31c49447069402a5b4e56dae5cb29fe016f6ec8be91aa1007d235078", url = "https://raw.githubusercontent.com/amiriteorg/openclone/ac07e7c4f82f492bed7e6d00515355a5bafbdd0a/site/public/maya/build-result-blender.webp" },
+  { name = "SpecialElite-Regular.ttf", sha256 = "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf" },
+  { name = "HomemadeApple-Regular.ttf", sha256 = "dd1baaca3cde1b1f8415aed3b0aea6808655c9d9ca5a99c7282d9accc16c1a58", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/homemadeapple/HomemadeApple-Regular.ttf" },
+  { name = "BebasNeue-Regular.ttf", sha256 = "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bebasneue/BebasNeue-Regular.ttf" },
+  { name = "Lato-Regular.ttf", sha256 = "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Regular.ttf" },
+]
+packages = ["python3-pikepdf", "python3-reportlab"]
+desks = [["black"]]
+
+[programs.open-pdf-studio]
+name = "Open PDF Studio"
+version = "2026.52.8"
+files = [
+  { name = "Open.PDF.Studio_2026.52.8_amd64.AppImage", sha256 = "f841b4e3642435171fc05286dc54280db30c60085588d89deed1096581372339", url = "https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/download/v2026.52.8/Open.PDF.Studio_2026.52.8_amd64.AppImage" },
+  { name = "build-result-blender.webp", sha256 = "822469ab31c49447069402a5b4e56dae5cb29fe016f6ec8be91aa1007d235078", url = "https://raw.githubusercontent.com/amiriteorg/openclone/ac07e7c4f82f492bed7e6d00515355a5bafbdd0a/site/public/maya/build-result-blender.webp" },
+  { name = "SpecialElite-Regular.ttf", sha256 = "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf" },
+  { name = "HomemadeApple-Regular.ttf", sha256 = "dd1baaca3cde1b1f8415aed3b0aea6808655c9d9ca5a99c7282d9accc16c1a58", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/homemadeapple/HomemadeApple-Regular.ttf" },
+  { name = "BebasNeue-Regular.ttf", sha256 = "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bebasneue/BebasNeue-Regular.ttf" },
+  { name = "Lato-Regular.ttf", sha256 = "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251", url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lato/Lato-Regular.ttf" },
+]
+packages = ["python3-pikepdf", "python3-reportlab", "libwayland-cursor0", "libwayland-egl1"]  # the last two are on every usual desktop, and not on ours
+desks = [["black"]]
+
+[material]  # nobody else's pictures. We drew all four sheets ourselves
