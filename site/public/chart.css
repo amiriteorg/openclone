@@ -1,6 +1,6 @@
 /* Written by scripts/catalogue.py: how high the chart will be. */
 @media (scripting: enabled) {
-  canvas { block-size: calc(160px + 60 * min(13px, 100cqi / 47)); }
-  @container (min-width: 600px) { canvas { block-size: calc(214px + 46 * min(13px, 100cqi / 59)); } }
-  @container (min-width: 1000px) { canvas { block-size: calc(142px + 31 * min(13px, 100cqi / 84)); } }
+  canvas { block-size: calc(160px + 65 * min(13px, 100cqi / 47)); }
+  @container (min-width: 600px) { canvas { block-size: calc(214px + 49 * min(13px, 100cqi / 59)); } }
+  @container (min-width: 1000px) { canvas { block-size: calc(142px + 34 * min(13px, 100cqi / 84)); } }
 }

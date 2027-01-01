@@ -578,12 +578,6 @@ licence = "MIT"
 why = "The repository has no licence file. package.json says MIT."
 source = "https://github.com/cables-gl/cables/blob/master/package.json"
 
-[child-screen-time]
-grade = "clean"
-licence = "MIT"
-why = "The licence file is missing. The readme says MIT."
-source = "https://github.com/childscreentime/cst/blob/main/README.md"
-
 [fusionpbx]
 grade = "clean"
 licence = "MPL-1.1"
@@ -704,3 +698,82 @@ source = "https://github.com/coopcycle/coopcycle-web#license"
 grade = "clean"
 why = "The whole repository is under Creative Commons BY-SA 4.0. The program didn't recognise the text."
 source = "https://github.com/trailofbits/skills/blob/main/LICENSE"
+
+[opencast]
+grade = "clean"
+licence = "ECL-2.0"
+why = "The Educational Community License 2.0 is approved by the Open Source Initiative. The program that reads licences doesn't know it."
+source = "https://github.com/opencast/opencast/blob/develop/LICENSE"
+
+[freeorion]
+grade = "clean"
+licence = "GPL-2.0"
+why = "The licence file is in a subfolder. The code is GPL-2.0, and the pictures and music are CC BY-SA."
+source = "https://github.com/freeorion/freeorion/blob/master/default/COPYING"
+
+[cytoscape]
+grade = "clean"
+licence = "LGPL-2.1"
+why = "This repository joins the parts together and has no licence file. The parts have one."
+source = "https://github.com/cytoscape/cytoscape-impl/blob/develop/LICENSE"
+
+[clusterprofiler]
+grade = "clean"
+licence = "Artistic-2.0"
+why = "The licence is named in its DESCRIPTION file, the way R packages do."
+source = "https://github.com/YuLab-SMU/clusterProfiler/blob/devel/DESCRIPTION"
+
+[mnt-reform-next]
+grade = "clean"
+licence = "CERN-OHL-S-2.0"
+why = "The licence is named in the readme and has no file of its own."
+source = "https://source.mnt.re/reform/reform-next"
+
+[hyperion]
+grade = "clean"
+licence = "MIT"
+why = "The program is MIT. The second file lists the licences of the libraries it uses, all of them open."
+source = "https://github.com/hyperion-project/hyperion.ng/blob/master/LICENSE"
+
+[setiastrosuitepro]
+grade = "clean"
+licence = "GPL-3.0"
+why = "The program is GPL-3.0. The second file lists the licences of others. Its trained models aren't open, which this list doesn't check and the notes say."
+source = "https://github.com/setiastro/setiastrosuitepro"
+
+[astron-rpa]
+grade = "open-core"
+why = "Most of it is Apache-2.0. The gateway that its Windows client starts, route.exe, comes ready-made without its source."
+source = "https://github.com/iflytek/astron-rpa/tree/main/engine/servers/astronverse-scheduler/src/astronverse/scheduler/core/route"
+
+[worlds-upon-the-wind]
+grade = "open-core"
+why = "The game is CC0. The repository also holds Wwise, the closed sound engine that the game starts with."
+source = "https://github.com/max99x/wutw-public/tree/main/wutw/addons/Wwise/native"
+
+[t3000]
+grade = "open-core"
+why = "The program is MIT. The newer screens in it are made in a second repository that has no licence."
+source = "https://github.com/temcocontrols/T3000Webview"
+
+[macless-haystack]
+grade = "open-core"
+why = "The program is AGPL-3.0. On its first start it downloads CoreADI, a closed library from Apple that it needs."
+source = "https://github.com/dchristl/macless-haystack/blob/main/README.md"
+
+[mta-sa]
+grade = "open-core"
+why = "The code is GPL-3.0, but the part that connects players is only given out ready-made."
+source = "https://github.com/multitheftauto/mtasa-blue/blob/HEAD/utils/buildactions/install_data.lua"
+
+[prestashop]
+grade = "clean"
+licence = "OSL-3.0"
+why = "The shop is under the Open Software License 3.0 and its modules under the Academic Free License 3.0. The Open Source Initiative approved both. The program that reads licences doesn't know them."
+source = "https://github.com/PrestaShop/PrestaShop/blob/develop/docs/licenses/LICENSE.txt"
+
+[drupal]
+grade = "clean"
+licence = "GPL-2.0"
+why = "The licence file is in the folder core. The code is GPL-2.0 or later."
+source = "https://github.com/drupal/drupal/blob/HEAD/core/LICENSE.txt"
