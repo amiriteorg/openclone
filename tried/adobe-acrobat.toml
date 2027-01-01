@@ -47,6 +47,8 @@ does = "Lock a copy with a password"
 done = "Poppler can't open the copy without the password, and with it, all four sheets are there. It is encrypted with AES and 256 bits."
 
 # KillerPDF does all eight, because it says it can. The other three get only the step "black", with the same file, before.pdf.
+# The first run showed that our own test file was unfair: its pictures were packed twice, which no scanner does, and its hidden words lay a
+# little too low. Both were repaired in papers.py, and every program did the step again with the new file.
 # The help is the same for all: search for the word and black out every hit, mark by hand what an eye still finds on the page, and then use every
 # cleaning that the program offers. The file is measured twice: with the bars, and after the cleaning.
 [programs.killerpdf]
@@ -54,30 +56,35 @@ name = "KillerPDF"
 version = "2.0.2"
 files = [{ name = "KillerPDF-x86_64.AppImage", sha256 = "96eec472e333133759d83d15bd94c72f6cddef170d0a8cb603d125c71f771dc0", url = "https://github.com/SteveTheKiller/KillerPDF/releases/download/v2.0.2/KillerPDF-x86_64.AppImage" }]
 packages = ["python3-pikepdf", "python3-reportlab", "openssl"]
+desks = [["scan", "quick", "crooked", "together", "mistake", "black", "form", "sign", "lock", "wrong", "compare"], ["same_bars", "same_all", "same_most"]]
 
 [programs.pdfcraft]
 name = "PdfCraft"
 version = "0.23.2"
 files = [{ name = "pdfcraft-0.23.2-linux-x86_64.AppImage", sha256 = "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459", url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.AppImage" }]
 packages = ["python3-pikepdf", "python3-reportlab"]
+desks = [["black"]]
 
 [programs.pdfcraft-test]  # a test version. It came in later: 0.23.2 removed the whole scan, and its makers say that they repaired that on 16 December 2026
 name = "PdfCraft, test version of 31 December 2026"
 version = "0.23.2-nightly.20261231"
 files = [{ name = "pdfcraft-nightly-linux-x86_64.AppImage", sha256 = "01fab6edf2bae3ff7b4692a8df2dfe491a99686b9df0b7709838445e34149563", url = "https://github.com/storytold/pdfcraft/releases/download/v0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130/pdfcraft-0.23.2-nightly.20261231.52928607274.1.g04ca55ba5130-linux-x86_64.AppImage" }]
 packages = ["python3-pikepdf", "python3-reportlab"]
+desks = [["black"]]
 
 [programs.stirling-pdf]
 name = "Stirling PDF"
 version = "3.6.3"
 files = [{ name = "Stirling-PDF-linux-x86_64.AppImage", sha256 = "3ae215e7d248030b4d66a5b3cf13309030a16dfb9938b0a61e60a1bef894b0a3", url = "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/v3.6.3/Stirling-PDF-linux-x86_64.AppImage" }]
 packages = ["python3-pikepdf", "python3-reportlab"]
+desks = [["black"]]
 
 [programs.open-pdf-studio]
 name = "Open PDF Studio"
 version = "2026.52.8"
 files = [{ name = "Open.PDF.Studio_2026.52.8_amd64.AppImage", sha256 = "f841b4e3642435171fc05286dc54280db30c60085588d89deed1096581372339", url = "https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/download/v2026.52.8/Open.PDF.Studio_2026.52.8_amd64.AppImage" }]
-packages = ["python3-pikepdf", "python3-reportlab"]
+packages = ["python3-pikepdf", "python3-reportlab", "libwayland-cursor0", "libwayland-egl1"]  # the last two are on every usual desktop, and not on ours
+desks = [["black"]]
 
 [material.robot]
 file = "build-result-blender.webp"
