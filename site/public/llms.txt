@@ -15,6 +15,7 @@ For a question such as "what can I use instead of Photoshop", read the catalogue
 - [All tools](https://openclone.sh/): search, and filter by the system you use
 - [AI agents](https://openclone.sh/agents/): servers and skills that let an agent work in these programs
 - [What's missing](https://openclone.sh/gaps/): where work would help most
+- [Archive](https://openclone.sh/archive/): stopped projects, and what to use instead
 - [Build](https://openclone.sh/clone/): how to build a missing one, and one that was proved job by job
 - [Blog](https://openclone.sh/blog/): what we made with open programs, with the mistakes
 

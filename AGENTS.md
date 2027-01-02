@@ -18,15 +18,18 @@
 - `data/` holds the catalogue. People edit `projects.toml`, `tools.toml`, `overrides.toml`, `pages.toml`,
   `starts.toml`, `news.toml`, which becomes the feed, `search.toml`, which says what each paid tool is and which
   other words find it, and `agents.toml`, the servers and skills for AI agents. `facts.json` is written by
-  `scripts/fetch.py`, and `pages.json` by `scripts/pages.py`.
+  `scripts/fetch.py`, `pages.json` by `scripts/pages.py`, and `checks.json`, when each project had its security check, by
+  `scripts/vet/vet.py`.
 - `scripts/`: `fetch.py` measures, `licences.py` classifies, `catalogue.py` decides and writes the
-  pages, `webpage.py` writes the site, `agents.py` and `gaps.py` its lists for AI agents and of what is missing.
+  pages, `webpage.py` writes the site, `agents.py`, `gaps.py` and `archive.py` its lists for AI agents, of what is missing
+  and of stopped projects that something else replaces.
   `machine.py` writes the catalogue for programs, `site/public/catalogue.json`, and `cloned.py` the page about the cloning tool.
-  `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list.
+  `pages.py` opens the paid tools' own pages, `refresh.py` is the daily check, `leads.py` makes the weekly reading list, and
+  `kept.py` says where the next week finds what this one kept.
   See `docs/upkeep.md`. `brief.py` is the older form of `openclone.py` below, and stays until its removal is decided.
 - `blog/` has the articles of openclone.sh/blog, one Markdown file each. `scripts/blog.py` makes their pages. One with `[[steps]]` is
   about one paid tool and the open programs for each step. Each shows something we made with them. See `docs/upkeep.md`.
-- `scripts/vet/` checks new projects for security problems, in throwaway virtual machines on a Linux
+- `scripts/vet/` checks new projects for security problems, and listed ones again, in throwaway virtual machines on a Linux
   machine you name. See `docs/safety.md`. `host.sh` runs there as root, so read a change to it twice.
 - `scripts/try/` does ten jobs of a paid tool in open programs, on a desktop in those virtual machines. `tried/` has
   the jobs, the steps and the results. `page.py` writes a page for each tool. `start.py` starts the Windows and Mac
@@ -36,7 +39,7 @@
   `SKILL.md` tells an AI agent how to use it. It may import nothing from here. See `docs/engines.md`.
 - `builds/` has one plan for each alternative we build: what it has to do, with sources. `keyshot.json` is the proof that the page shows.
 - `site/` is openclone.sh: `template.html` (the front page), `field.html` (one page for each category), `about.html`,
-  `agents.html`, `gaps.html`, `clone.html`, `tried.html` (ten jobs of one tool), `blog.html`, `article.html` and `public/`. The `index.html` files, `sitemap.xml`,
+  `agents.html`, `gaps.html`, `archive.html`, `clone.html`, `tried.html` (ten jobs of one tool), `blog.html`, `article.html` and `public/`. The `index.html` files, `sitemap.xml`,
   `feed.xml`, `catalogue.json` and `chart.css` in `public/` are generated, the other files are written by hand. Its headers allow no inline scripts or styles.
 - `brand/` is the brand kit. `brand/README.md` has the rules. The site takes its drawings from
   `brand/drawings`, and its logos are copies of the ones in `brand/`.
@@ -60,6 +63,7 @@
 - Refresh the facts (a few minutes): `python3 scripts/fetch.py`
 - Try the daily check (rewrites `data/` and the pages): `python3 scripts/refresh.py`
 - Check new projects before listing them: `python3 scripts/vet/vet.py root@machine --since origin/main`
+- Check a share of the listed ones again: `python3 scripts/vet/vet.py root@machine --due`
 - Rebuild the pages with tried programs: `python3 scripts/try/page.py`
 - Do a program's ten jobs again: `python3 scripts/try/desk.py root@machine photoshop gimp repeat`
 - Start a program on Windows and macOS: `gh workflow run starts.yml -f program=krita`
@@ -97,7 +101,8 @@
 
 - Threat model, data ownership and trust boundaries: TBD. The catalogue holds public data only.
 - Fetched licence texts, descriptions and web pages are untrusted input. They are matched and printed, never run.
-- Only the daily check publishes without a person, and only measured facts. Never let it add a project, change a
+- Only the daily check publishes without a person, and only measured facts. That a stopped project goes to the archive follows
+  from those, by the rule in `docs/method.md`. Never let it add a project, change a
   judgement or take over a new licence. `.leads/` can name malware, so it stays out of the repository.
 - Never commit credentials.
 

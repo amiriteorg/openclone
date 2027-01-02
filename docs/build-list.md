@@ -357,9 +357,9 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Keyboard Maestro and BetterTouchTool** | 8 | 2 | 2 | [AutoHotkey](https://github.com/AutoHotkey/AutoHotkey) | On Windows and Linux, Actiona builds a macro by clicking. On a Mac you still write a script, with Hammerspoon 2, which needs the newest macOS. PyMacroRecord records what you do and repeats it. ([source](https://github.com/Hammerspoon/Hammerspoon2)) |
 | **Krisp** | 8 | 2 | 2 | [HushMic](https://github.com/Fovty/HushMic) (new) | NoNoise Mac is for Macs with Apple silicon, Getsu for Windows and HushMic for Linux. All three are months old. Getsu installs VB-CABLE, a free driver that is closed source. |
 | **Logitech Harmony and Sofabaton remotes** | 8 | 2 | 2 | [OMOTE](https://github.com/OMOTE-Community/OMOTE-Firmware) | You build OMOTE yourself, and you have to change its program to add your own television. One that you set up on a screen is missing. |
-| **Somfy blinds** | 8 | 2 | 2 | [Pi-Somfy](https://github.com/Nickduino/Pi-Somfy) | You build a small transmitter yourself. Both work with blinds that use Somfy's older radio, called RTS. The newer one, io-homecontrol, doesn't work. ([source](https://github.com/rstrouse/ESPSomfy-RTS)) |
 | **Breville and Decent espresso machines** | 8 | 2 | 2 | [CleverCoffee](https://github.com/rancilio-pid/clevercoffee) | You build CleverCoffee into a simple machine from Rancilio, Gaggia or Quickmill. It holds the exact temperature and stops at the right weight. Changing the pressure while the coffee runs isn't finished. GaggiMate's licence forbids selling it. ([source](https://github.com/rancilio-pid/clevercoffee)) |
 | **Photo Mechanic and Aftershoot** | 8 | 2 | 2 | [Facet](https://github.com/ncoevoet/facet) (new) |  |
+| **Somfy blinds** | 8 | 2 | 2 | [Pi-Somfy](https://github.com/Nickduino/Pi-Somfy) | You build a small transmitter yourself. Both work with blinds that use Somfy's older radio, called RTS. The newer one, io-homecontrol, doesn't work. ([source](https://github.com/rstrouse/ESPSomfy-RTS)) |
 | **Skybox VR Player and DeoVR** | 8 | 2 | 2 | [FramePlayerX](https://github.com/remotesojourner/frameplayerx) (new) | FramePlayerX plays films in a headset that runs SteamVR, and is a few months old. We found no good open player for the Quest. ([source](https://github.com/remotesojourner/frameplayerx)) |
 | **Litchi and Dronelink** | 8 | 2 | 2 | [DroneRoute](https://github.com/fcsonline/droneroute) (new) | DroneRoute plans the flight on a map, and DJI's own app flies it. It knows fewer drones and is less than a year old. |
 | **RealFlight** | 8 | 2 | 2 | [OpenRC Simulator](https://github.com/bultodepapas/OpenRCsimulator) (new) | OpenRC Simulator has planes, boats, cars and drones and works with your own transmitter. It is a few months old, and calls all its planes but one experimental. ([source](https://github.com/bultodepapas/OpenRCsimulator)) |
@@ -455,23 +455,17 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 
 | Project | Last commit | Commits in a year | Archived | Stars | Useful for |
 | --- | --- | --- | --- | --- | --- |
-| [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 2025-11-20 | 0 |  | 49,796 | ABBYY FineReader |
 | [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,956 | Synology and QNAP storage |
-| [STORM](https://github.com/stanford-oval/storm) | 2025-09-30 | 0 |  | 32,114 | Elicit and Consensus |
-| [Ice](https://github.com/jordanbaird/Ice) | 2025-09-20 | 0 |  | 30,303 | Bartender |
 | [Chatterbox](https://github.com/resemble-ai/chatterbox) | 2026-12-26 | 11 |  | 29,478 | ElevenLabs |
 | [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) | 2026-12-18 | 7 |  | 28,454 | iZotope RX, LALAL.AI and Moises |
 | [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,366 | Topaz Video |
 | [APITable](https://github.com/apitable/apitable) | 2026-12-25 | 7 |  | 15,699 | Notion, Superhuman Docs (was Coda), Airtable, monday.com |
 | [OpenHaystack](https://github.com/seemoo-lab/openhaystack) | 2026-08-17 | 1 |  | 15,422 | AirTag and Tile |
-| [Gophish](https://github.com/gophish/gophish) | 2024-09-23 | 0 |  | 14,552 | KnowBe4 |
 | [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 2026-06-05 | 5 |  | 14,297 | Meshy, Tripo and Rodin |
 | [NebulaGraph](https://github.com/vesoft-inc/nebula) | 2026-09-08 | 4 |  | 12,510 | Neo4j Enterprise |
 | [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio) | 2025-07-29 | 0 |  | 12,436 | Polycam |
 | [FerretDB](https://github.com/FerretDB/FerretDB) | 2026-02-07 | 1 |  | 11,120 | MongoDB Atlas |
 | [NoiseTorch](https://github.com/noisetorch/NoiseTorch) | 2025-01-13 | 0 |  | 10,367 | Krisp |
-| [Olive](https://github.com/olive-editor/olive) | 2024-12-05 | 0 |  | 9,180 | Adobe Premiere Pro |
-| [Open Book](https://github.com/joeycastillo/The-Open-Book) | 2023-08-30 | 0 |  | 8,117 | Kindle and Kobo software |
 | [Relativty](https://github.com/relativty/Relativty) | 2024-02-06 | 0 |  | 7,284 | Meta Quest and Steam Frame |
 | [shapez](https://github.com/tobspr-games/shapez.io) | 2026-09-05 | 5 |  | 7,032 | Factorio and Satisfactory |
 | [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,375 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
@@ -503,23 +497,16 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [TexasSolver](https://github.com/bupticybee/TexasSolver) | 2026-11-06 | 9 |  | 2,642 | GTO Wizard and PioSOLVER |
 | [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | 2026-03-10 | 3 |  | 2,499 | Figure, Optimus and Unitree G1 |
 | [LucidGloves](https://github.com/LucidVR/lucidgloves) | 2025-10-29 | 0 |  | 2,434 | MANUS and HaptX gloves |
-| [ALOHA](https://github.com/tonyzhaozh/aloha) | 2024-04-19 | 0 |  | 2,390 | Franka and Kinova arms |
-| [Vital](https://github.com/mtytel/vital) | 2022-04-20 | 0 |  | 2,284 | Serum |
 | [Cytopia](https://github.com/CytopiaTeam/Cytopia) | 2026-08-30 | 8 |  | 2,196 | Cities: Skylines |
 | [Chai-1](https://github.com/chaidiscovery/chai-lab) | 2026-11-19 | 6 |  | 2,032 | AlphaFold 3 |
 | [audapolis](https://github.com/bugbakery/audapolis) | 2026-06-24 | 2 |  | 1,915 | Descript |
 | [North Star](https://github.com/leapmotion/ProjectNorthStar) | 2020-05-20 | 0 |  | 1,858 | Meta Quest and Steam Frame |
-| [MakeHuman](https://github.com/makehumancommunity/makehuman) | 2024-06-26 | 0 |  | 1,850 | Character Creator |
 | [Pupil](https://github.com/pupil-labs/pupil) | 2026-12-21 | 2 |  | 1,762 | Tobii Pro and EyeLink |
 | [Thor](https://github.com/AngelLM/Thor) | 2025-05-09 | 0 |  | 1,700 | Universal Robots and FANUC arms |
 | [Open Dynamic Robot](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) | 2022-09-06 | 0 |  | 1,577 | Boston Dynamics Spot and Unitree Go2 |
-| [Klaro](https://github.com/kiprotect/klaro) | 2025-03-27 | 0 |  | 1,539 | Cookiebot, OneTrust |
 | [OLinuXino](https://github.com/OLIMEX/OLINUXINO) | 2026-10-27 | 4 |  | 1,516 | Raspberry Pi |
-| [AITrack](https://github.com/AIRLegend/aitrack) | 2022-09-15 | 0 |  | 1,515 | TrackIR and Tobii Eye Tracker 5 |
-| [NanoVNA](https://github.com/ttrftech/NanoVNA) | 2020-11-11 | 0 |  | 1,464 | Keysight and Rohde & Schwarz network analysers |
 | [QRemeshify](https://github.com/ksami/QRemeshify) | 2024-10-08 | 0 |  | 1,341 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Inochi Creator](https://github.com/Inochi2D/inochi-creator) | 2025-03-12 | 0 |  | 1,301 | Live2D Cubism |
-| [ESPSomfy RTS](https://github.com/rstrouse/ESPSomfy-RTS) | 2024-08-19 | 0 |  | 1,272 | Somfy blinds |
 | [Voron Trident](https://github.com/VoronDesign/Voron-Trident) | 2026-12-30 | 8 |  | 1,193 | Bambu Lab and Prusa 3D printers |
 | [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) | 2026-12-09 | 11 |  | 1,133 | Schrödinger and MOE |
 | [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,063 | OBDeleven and VCDS |
@@ -529,11 +516,9 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [QuadriFlow](https://github.com/hjwdzh/QuadriFlow) | 2019-12-07 | 0 |  | 918 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Geant4](https://github.com/Geant4/geant4) | 2026-12-04 | 4 |  | 901 | MCNP |
 | [BeeRef](https://github.com/rbreu/beeref) | 2024-06-02 | 0 |  | 855 | PureRef |
-| [PulseView](https://github.com/sigrokproject/pulseview) | 2025-11-10 | 0 |  | 852 | Saleae Logic |
 | [Tania](https://github.com/usetania/tania-core) | 2026-03-03 | 3 |  | 829 | Climate FieldView |
 | [ToddlerBot](https://github.com/hshi74/toddlerbot) | 2026-11-16 | 8 |  | 828 | Figure, Optimus and Unitree G1 |
 | [Captable](https://github.com/captableinc/captable) | 2024-09-19 | 0 | yes | 827 | Carta |
-| [Kaleidoscope](https://github.com/keyboardio/Kaleidoscope) | 2025-09-26 | 0 |  | 826 | ZSA and Kinesis keyboards |
 | [Alovoa](https://github.com/Alovoa/alovoa) | 2026-11-10 | 8 |  | 732 | Tinder and Bumble |
 | [focus-stack](https://github.com/PetteriAimonen/focus-stack) | 2026-01-11 | 9 |  | 691 | Helicon Focus |
 | [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) | 2026-07-10 | 1 |  | 679 | Oura Ring |
@@ -543,7 +528,6 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Frame](https://github.com/brilliantlabsAR/frame-codebase) | 2025-10-05 | 0 |  | 536 | Ray-Ban Meta and Even Realities |
 | [HadesVR](https://github.com/HadesVR/HadesVR) | 2025-09-07 | 0 |  | 500 | Meta Quest and Steam Frame |
 | [Open-RMF](https://github.com/open-rmf/rmf) | 2026-11-12 | 8 |  | 481 | Formant and MiR Fleet |
-| [OpenDsh](https://github.com/openDsh/dash) | 2024-10-25 | 0 |  | 475 | CarPlay and Android Auto screens |
 | [Ploopy Mouse](https://github.com/ploopyco/mouse) | 2025-06-17 | 0 |  | 459 | Kensington and Logitech mice and trackballs |
 | [Rocky Linux](https://github.com/rocky-linux/rocky-tools) | 2026-10-09 | 1 |  | 453 | Red Hat Enterprise Linux |
 | [salabim](https://github.com/salabim/salabim) | 2026-05-29 | 9 |  | 417 | AnyLogic and FlexSim |
@@ -552,11 +536,9 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Open Sound Meter](https://github.com/psmokotnin/osm) | 2025-09-13 | 0 |  | 396 | Smaart |
 | [PySpectrometer](https://github.com/leswright1977/PySpectrometer2) | 2024-08-19 | 0 |  | 391 | Ocean Optics spectrometers |
 | [Zerowriter](https://github.com/zerowriter/zerowriter1) | 2026-05-19 | 1 |  | 378 | Freewrite |
-| [Trelby](https://github.com/trelby/trelby) | 2025-10-21 | 0 |  | 360 | Final Draft |
 | [foil](https://github.com/codepawl/foil) | 2026-12-25 | 17 | yes | 341 | RizomUV |
 | [GraXpert](https://github.com/Steffenhir/GraXpert) | 2026-01-12 | 1 |  | 338 | RC Astro (BlurXTerminator and NoiseXTerminator) |
 | [Slay the Web](https://github.com/oskarrough/slaytheweb) | 2026-12-20 | 11 |  | 327 | Slay the Spire |
-| [Sovol SV08](https://github.com/Sovol3d/SV08) | 2024-11-11 | 0 |  | 317 | Bambu Lab and Prusa 3D printers |
 | [DocDokuPLM](https://github.com/docdoku/docdoku-plm) | 2021-05-10 | 0 |  | 299 | SolidWorks PDM and Windchill |
 | [CutScript](https://github.com/DataAnts-AI/CutScript) | 2026-03-06 | 11 |  | 282 | Descript |
 | [Open Space Program](https://github.com/TheOpenSpaceProgram/osp-magnum) | 2025-11-27 | 0 |  | 272 | Kerbal Space Program |

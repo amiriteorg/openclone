@@ -49,6 +49,8 @@ on one machine without it, a faulty module changed files and nothing said so. No
 ```sh
 python3 scripts/vet/vet.py root@machine setup                  # once: builds the image, a few minutes
 python3 scripts/vet/vet.py root@machine --since origin/main    # check what your branch adds
+python3 scripts/vet/vet.py --accept JOB id                     # you read what it found in this one, and it may be listed
+python3 scripts/vet/vet.py root@machine --due                  # check a thirteenth of the list again
 ```
 
 Do this after `fetch.py` and before you open the pull request. To remove everything from the machine, delete
@@ -66,6 +68,23 @@ packages with known holes. Look at every project the summary names, and decide b
 Reports stay in `.vet/`, which isn't committed. Never put a hole or a leaked key in an issue, a pull request or
 the catalogue. Tell the project's owner in private first.
 
+## Checking again
+
+A project can turn bad after it was listed: somebody buys it, takes over an account or sends in a change that hides
+something. So each listed project is checked again about once a quarter. `--due` takes first the ones that were never
+checked, then those with another owner, then those with the next big version, and then the ones checked longest ago. It
+leaves out a project without a commit since its last check, because there is nothing new to read. New holes in its
+dependencies are missed that way.
+
+The check compares what it finds with the last time, and names only what is new: another way to install itself, something
+disguised, a bundled program, a download. Of 39 projects that were checked on two different days, 3 had anything new. Read it,
+and then `--accept` the project. Until you do, it stays due. A project without anything new is settled by itself.
+
+- `data/checks.json` is public. It says when each project was checked, and which version. `catalogue.py check` refuses a
+  listed project that isn't in it, so don't write a line there by hand.
+- `.vet/known.json` in the main checkout has what was found. It isn't committed. Without it, the next check of each project
+  counts as its first.
+
 ## What it can't show
 
 - No finding doesn't mean safe. Malware that is written to look normal gets through.
@@ -75,4 +94,4 @@ the catalogue. Tell the project's owner in private first.
   read. They are set aside, and the summary counts them. It gets an hour for each project. The summary names a project
   that needs more.
 - A project that keeps no list of exact versions can't be checked for known holes.
-- It is one look on one day. A project can change afterwards.
+- It is one look on one day, and the next one can be a quarter later. A project can change in between.

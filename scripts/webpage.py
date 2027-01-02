@@ -336,7 +336,7 @@ def field(key, categories, inside, projects, tag, names):
 
 
 def sitemap(categories, changed):
-    pages = ["/", "/about/", "/agents/", "/gaps/", "/clone/", "/blog/", *(f"/blog/{article}/" for article in ARTICLES),
+    pages = ["/", "/about/", "/agents/", "/gaps/", "/archive/", "/clone/", "/blog/", *(f"/blog/{article}/" for article in ARTICLES),
              *(f"/{tool}/" for tool in sorted(TRIED)), *map(path, categories)]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{ADDRESS.rstrip('/')}{page}</loc><lastmod>{changed}</lastmod></url>\n" for page in pages)

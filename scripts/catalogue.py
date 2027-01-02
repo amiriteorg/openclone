@@ -1,7 +1,7 @@
 """Sort paid tools by whether an open alternative exists, and rank what openclone should do.
 
     python3 scripts/catalogue.py build   write data/openclone.db, the pages in docs/ and the site
-    python3 scripts/catalogue.py check   fail if the data is inconsistent or the pages are stale
+    python3 scripts/catalogue.py check   fail if the data is inconsistent, the pages are stale or a project had no security check
 """
 
 import datetime
@@ -12,6 +12,7 @@ import sys
 import tomllib
 
 import agents
+import archive
 import blog
 import cloned
 import gaps
@@ -142,6 +143,32 @@ def describe(projects, overrides, facts):
     return out
 
 
+def retire(tools, projects, helpers):
+    """The archive: stopped projects that nobody would miss on the list, each with the paid tools it stood in for.
+
+    For each of those tools, a project that is worked on, at least a year old and as open has to do the whole job. One that does a part
+    isn't enough, because it can be another part. So no tool changes its status when one goes, and it is back as soon as work starts
+    again. What somebody picked to start from stays, and so does what AI agents use. helpers is data/agents.toml."""
+    every = {key: tool for group in tools.values() for key, tool in group["tools"].items()}
+    entries = agents.entries(helpers)
+    kept = {p for tool in every.values() for p in tool.get("base", [])} | set(entries) | set(helpers["own"]["at"])
+    kept |= {p for entry in entries.values() for p in entry.get("for", [])} | set(helpers["without"]["programs"])
+    settled = {key for key, p in projects.items() if p["health"] != "dormant" and p["grade"] != "restricted" and not p["young"]}
+
+    def replaced(key, tool):
+        grades = list(GRADES)
+        return any(other in settled and grades.index(projects[other]["grade"]) <= grades.index(projects[key]["grade"])
+                   for other in tool.get("full", []))
+
+    uses = {}
+    for name, tool in every.items():
+        for fit in FITS:
+            for key in tool.get(fit, []):
+                if projects[key]["health"] == "dormant" and key not in kept:
+                    uses.setdefault(key, {})[name] = replaced(key, tool)
+    return {key: list(found) for key, found in uses.items() if all(found.values())}
+
+
 def order(match, projects):
     project = projects[match[0]]
     return (FITS.index(match[1]), list(GRADES).index(project["grade"]),
@@ -150,7 +177,7 @@ def order(match, projects):
 
 def assess(key, tool, category, projects):
     """Decide one tool's status and what openclone should do about it."""
-    matches = sorted([(p, fit) for fit in FITS for p in tool.get(fit, [])],
+    matches = sorted([(p, fit) for fit in FITS for p in tool.get(fit, []) if not projects[p].get("retired")],
                      key=lambda match: order(match, projects))
     full = [projects[p] for p, fit in matches if fit == "full"]
     coming = [projects[p] for p, fit in matches if fit == "coming"]
@@ -256,12 +283,20 @@ def problems(projects, tools, overrides, facts, makers, helpers):
     return found + agents.problems(helpers, projects, used)
 
 
+def unchecked(projects, checks):
+    """Listed projects without a security check. scripts/vet/vet.py writes data/checks.json."""
+    return [f"{key}: no security check yet, see docs/safety.md" for key in projects if key not in checks]
+
+
 def catalogue():
     projects, tools, overrides, facts, makers = load()
-    issues = problems(projects, tools, overrides, facts, makers, agents.load())
+    helpers = agents.load()
+    issues = problems(projects, tools, overrides, facts, makers, helpers)
     if issues:
         sys.exit("\n".join(issues))
     described = describe(projects, overrides, facts)
+    gone = retire(tools, described, helpers)
+    described = {key: project | {"retired": gone.get(key, [])} for key, project in described.items()}
     rows = [assess(key, tool, category, described)
             for category, group in tools.items() for key, tool in group["tools"].items()]
     return described, {key: group["title"] for key, group in tools.items()}, rows
@@ -284,6 +319,8 @@ CREATE TABLE tool (
 CREATE TABLE alternative (
   tool TEXT NOT NULL REFERENCES tool(id), project TEXT NOT NULL REFERENCES project(id),
   fit TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (tool, project));
+CREATE TABLE archive (
+  project TEXT NOT NULL REFERENCES project(id), tool TEXT NOT NULL REFERENCES tool(id), PRIMARY KEY (project, tool));
 CREATE TABLE agent_tool (
   project TEXT PRIMARY KEY REFERENCES project(id), kind TEXT NOT NULL, topic TEXT NOT NULL, does TEXT NOT NULL, needs TEXT);
 CREATE TABLE agent_way (
@@ -315,6 +352,7 @@ def write_database(path, projects, categories, rows):
         db.executemany("INSERT INTO alternative VALUES (?, ?, ?, ?)", [
             (t["id"], p, fit, place) for place, (p, fit) in enumerate(t["matches"], 1)])
         db.executemany("INSERT INTO start_from VALUES (?, ?)", [(t["id"], p) for p in t["base"]])
+    db.executemany("INSERT INTO archive VALUES (?, ?)", [(p["id"], tool) for p in projects.values() for tool in p["retired"]])
     helpers = agents.load()
     db.executemany("INSERT INTO agent_tool VALUES (?, ?, ?, ?, ?)", [
         (key, entry["kind"], entry["group"], entry["does"], entry.get("needs")) for key, entry in agents.entries(helpers).items()])
@@ -380,6 +418,11 @@ def catalogue_page(projects, categories, rows):
                          ", ".join(others), remark(tool)))
         out += [f"## {title}", "",
                 table(["Paid tool", "Status", "Try first", "Licence", "Runs on", "Others", "Note"], body), ""]
+    names = {t["id"]: t["name"] for t in rows}
+    out += ["## Archive", "", "Nobody works on these any more, and another project on the list does the whole job. One comes back by "
+            "itself when work starts again. [method.md](method.md#the-archive) has the rule.", "",
+            table(["Project", "Stood in for", "Last commit", "Licence"],
+                  [(link(p), ", ".join(names[tool] for tool in p["retired"]), p["last_commit"], p["licence"]) for p in archive.stopped(projects)]), ""]
     return "\n".join(out)
 
 
@@ -420,6 +463,7 @@ def site(projects, categories, rows):
     return {**webpage.site(projects, categories, rows, queue, tag, creative, PLACES, agents.ways(helpers, projects)), **blog.pages(projects, rows, tag, PLACES),
             webpage.PUBLIC / "agents" / "index.html": agents.page(helpers, projects, rows, tag),
             webpage.PUBLIC / "gaps" / "index.html": gaps.page(helpers, projects, categories, rows, queue, tag),
+            webpage.PUBLIC / "archive" / "index.html": archive.page(projects, rows),
             webpage.PUBLIC / "clone" / "index.html": cloned.page(),
             machine.FILE: machine.page(projects, categories, rows)}
 
@@ -442,7 +486,9 @@ def main(command):
                  if not path.exists() or path.read_text() != text]
         if stale:
             sys.exit(f"out of date: {', '.join(stale)}. Run python3 scripts/catalogue.py build")
-    print(f"{len(rows)} paid tools, {len(projects)} projects")
+        if missing := unchecked(projects, json.loads((DATA / "checks.json").read_text())):
+            sys.exit("\n".join(missing))
+    print(f"{len(rows)} paid tools, {len(projects)} projects, {len(archive.stopped(projects))} of them in the archive")
 
 
 if __name__ == "__main__":

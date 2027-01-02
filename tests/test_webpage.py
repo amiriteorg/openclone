@@ -44,6 +44,19 @@ class Page(unittest.TestCase):
             self.assertEqual(re.findall(r'<li id="([^"]+)" data-state=', page),
                              [t["id"] for t in self.rows if t["category"] == key])
 
+    def test_the_archive_names_what_to_use_instead_and_the_lists_leave_it_out(self):
+        page, tools = self.site[webpage.PUBLIC / "archive" / "index.html"], {t["id"]: t for t in self.rows}
+        for project in (p for p in self.projects.values() if p["retired"]):
+            row = next(row for row in re.findall(r"<tr><th.*?</tr>", page) if f'<a href="{webpage.escape(project["url"])}">' in row)
+            for tool in project["retired"]:
+                self.assertIn(f"#{tool}\"", row)
+                instead = self.projects[tools[tool]["today"]]
+                self.assertIn(webpage.link(instead), row)
+                self.assertNotEqual(instead["health"], "dormant")
+                self.assertNotIn(webpage.link(project), webpage.compare(tools[tool] | {"today": None}, {
+                    key: p | {"creative": False} for key, p in self.projects.items()}, catalogue.tag, catalogue.PLACES))
+        self.assertEqual(page.count('<tr><th scope="row">'), sum(bool(p["retired"]) for p in self.projects.values()))
+
     def test_a_field_says_how_far_it_is_covered(self):
         tools = [{"status": status} for status in ("exists", "young", "partial", "none")]
         self.assertEqual(webpage.summary(tools), "1 of these 4 paid tools has an open source alternative that does the job. 1 more "

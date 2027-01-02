@@ -85,6 +85,23 @@ class Stop(unittest.TestCase):
         self.assertIn("read", refresh.stop(read=90, failed=60, changed=0))
         self.assertIn("read", refresh.stop(read=0, failed=0, changed=0))
         self.assertIn("status", refresh.stop(read=150, failed=0, changed=refresh.MOST_CHANGES + 1))
+        self.assertIn("archive", refresh.stop(read=150, failed=0, changed=0, moved=refresh.MOST_CHANGES + 1))
+
+
+class Archive(unittest.TestCase):
+    PROJECTS = {"old": ("Old", "a/old", "mac"), "new": ("New", "a/new", "mac")}
+    TOOLS = {"x": {"title": "X", "tools": {"t": {"name": "T", "pain": 1, "effort": 1, "full": ["old", "new"]}}}}
+
+    def archive(self, **old):
+        known = {"description": None, "homepage": None, "language": None, "people": 1, "last_commit": "2025-06-01"}
+        return refresh.archive(self.PROJECTS, self.TOOLS, {}, {"old": facts() | known | old, "new": facts() | known})
+
+    def test_a_project_goes_when_it_stops_and_comes_back_when_work_starts_again(self):
+        working, stopped, closed = self.archive(), self.archive(commits_year=0), self.archive(archived=True)
+        self.assertEqual((working, stopped, closed), (set(), {"old"}, {"old"}))
+        self.assertEqual(refresh.moves(working, stopped, self.PROJECTS), ["Old: stopped, now in the archive"])
+        self.assertEqual(refresh.moves(stopped, working, self.PROJECTS), ["Old: back from the archive"])
+        self.assertEqual(refresh.moves(stopped, closed, self.PROJECTS), [])
 
 
 class Report(unittest.TestCase):

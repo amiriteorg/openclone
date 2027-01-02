@@ -53,7 +53,8 @@ def tool(row, makers):
 def project(found):
     said = {"name": found["name"], "url": found["url"], "about": webpage.about(found["name"], found["description"]),
             "licence": found["licence"], "grade": found["grade"], "paid": found["paid"], "health": found["health"], "new": found["young"],
-            "runs": found["places"], "stars": rounded(found["stars"]), "changed": found["last_commit"][:7]}
+            "runs": found["places"], "stars": rounded(found["stars"]), "changed": found["last_commit"][:7],
+            "archive": found["retired"]}  # the tools it stood in for, when it is no longer on the list
     return {key: value for key, value in said.items() if value not in (None, [], "", False)}
 
 

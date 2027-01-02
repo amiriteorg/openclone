@@ -71,6 +71,17 @@ wrong, so expect a few mistakes. The daily check doesn't look at this.
 
 Commits show that someone is working. They don't show that the software is good.
 
+## The archive
+
+A stopped project leaves the list by itself when nobody would miss it: for every paid tool it is listed for, another project
+does the whole job, is at least as open, is at least a year old, and is active or quiet. Then
+[the archive](https://openclone.sh/archive/) has it, with what to use instead. When work starts again, or its replacement
+stops, it is back on the list after the next check.
+
+It stays on the list, marked as stopped, when another project only does a part, because that can be a different part. It
+stays too when `base` names it as the one to start from, or when AI agents use it. No tool changes its status because of
+the archive. `retire` in `scripts/catalogue.py` has the rule. In `data/` nothing moves: a stopped project keeps its lines.
+
 ## How a tool gets its status
 
 1. **Exists:** a clean, active project does the job, and is at least a year old.
