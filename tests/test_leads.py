@@ -1,6 +1,8 @@
 """The weekly reading list: what changed, and which new projects are worth a look."""
 
+import contextlib
 import datetime
+import io
 import pathlib
 import sys
 import unittest
@@ -54,6 +56,65 @@ class Worth(unittest.TestCase):
                 ("3ds Max", "The free 3DS Max alternative", True)]:
             repo = found(description=text)
             self.assertEqual(leads.worth(repo, name, "2026-12-17", set()), expected, text)
+
+
+def reply(name, **changes):
+    return {"nameWithOwner": name, "description": "A text editor", "stargazerCount": 5000, "createdAt": "2015-02-01T10:00:00Z",
+            "licenseInfo": {"spdxId": "GPL-3.0"}} | changes
+
+
+class ByJob(unittest.TestCase):
+    """Notepad++ names no paid tool, so only a search for what it does can find it."""
+
+    def test_words_that_belong_together_stay_together(self):
+        self.assertEqual(leads.phrases(["Text editor", "text, code & notes", "Recording the screen and making lessons", "ide", "Text editor"]),
+                         ['"Text editor"', '"text code notes"', "Recording the screen and making lessons"])
+
+    def test_a_covered_tool_only_needs_the_well_known_ones(self):
+        found = {key: query for key, _, query in leads.jobs({"sublime": "exists", "tower": "partial"},
+                                                            {"sublime": ["Text editor"], "tower": ["Git client"]}, datetime.date(2027, 1, 4))}
+        self.assertIn(f"stars:>={leads.POPULAR} ", found["sublime"])
+        self.assertIn(f"stars:>={leads.NOTICED} ", found["tower"])
+        self.assertIn('"Git client" in:name,description,topics', found["tower"])
+        self.assertIn("pushed:>=2026-10-06", found["tower"])
+
+    def search(self, *replies):
+        with unittest.mock.patch.object(leads, "ask", lambda queries: replies[:len(queries)]), contextlib.redirect_stdout(io.StringIO()):
+            return leads.by_job([(f"tool{at}", f"words{at}", "") for at in range(len(replies))])
+
+    def test_one_project_gathers_everything_that_found_it(self):
+        found = self.search([reply("N/Plus"), reply("b/b")], [reply("N/Plus")])
+        self.assertEqual(found["n/plus"]["for"], {"tool0": ["words0"], "tool1": ["words1"]})
+
+    def test_lists_bait_and_projects_without_a_licence_stay_out(self):
+        for change in ({"description": "A curated list of text editors"}, {"nameWithOwner": "a/awesome-editors"}, {"licenseInfo": None},
+                       {"description": "Text editor full version free download"}):
+            self.assertEqual(self.search([reply("a/b") | change, None]), {}, change)
+
+    def test_the_week_begins_with_what_was_not_there_before(self):
+        found = {f"{'new' if at % 2 else 'old'}/{at}": {"stars": 10 ** 5 - at, "for": {"t": ["w"]}} for at in range(200)}
+        before = [repo for repo in found if repo.startswith("old")]
+        shown = list(leads.to_read(found, before, {"new/1"}))
+        self.assertEqual(len(shown), leads.MOST)
+        self.assertEqual(shown[:2], ["new/3", "new/5"])
+        self.assertEqual(sum(repo.startswith("new") for repo in shown), leads.MOST * 2 // 3)
+        self.assertEqual(shown[-1], "old/38")
+        self.assertEqual(list(leads.to_read(found, None, set()))[:3], ["old/0", "new/1", "old/2"])  # the first time, all are old
+        self.assertEqual(len(leads.to_read(found, list(found), set())), leads.MOST)  # and in a week without news
+
+    def test_more_words_for_one_job_count_more_than_a_few_stars(self):
+        self.assertGreater(leads.promise({"stars": 5000, "for": {"a": ["x", "y", "z"]}}), leads.promise({"stars": 9000, "for": {"a": ["x"], "b": ["y"]}}))
+
+    def test_one_failed_request_does_not_cost_the_others(self):
+        answers = iter([leads.fetch.FetchError("timed out"), [[reply("a/b")]]])
+        def ask(queries):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        with (unittest.mock.patch.object(leads, "ask", ask), unittest.mock.patch.object(leads, "TOGETHER", 1),
+              contextlib.redirect_stdout(io.StringIO())):
+            self.assertEqual(list(leads.by_job([("x", "x", ""), ("y", "y", "")])), ["a/b"])
 
 
 class Helpers(unittest.TestCase):
