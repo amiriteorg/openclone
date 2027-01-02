@@ -6,9 +6,9 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-import kept
+from scripts import kept
 
 
 class Folder(unittest.TestCase):
