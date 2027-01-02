@@ -284,7 +284,7 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **Camtasia and ScreenPal** | 12 | 3 | 2 | [OpenReel Video](https://github.com/Augani/openreel-video) (new) |  |
 | **GitGuardian** | 12 | 3 | 2 | [TruffleHog](https://github.com/trufflesecurity/trufflehog) | They find passwords and keys that were left in code, and check whether they still work. Watching everything all the time, for a whole team, is in TruffleHog's paid edition only. Gitleaks is complete, and its maker now works on Betterleaks. ([source](https://github.com/trufflesecurity/trufflehog)) |
 | **Apple AirPods** | 12 | 3 | 2 | [LibrePods](https://github.com/librepods-org/librepods) | LibrePods gives an Android phone or a Linux computer most of what an iPhone does with them. Many Android phones need root access for it. CAPod does less and needs none. ([source](https://github.com/librepods-org/librepods/blob/main/android/README.md)) |
-| **HoneyBook and Dubsado** | 12 | 3 | 2 | [Clientra](https://github.com/redmonkin/core-client-hub) (new) | Clientra joins clients, contracts and invoices, and is about a year old. |
+| **HoneyBook and Dubsado** | 12 | 3 | 2 | [Clientra](https://github.com/redmonkin/core-client-hub) | Clientra joins clients, contracts and invoices, and is about a year old. |
 | **Greenhouse and Lever** | 12 | 3 | 2 | [OpenATS](https://github.com/chamals3n4/OpenATS) (new) | OpenATS covers the whole hiring flow. It is a small project under a year old. Harly is a public beta. |
 | **Vuforia** | 12 | 3 | 2 | [8th Wall](https://github.com/8thwall/8thwall) (new) |  |
 | **OpenTable and Resy** | 12 | 3 | 2 | [OpenResto](https://github.com/karanshukla/openresto) (new) | OpenResto takes the booking. Diners still find restaurants through the big sites. |
@@ -315,8 +315,8 @@ Someone is already building it in the open, or has built it and it falls short. 
 | **OpenAI Skydive** | 9 | 3 | 3 | [Freefall](https://github.com/walidboulanouar/freefall) (new) | All three are a few weeks old. Opensky's downloads for Mac and Windows are signed, those of the other two aren't yet. The model you connect may not be open. |
 | **SketchUp Pro** | 9 | 3 | 3 | [IngeTrazo](https://github.com/ingelibre/ingetrazo) (new) | IngeTrazo opens SketchUp files. It is a few months old. |
 | **Grok Bot and Meta Muse** | 9 | 3 | 3 | [Rakazo](https://github.com/elie222/rakazo) (new) | Both are a few months old. Rakazo runs on your own server and has apps for computers and phones. OpenMausBot is an app for your computer, and its extras for companies aren't open. The model you connect may not be open either. |
-| **Elicit and Consensus** | 9 | 3 | 3 | [Local Deep Research](https://github.com/LearningCircuit/local-deep-research) | Local Deep Research searches arXiv, PubMed and Semantic Scholar, and answers with its sources. It often reads only the summary of a paper, not the whole paper. MetaScreener sorts papers and takes data out of them. ([source](https://github.com/LearningCircuit/local-deep-research/blob/HEAD/docs/search-engines.md)) |
 | **Descript** | 9 | 3 | 3 | [Concat](https://github.com/jub0t/Concat) (new) | In Concat you delete words and the video is cut with them. It also removes filler words and copies voices. It can't record your screen and is a few months old. Rescript forbids business use. ([source](https://concatapp.com/guides/screen-recording-tutorial)) |
+| **Elicit and Consensus** | 9 | 3 | 3 | [Local Deep Research](https://github.com/LearningCircuit/local-deep-research) | Local Deep Research searches arXiv, PubMed and Semantic Scholar, and answers with its sources. It often reads only the summary of a paper, not the whole paper. MetaScreener sorts papers and takes data out of them. ([source](https://github.com/LearningCircuit/local-deep-research/blob/HEAD/docs/search-engines.md)) |
 | **Ironclad** | 9 | 3 | 3 | [draftLegal](https://github.com/AniketTati/draft-legal) (new) | draftLegal goes from the first draft to the signature and the dates to remember. In Aakd, sending a contract to be signed is paused. Both are less than a year old with few users. |
 | **Simply Piano and Yousician** | 9 | 3 | 3 | [Orfeo](https://github.com/Squarebow/Orfeo) (new) | Orfeo lets you practise any song on a keyboard with a cable. OpenKeys listens through the microphone and has a course of seven lessons. Both are months old, and only for the piano. ([source](https://github.com/PaulJoshi/OpenKeys)) |
 | **MileIQ and Everlance** | 9 | 3 | 3 | [Odograph](https://github.com/MeandrousShark/odograph) (new) | MileLog notices your drives on an Android phone, sorts them into work and private, and makes the sheet for the American tax. OpenFahrtenbuch is for iPhones too and follows the German rules, and you start each trip yourself. All are a few months old. |
@@ -455,11 +455,11 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 
 | Project | Last commit | Commits in a year | Archived | Stars | Useful for |
 | --- | --- | --- | --- | --- | --- |
-| [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,956 | Synology and QNAP storage |
-| [Chatterbox](https://github.com/resemble-ai/chatterbox) | 2026-12-26 | 11 |  | 29,478 | ElevenLabs |
+| [CasaOS](https://github.com/IceWhaleTech/CasaOS) | 2026-11-17 | 4 |  | 37,966 | Synology and QNAP storage |
+| [Chatterbox](https://github.com/resemble-ai/chatterbox) | 2026-12-26 | 11 |  | 29,507 | ElevenLabs |
 | [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) | 2026-12-18 | 7 |  | 28,454 | iZotope RX, LALAL.AI and Moises |
 | [Video2X](https://github.com/k4yt3x/video2x) | 2026-03-07 | 4 |  | 23,366 | Topaz Video |
-| [APITable](https://github.com/apitable/apitable) | 2026-12-25 | 7 |  | 15,699 | Notion, Superhuman Docs (was Coda), Airtable, monday.com |
+| [APITable](https://github.com/apitable/apitable) | 2026-12-25 | 7 |  | 15,700 | Notion, Superhuman Docs (was Coda), Airtable, monday.com |
 | [OpenHaystack](https://github.com/seemoo-lab/openhaystack) | 2026-08-17 | 1 |  | 15,422 | AirTag and Tile |
 | [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 2026-06-05 | 5 |  | 14,297 | Meshy, Tripo and Rodin |
 | [NebulaGraph](https://github.com/vesoft-inc/nebula) | 2026-09-08 | 4 |  | 12,510 | Neo4j Enterprise |
@@ -470,7 +470,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [shapez](https://github.com/tobspr-games/shapez.io) | 2026-09-05 | 5 |  | 7,032 | Factorio and Satisfactory |
 | [Instant Meshes](https://github.com/wjakob/instant-meshes) | 2019-11-03 | 0 |  | 6,375 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Piper](https://github.com/libratbag/piper) | 2026-12-07 | 11 |  | 6,124 | Logitech Options+, Razer Synapse and Corsair iCUE |
-| [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,006 | Vuforia |
+| [AR.js](https://github.com/AR-js-org/AR.js) | 2026-03-16 | 4 |  | 6,008 | Vuforia |
 | [SeekTune](https://github.com/cgzirim/seek-tune) | 2025-11-19 | 0 |  | 5,605 | Shazam |
 | [WireViz](https://github.com/wireviz/WireViz) | 2026-12-27 | 6 |  | 5,398 | Capital and RapidHarness |
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | 2026-11-06 | 1 |  | 5,326 | iZotope RX, Krisp |
@@ -482,7 +482,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [Voron 2](https://github.com/VoronDesign/Voron-2) | 2026-12-30 | 2 |  | 4,664 | Bambu Lab and Prusa 3D printers |
 | [GreaterWMS](https://github.com/GreaterWMS/GreaterWMS) | 2026-12-25 | 5 |  | 4,510 | Manhattan and Blue Yonder |
 | [LogiOps](https://github.com/PixlOne/logiops) | 2026-11-29 | 2 |  | 4,432 | Logitech Options+ |
-| [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,405 | AlphaFold 3 |
+| [Boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | 6 |  | 4,408 | AlphaFold 3 |
 | [Open Location Code](https://github.com/google/open-location-code) | 2026-12-07 | 1 |  | 4,383 | what3words |
 | [Windrecorder](https://github.com/yuka-friends/Windrecorder) | 2026-09-25 | 3 |  | 3,991 | Microsoft Recall |
 | [ODrive](https://github.com/odriverobotics/ODrive) | 2026-01-20 | 1 |  | 3,921 | maxon and Elmo motor drives |
@@ -495,7 +495,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [MicroMDM](https://github.com/micromdm/micromdm) | 2026-11-16 | 2 |  | 2,719 | Jamf and Intune |
 | [xatlas](https://github.com/jpcy/xatlas) | 2022-07-25 | 0 |  | 2,679 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher), RizomUV |
 | [TexasSolver](https://github.com/bupticybee/TexasSolver) | 2026-11-06 | 9 |  | 2,642 | GTO Wizard and PioSOLVER |
-| [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | 2026-03-10 | 3 |  | 2,499 | Figure, Optimus and Unitree G1 |
+| [Berkeley Humanoid Lite](https://github.com/HybridRobotics/berkeley-humanoid-lite) | 2026-03-10 | 3 |  | 2,506 | Figure, Optimus and Unitree G1 |
 | [LucidGloves](https://github.com/LucidVR/lucidgloves) | 2025-10-29 | 0 |  | 2,434 | MANUS and HaptX gloves |
 | [Cytopia](https://github.com/CytopiaTeam/Cytopia) | 2026-08-30 | 8 |  | 2,196 | Cities: Skylines |
 | [Chai-1](https://github.com/chaidiscovery/chai-lab) | 2026-11-19 | 6 |  | 2,032 | AlphaFold 3 |
@@ -508,20 +508,20 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [QRemeshify](https://github.com/ksami/QRemeshify) | 2024-10-08 | 0 |  | 1,341 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Inochi Creator](https://github.com/Inochi2D/inochi-creator) | 2025-03-12 | 0 |  | 1,301 | Live2D Cubism |
 | [Voron Trident](https://github.com/VoronDesign/Voron-Trident) | 2026-12-30 | 8 |  | 1,193 | Bambu Lab and Prusa 3D printers |
-| [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) | 2026-12-09 | 11 |  | 1,133 | Schrödinger and MOE |
+| [AutoDock Vina](https://github.com/forlilab/AutoDock-Vina) | 2026-12-09 | 11 |  | 1,134 | Schrödinger and MOE |
 | [OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | 2025-07-25 | 0 |  | 1,063 | OBDeleven and VCDS |
 | [PyMeshLab](https://github.com/cnr-isti-vclab/PyMeshLab) | 2026-02-03 | 8 |  | 1,028 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [OpenBCI](https://github.com/OpenBCI/OpenBCI_GUI) | 2026-04-10 | 2 |  | 996 | Emotiv and other brainwave headsets |
 | [Faze4](https://github.com/Source-Robotics/Faze4-Robotic-arm) | 2026-11-04 | 5 |  | 952 | Universal Robots and FANUC arms |
 | [QuadriFlow](https://github.com/hjwdzh/QuadriFlow) | 2019-12-07 | 0 |  | 918 | Cleaning up AI-generated 3D models (Magics, Netfabb, Quad Remesher) |
 | [Geant4](https://github.com/Geant4/geant4) | 2026-12-04 | 4 |  | 901 | MCNP |
-| [BeeRef](https://github.com/rbreu/beeref) | 2024-06-02 | 0 |  | 855 | PureRef |
+| [BeeRef](https://github.com/rbreu/beeref) | 2024-06-02 | 0 |  | 857 | PureRef |
 | [Tania](https://github.com/usetania/tania-core) | 2026-03-03 | 3 |  | 829 | Climate FieldView |
 | [ToddlerBot](https://github.com/hshi74/toddlerbot) | 2026-11-16 | 8 |  | 828 | Figure, Optimus and Unitree G1 |
 | [Captable](https://github.com/captableinc/captable) | 2024-09-19 | 0 | yes | 827 | Carta |
-| [Alovoa](https://github.com/Alovoa/alovoa) | 2026-11-10 | 8 |  | 732 | Tinder and Bumble |
+| [Alovoa](https://github.com/Alovoa/alovoa) | 2026-11-10 | 8 |  | 733 | Tinder and Bumble |
 | [focus-stack](https://github.com/PetteriAimonen/focus-stack) | 2026-01-11 | 9 |  | 691 | Helicon Focus |
-| [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) | 2026-07-10 | 1 |  | 679 | Oura Ring |
+| [Colmi R02 client](https://github.com/tahnok/colmi_r02_client) | 2026-07-10 | 1 |  | 680 | Oura Ring |
 | [Moon Rider](https://github.com/supermedium/moonrider) | 2024-03-05 | 0 |  | 668 | Beat Saber |
 | [RefRef](https://github.com/amicalhq/refref) | 2026-12-09 | 8 |  | 565 | Smile.io and LoyaltyLion, PartnerStack and Rewardful |
 | [Adapt Authoring](https://github.com/adaptlearning/adapt_authoring) | 2026-08-04 | 2 |  | 564 | Articulate 360 |
@@ -565,7 +565,7 @@ Open throughout and useful to a tool in the catalogue, but archived, or with few
 | [SCN](https://github.com/criticalhitclub/SCN) | 2026-12-29 | 7 |  | 51 | VueScan and SilverFast |
 | [ADSB.lol](https://github.com/adsblol/infra) | 2026-06-03 | 1 |  | 40 | Flightradar24 and FlightAware |
 | [OpenQMS.net](https://github.com/C-realize/OpenQMS) | 2026-12-28 | 2 |  | 35 | MasterControl and Greenlight Guru |
-| [AVoc](https://github.com/develOseven/avoc) | 2026-04-20 | 2 |  | 27 | Voicemod |
+| [AVoc](https://github.com/develOseven/avoc) | 2026-04-20 | 2 |  | 28 | Voicemod |
 | [SwimClubMeet](https://github.com/Artanemus/SCM_SwimClubMeet-R) | 2026-10-15 | 9 |  | 9 | Hy-Tek Meet Manager |
 | [Freelancezero](https://github.com/freelancezero/freelancezero) | 2026-08-26 | 3 |  | 6 | Upwork and Fiverr |
 | [Flinders](https://github.com/tartanunicorn/flinders) | 2026-11-11 | 7 |  | 5 | Pendo and Appcues |
