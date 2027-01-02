@@ -124,6 +124,53 @@ class Places(unittest.TestCase):
             self.assertIs(catalogue.creative({"licence": licence, "grade": grade}), marked, licence)
 
 
+class Archive(unittest.TestCase):
+    def gone(self, projects, tools, helpers=None):
+        projects = {key: {"id": key, **value} for key, value in projects.items()}
+        return catalogue.retire({"x": {"title": "X", "tools": tools}}, projects, helpers or HELPERS)
+
+    def test_a_stopped_project_goes_when_a_settled_one_does_the_whole_job(self):
+        projects = {"old": project(health="dormant"), "new": project()}
+        self.assertEqual(self.gone(projects, {"t": {"full": ["old", "new"]}}), {"old": ["t"]})
+        self.assertEqual(self.gone(projects, {"t": {"full": ["new"], "part": ["old"]}, "u": {"full": ["new"], "coming": ["old"]}}), {"old": ["t", "u"]})
+
+    def test_it_stays_while_somebody_would_miss_it(self):
+        old = {"old": project(health="dormant")}
+        for other, tools in (
+                ({}, {"t": {"full": ["old"]}}),  # nothing else does it
+                ({"new": project()}, {"t": {"full": ["old"], "part": ["new"]}}),  # the other one does less
+                ({"new": project()}, {"t": {"part": ["old", "new"]}}),  # the other one may do another part
+                ({"new": project()}, {"t": {"full": ["old"], "coming": ["new"]}}),
+                ({"new": project()}, {"t": {"full": ["old", "new"]}, "u": {"part": ["old"]}}),  # the only one for another tool
+                ({"new": project(young=True)}, {"t": {"full": ["old", "new"]}}),
+                ({"new": project(health="dormant")}, {"t": {"full": ["old", "new"]}}),
+                ({"new": project("open-core")}, {"t": {"full": ["old", "new"]}}),  # less open
+                ({"new": project("restricted")}, {"t": {"full": ["old", "new"]}}),
+                ({"new": project()}, {"t": {"full": ["old", "new"], "base": ["old"]}})):  # picked by hand
+            self.assertEqual(self.gone(old | other, tools), {}, tools)
+
+    def test_what_is_still_worked_on_never_goes(self):
+        for health in ("active", "quiet"):
+            self.assertEqual(self.gone({"a": project(health=health), "b": project()}, {"t": {"full": ["a", "b"]}}), {})
+
+    def test_what_ai_agents_use_stays(self):
+        projects, tools = {"old": project(health="dormant"), "new": project()}, {"t": {"full": ["old", "new"]}}
+        for part in ({"groups": {"g": {"items": {"old": {"kind": "server"}}}}}, {"groups": {"g": {"items": {"s": {"for": ["old"]}}}}},
+                     {"own": {"at": {"old": "mcp"}}}, {"without": {"programs": ["old"]}}):
+            self.assertEqual(self.gone(projects, tools, HELPERS | part), {}, part)
+
+    def test_it_leaves_the_list_and_no_tool_changes_its_status(self):
+        projects, tools, overrides, facts, _ = catalogue.load()
+        described = catalogue.describe(projects, overrides, facts)
+        before = {key: catalogue.assess(key, tool, "x", described) for group in tools.values() for key, tool in group["tools"].items()}
+        listed, _, rows = catalogue.catalogue()
+        archive = {key for key, found in listed.items() if found["retired"]}
+        for tool in rows:
+            self.assertFalse(archive & {key for key, _ in tool["matches"]}, tool["id"])
+            for field in ("status", "action", "base", "today"):
+                self.assertEqual(tool[field], before[tool["id"]][field], tool["id"])
+
+
 class Queue(unittest.TestCase):
     def test_score(self):
         self.assertEqual(catalogue.score({"pain": 5, "effort": 1}), 25)

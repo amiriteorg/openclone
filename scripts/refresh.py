@@ -2,7 +2,8 @@
 
     python3 scripts/refresh.py [folder]     folder gets message.txt and, if anything needs a person, report.md
 
-Numbers and dates are taken over. A changed licence, a moved or missing repository and a page that is gone or
+Numbers and dates are taken over, so a project that stopped goes to the archive by itself, and comes back when work starts
+again. A changed licence, a moved or missing repository and a page that is gone or
 says the product is ending keep their old facts until a person accepts the new ones. Nothing is written on a day
 when too much fails or too much changes at once, because then the check is more likely wrong than the world.
 docs/upkeep.md has the whole routine.
@@ -21,7 +22,7 @@ import pages
 
 DAYS = 6  # to get round the whole list, so a week has a day to spare. A project takes 3 or 4 requests and GitHub
 # gives a workflow 1,000 an hour, so past 1,800 projects a day's share waits for a second hour.
-MOST_CHANGES = 15  # tools that change status in one day
+MOST_CHANGES = 15  # tools that change status in one day, or projects that go to the archive or come back
 PATIENCE = datetime.timedelta(days=21)  # how long a project may be unreachable before a person hears of it
 
 
@@ -69,12 +70,14 @@ def keep(known, seen, odd):
     return known | {url: pages.merged(known.get(url), record) for url, record in seen.items() if url not in odd}
 
 
-def stop(read, failed, changed):
+def stop(read, failed, changed, moved=0):
     """Why nothing should be published today, or None."""
     if read < 4 * failed or not read:
         return f"only {read} projects could be read, and {failed} failed"
     if changed > MOST_CHANGES:
         return f"{changed} tools would change status in one day"
+    if moved > MOST_CHANGES:
+        return f"{moved} projects would go to the archive or come back in one day"
     return None
 
 
@@ -105,22 +108,33 @@ def statuses(projects, tools, overrides, facts):
             for category, group in tools.items() for key, tool in group["tools"].items()}
 
 
+def archive(projects, tools, overrides, facts):
+    return set(catalogue.retire(tools, catalogue.describe(projects, overrides, facts), agents.load()))
+
+
+def moves(before, now, projects):
+    """What the archive gained and lost, for the message."""
+    return ([f"{projects[key][0]}: stopped, now in the archive" for key in sorted(now - before)]
+            + [f"{projects[key][0]}: back from the archive" for key in sorted(before - now)])
+
+
 def main(folder):
     projects, tools, overrides, facts, makers = catalogue.load()
     issues = catalogue.problems(projects, tools, overrides, facts, makers, agents.load())
     if issues:
         sys.exit("\n".join(issues))
-    before = statuses(projects, tools, overrides, facts)
+    before, shelved = statuses(projects, tools, overrides, facts), archive(projects, tools, overrides, facts)
     new, failed = fetch.collect(projects, due(facts, "fetched"))
     today = datetime.date.today()
     facts, doubts = settle(facts, new, failed, str(today))
     after = statuses(projects, tools, overrides, facts)
     changed = [f"{name}: {catalogue.STATUS[was]} -> {catalogue.STATUS[after[key][1]]}"
                for key, (name, was) in before.items() if after[key][1] != was]
+    moved = moves(shelved, archive(projects, tools, overrides, facts), projects)
     print("\n".join(f"  {key}: {error}" for key, error in sorted(failed.items())))
-    reason = stop(len(new), len(failed), len(changed))
+    reason = stop(len(new), len(failed), len(changed), len(moved))
     if reason:
-        sys.exit(f"Nothing was written: {reason}.\n" + "\n".join(changed))
+        sys.exit(f"Nothing was written: {reason}.\n" + "\n".join(changed + moved))
 
     wanted = pages.listed(makers, tools, overrides)
     known = {url: record for url, record in json.loads(pages.FOUND.read_text()).items() if url in wanted}
@@ -135,7 +149,7 @@ def main(folder):
     (folder / "message.txt").write_text("\n".join(
         [f"Daily check, {today.day} {today:%B %Y}", "",
          f"Read {len(new)} projects and {sum(map(pages.read, seen.values()))} pages again."]
-        + ([""] + changed if changed else [])) + "\n")
+        + ([""] + changed + moved if changed or moved else [])) + "\n")
     (folder / "report.md").write_text(report(
         {key: (projects[key][0], facts[key]["url"], why) for key, why in doubts.items()},
         [(wanted[url][0], url, quoted(why)) for url, why in odd.items()]))

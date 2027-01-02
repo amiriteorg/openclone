@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Written by scripts/catalogue.py. Edit site/archive.html or data/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive of stopped open projects | openclone</title>
+<meta name="description" content="Open projects that nobody works on any more, what they stood in for, and what does the same job now.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://openclone.sh/archive/">
+<meta property="og:title" content="Archive of stopped open projects">
+<meta property="og:description" content="Open projects that nobody works on any more, what they stood in for, and what does the same job now.">
+<meta property="og:image" content="https://openclone.sh/social.png">
+<meta property="og:url" content="https://openclone.sh/archive/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="New on openclone" href="/feed.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lists.css">
+</head>
+<body>
+<header>
+<nav><a href="/"><img src="/logo.svg" alt="openclone" width="174" height="30"></a>
+<div><a href="/">All tools</a><a href="/agents/">AI agents</a><a href="/gaps/">What's missing</a><a href="/clone/">Build</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="pill" href="https://github.com/amiriteorg/openclone">GitHub</a></div></nav>
+<div class="offer">
+<div>
+<h1>Archive</h1>
+<p>Nobody works on these $many open projects any more. For every paid tool they stood in for, our list has another project that does the whole job and is looked after.</p>
+</div>
+</div>
+</header>
+<main>
+<section class="part" id="projects">
+<h2>Stopped projects <span>$many</span></h2>
+<p>They may still work, and some were simply finished. But nobody repairs a security hole in them, so take the other one when you can. The one that stopped last comes first.</p>
+<table><caption class="spoken">Stopped open projects and what to use instead</caption><thead><tr><th scope="col">Open project</th><th scope="col">Stood in for</th><th scope="col">Use instead</th><th scope="col">Last change</th></tr></thead><tbody>
+$rows
+</tbody></table>
+</section>
+<section class="method">
+<h2>How a project gets here</h2>
+<div>
+<p>A program reads every project once a week. One moves here by itself when it had no changes for a year, or its makers closed it, and another one does the whole job, is at least a year old and is still looked after.</p>
+<p>When somebody works on it again, it goes back on the list by itself too. A stopped project that does something no other one does stays on the list, marked as stopped. <a href="/gaps/#people">See which projects need people</a></p>
+<p>The numbers were last read on $checked. <a href="/about/">Who makes this list, and how</a></p>
+</div>
+</section>
+</main>
+<footer>
+<p>The list is <a href="/about/#reuse">free for any use</a>. <a href="/feed.xml">Follow what is new</a> in a feed reader. This page sets no cookies and loads nothing from other sites.</p>
+<p>Product names belong to their owners, who have no connection with openclone.</p>
+</footer>
+</body>
+</html>
