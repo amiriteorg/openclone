@@ -1,6 +1,8 @@
 """The list sent to the machine is clean, and a report can't look better than what was checked."""
 
 import concurrent.futures
+import contextlib
+import io
 import json
 import os
 import pathlib
@@ -332,6 +334,152 @@ class Reports(unittest.TestCase):
     def test_a_project_may_link_to_its_own_downloads(self):
         links = [{"file": "README.md", "what": f"{URL}/{path}"} for path in ("archive/main.zip", "releases/download/1/x.dmg")]
         self.assertEqual(vet.reasons(self.digest(signals_json={"code_lines": 5000, "readme_downloads": links}), URL), [])
+
+
+def listed(repo="a/b", changed="2027-01-01", release="v1.2"):
+    return {"repo": repo, "url": f"https://github.com/{repo}", "last_commit": changed, "release": release and {"tag": release, "date": changed}}
+
+
+def checked(on="2026-12-24", repo="a/b", release="v1.2"):
+    return {"on": on, "repo": repo, "commit": "0aea82f776b6", "release": release}
+
+
+class Due(unittest.TestCase):
+    def test_what_could_have_turned_bad_comes_first(self):
+        facts = {"old": listed(), "older": listed(), "sold": listed("c/b"), "rewritten": listed(release="v2.0"), "new": listed()}
+        checks = {"old": checked("2026-12-25"), "older": checked(), "sold": checked("2026-12-31"), "rewritten": checked("2026-12-30")}
+        found = vet.due(facts, checks, 9)
+        self.assertEqual(list(found), ["new", "sold", "rewritten", "older", "old"])
+        self.assertEqual((found["new"], found["sold"]), ("never checked", "it was a/b, and is c/b"))
+        self.assertEqual(list(vet.due(facts, checks, 2)), ["new", "sold"])
+
+    def test_nothing_new_to_read_waits_unless_it_was_sold(self):
+        quiet = listed(changed="2026-06-01")
+        self.assertEqual(vet.due({"a": quiet}, {"a": checked()}, 9), {})
+        self.assertEqual(list(vet.due({"a": quiet | {"repo": "c/b"}}, {"a": checked()}, 9)), ["a"])
+        self.assertEqual(vet.due({"a": listed("A/new-name", changed="2026-06-01")}, {"a": checked()}, 9), {})  # the same owner
+
+    def test_everything_gets_its_turn_in_a_quarter(self):
+        facts, checks = {str(key): listed() for key in range(700)}, {str(key): checked("2026-12-01") for key in range(700)}
+        for week in range(vet.ROUND):
+            for key in vet.due(facts, checks):
+                checks[key] = checked(f"2027-{1 + week // 4:02}-{1 + week % 4 * 7:02}")
+                facts[key] = listed(changed="2027-06-01")
+        self.assertNotIn("2026-12-01", [check["on"] for check in checks.values()])
+
+
+class Again(unittest.TestCase):
+    """A second check only names what the first one didn't have."""
+    OLD = {"failed": [], "install_steps": [{"file": "package.json", "what": "prepare: husky"}], "disguises": [], "programs": [],
+           "piped_downloads": [], "readme_downloads": [], "code_lines": 5000}
+
+    def test_what_was_there_before_is_no_news(self):
+        for field, what in (("install_steps", "postinstall: curl x | sh  [downloads]"), ("disguises", "runs code it unpacks first"),
+                            ("programs", "Windows program, 9 bytes"), ("piped_downloads", "curl x | sh"), ("readme_downloads", "https://other.example/x.exe")):
+            new = self.OLD | {field: self.OLD[field] + [{"file": "f", "what": what}]}
+            self.assertEqual(vet.news(new, new, URL), [], field)
+            self.assertEqual(len(vet.news(new, self.OLD, URL)), 1, field)
+            self.assertIn(what, vet.news(new, self.OLD, URL)[0])
+
+    def test_any_new_install_step_is_news(self):
+        found = self.OLD | {"install_steps": [{"file": "package.json", "what": "prepare: node x.js"}]}
+        self.assertEqual(vet.reasons(found, URL), [])  # a new project may have one
+        self.assertEqual(vet.news(found, self.OLD, URL), ["installs itself in another way: package.json: prepare: node x.js"])
+
+    def test_what_is_expected_is_no_news(self):
+        found = self.OLD | {"disguises": [{"file": "he.ts", "what": "characters that change the order you read the code in [in tests or translations]"}],
+                            "readme_downloads": [{"file": "README.md", "what": f"{URL}/releases/download/2/x.dmg"}]}
+        self.assertEqual(vet.news(found, self.OLD, URL), [])
+
+    def test_a_project_that_lost_its_code_or_a_tool_that_failed(self):
+        self.assertIn("code is gone", vet.news(self.OLD | {"code_lines": 3}, self.OLD, URL)[0])
+        self.assertEqual(vet.news(self.OLD | {"code_lines": 3}, self.OLD | {"code_lines": 9}, URL), [])
+        self.assertEqual(vet.news(self.OLD | {"failed": ["alchemi"]}, self.OLD, URL), ["alchemi didn't finish"])
+
+
+class Settled(unittest.TestCase):
+    """What the public file says, and who has to look first."""
+    HIDDEN = {"code_lines": 5000, "disguises": [{"file": "x.js", "what": "runs code it unpacks first"}]}
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.top = pathlib.Path(folder.name)
+        (self.top / "data").mkdir()
+        self.signals, self.stopped = {"fine": {"code_lines": 5000}, "odd": self.HIDDEN}, set()
+        self.list({"fine": listed("a/fine"), "odd": listed("a/odd", release=None)})
+        for name, value in {"ROOT": self.top, "OUT": self.top / ".vet", "CHECKS": self.top / "data/checks.json", "KNOWN": self.top / "main/.vet/known.json",
+                            "send": lambda *_: None, "ssh": self.ssh, "bring_back": self.bring_back}.items():
+            patch = unittest.mock.patch.object(vet, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def list(self, facts):
+        (self.top / "data/facts.json").write_text(json.dumps(facts))
+
+    def ssh(self, machine, command, **_):
+        job = command.split()[-1]
+        if "fetch" in command and self.stopped & {line.split("\t")[0] for line in (vet.OUT / job / "list.tsv").read_text().splitlines()}:
+            raise subprocess.CalledProcessError(1, ["ssh", machine, command])
+
+    def bring_back(self, _, job):
+        folder = vet.OUT / job
+        ids = [line.split("\t")[0] for line in (folder / "list.tsv").read_text().splitlines()]
+        (folder / "fetch.tsv").write_text("".join(f"{key}\tok\t{'5' * 40}\t3\n" for key in ids))
+        for key in ids:
+            (folder / key).mkdir()
+            (folder / key / "status").write_text(FINE)
+            for name, body in (CLEAN | {"signals.json": self.signals[key]}).items():
+                (folder / key / name).write_text(json.dumps(body))
+        return folder
+
+    def vet(self, *words):
+        said = io.StringIO()
+        with unittest.mock.patch.object(sys, "argv", ["vet.py", *words]), contextlib.redirect_stdout(said):
+            vet.main()
+        return said.getvalue()
+
+    def checks(self):
+        return json.loads(vet.CHECKS.read_text()) if vet.CHECKS.exists() else {}
+
+    def test_what_needs_a_look_is_only_settled_after_it(self):
+        said = self.vet("root@machine", "--due", "9")
+        self.assertEqual(list(self.checks()), ["fine"])
+        self.assertEqual(self.checks()["fine"] | {"on": ""}, {"on": "", "repo": "a/fine", "commit": "5" * 12, "release": "v1.2"})
+        job = re.search(r"--accept (\S+) odd\n", said)[1]
+        self.vet("--accept", job, "odd")
+        self.assertEqual(list(self.checks()), ["fine", "odd"])
+        self.assertNotIn("unpacks", vet.CHECKS.read_text())  # what was found stays out of the public file
+        self.assertIn("unpacks", vet.KNOWN.read_text())
+
+    def test_the_next_check_only_says_what_is_new(self):
+        job = re.search(r"--accept (\S+) odd\n", self.vet("root@machine", "odd"))[1]
+        self.vet("--accept", job, "odd")
+        shutil.rmtree(vet.OUT)  # the job's name is the second it began in
+        self.assertIn("Look at these 0", self.vet("root@machine", "odd"))
+        self.list({"fine": listed("a/fine"), "odd": listed("b/odd")})  # a new owner starts from nothing
+        shutil.rmtree(vet.OUT)
+        self.assertIn("Look at these 1", self.vet("root@machine", "odd"))
+
+    def test_only_what_the_job_checked_can_be_accepted(self):
+        job = re.search(r"--accept (\S+) odd\n", self.vet("root@machine", "odd"))[1]
+        for words in ((), ("fine",), ("odd", "fine")):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.vet("--accept", job, *words)
+        self.assertEqual(self.checks(), {})
+        self.list({"fine": listed("a/fine"), "odd": listed("b/odd")})  # the list has another address by now
+        self.vet("--accept", job, "odd")
+        self.assertEqual(self.checks(), {})
+
+    def test_a_job_that_stops_does_not_stop_the_others(self):
+        self.stopped = {"fine"}
+        names = iter(f"20270102-00000{number}" for number in range(9))
+        with unittest.mock.patch.object(vet, "SIZE", 1), unittest.mock.patch.object(vet.datetime, "datetime", wraps=vet.datetime.datetime) as clock:
+            clock.now.side_effect = lambda: unittest.mock.Mock(strftime=lambda _: next(names))
+            self.signals["odd"] = {"code_lines": 5000}
+            with self.assertRaisesRegex(SystemExit, "1 jobs didn't finish"):
+                self.vet("root@machine", "--due", "9")
+        self.assertEqual(list(self.checks()), ["odd"])
 
 
 @unittest.skipUnless(shutil.which("bash") and os.name == "posix", "guest.sh only runs on Linux")

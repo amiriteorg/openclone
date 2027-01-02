@@ -1,7 +1,7 @@
 """Sort paid tools by whether an open alternative exists, and rank what openclone should do.
 
     python3 scripts/catalogue.py build   write data/openclone.db, the pages in docs/ and the site
-    python3 scripts/catalogue.py check   fail if the data is inconsistent or the pages are stale
+    python3 scripts/catalogue.py check   fail if the data is inconsistent, the pages are stale or a project had no security check
 """
 
 import datetime
@@ -283,6 +283,11 @@ def problems(projects, tools, overrides, facts, makers, helpers):
     return found + agents.problems(helpers, projects, used)
 
 
+def unchecked(projects, checks):
+    """Listed projects without a security check. scripts/vet/vet.py writes data/checks.json."""
+    return [f"{key}: no security check yet, see docs/safety.md" for key in projects if key not in checks]
+
+
 def catalogue():
     projects, tools, overrides, facts, makers = load()
     helpers = agents.load()
@@ -481,6 +486,8 @@ def main(command):
                  if not path.exists() or path.read_text() != text]
         if stale:
             sys.exit(f"out of date: {', '.join(stale)}. Run python3 scripts/catalogue.py build")
+        if missing := unchecked(projects, json.loads((DATA / "checks.json").read_text())):
+            sys.exit("\n".join(missing))
     print(f"{len(rows)} paid tools, {len(projects)} projects, {len(archive.stopped(projects))} of them in the archive")
 
 

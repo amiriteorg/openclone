@@ -217,6 +217,9 @@ class Problems(unittest.TestCase):
         with unittest.mock.patch.dict(HELPERS, groups=for_agents):
             self.assertEqual(self.find({}), [])
 
+    def test_a_project_is_only_listed_after_its_security_check(self):
+        self.assertEqual(catalogue.unchecked({"a": (), "b": ()}, {"a": {"on": "2027-01-02"}, "gone": {}}), ["b: no security check yet, see docs/safety.md"])
+
     def test_correction_needs_a_source(self):
         self.assertTrue(self.find({"full": ["a"]}, {"a": {"grade": "clean", "why": "Because."}}))
 
