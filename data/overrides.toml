@@ -777,3 +777,8 @@ grade = "clean"
 licence = "GPL-2.0"
 why = "The licence file is in the folder core. The code is GPL-2.0 or later."
 source = "https://github.com/drupal/drupal/blob/HEAD/core/LICENSE.txt"
+
+[j-lawyer]
+grade = "open-core"
+why = "The program is AGPL-3.0. The part that connects to the mailbox of German lawyers comes ready-made without its source."
+source = "https://github.com/jlawyerorg/j-lawyer-org/tree/master/j-lawyer-proprietary/libs"
